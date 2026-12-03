@@ -553,10 +553,10 @@ const codeBlockCount = chapters.reduce(
 
 
 /**
- * Diagram 数量。
+ * 图片 / 结构图数量。
  */
 
-const diagramCount = chapters.reduce(
+const imageCount = chapters.reduce(
 
     (total, chapter) =>
 
@@ -571,7 +571,7 @@ const diagramCount = chapters.reduce(
                 (section.content || []).filter(
 
                     block =>
-                        block.type === "diagram"
+                        block.type === "image"
 
                 ).length,
 
@@ -674,8 +674,8 @@ export const COURSE_STATS = {
     codeBlocks:
         codeBlockCount,
 
-    diagrams:
-        diagramCount,
+    images:
+        imageCount,
 
     notes:
         noteCount,
