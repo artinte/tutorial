@@ -166,9 +166,9 @@ export const introduction = {
         },
 
         {
-            type: "diagram",
+            type: "image",
             title: "从第一行代码开始",
-            description:
+            caption:
                 "先让程序运行起来，再逐渐理解程序为什么这样运行。",
             html: `
                 <div class="preface-flow">
@@ -421,9 +421,9 @@ export const introduction = {
         },
 
         {
-            type: "diagram",
+            type: "image",
             title: "Python Quick Start 学习路线",
-            description:
+            caption:
                 "从编程基础逐渐走向软件工程、数据科学和人工智能。",
             html: `
                 <div class="preface-roadmap">
