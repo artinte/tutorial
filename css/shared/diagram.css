@@ -5,7 +5,10 @@
    复杂示意图用 HTML + CSS 描述。
 
    渲染器只提供外框（标题 / 留白 / 圆角），
-   见 css/shared/content_kit.css 里的 .ck-diagram。
+   见 css/shared/content_kit.css 里的 .ck-figure。
+
+   所有规则以 .ck-diagram-raw 为作用域前缀
+   （渲染器把它加在图形的画布上）。
 
    本文件只是汇总，具体样式按「图解主题」拆分：
 
