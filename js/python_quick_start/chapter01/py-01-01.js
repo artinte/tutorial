@@ -12,6 +12,11 @@ export const py_01_01 = {
     title: "Python 到底是什么？",
     description:
         "先认识 Python 从哪里来、它为什么会出现，再完成第一次运行，理解缩进、代码块和常见错误。把“看懂概念”和“真正运行代码”连接起来，为后面的语法学习建立一个完整起点。",
+    objectives: [
+        "说出 Python 是什么，以及它和普通软件的区别",
+        "亲手运行第一行 Python 代码，看到输出结果",
+        "解释缩进在 Python 中的作用，读懂最常见的缩进报错",
+    ],
     content: [
         {
             type: "paragraph",
@@ -46,7 +51,7 @@ export const py_01_01 = {
         {
             type: "paragraph",
             text:
-                "Python 这个名字也很有意思。它并不是因为这种语言和蛇有什么关系，而是来自 Guido van Rossum 喜爱的英国喜剧团体 Monty Python。因此，Python 的官方文档和社区中经常可以看到一些与 Monty Python 有关的幽默元素。"
+                "Python 这个名字也很有意思。它并不是因为这种语言和蛇有什么关系，而是来自 Guido van Rossum 喜爱的英国喜剧团体 [Monty Python](https://zh.wikipedia.org/wiki/蒙提·派森)。因此，[Python 的官方文档](https://docs.python.org/zh-cn/3/)和社区中经常可以看到一些与 Monty Python 有关的幽默元素。"
         },
         {
             type: "heading",
@@ -72,7 +77,7 @@ export const py_01_01 = {
             type: "callout",
             title:
                 "一个重要的认识",
-            text:
+            content:
                 "学习 Python 的目的，不是记住几百个函数，也不是背完所有语法。真正重要的是学会把一个现实问题拆解成计算机可以执行的一系列步骤。"
         },
         {
@@ -127,7 +132,6 @@ print(2026)`
         },
         {
             type: "heading",
-            level: 3,
             text:
                 "第一次真正运行 Python"
         },
@@ -166,12 +170,27 @@ python first_program.py`
         {
             type: "attention",
             title: "在线运行器和本地 Python 不完全一样",
-            text:
+            content:
                 "在线运行器不需要安装，打开页面就能执行代码，但它运行在服务器提供的受限环境中。本地 Python 由你自己控制，可以保存文件、安装依赖、读取本地资源。初学阶段可以先用在线运行器验证语法，再逐步过渡到本地项目。"
         },
         {
+            type: "practice",
+            title: "小练习：改一行，看变化",
+            description:
+                "不要只是点运行。先把引号里的文字改成你自己的名字，运行一次；再加一行 print()，输出你今天的心情，再运行一次。观察每次改动带来的变化。",
+            starterCode:
+                `print("Hello, Python!")
+
+# 把上面这行改成输出你的名字
+# 然后再加一行，输出今天的心情
+
+`,
+            answer:
+                `print("Hello, Alice!")
+print("今天有点困，但学完这节挺开心")`
+        },
+        {
             type: "heading",
-            level: 3,
             text:
                 "缩进不是排版，是 Python 语法"
         },
@@ -179,6 +198,16 @@ python first_program.py`
             type: "paragraph",
             text:
                 "在 Python 中，缩进决定哪些语句属于同一个代码块。通常使用 4 个空格作为一级缩进。不要在同一份代码里混用 Tab 和空格，否则很容易出现 IndentationError。"
+        },
+        {
+            type: "paragraph",
+            text:
+                "这一点和大多数语言都不同。C、Java、JavaScript 这些语言用一对花括号 {} 划分代码块，缩进纯粹是给人看的排版——你把整段代码顶格写，程序照样跑。Python 反过来：空白本身就有语法意义，你用花括号反而会报错。"
+        },
+        {
+            type: "paragraph",
+            text:
+                "为什么要做这么“反常识”的设计？因为 Guido 希望同一个程序在任何人的屏幕上看起来都一样。用花括号的语言里，有人把左括号放在行尾，有人另起一行，光是争论风格就能吵半天。Python 用缩进，等于把格式统一写进了语法：既然缩进是语法，那就只有一种正确写法。"
         },
         {
             type: "code",
@@ -195,8 +224,72 @@ print("这一行不属于 if 代码块")`
                 "这里出现了 if，下一章会正式学习条件判断。现在不需要掌握 if 的全部规则，只需要先观察：缩进不同的两行 print()，在程序结构中的位置并不相同。"
         },
         {
+            type: "paragraph",
+            text:
+                "缩进是可以嵌套的。每多一级缩进，就说明“更深一层”。下面这段里，四行 print 分属三个层次：第一行跟着 if，后两行跟着 else，最后一行在整段判断之外。光看缩进，就能读出程序的结构。"
+        },
+        {
+            type: "code",
+            language: "python",
+            title: "多级缩进",
+            content:
+                `score = 75
+
+if score >= 60:
+    print("及格")
+
+    if score >= 90:
+        print("优秀")
+else:
+    print("不及格")
+
+print("判断结束")`
+        },
+        {
+            type: "paragraph",
+            text:
+                "缩进写错时，Python 会给出很具体的提示。四种情况最常见，看报错就能立刻定位："
+        },
+        {
+            type: "concepts",
+            items: [
+                "unexpected indent —— 这一行不该缩进，却缩进了",
+                "expected an indented block —— 冒号后面应该有缩进的代码块，却没有",
+                "unindent does not match any outer indentation level —— 退回到一个不存在的层级",
+                "TabError: inconsistent use of tabs and spaces —— 同一份代码里混用了 Tab 和空格"
+            ]
+        },
+        {
+            type: "paragraph",
+            text:
+                "最后一种特别隐蔽。Tab 和空格在屏幕上看起来可能一模一样，但 Python 把它们当成不同的字符。所以最稳妥的做法是：只用一个 Tab 或只用空格，并且全程不混。主流编辑器和 Jupyter 通常会自动把 Tab 转成 4 个空格，这也是为什么推荐 4 个空格。"
+        },
+        {
+            type: "attention",
+            title: "最危险的不是报错，是不报错",
+            content:
+                "缩进错误有时不会报错，只会悄悄改变程序逻辑。比如把本该在 if 里的两行代码，第二行少缩进一级，它就跑到了 if 外面——程序照常运行，结果却不对。这类 bug 没有任何提示，只能靠仔细检查缩进发现。所以看到“结果不符合预期但没报错”时，先看一眼缩进。"
+        },
+        {
+            type: "code",
+            language: "python",
+            title: "一个不报错但结果错了的例子",
+            content:
+                `# 本意：两行都只在打折时执行
+price = 100
+on_sale = False
+
+if on_sale:
+    price = price * 0.8
+    print("已打折")
+
+# 如果不小心把 print 少缩进一级：
+#   print("已打折") 会跑到 if 外面
+#   on_sale 为 False 时也会打印，但价格没打折
+print(price)`
+        },
+        {
             type: "heading",
-            level: 3,
             text:
                 "遇到报错，先看最后一行"
         },
@@ -223,7 +316,12 @@ print("这一行不属于 if 代码块")`
                 `print("姓名：")
 print("城市：")
 print("年龄：")
-print("给未来的自己：")`
+print("给未来的自己：")`,
+            answer:
+                `print("姓名：Alice")
+print("城市：Taipei")
+print("年龄：20")
+print("给未来的自己：坚持写代码")`
         },
         {
             type: "thinking",
@@ -235,6 +333,15 @@ print("给未来的自己：")`
             type: "paragraph",
             text:
                 "到这里，你不需要记住 Python 的所有历史，也不需要马上掌握大量语法。你只需要先记住一件事：Python 是一种帮助我们把想法转换成计算机可以执行步骤的工具。接下来，我们就从最基本的 Python 语法开始，一步一步看看这些代码到底是怎样工作的。"
+        },
+        {
+            type: "callout",
+            title: "延伸阅读",
+            content: "Python 官方教程从这里开始，可以在线运行示例，也有中文版。",
+            link: {
+                url: "https://docs.python.org/zh-cn/3/tutorial/index.html",
+                content: "Python 官方教程（中文）"
+            }
         }
     ]
 };
