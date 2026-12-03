@@ -36,7 +36,7 @@ const cssArg = process.argv
 
 const CSS_FILE = cssArg
     ? cssArg.slice("--css=".length)
-    : "css/shared/diagram.css";
+    : "css/shared";
 
 const detail = process.argv.includes("--detail");
 
@@ -58,7 +58,16 @@ async function collectFromModule(modulePath) {
     for (const chapter of chapters) {
         for (const section of chapter.sections || []) {
             for (const block of section.content || []) {
-                if (!block || block.type !== "diagram") {
+                if (!block || block.type !== "image") {
+                    continue;
+                }
+
+                /*
+                 * 自带 css 的图形（内容里直接写了样式）不需要去
+                 * css/shared/diagram/ 里找，跳过。
+                 */
+
+                if (String(block.css || "").trim()) {
                     continue;
                 }
 
@@ -90,28 +99,59 @@ async function collectFromModule(modulePath) {
 
 /* =========================================================
    2. 收集样式表里定义过的类名
+   ---------------------------------------------------------
+   默认扫描 css/shared/ 下的全部样式表
+   （diagram.css 只是 @import 索引，类名拆在 diagram/ 里）。
+
+   指定 --css=文件 时只扫那一个文件。
 ========================================================= */
+
+function collectCssFiles(target) {
+
+    const full = path.join(base, target);
+
+    if (!fs.existsSync(full)) {
+        return [];
+    }
+
+    if (fs.statSync(full).isFile()) {
+        return [full];
+    }
+
+    const result = [];
+
+    for (const entry of fs.readdirSync(full, { withFileTypes: true })) {
+
+        const child = path.join(full, entry.name);
+
+        if (entry.isDirectory()) {
+            result.push(...collectCssFiles(path.relative(base, child)));
+        } else if (entry.name.endsWith(".css")) {
+            result.push(child);
+        }
+    }
+
+    return result.sort();
+}
+
 
 function collectStyledClasses(cssPath) {
 
-    const full = path.join(base, cssPath);
-
-    if (!fs.existsSync(full)) {
-        return new Set();
-    }
-
-    const css = fs.readFileSync(full, "utf8");
-
-    /*
-     * 去掉注释，避免注释里的 .xxx 被当成规则。
-     */
-
-    const cleaned = css.replace(/\/\*[\s\S]*?\*\//g, "");
-
     const styled = new Set();
 
-    for (const match of cleaned.matchAll(/\.([A-Za-z0-9_-]+)/g)) {
-        styled.add(match[1]);
+    for (const file of collectCssFiles(cssPath)) {
+
+        const css = fs.readFileSync(file, "utf8");
+
+        /*
+         * 去掉注释，避免注释里的 .xxx 被当成规则。
+         */
+
+        const cleaned = css.replace(/\/\*[\s\S]*?\*\//g, "");
+
+        for (const match of cleaned.matchAll(/\.([A-Za-z0-9_-]+)/g)) {
+            styled.add(match[1]);
+        }
     }
 
     return styled;
