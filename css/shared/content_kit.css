@@ -62,14 +62,13 @@
         monospace;
 }
 
+.ck-article {
+    color: var(--ck-text);
+}
 
 /* =========================================================
    文章头
 ========================================================= */
-
-.ck-article {
-    color: var(--ck-text);
-}
 
 .ck-article-head {
     padding-bottom: 24px;
@@ -136,7 +135,6 @@
     line-height: 1.85;
 }
 
-
 /* =========================================================
    学习目标
 ========================================================= */
@@ -152,7 +150,6 @@
     background: var(--ck-surface-soft);
 }
 
-
 /* =========================================================
    正文基础
 ========================================================= */
@@ -161,8 +158,6 @@
     color: var(--ck-text);
     font-size: 15px;
 
-    /* 行距略收，留出纵向空间给段间距，
-       否则段间空隙会比行距还小，看不出分段。 */
     line-height: 1.8;
 }
 
@@ -171,21 +166,31 @@
    ---------------------------------------------------------
    层次从小到大：
 
-       段内行距          1.8（27px）
-       段落之间          26px   ← 明显大于行距，能看出分段
-       卡片四周          30px
-       小标题上方        42px
-       小标题下方        20px   ← 比段间距小，标题跟着下文
+       段内行距          1.8（27px 行盒）
+       段落之间          14px
+       卡片四周          24px
+       小标题上方        34px
+       小标题下方        16px
 
-   同理，段落之间必须比行距大，否则整段文字会糊成一片。
+   两条规则配合使用：
+
+   1. .ck-para 的 margin: 0 清掉浏览器给 <p> 的默认 1em 边距
+   2. .ck-content > .ck-para + .ck-para (0,3,0) 给出真正的段间距
+
+   两者特异性不同，所以能共存。
+   （曾经因为写成相同特异性，段间距被清成 0，段落糊成一片。）
 --------------------------------------------------------- */
 
 .ck-content > * + * {
-    margin-top: 26px;
+    margin-top: 14px;
+}
+
+.ck-content > .ck-para + .ck-para {
+    margin-top: 14px;
 }
 
 .ck-content > .ck-block {
-    margin-block: 30px;
+    margin-block: 24px;
 }
 
 .ck-content > :first-child {
@@ -197,25 +202,51 @@
     color: var(--ck-text);
 }
 
+/* ---------------------------------------------------------
+   行内代码
+   ---------------------------------------------------------
+   正文里提到的代码词（print()、变量名、关键字）要和叙述文字区分开。
+   用等宽字体 + 浅底 + 细边，但不要大到打断阅读节奏。
+--------------------------------------------------------- */
+
+.ck-inline {
+    padding: 1px 5px;
+
+    border: 1px solid var(--ck-border);
+    border-radius: 5px;
+
+    background: var(--ck-surface-soft);
+    color: var(--ck-accent-dark);
+
+    font-family: var(--ck-mono);
+    font-size: 0.9em;
+
+    /* 不要在代码词中间断行 */
+    white-space: nowrap;
+}
 
 /* =========================================================
-   小标题（自动编号）
+   小标题（自动编号 1.1.1）
 ========================================================= */
 
 .ck-heading {
     display: flex;
     align-items: baseline;
-    gap: 12px;
+    gap: 10px;
 
-    /* 上方留出与上一段的距离，下方也要和正文拉开 */
-    margin: 42px 0 20px;
+    margin: 36px 0 14px;
 
-    font-size: 20px;
+    /* 正文 15px，标题 22px，层级拉开 */
+    font-size: 22px;
     font-weight: 700;
-    line-height: 1.45;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
 
     scroll-margin-top: 24px;
 }
+
+/* 编号：和标题字号接近（19.8px），只是换成等宽字与强调色，
+   不再靠"缩小"来区分主次 */
 
 .ck-heading-number {
     flex: none;
@@ -223,7 +254,7 @@
     color: var(--ck-accent);
 
     font-family: var(--ck-mono);
-    font-size: 0.82em;
+    font-size: 0.9em;
     font-weight: 700;
     letter-spacing: 0;
     line-height: 1.2;
@@ -233,21 +264,12 @@
     min-width: 0;
 }
 
-h3.ck-heading {
-    font-size: 17px;
-}
-
-/* 标题与紧随其后的正文之间，显式拉开距离
-   （不依赖相邻外边距折叠，避免被 * + * 的段间距吃掉）。
-   这里要比段间距小，让标题在视觉上属于下面的内容。 */
-
 .ck-content > .ck-heading + * {
-    margin-top: 20px;
+    margin-top: 14px;
 }
-
 
 /* =========================================================
-   通用小标签
+   通用小标签：标签、标题、正文、提示、难度、链接
 ========================================================= */
 
 .ck-label {
@@ -302,21 +324,35 @@ h3.ck-heading {
     font-weight: 600;
 }
 
-.ck-link {
-    display: inline-block;
-    margin-top: 10px;
+/* 行内链接：跟着正文走，靠下划线区分，不打断排版 */
 
+.ck-link {
     color: var(--ck-accent);
 
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
+    /* 不加粗：正文里靠颜色和下划线区分就够了 */
+
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
 }
 
 .ck-link:hover {
-    text-decoration: underline;
+    text-decoration-thickness: 2px;
 }
 
+/* 卡片底部的独立链接（重点 / 延伸阅读）：单独占一行 */
+
+.ck-callout .ck-link {
+    display: inline-block;
+    margin-top: 10px;
+
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.ck-callout .ck-link:hover {
+    text-decoration: underline;
+}
 
 /* =========================================================
    列表
@@ -340,7 +376,6 @@ h3.ck-heading {
     margin-right: 6px;
     color: var(--ck-text);
 }
-
 
 /* =========================================================
    代码块
@@ -391,13 +426,27 @@ h3.ck-heading {
     text-transform: uppercase;
 }
 
+/* 代码块的行号：和编辑区同一行（行号绝对定位在左侧） */
+
+.ck-code-body {
+    position: relative;
+
+    background: var(--ck-surface);
+}
+
+.ck-code .ck-code-gutter {
+    padding: 14px 10px 10px 16px;
+}
+
 .ck-code-editor {
     display: block;
 
     width: 100%;
+    min-width: 0;
     min-height: 96px;
 
-    padding: 14px 16px;
+    /* 左边留出行号栏的位置 */
+    padding: 14px 16px 14px 58px;
 
     border: 0;
     outline: 0;
@@ -412,14 +461,18 @@ h3.ck-heading {
 
     tab-size: 4;
     white-space: pre;
-    overflow-x: auto;
+    overflow: auto;
 }
 
 .ck-code-tools {
     display: flex;
     align-items: center;
     gap: 8px;
-    flex-wrap: wrap;
+
+    /* 不换行：运行中状态文字长短变化时，
+       按钮行的高度和位置必须保持不变，否则整行会跳。 */
+
+    flex-wrap: nowrap;
 
     padding: 10px 14px;
 
@@ -429,19 +482,23 @@ h3.ck-heading {
 }
 
 .ck-code-status {
+
+    /* 占住右侧剩余空间，文字变化只在自己内部替换，
+       不会推动左边的按钮，也不会把行撑高或换行。 */
+
+    flex: 1 1 auto;
+    min-width: 0;
     margin-left: auto;
+
+    overflow: hidden;
 
     color: var(--ck-muted);
 
     font-size: 11px;
+    text-align: right;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
-
-/* ---------------------------------------------------------
-   运行输出
-   ---------------------------------------------------------
-   和代码卡片同一套浅色体系：浅底、等宽、顶部一条分隔线。
-   不再用深色底条，避免出现一条突兀的黑框。
---------------------------------------------------------- */
 
 .ck-code-output {
     margin: 0;
@@ -467,7 +524,6 @@ h3.ck-heading {
 .ck-code-output[hidden] {
     display: none;
 }
-
 
 /* =========================================================
    按钮
@@ -535,18 +591,29 @@ h3.ck-heading {
     color: var(--ck-green);
 }
 
+[data-ck-run] {
+    min-width: 86px;
+}
 
 /* =========================================================
    练习
+   ---------------------------------------------------------
+   一张卡片，内含：标题 / 说明 / 代码区 / 操作行 / 共用输出框。
+
+   代码区是一条通栏色带（左右顶到卡片边缘），不套第二层卡片。
+   运行结果和参考答案写进同一个输出框。
 ========================================================= */
 
 .ck-practice {
-    padding: 18px 20px;
+    padding: 18px 20px 20px;
 
     border: 1px solid var(--ck-border);
+    border-left: 3px solid var(--ck-green);
     border-radius: var(--ck-radius-lg);
 
     background: var(--ck-surface);
+
+    overflow: hidden;
 }
 
 .ck-practice .ck-label {
@@ -554,18 +621,111 @@ h3.ck-heading {
 }
 
 .ck-practice-code {
-    margin-top: 14px;
-}
+    position: relative;
 
-.ck-practice-code .ck-code {
+    margin: 16px -20px 0;
+
+    border-top: 1px solid var(--ck-border);
+
     background: var(--ck-surface-soft);
+
+    overflow: hidden;
 }
 
-.ck-practice-code .ck-code-editor {
-    background: var(--ck-surface);
-    min-height: 80px;
+/* 行号栏：与编辑区共用同一套字号和行高才能对齐 */
+
+/* 行号栏
+   ---------------------------------------------------------
+   用绝对定位，不参与这一行的高度计算。
+
+   否则会出现一个 bug：行号栏的高度由行号内容撑开，
+   把编辑区往上拉变矮时，整行高度被行号栏卡住，
+   编辑区缩下去之后就剩一片空白。
+   现在整行的高度只由编辑区决定，缩放时整体一起变。 */
+
+.ck-code-gutter {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    box-sizing: border-box;
+    width: 52px;
+
+    padding: 14px 8px 10px 20px;
+
+    color: var(--ck-muted);
+
+    font-family: var(--ck-mono);
+    font-size: 13px;
+    line-height: 1.75;
+    text-align: right;
+
+    white-space: pre;
+
+    overflow: hidden;
+    user-select: none;
 }
 
+.ck-practice-editor {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 84px;
+
+    /* 左边留出行号栏的位置 */
+    padding: 14px 20px 10px 58px;
+
+    background: transparent;
+}
+
+.ck-practice-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+
+    margin-top: 16px;
+}
+
+.ck-btn-ghost {
+    border-color: var(--ck-border-strong);
+
+    background: transparent;
+    color: var(--ck-text-soft);
+}
+
+.ck-btn-ghost:hover {
+    border-color: var(--ck-green);
+    color: var(--ck-green);
+}
+
+.ck-practice-output {
+    margin: 14px 0 0;
+    padding: 14px 0 0;
+
+    border: 0;
+    border-top: 1px solid var(--ck-border);
+    border-radius: 0;
+
+    background: transparent;
+    color: var(--ck-text-soft);
+
+    font-family: var(--ck-mono);
+    font-size: 12.5px;
+    line-height: 1.75;
+
+    white-space: pre-wrap;
+    word-break: break-word;
+
+    max-height: 320px;
+    overflow: auto;
+}
+
+.ck-practice-output[hidden] {
+    display: none;
+}
 
 /* =========================================================
    思考
@@ -583,11 +743,6 @@ h3.ck-heading {
 .ck-thinking .ck-label {
     color: var(--ck-accent);
 }
-
-
-/* =========================================================
-   提示 / 注意 / 重点
-========================================================= */
 
 .ck-note,
 .ck-callout,
@@ -621,6 +776,10 @@ h3.ck-heading {
     background: var(--ck-green-soft);
 }
 
+/* =========================================================
+   注意 / 重点 / 提示
+========================================================= */
+
 .ck-attention {
     border-left-color: var(--ck-orange);
     background: var(--ck-orange-soft);
@@ -630,13 +789,9 @@ h3.ck-heading {
     color: var(--ck-orange);
 }
 
-
 /* =========================================================
-   概念卡片
+   概念清单：一行一个，左侧颜色线四色轮转
 ========================================================= */
-
-/* 概念清单：一行一个，左侧用颜色线点缀，
-   四条一循环，方便一眼扫读。 */
 
 .ck-concepts {
     display: flex;
@@ -672,9 +827,6 @@ h3.ck-heading {
     color: var(--ck-text-soft);
 }
 
-
-/* 颜色轮转：强调色 → 绿 → 橙 → 紫 */
-
 .ck-concepts > .ck-concept:nth-child(4n + 2) {
     border-left-color: var(--ck-green);
 }
@@ -698,7 +850,6 @@ h3.ck-heading {
 .ck-concepts > .ck-concept:nth-child(4n + 4) strong {
     color: var(--purple, #7958e8);
 }
-
 
 /* =========================================================
    检查清单
@@ -745,7 +896,6 @@ h3.ck-heading {
     font-weight: 700;
 }
 
-
 /* =========================================================
    公式
 ========================================================= */
@@ -768,11 +918,10 @@ h3.ck-heading {
     overflow-x: auto;
 }
 
-
 /* =========================================================
    卡片边线
    ---------------------------------------------------------
-   每类卡片左侧都有一条明显的颜色线，用来快速区分内容类型：
+   每类卡片左侧一条颜色线，用来快速区分内容类型：
 
        代码块   强调色
        练习     绿色
@@ -783,8 +932,6 @@ h3.ck-heading {
        公式     强调色
 ========================================================= */
 
-/* 代码块：比正文略窄并居中，四周加一圈明显的强调色边框 */
-
 .ck-content > .ck-code {
 
     max-width: 760px;
@@ -794,7 +941,6 @@ h3.ck-heading {
 
 .ck-code {
 
-    /* 老浏览器兜底用实色，支持 color-mix 时用淡一档的同色描边 */
     border-color: var(--ck-accent);
     border-color:
         color-mix(in srgb, var(--ck-accent) 45%, var(--ck-surface));
@@ -809,9 +955,6 @@ h3.ck-heading {
     border-bottom-color:
         color-mix(in srgb, var(--ck-accent) 22%, var(--ck-border));
 }
-
-
-/* 其它卡片补齐左边线 */
 
 .ck-practice {
 
@@ -834,52 +977,55 @@ h3.ck-heading {
     border-left: 3px solid var(--ck-accent);
 }
 
-
 /* =========================================================
-   结构图
+   图形（图片 / 结构图）
    ---------------------------------------------------------
-   渲染器只负责外框：
+   这两种内容块现在是同一个模块，渲染器只负责外框：
 
-       标题 / 留白 / 圆角 / 说明文字
+       标题（可选，在上方）
+       图形（内容自带的 html + css）
+       说明 / 图注（可选，在下方）
 
-   图形内部（盒子、箭头、树、表格……）由内容自己写
-   HTML + CSS，样式统一放在：
-
-       css/shared/diagram.css
+   图形内部样式在 css/shared/diagram/ 下按主题分文件，
+   全部以 .ck-diagram-raw 为作用域前缀。
 ========================================================= */
 
-.ck-diagram {
-    margin: 0;
+.ck-figure {
+
+    /* 按内容自身宽度收缩并居中，
+       不用整栏宽的框去装一小块内容。 */
+
+    width: fit-content;
+    min-width: min(100%, 320px);
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.ck-figure-title {
+    margin-bottom: 12px;
+
+    color: var(--ck-text);
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.ck-figure-visual {
+
     padding: 18px;
 
     border: 1px solid var(--ck-border);
     border-radius: var(--ck-radius-lg);
 
     background: var(--ck-surface);
-}
 
-.ck-diagram-title {
-    margin-bottom: 14px;
-
-    color: var(--ck-text);
-
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.ck-diagram-stage {
-    padding: 16px;
-
-    border-radius: var(--ck-radius);
-
-    background: var(--ck-surface-soft);
-
+    /* 宽图横向滚动，不撑破正文栏 */
     overflow-x: auto;
 }
 
-.ck-diagram-desc,
-.ck-diagram-note {
-    margin: 12px 0 0;
+.ck-figure-caption {
+    margin-top: 10px;
 
     color: var(--ck-text-soft);
 
@@ -887,16 +1033,7 @@ h3.ck-heading {
     line-height: 1.7;
 }
 
-.ck-diagram-note {
-    color: var(--ck-muted);
-}
-
-
-/* ---------------------------------------------------------
-   图形画布
-   ---------------------------------------------------------
-   通用底色与排版。具体图形样式见 diagram.css。
---------------------------------------------------------- */
+/* 图形画布：所有图解样式的作用域前缀，类名必须保留 */
 
 .ck-diagram-raw {
     box-sizing: border-box;
@@ -913,54 +1050,66 @@ h3.ck-heading {
     box-sizing: border-box;
 }
 
-
 /* =========================================================
    图 / 动画
+   ---------------------------------------------------------
+   动画也做成一整张卡片，和练习、注意等模块保持同一套外观：
+   外框 + 左侧强调色线 + 内边距 + 底部播放按钮。
 ========================================================= */
 
-.ck-figure {
-    margin: 0;
-}
+.ck-animation {
 
-.ck-figure-visual {
-    overflow: hidden;
+    /* 按动画内容自身的宽度收缩，并在正文里居中，
+       不再撑满整栏；内容太宽时仍以 100% 为上限。
+       最小宽度是兜底：万一某个动画的可视内容没有固有宽度，
+       卡片也不会被压成一条。 */
+
+    width: fit-content;
+    min-width: min(100%, 320px);
+    max-width: 100%;
+    margin-inline: auto;
+
+    padding: 18px 20px 16px;
 
     border: 1px solid var(--ck-border);
+    border-left: 3px solid var(--ck-accent);
     border-radius: var(--ck-radius-lg);
 
     background: var(--ck-surface);
 }
 
-.ck-figure-caption {
-    margin-top: 8px;
-
-    color: var(--ck-muted);
-
-    font-size: 11.5px;
-    text-align: center;
-}
-
 .ck-animation-head {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .ck-animation-head .ck-label {
-    margin-bottom: 4px;
+    margin-bottom: 6px;
+
+    color: var(--ck-accent);
 }
+
+.ck-animation-head .ck-block-title {
+    margin: 0;
+}
+
+/* 动画画布：像一个"屏幕"，把动画自己的背景框起来 */
 
 .ck-animation-stage {
     overflow: hidden;
 
     border: 1px solid var(--ck-border);
-    border-radius: var(--ck-radius-lg);
+    border-radius: var(--ck-radius);
 
     background: var(--ck-surface-soft);
 }
 
 .ck-animation-tools {
-    margin-top: 10px;
-}
+    display: flex;
+    align-items: center;
+    gap: 8px;
 
+    margin-top: 12px;
+}
 
 /* =========================================================
    未知类型（便于发现内容问题）
@@ -978,7 +1127,6 @@ h3.ck-heading {
     font-family: var(--ck-mono);
     font-size: 12px;
 }
-
 
 /* =========================================================
    响应式
