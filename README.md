@@ -52,7 +52,7 @@ scripts/                       自检脚本（见文末）
 ```js
 import {
     lesson, paragraph, heading, code, practice,
-    thinking, note, callout, concepts, checklist, diagram
+    thinking, note, callout, concepts, checklist, image
 } from "../shared/content_blocks.js";
 
 export const chapter16 = {
@@ -95,12 +95,106 @@ practice(
 )
 ```
 
-- **复杂的示意图 / 动画用 HTML + CSS + JS 写**：`diagram(title, html, description)` 的第二个参数就是图形本身，
-  渲染器只负责加统一外框（标题、留白、圆角、画布底色）。
-  图形内部的类名与布局完全由内容决定，对应样式按章节写在 `css/shared/diagram/` 下：
+
+## 用第一章当模板
+
+`js/python_quick_start/chapter01/` 里的第一章是后续所有章节的**写作模板**。
+它已经按下面的约定整理过，新章节照它写就不会跑偏。
+
+### 1. 小节要有三件套
 
 ```js
-diagram("Python 的三层工具世界", `
+export const py_16_01 = {
+    id: "py-16-01",
+    title: "小节标题",
+    description: "一句话说明本节学什么（会显示在标题下方）",
+    objectives: [
+        "第一条学习目标",
+        "第二条学习目标",
+        "第三条学习目标"
+    ],
+    content: [ /* ... */ ]
+};
+```
+
+`objectives` 固定 3 条，会渲染成 LEARNING OBJECTIVES。
+
+### 2. 每种内容块只有一个字段名
+
+| 块类型 | 正文用 | 说明用 |
+| --- | --- | --- |
+| `paragraph` / `heading` | `text` | — |
+| `code` | `content` | `title` + `language` |
+| `callout` / `note` / `attention` | `content` | `title` |
+| `thinking` | `description` | `title` |
+| `practice` | `starterCode` + `answer` | `description` |
+| `image` | `html` + `css` | `title` / `caption` |
+
+渲染器能兼容旧写法（`text` / `description` 混用），但**新内容请按上表写**。
+
+### 3. 练习编号全章连续
+
+练习标题统一写 `练习 N：xxxx`，`N` 在**整章范围内**从 1 连续递增，不重复、不跳号。
+「小练习」「最终挑战」「挑战升级」这类特殊练习不占编号。
+
+### 4. 起始代码不能把答案给出去
+
+`starterCode` 只放**数据**和**分步提示**，把真正的逻辑留给学习者：
+
+```js
+starterCode: `text = "level"
+
+# 一、用切片 [::-1] 把 text 反转，存进 reversed_text
+# 二、输出原字符串和反转后的字符串
+`,
+answer: `text = "level"
+reversed_text = text[::-1]
+print("原字符串：", text)
+print("反转后的字符串：", reversed_text)`
+```
+
+例外：「加注释」和「观察并判断」这两类练习，起始代码本来就是被处理／被观察的对象，可以一致。
+
+### 5. heading 不要写 level
+
+小标题编号由渲染器按出现顺序生成（1.1.1、1.1.2…），`level` 字段不参与任何逻辑，
+写了只会让人误以为有层级。统一不写。
+
+### 6. 动画的样式跟着内容走，不抽到共享样式
+
+动画写成 `html` / `css` / `js` 三个内联字段，放在内容文件里：
+
+```js
+animation({
+    title: "17 ÷ 5 到底发生了什么？",
+    duration: 2200,
+    html: `<div class="division-animation">...</div>`,
+    css: `.division-animation { ... }`,
+    js: `const root = animationRoot; ...`
+});
+```
+
+动画几乎都是一次性的，抽到 `css/shared/` 只会越堆越多，改一个动画还得跨文件对照。
+
+判断标准：
+
+- **会被多个章节复用** → 抽到 `css/shared/`
+- **只在一个地方出现** → 跟着内容走（动画、一次性图形）
+
+### 7. 自检
+
+```bash
+node scripts/verify_template.mjs          # 只检查第一章（模板基准）
+node scripts/verify_template.mjs --all    # 检查全部章节，可当改造清单用
+```
+
+- **图形（图片 / 结构图）用 HTML + CSS 写**：`image(title, html, caption)` 的第二个参数就是图形本身，
+  渲染器只负责加统一外框（标题、留白、圆角），图形内部的类名与布局完全由内容决定。
+  样式可以写在 `css/shared/diagram/` 下（推荐，按图解主题分文件），
+  也可以直接放在 block 的 `css` 字段里（少量一次性图形）：
+
+```js
+image("Python 的三层工具世界", `
     <div class="stdlib-layer-diagram">
         <div class="stdlib-layer">你的程序</div>
         <div class="stdlib-arrow">↓</div>
@@ -108,6 +202,9 @@ diagram("Python 的三层工具世界", `
     </div>
 `);
 ```
+
+> 只有 `image` 这一种类型，没有 `diagram`。
+> `css/shared/diagram/` 目录放的是图解的**样式**，和内容类型无关。
 
 `css/shared/diagram/base.css` 里已经有一套通用图元可以直接用：
 `.diagram-row` `.diagram-flow` `.diagram-column` `.diagram-stack` `.diagram-grid`
@@ -131,7 +228,17 @@ css/shared/diagram/errors-and-debugging.css  异常、traceback、调试器、�
 图解的类名是各图自带的（`.tree-node`、`.stdlib-layer`、`.mnist-pixel-grid`……），
 所以按"图解讲什么"归类，而不是按它出现在哪一章。
 
-动画同理：`animation` block 的 `html` / `css` / `js` 就是动画自己的舞台，不参与页面样式。
+动画**不抽到共享样式**：`animation` block 的 `html` / `css` / `js` 直接内联在内容文件里，
+就是动画自己的舞台，不参与页面样式。
+
+这条是刻意的决定，不是偷懒。动画几乎都是一次性的（每张图只在一个小节出现），
+抽到共享目录只会让 `css/shared/` 越堆越多，而且改一个动画要跨文件对照。
+放在内容旁边，改的时候一眼能看全。同理，少数一次性的图形也用 `image` 的 `css` 字段内联。
+
+判断标准很简单：
+
+- **会被多个章节复用** → 抽到 `css/shared/`（正文样式、图解图元）
+- **只在一个地方出现** → 跟着内容走（动画、一次性图形）
 
 所有章节文件都直接从 `js/shared/content_blocks.js` 导入构造器，没有中间转发层。
 
@@ -199,10 +306,18 @@ node scripts/verify_reader.mjs    # 阅读器：目录 1/1.1、正文 1.1.1、�
 node scripts/verify_pages.mjs     # 页面接线：资源路径、DOM id、模块 import、废弃引用
 node scripts/verify_runtime.mjs   # 运行时冒烟：用 DOM 桩真实执行两门课的页面引擎
 node scripts/verify_diagrams.mjs  # 图解样式覆盖：内容里用到的每个类名是否都有 CSS
+node scripts/verify_syntax.mjs    # 语法与内容：模块能否真实导入、引号冲突、空段落
+node scripts/verify_kit.mjs       # 内容模块：块类名是否都有样式、练习/输出框等约定
 ```
 
 `verify_diagrams.mjs` 加 `--detail` 会列出每章缺哪些类名，
 加 `--css=<文件>` 可以只检查某个样式表（分章编写时自检用）。
 
-五个脚本全部通过后再提交，可以避免出现「链接指向不存在的页面」
-「代码块渲染为空」「图解没有样式」「DOM 元素改名导致脚本失效」这类问题。
+`verify_syntax.mjs` 专门盯一类很难发现的问题：**`node --check`
+对 ESM 文件并不可靠**。曾经发生过中文段落里混进半角双引号，
+中文被当成标识符，模块根本无法加载，但 `node --check` 依然显示通过。
+只有真正 `import()` 才会暴露。这个脚本还会顺带检查内容里是否有空段落。
+
+全部脚本通过后再提交，可以避免出现「链接指向不存在的页面」
+「代码块渲染为空」「图解没有样式」「DOM 元素改名导致脚本失效」
+「内容写坏导致整章无法加载」这类问题。
