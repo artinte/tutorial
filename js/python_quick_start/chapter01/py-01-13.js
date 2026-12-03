@@ -17,6 +17,9 @@ export const py_01_13 = {
         "让输出的信息卡左右对齐、整齐可读",
         "独立排查自己程序里的报错",
     ],
+    outcomes: [
+        "使用 f-string 将变量、计算结果和格式化数字组合成可读输出。"
+    ],
     content: [
         {
             type: "paragraph",

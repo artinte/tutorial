@@ -17,6 +17,9 @@ export const py_01_05 = {
         "用 type() 查看一个值的数据类型",
         "判断同一个变量名能否先后引用不同类型的对象",
     ],
+    outcomes: [
+        "识别常见基本数据类型，并用 type() 检查数据类型。"
+    ],
     content: [
         {
             type: "paragraph",

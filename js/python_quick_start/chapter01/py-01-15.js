@@ -17,6 +17,9 @@ export const py_01_15 = {
         "用 f-string 输出保留两位小数的结果",
         "说明程序的输入、处理、输出分别是什么",
     ],
+    outcomes: [
+        "把多个基础知识点组合起来，编写并检查一个完整的小程序。"
+    ],
     content: [
         {
             type: "paragraph",

@@ -67,10 +67,22 @@ function inspectCourse(course) {
     let codeBlocks = 0;
     let emptyCode = 0;
     let unknownHeadings = 0;
+    let outcomeSections = 0;
+    let missingOutcomes = 0;
 
     for (const chapter of course.chapters) {
         for (const section of chapter.sections || []) {
             sections += 1;
+
+            // 第一、二章采用新模板，必须明确学生学完后能够独立完成的任务。
+            if (["01", "02"].includes(String(chapter.number || "").padStart(2, "0"))) {
+                if (Array.isArray(section.outcomes) && section.outcomes.length > 0) {
+                    outcomeSections += 1;
+                } else {
+                    missingOutcomes += 1;
+                    console.error(`  缺少可验证的学习成果：${chapter.id} / ${section.id}`);
+                }
+            }
 
             for (const block of section.content || []) {
                 const type = block?.type || "paragraph";
@@ -100,7 +112,13 @@ function inspectCourse(course) {
         ok(`${course.name}：${codeBlocks} 个代码块都有正文`);
     }
 
-    return { sections, codeBlocks, types, unknownHeadings };
+    if (missingOutcomes > 0) {
+        fail(`${course.name}：${missingOutcomes} 个已模板化小节没有 outcomes`);
+    } else if (outcomeSections > 0) {
+        ok(`${course.name}：${outcomeSections} 个已模板化小节均定义了可独立完成的学习成果`);
+    }
+
+    return { sections, codeBlocks, types, unknownHeadings, outcomeSections, missingOutcomes };
 }
 
 

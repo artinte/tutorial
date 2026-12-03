@@ -17,6 +17,9 @@ export const py_01_10 = {
         "说明 input() 的返回值为什么总是字符串",
         "写出一个根据输入产生不同输出的程序",
     ],
+    outcomes: [
+        "使用 input() 收集多项用户信息，并将输入保存到变量中。"
+    ],
     content: [
         {
             type: "paragraph",

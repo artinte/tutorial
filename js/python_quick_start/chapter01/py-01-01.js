@@ -17,6 +17,9 @@ export const py_01_01 = {
         "亲手运行第一行 Python 代码，看到输出结果",
         "解释缩进在 Python 中的作用，读懂最常见的缩进报错",
     ],
+    outcomes: [
+        "能用自己的话说明 Python 程序、解释器和运行结果之间的关系，并运行一个简单脚本。"
+    ],
     content: [
         {
             type: "paragraph",

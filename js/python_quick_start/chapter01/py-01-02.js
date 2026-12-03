@@ -17,6 +17,9 @@ export const py_01_02 = {
         "用 sep 和 end 控制分隔符与行尾",
         "拼出一张整齐的文本表格",
     ],
+    outcomes: [
+        "独立制作一段包含多行文字、数字和变量的清晰输出。"
+    ],
     content: [
         {
             type: "paragraph",

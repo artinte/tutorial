@@ -17,6 +17,9 @@ export const py_01_08 = {
         "正确创建字符串并使用引号",
         "用 +、*、in 和常用方法处理文本",
     ],
+    outcomes: [
+        "从字符串中提取指定字符和片段，完成简单文本整理。"
+    ],
     content: [
         {
             type: "paragraph",

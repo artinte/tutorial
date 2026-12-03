@@ -17,6 +17,9 @@ export const py_01_12 = {
         "用 .2f、百分比、对齐和千位分隔符格式化数字",
         "生成一段可直接使用的报告文本",
     ],
+    outcomes: [
+        "使用 int()、float() 和 str() 将输入转换为计算所需的数据类型。"
+    ],
     content: [
         {
             type: "paragraph",
