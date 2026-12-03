@@ -52,7 +52,7 @@
     border-radius: var(--ck-radius);
 
     background: transparent;
-    color: var(--ck-text);
+    color: var(--ck-text-soft);
 
     font-family: inherit;
     font-size: 13px;
@@ -61,11 +61,18 @@
 
     cursor: pointer;
 
-    transition: background 160ms ease;
+    transition: background 160ms ease, color 160ms ease;
 }
 
 .ck-toc-chapter-btn:hover {
     background: var(--ck-surface-soft);
+    color: var(--ck-text);
+}
+
+/* 当前章节稍深一点，保持层次，但不要到纯黑 */
+
+.ck-toc-chapter.is-current .ck-toc-chapter-btn {
+    color: var(--ck-text);
 }
 
 .ck-toc-num {
