@@ -4,7 +4,7 @@ import {
     paragraph,
     code as codeBlock,
     practice,
-    thinking,
+    thinking as createThinking,
     note,
     callout,
     concepts,
@@ -13,6 +13,10 @@ import {
 } from "../../shared/content_blocks.js";
 
 const code = (...args) => codeBlock(...args);
+const thinking = (title, description, items) => ({
+    ...createThinking(title, description),
+    ...(items ? { items } : {})
+});
 
 const section = createLesson(
             "py-03-01",
