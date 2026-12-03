@@ -76,7 +76,7 @@ function inspectCourse(course) {
             sections += 1;
 
             // 已采用新模板的章节，必须明确学生学完后能够独立完成的任务。
-            if (["01", "02", "03", "04", "05", "06", "07", "08", "09"].includes(String(chapter.number || "").padStart(2, "0"))) {
+            if (["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"].includes(String(chapter.number || "").padStart(2, "0"))) {
                 const outcomes = Array.isArray(section.outcomes)
                     ? section.outcomes
                     : [];
