@@ -32,8 +32,7 @@ const base = process.cwd();
 
 const PASSTHROUGH = new Set([
     "ck-block",             // 所有卡片的公共钩子，负责间距与卡片基线
-    "ck-diagram-body",      // 图解的画布内层，样式由 diagram/ 下的具体图负责
-    "ck-animation",         // 动画容器，视觉样式在 -head / -stage / -tools 上
+    "ck-diagram-raw",       // 图形画布：517 条图解样式的作用域前缀
     "ck-animation-content", // 动画内容层，宽高由动画自己的 css 决定
     "ck-list-block",        // 列表块的包裹层，样式在 .ck-list 上
     "ck-code"               // 与 ck-block 同时出现，样式已覆盖
@@ -101,7 +100,7 @@ const samples = [
     { type: "checklist", items: ["a"], title: "检查" },
     { type: "formula", text: "y = ax + b" },
     { type: "list", items: ["a", "b"], ordered: true },
-    { type: "diagram", title: "图", html: '<div class="x"></div>', description: "说明" },
+    { type: "image", title: "图", html: '<div class="x"></div>', caption: "说明" },
     { type: "image", alt: "图", html: "<div></div>", caption: "图注" },
     { type: "animation", title: "动画", html: "<div></div>", css: "", js: "1" }
 ];
@@ -222,6 +221,63 @@ check(
 check(
     /ck-code-gutter/.test(withCode),
     "练习代码带行号栏"
+);
+
+
+/* =========================================================
+   4. CSS 语法护栏
+   ---------------------------------------------------------
+   曾发生过：注释前面多出一个裸点（点直接贴在注释起始符前），
+   浏览器会把紧随其后的整条规则当成无效选择器丢弃，
+   表现就是"改了样式却没生效"，而且没有任何报错。
+
+   这里检查每条规则的选择器里是否出现了裸点。
+========================================================= */
+
+const cssProblems = [];
+
+function scanCss(dir) {
+
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+
+        const full = path.join(dir, entry.name);
+
+        if (entry.isDirectory()) {
+            scanCss(full);
+            continue;
+        }
+
+        if (!entry.name.endsWith(".css")) continue;
+
+        const css = fs
+            .readFileSync(full, "utf8")
+            .replace(/\/\*[\s\S]*?\*\//g, "");
+
+        for (const match of css.matchAll(/([^{}]*)\{[^{}]*\}/g)) {
+
+            const selector = match[1].trim();
+
+            if (!selector) continue;
+            if (selector.startsWith("@")) continue;
+
+            /* 裸点：连续两个点、或点后面跟空白 / 行尾 */
+
+            if (/\.\./.test(selector) || /(^|\s)\.(\s|$|,)/.test(selector)) {
+                cssProblems.push(
+                    `${path.relative(base, full).replace(/\\/g, "/")}  "${selector.replace(/\s+/g, " ").slice(0, 60)}"`
+                );
+            }
+        }
+    }
+}
+
+scanCss(path.join(base, "css/shared"));
+
+check(
+    cssProblems.length === 0,
+    cssProblems.length === 0
+        ? "css/shared 下没有会导致规则被丢弃的无效选择器"
+        : `选择器异常（规则会被浏览器丢弃）:\n      ${cssProblems.join("\n      ")}`
 );
 
 console.log(
