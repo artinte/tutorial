@@ -70,28 +70,62 @@ function inspectCourse(course) {
     let outcomeSections = 0;
     let missingOutcomes = 0;
     let invalidOutcomes = 0;
+    let duplicateSectionIds = 0;
+    let invalidSections = 0;
+
+    const seenSectionIds = new Set();
 
     for (const chapter of course.chapters) {
         for (const section of chapter.sections || []) {
             sections += 1;
 
-            // 已采用新模板的章节，必须明确学生学完后能够独立完成的任务。
+            if (
+                !section?.id ||
+                !section?.title ||
+                !Array.isArray(section.content)
+            ) {
+                invalidSections += 1;
+                console.error(
+                    `  小节结构不完整（需要 id、title 和 content 数组）：${chapter.id || "(无章节 ID)"} / ${section?.id || "(无小节 ID)"}`
+                );
+            }
+
+            if (section?.id) {
+                if (seenSectionIds.has(section.id)) {
+                    duplicateSectionIds += 1;
+                    console.error(`  小节 ID 重复：${section.id}`);
+                }
+
+                seenSectionIds.add(section.id);
+            }
+
+            // 已采用新模板的章节，必须明确学生学完后能够完成的任务。
             if (["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15"].includes(String(chapter.number || "").padStart(2, "0"))) {
                 const outcomes = Array.isArray(section.outcomes)
                     ? section.outcomes
                     : [];
 
-                const actionableOutcomes = outcomes.filter(outcome =>
-                    typeof outcome === "string" &&
-                    outcome.trim().length >= 12 &&
-                    /能(?:够)?|独立|完成|编写|使用|制作|创建|识别|修复|解释|说明|判断|分析|提取|输出|转换|运行|处理|设计|组织|遍历|统计|定位|区分|选择/.test(outcome)
-                );
-
-                if (actionableOutcomes.length > 0) {
-                    outcomeSections += 1;
+                if (outcomes.length === 0) {
+                    missingOutcomes += 1;
+                    console.error(`  小节缺少学习成果：${chapter.id} / ${section.id}`);
                 } else {
-                    invalidOutcomes += 1;
-                    console.error(`  学习成果不够具体或不可验证：${chapter.id} / ${section.id}`);
+                    const actionablePattern =
+                        /能(?:够)?|独立|完成|编写|使用|制作|创建|识别|修复|解释|说明|判断|分析|提取|输出|转换|运行|处理|设计|组织|遍历|统计|定位|区分|选择|掌握|理解|构建|实现|配置|比较|评估|验证|调用|绘制|导入|安装|查找|应用|重构|封装|拆分|读取|写入|调试|测试|部署|管理|计算|预测|训练|加载|保存|控制|描述|列举|展示|建立|定义|查询|排序|筛选|导出|复现|检查|推导|优化|监控|记录/;
+
+                    const invalid = outcomes.filter(outcome =>
+                        typeof outcome !== "string" ||
+                        outcome.trim().length < 12 ||
+                        !actionablePattern.test(outcome)
+                    );
+
+                    if (invalid.length === 0) {
+                        outcomeSections += 1;
+                    } else {
+                        invalidOutcomes += invalid.length;
+                        console.error(
+                            `  学习成果不够具体或不可验证：${chapter.id} / ${section.id}（${invalid.length} 项）`
+                        );
+                    }
                 }
             }
 
@@ -124,12 +158,34 @@ function inspectCourse(course) {
     }
 
     if (missingOutcomes > 0 || invalidOutcomes > 0) {
-        fail(`${course.name}：${missingOutcomes} 个小节缺少学习成果，${invalidOutcomes} 个小节的学习成果不够具体`);
+        fail(`${course.name}：${missingOutcomes} 个小节缺少学习成果，${invalidOutcomes} 项学习成果不够具体或不可验证`);
     } else if (outcomeSections > 0) {
-        ok(`${course.name}：${outcomeSections} 个已模板化小节均定义了可执行、可验证的学习成果`);
+        ok(`${course.name}：${outcomeSections} 个已模板化小节的学习成果均可验证`);
     }
 
-    return { sections, codeBlocks, types, unknownHeadings, outcomeSections, missingOutcomes, invalidOutcomes };
+    if (duplicateSectionIds > 0) {
+        fail(`${course.name}：发现 ${duplicateSectionIds} 个重复的小节 ID`);
+    } else {
+        ok(`${course.name}：小节 ID 全部唯一`);
+    }
+
+    if (invalidSections > 0) {
+        fail(`${course.name}：发现 ${invalidSections} 个结构不完整的小节`);
+    } else {
+        ok(`${course.name}：所有小节均包含 id、title 和 content 数组`);
+    }
+
+    return {
+        sections,
+        codeBlocks,
+        types,
+        unknownHeadings,
+        outcomeSections,
+        missingOutcomes,
+        invalidOutcomes,
+        duplicateSectionIds,
+        invalidSections
+    };
 }
 
 
