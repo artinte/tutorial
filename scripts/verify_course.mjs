@@ -69,6 +69,7 @@ function inspectCourse(course) {
     let unknownHeadings = 0;
     let outcomeSections = 0;
     let missingOutcomes = 0;
+    let invalidOutcomes = 0;
 
     for (const chapter of course.chapters) {
         for (const section of chapter.sections || []) {
@@ -76,11 +77,21 @@ function inspectCourse(course) {
 
             // 第一、二章采用新模板，必须明确学生学完后能够独立完成的任务。
             if (["01", "02"].includes(String(chapter.number || "").padStart(2, "0"))) {
-                if (Array.isArray(section.outcomes) && section.outcomes.length > 0) {
+                const outcomes = Array.isArray(section.outcomes)
+                    ? section.outcomes
+                    : [];
+
+                const actionableOutcomes = outcomes.filter(outcome =>
+                    typeof outcome === "string" &&
+                    outcome.trim().length >= 12 &&
+                    /能(?:够)?|独立|完成|编写|使用|制作|创建|识别|修复|解释|说明|判断|分析|提取|输出|转换|运行|处理|设计|组织|遍历|统计|定位|区分|选择/.test(outcome)
+                );
+
+                if (actionableOutcomes.length > 0) {
                     outcomeSections += 1;
                 } else {
-                    missingOutcomes += 1;
-                    console.error(`  缺少可验证的学习成果：${chapter.id} / ${section.id}`);
+                    invalidOutcomes += 1;
+                    console.error(`  学习成果不够具体或不可验证：${chapter.id} / ${section.id}`);
                 }
             }
 
@@ -112,13 +123,13 @@ function inspectCourse(course) {
         ok(`${course.name}：${codeBlocks} 个代码块都有正文`);
     }
 
-    if (missingOutcomes > 0) {
-        fail(`${course.name}：${missingOutcomes} 个已模板化小节没有 outcomes`);
+    if (missingOutcomes > 0 || invalidOutcomes > 0) {
+        fail(`${course.name}：${missingOutcomes} 个小节缺少学习成果，${invalidOutcomes} 个小节的学习成果不够具体`);
     } else if (outcomeSections > 0) {
-        ok(`${course.name}：${outcomeSections} 个已模板化小节均定义了可独立完成的学习成果`);
+        ok(`${course.name}：${outcomeSections} 个已模板化小节均定义了可执行、可验证的学习成果`);
     }
 
-    return { sections, codeBlocks, types, unknownHeadings, outcomeSections, missingOutcomes };
+    return { sections, codeBlocks, types, unknownHeadings, outcomeSections, missingOutcomes, invalidOutcomes };
 }
 
 
