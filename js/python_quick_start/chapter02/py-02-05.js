@@ -10,11 +10,10 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+
     formula,
     list,
-    animation,
-    figure
+    animation
 } from "../../shared/content_blocks.js";
 
 const section = lesson(
