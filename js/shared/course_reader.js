@@ -270,9 +270,14 @@ export function createCourseReader(options) {
 
             const stats = getChapterStats(chapter);
 
+            /*
+             * 只由 expandedChapters 决定是否展开。
+             * 之前这里还 or 了 currentChapterId，导致当前章节被强制展开，
+             * 点第二次收不起来。当前位置由 open() 负责加入集合。
+             */
+
             const expanded =
-                state.expandedChapters.has(chapter.id) ||
-                state.currentChapterId === chapter.id;
+                state.expandedChapters.has(chapter.id);
 
             return `
                         <section
@@ -356,14 +361,21 @@ export function createCourseReader(options) {
         const { chapter, section, chapterNumber, sectionNumber, sectionIndex } = node;
 
         /*
-         * 章的学习目标只在小节的第一节展示，
-         * 避免每节重复。
+         * 学习目标优先用本节自己的 objectives；
+         * 没有的话，第一章的第一节回退到章目标。
          */
 
-        const objectives =
-            sectionIndex === 0 && Array.isArray(chapter.objectives)
-                ? chapter.objectives
+        const sectionObjectives =
+            Array.isArray(section.objectives) && section.objectives.length
+                ? section.objectives
                 : [];
+
+        const objectives =
+            sectionObjectives.length
+                ? sectionObjectives
+                : (sectionIndex === 0 && Array.isArray(chapter.objectives)
+                    ? chapter.objectives
+                    : []);
 
         articleMount.innerHTML = renderSectionArticle({
             chapter,
