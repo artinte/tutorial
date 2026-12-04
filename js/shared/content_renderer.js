@@ -7,7 +7,8 @@
 
    设计原则：
 
-   1. 内容里不出现 HTML / CSS（diagram 的结构化写法除外）。
+   1. 正文只写数据；只有图形（image）和动画（animation）
+      需要内容自己提供 HTML / CSS。
    2. 渲染结果只使用 ck- 前缀的类名，
       因此两门课可以共用样式，互不污染。
    3. 旧字段（code / text / description）在这里统一归一化，
@@ -57,7 +58,8 @@ const TYPE_ALIASES = {
     think: "thinking",
     quote: "paragraph",
     text: "paragraph",
-    tip: "note"
+    tip: "note",
+    figure: "image"
 };
 
 
@@ -128,6 +130,18 @@ function normalizeBlock(block) {
                 block.description ?? block.text ?? "";
             break;
 
+        case "image":
+        case "figure":
+            /*
+             * 图片和结构图已经合并成同一个模块，
+             * 旧字段名在这里兜住，内容不必改。
+             */
+
+            normalized.caption =
+                block.caption ?? block.description ?? "";
+            normalized.title = block.title || "";
+            break;
+
         default:
             break;
     }
@@ -172,14 +186,14 @@ function renderListItems(items, ordered = false) {
                     : ""
                 }
                             ${text
-                    ? `<span>${attr(text)}</span>`
+                    ? `<span>${inlineText(text)}</span>`
                     : ""
                 }
                         </li>
                     `;
         }
 
-        return `<li>${attr(item)}</li>`;
+        return `<li>${inlineText(item)}</li>`;
 
     }).join("")}
         </${tag}>
@@ -194,9 +208,83 @@ function renderListItems(items, ordered = false) {
 function renderParagraph(block) {
     return `
         <p class="ck-para">
-            ${attr(block.text)}
+            ${inlineText(block.text)}
         </p>
     `;
+}
+
+
+/* =========================================================
+   行内内容
+   ---------------------------------------------------------
+   正文里有两类东西需要特殊处理：
+
+   1. 链接：  [Python 官方文档](https://docs.python.org/)
+   2. 代码：
+      反引号显式标记   `name`
+      函数调用         print()、print("10")、str(age)
+      赋值语句         name = "Alice"、step = 2
+
+   代码识别只认 ASCII 片段，遇到中文标点会自动停下，
+   不会把后面的叙述文字一起吞掉。
+========================================================= */
+
+const INLINE_PATTERN = new RegExp(
+    [
+        /* 1. 链接（必须 http/https，避免误伤普通方括号） */
+        "\\[([^\\]\\n]+)\\]\\((https?://[^)\\s]+)\\)",
+
+        /* 2. 反引号：任意内容 */
+        "`([^`]+)`",
+
+        /* 3. 函数调用：允许括号里有参数，但不跨行、不嵌套 */
+        "\\b([A-Za-z_][A-Za-z0-9_]*\\([^()\\n]{0,60}\\))",
+
+        /* 4. 赋值：右边是引号字符串、数字或简单运算 */
+        "\\b([A-Za-z_][A-Za-z0-9_]*\\s*=\\s*" +
+        "(?:\"[^\"\\n]*\"|'[^'\\n]*'" +
+        "|[A-Za-z0-9_.]+(?:\\s*[+\\-*/]\\s*[A-Za-z0-9_.]+)*" +
+        "(?:\\s*,\\s*[A-Za-z0-9_.]+)*))"
+    ].join("|"),
+    "g"
+);
+
+
+export function inlineText(value) {
+
+    const raw = String(value ?? "");
+
+    let html = "";
+    let lastIndex = 0;
+
+    for (const match of raw.matchAll(INLINE_PATTERN)) {
+
+        html += escapeHTML(raw.slice(lastIndex, match.index));
+
+        if (match[1] && match[2]) {
+
+            /* 链接 */
+
+            html +=
+                `<a class="ck-link" href="${escapeHTML(match[2])}"` +
+                ` target="_blank" rel="noopener noreferrer">` +
+                `${escapeHTML(match[1])}</a>`;
+
+        } else {
+
+            /* 其余三个分组都是代码 */
+
+            const token = match[3] ?? match[4] ?? match[5] ?? "";
+
+            html += `<code class="ck-inline">${escapeHTML(token)}</code>`;
+        }
+
+        lastIndex = match.index + match[0].length;
+    }
+
+    html += escapeHTML(raw.slice(lastIndex));
+
+    return html;
 }
 
 
@@ -215,20 +303,21 @@ function renderHeading(block, ctx) {
     const id =
         `ck-h-${ctx.chapterNumber}-${ctx.sectionNumber}-${ctx.headingIndex}`;
 
-    const tag =
-        block.level === 3
-            ? "h3"
-            : "h2";
+    /*
+     * 小标题的编号是扁平的（1.1.1、1.1.2……），没有真正的层级，
+     * 因此统一用 h2，不让内容里的 level 字段影响字号——
+     * 否则同一节里会出现"前三个大、后三个小"的断层。
+     */
 
     return `
-        <${tag}
+        <h2
             class="ck-heading"
             id="${attr(id)}"
             data-ck-heading-number="${attr(number)}"
         >
             <span class="ck-heading-number">${attr(number)}</span>
             <span class="ck-heading-text">${attr(block.text)}</span>
-        </${tag}>
+        </h2>
     `;
 }
 
@@ -275,14 +364,24 @@ function renderCode(block, ctx) {
             </div>
 
 
-            <textarea
-                class="ck-code-editor"
-                spellcheck="false"
-                autocomplete="off"
-                autocapitalize="off"
-                autocorrect="off"
-                aria-label="${attr(title)}"
-            >${attr(block.content)}</textarea>
+            <div class="ck-code-body">
+
+                <div
+                    class="ck-code-gutter"
+                    data-ck-gutter
+                    aria-hidden="true"
+                >${lineNumbers(block.content)}</div>
+
+                <textarea
+                    class="ck-code-editor"
+                    spellcheck="false"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    aria-label="${attr(title)}"
+                >${attr(block.content)}</textarea>
+
+            </div>
 
 
             <div class="ck-code-tools">
@@ -299,14 +398,6 @@ function renderCode(block, ctx) {
                     `
             : ""
         }
-
-                <button
-                    type="button"
-                    class="ck-btn"
-                    data-ck-copy
-                >
-                    复制
-                </button>
 
                 <span class="ck-code-status" data-ck-status>
                     ${runnable ? "就绪" : "命令示例"}
@@ -330,9 +421,117 @@ function renderCode(block, ctx) {
    Practice
 ========================================================= */
 
+/* =========================================================
+   行号
+   ---------------------------------------------------------
+   给可编辑的代码区生成行号文本，配合 white-space: pre 显示。
+========================================================= */
+
+function lineNumbers(text) {
+
+    const count = String(text || "").split("\n").length;
+
+    return Array.from(
+        { length: count },
+        (_, index) => index + 1
+    ).join("\n");
+}
+
+
 function renderPractice(block, ctx) {
+
+    /*
+     * 练习卡片的版式：
+     *
+     *   PRACTICE
+     *   标题 / 说明 / 任务
+     *   ── 代码编辑区（有 starterCode 时）
+     *   [▶ 运行] [显示答案]        ← 按钮同一排，靠左
+     *   ── 输出框（运行结果和参考答案共用）
+     *
+     * 答案存在 data-ck-answer 上，
+     * 由 initContentInteractions 写进共用输出框。
+     */
+
+    const hasCode = Boolean(block.starterCode);
+
+    const runnable = hasCode && ctx.runCode !== false;
+
+    const hasAnswer = Boolean(block.answer);
+
+    const editor = hasCode
+        ? `
+            <div class="ck-practice-code" data-ck-code>
+
+                <div
+                    class="ck-code-gutter"
+                    data-ck-gutter
+                    aria-hidden="true"
+                >${lineNumbers(block.starterCode)}</div>
+
+                <textarea
+                    class="ck-code-editor ck-practice-editor"
+                    spellcheck="false"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    aria-label="${attr(block.title || "练习代码")}"
+                >${attr(block.starterCode)}</textarea>
+
+            </div>
+          `
+        : "";
+
+    const actions = runnable || hasAnswer
+        ? `
+            <div class="ck-practice-actions">
+
+                ${runnable
+            ? `
+                        <button
+                            type="button"
+                            class="ck-btn ck-btn-primary"
+                            data-ck-run
+                        >
+                            ▶ 运行
+                        </button>
+                    `
+            : ""
+        }
+
+                ${hasAnswer
+            ? `
+                        <button
+                            type="button"
+                            class="ck-btn ck-btn-ghost"
+                            data-ck-reveal
+                            aria-expanded="false"
+                        >
+                            显示答案
+                        </button>
+                    `
+            : ""
+        }
+
+            </div>
+          `
+        : "";
+
+    const output = runnable || hasAnswer
+        ? `
+            <pre
+                class="ck-practice-output"
+                data-ck-output
+                hidden
+            ></pre>
+          `
+        : "";
+
     return `
-        <section class="ck-block ck-practice">
+        <section
+            class="ck-block ck-practice"
+            data-ck-answer="${attr(block.answer || "")}"
+        >
 
             <div class="ck-label">
                 PRACTICE
@@ -345,7 +544,7 @@ function renderPractice(block, ctx) {
             ${block.description
             ? `
                         <p class="ck-block-text">
-                            ${attr(block.description)}
+                            ${inlineText(block.description)}
                         </p>
                     `
             : ""
@@ -353,21 +552,7 @@ function renderPractice(block, ctx) {
 
             ${renderListItems(block.tasks, true)}
 
-            ${block.starterCode
-            ? `
-                        <div class="ck-practice-code">
-                            ${renderCode(
-                {
-                    title: "练习起点",
-                    language: "python",
-                    content: block.starterCode
-                },
-                ctx
-            )}
-                        </div>
-                    `
-            : ""
-        }
+            ${editor}
 
             ${block.hint
             ? `
@@ -378,20 +563,13 @@ function renderPractice(block, ctx) {
             : ""
         }
 
-            ${block.difficulty
-            ? `
-                        <span class="ck-tag">
-                            ${attr(block.difficulty)}
-                        </span>
-                    `
-            : ""
-        }
+            ${actions}
+
+            ${output}
 
         </section>
     `;
 }
-
-
 /* =========================================================
    Thinking
 ========================================================= */
@@ -408,7 +586,7 @@ function renderThinking(block, ctx) {
             : block.description
                 ? `
                     <p class="ck-block-text">
-                        ${attr(block.description)}
+                        ${inlineText(block.description)}
                     </p>
                   `
                 : "";
@@ -449,7 +627,7 @@ function renderNote(block) {
             </h3>
 
             <p class="ck-block-text">
-                ${attr(block.content)}
+                ${inlineText(block.content)}
             </p>
 
         </aside>
@@ -471,7 +649,7 @@ function renderCallout(block) {
             </h3>
 
             <p class="ck-block-text">
-                ${attr(block.content)}
+                ${inlineText(block.content)}
             </p>
 
             ${block.link?.url
@@ -507,7 +685,7 @@ function renderAttention(block) {
             </h3>
 
             <p class="ck-block-text">
-                ${attr(block.content)}
+                ${inlineText(block.content)}
             </p>
 
         </aside>
@@ -542,7 +720,7 @@ function renderConcepts(block) {
                             </strong>
 
                             <span>
-                                ${attr(item.text || item.description || "")}
+                                ${inlineText(item.text || item.description || "")}
                             </span>
 
                         </div>
@@ -551,7 +729,7 @@ function renderConcepts(block) {
 
         return `
                     <div class="ck-concept">
-                        <span>${attr(item)}</span>
+                        <span>${inlineText(item)}</span>
                     </div>
                 `;
 
@@ -615,73 +793,55 @@ function renderListBlock(block) {
 
 
 /* =========================================================
-   Diagram
+   Figure（图片 / 图形）
    ---------------------------------------------------------
-   示意图用 HTML + CSS 描述，具体图形写在内容里。
+   一段自带 HTML + CSS 的静态图形，具体图形写在内容里。
 
    渲染器只负责统一外框：
 
-       标题 / 留白 / 圆角 / 说明文字
+       标题（可选，在上方）
+       图形（自带 html + css）
+       说明 / 图注（可选，在下方）
 
-   图形内部的类名与布局由内容自己决定，
-   对应样式统一写在 css/shared/diagram.css。
+   .ck-diagram-raw 这个类名必须保留：
+   css/shared/diagram/*.css 里的 517 条规则全部以它为作用域前缀。
 ========================================================= */
 
-function renderDiagram(block) {
-    return `
-        <figure class="ck-block ck-diagram">
+function renderFigure(block) {
 
-            ${block.title
+    const title = block.title || "";
+
+    /* diagram 用 description，image 用 caption，统一当作下方说明 */
+
+    const caption = block.caption || block.description || "";
+
+    const ariaLabel = block.alt || title || caption || "示意图";
+
+    return `
+        <figure class="ck-block ck-figure">
+
+            ${title
             ? `
-                        <figcaption class="ck-diagram-title">
-                            ${attr(block.title)}
+                        <figcaption class="ck-figure-title">
+                            ${inlineText(title)}
                         </figcaption>
                     `
             : ""
         }
 
-            <div class="ck-diagram-stage">
-                <div class="ck-diagram-body ck-diagram-raw">
-                    <style>${block.css || ""}</style>
-                    ${block.html || ""}
-                </div>
-            </div>
-
-            ${block.description
-            ? `
-                        <p class="ck-diagram-desc">
-                            ${attr(block.description)}
-                        </p>
-                    `
-            : ""
-        }
-
-        </figure>
-    `;
-}
-
-
-/* =========================================================
-   Figure（image）
-========================================================= */
-
-function renderFigure(block) {
-    return `
-        <figure class="ck-block ck-figure">
-
             <div
-                class="ck-figure-visual"
+                class="ck-figure-visual ck-diagram-raw"
                 role="img"
-                aria-label="${attr(block.alt || "")}"
+                aria-label="${attr(ariaLabel)}"
             >
                 <style>${block.css || ""}</style>
                 ${block.html || ""}
             </div>
 
-            ${block.caption
+            ${caption
             ? `
                         <figcaption class="ck-figure-caption">
-                            ${attr(block.caption)}
+                            ${inlineText(caption)}
                         </figcaption>
                     `
             : ""
@@ -789,9 +949,6 @@ export function renderBlock(rawBlock, ctx) {
 
         case "list":
             return renderListBlock(block);
-
-        case "diagram":
-            return renderDiagram(block);
 
         case "image":
         case "figure":
@@ -944,49 +1101,6 @@ export function initContentInteractions(root, options = {}) {
     root.addEventListener("click", event => {
 
         /* -----------------------------------------------
-           复制代码
-        ----------------------------------------------- */
-
-        const copyButton =
-            event.target.closest("[data-ck-copy]");
-
-        if (copyButton) {
-            const blockEl = copyButton.closest("[data-ck-code]");
-            const editor = blockEl?.querySelector(".ck-code-editor");
-            const status = blockEl?.querySelector("[data-ck-status]");
-
-            if (!editor) {
-                return;
-            }
-
-            const text = editor.value;
-
-            const done = () => {
-                if (status) {
-                    status.textContent = "已复制";
-                }
-
-                setTimeout(() => {
-                    if (status) {
-                        status.textContent = "就绪";
-                    }
-                }, 1600);
-            };
-
-            if (navigator.clipboard?.writeText) {
-                navigator.clipboard
-                    .writeText(text)
-                    .then(done)
-                    .catch(() => fallbackCopy(editor, done));
-            } else {
-                fallbackCopy(editor, done);
-            }
-
-            return;
-        }
-
-
-        /* -----------------------------------------------
            运行代码
         ----------------------------------------------- */
 
@@ -994,24 +1108,105 @@ export function initContentInteractions(root, options = {}) {
             event.target.closest("[data-ck-run]");
 
         if (runButton) {
-            const blockEl = runButton.closest("[data-ck-code]");
-            const editor = blockEl?.querySelector(".ck-code-editor");
-            const output = blockEl?.querySelector("[data-ck-output]");
-            const status = blockEl?.querySelector("[data-ck-status]");
+
+            /*
+             * 练习卡片里，输出框在代码区之后、按钮所在的那一层，
+             * 所以以 .ck-practice 为范围查找；
+             * 普通代码块则回退到 [data-ck-code]。
+             */
+
+            const practice =
+                runButton.closest(".ck-practice");
+
+            const scope =
+                practice || runButton.closest("[data-ck-code]");
+
+            const editor =
+                scope?.querySelector(".ck-code-editor");
+
+            const output =
+                scope?.querySelector("[data-ck-output]");
+
+            const status =
+                scope?.querySelector("[data-ck-status]");
 
             if (!editor || !output) {
                 return;
             }
+
+            /*
+             * 输出框被参考答案占用时，运行结果要顶掉它，
+             * 顺便把按钮文字复原。
+             */
+
+            const reveal =
+                practice?.querySelector("[data-ck-reveal]");
+
+            if (reveal) {
+                reveal.textContent = "显示答案";
+                reveal.dataset.revealState = "";
+                reveal.setAttribute("aria-expanded", "false");
+            }
+
+            output.hidden = false;
 
             if (typeof options.onRunCode === "function") {
                 options.onRunCode(editor.value, {
                     output,
                     status,
                     button: runButton,
-                    block: blockEl
+                    block: practice || runButton.closest("[data-ck-code]")
                 });
             } else if (status) {
                 status.textContent = "当前课程未接入运行环境";
+            }
+
+            return;
+        }
+
+
+        /* -----------------------------------------------
+           显示 / 隐藏答案（写入共用输出框）
+        ----------------------------------------------- */
+
+        const revealButton =
+            event.target.closest("[data-ck-reveal]");
+
+        if (revealButton) {
+
+            const practice =
+                revealButton.closest(".ck-practice");
+
+            const output =
+                practice?.querySelector("[data-ck-output]");
+
+            const answer =
+                practice?.dataset.ckAnswer || "";
+
+            if (!output || !answer) {
+                return;
+            }
+
+            const showing =
+                revealButton.dataset.revealState === "answer";
+
+            if (showing) {
+
+                output.hidden = true;
+                output.textContent = "";
+
+                revealButton.textContent = "显示答案";
+                revealButton.dataset.revealState = "";
+                revealButton.setAttribute("aria-expanded", "false");
+
+            } else {
+
+                output.hidden = false;
+                output.textContent = answer;
+
+                revealButton.textContent = "隐藏答案";
+                revealButton.dataset.revealState = "answer";
+                revealButton.setAttribute("aria-expanded", "true");
             }
 
             return;
@@ -1030,20 +1225,47 @@ export function initContentInteractions(root, options = {}) {
         }
 
     });
-}
 
 
-function fallbackCopy(editor, done) {
-    editor.select();
+    /* 输入时重新计算行号 */
 
-    try {
-        document.execCommand("copy");
-        done();
-    } catch {
-        /* 忽略：部分浏览器禁止复制 */
-    }
+    root.addEventListener("input", event => {
 
-    editor.setSelectionRange(0, 0);
+        const editor =
+            event.target?.closest?.(".ck-code-editor");
+
+        if (!editor) {
+            return;
+        }
+
+        const gutter = editor
+            .closest(".ck-practice-code, .ck-code-body")
+            ?.querySelector("[data-ck-gutter]");
+
+        if (gutter) {
+            gutter.textContent = lineNumbers(editor.value);
+        }
+    });
+
+
+    /* 滚动时让行号跟着走（scroll 不冒泡，用捕获） */
+
+    root.addEventListener("scroll", event => {
+
+        const editor = event.target;
+
+        if (!editor?.classList?.contains("ck-code-editor")) {
+            return;
+        }
+
+        const gutter = editor
+            .closest(".ck-practice-code, .ck-code-body")
+            ?.querySelector("[data-ck-gutter]");
+
+        if (gutter) {
+            gutter.scrollTop = editor.scrollTop;
+        }
+    }, true);
 }
 
 
