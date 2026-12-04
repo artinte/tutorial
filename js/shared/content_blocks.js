@@ -22,7 +22,7 @@
        callout     → content
        concepts    → items
        checklist   → items
-       diagram     → spec（结构化）或 html（过渡）
+       image       → html + css（图片 / 结构图合并）
        formula     → text
        list        → items
        animation   → html / css / js
@@ -183,13 +183,14 @@ export function checklist(items, title = "") {
 
 
 /* =========================================================
-   Diagram
+   Image（图片 / 结构图）
    ---------------------------------------------------------
-   结构化示意图用 HTML + CSS 描述。
+   静态图形用 HTML + CSS 描述。图片和结构图已经合并成同一块，
+   不再区分两种类型。
 
    这里只提供标题和说明，图形本身写在 html 里：
 
-       diagram("Python 的三层工具世界", `
+       image("Python 的三层工具世界", `
            <div class="stdlib-layer-diagram">
                <div class="stdlib-layer">你的程序</div>
                <div class="stdlib-arrow">↓</div>
@@ -197,24 +198,27 @@ export function checklist(items, title = "") {
            </div>
        `);
 
-   对应的样式统一写在：
+   样式两种写法：
 
-       css/shared/diagram.css
+       1. 写在 css/shared/diagram/ 下（按图解主题分文件，推荐）
+       2. 直接放进第四个参数 css（少量一次性图形）
 
-   diagram 的外框（标题、留白、圆角）由渲染器负责，
+   外框（标题、留白、圆角）由渲染器负责，
    图形内部的类名和布局完全由内容自己决定。
 ========================================================= */
 
-export function diagram(
+export function image(
     title,
     html,
-    description = ""
+    caption = "",
+    css = ""
 ) {
     return {
-        type: "diagram",
+        type: "image",
         title,
-        description,
-        html
+        caption,
+        html,
+        css
     };
 }
 
@@ -268,17 +272,6 @@ export function animation(options = {}) {
    ---------------------------------------------------------
    用 SVG / HTML 描述图形，同样不参与页面样式。
 ========================================================= */
-
-export function figure(options = {}) {
-    return {
-        type: "image",
-        alt: options.alt || "",
-        caption: options.caption || "",
-        html: options.html || "",
-        css: options.css || ""
-    };
-}
-
 
 /* =========================================================
    Lesson（小节）
