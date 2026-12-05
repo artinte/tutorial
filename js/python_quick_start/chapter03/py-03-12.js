@@ -115,13 +115,8 @@ print(calculate_summary(records))`, "业务函数只处理数据"),
             print("请输入有效数字，例如 35 或 35.5")
             continue
 
-        if (
-        isinstance(amount, bool)
-        or not isinstance(amount, (int, float))
-        or not math.isfinite(amount)
-        or amount <= 0
-    ):
-            print("金额必须大于 0")
+        if not math.isfinite(amount) or amount <= 0:
+            print("金额必须是有限的正数。")
             continue
 
         return amount
