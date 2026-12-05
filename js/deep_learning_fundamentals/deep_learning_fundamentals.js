@@ -902,7 +902,7 @@ function bindCopyButtons() {
    ========================================================= */
 
 function applyFontSize() {
-    document.documentElement.style.setProperty(
+    document.documentElement?.style?.setProperty(
         "--reader-font-size",
         `${state.fontSize}px`
     );
