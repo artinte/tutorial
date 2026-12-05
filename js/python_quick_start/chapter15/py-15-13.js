@@ -21,7 +21,7 @@ export const py_15_13 = lesson(
 
             [
 
-                diagram(
+                image(
                     "下一阶段路线",
 
                     `
