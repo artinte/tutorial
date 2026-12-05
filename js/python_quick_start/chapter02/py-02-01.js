@@ -126,21 +126,21 @@ print(type(is_adult))`
                     color: #263544;
                     font-size: 18px;
                     font-weight: 600;
-                    opacity: 0;
-                    transform: translateY(8px);
+                    opacity: 1;
+                    transform: none;
                 }
 
                 .boolean-operator {
                     color: #3776AB;
                     font-size: 20px;
                     font-weight: 700;
-                    opacity: 0;
+                    opacity: 1;
                 }
 
                 .boolean-equals {
                     color: #9aa8b5;
                     font-size: 22px;
-                    opacity: 0;
+                    opacity: 1;
                 }
 
                 .boolean-result {
@@ -423,14 +423,14 @@ print(age >= 18)`
                     font-size: 16px;
                     font-weight: 600;
                     color: #263544;
-                    opacity: 0;
-                    transform: translateY(8px);
+                    opacity: 1;
+                    transform: none;
                 }
 
                 .assignment-arrow {
                     color: #9aa8b5;
                     font-size: 20px;
-                    opacity: 0;
+                    opacity: 1;
                 }
 
                 .assignment-box {
@@ -443,8 +443,8 @@ print(age >= 18)`
                     border: 1px solid #dce4ec;
                     border-radius: 8px;
                     background: #ffffff;
-                    opacity: 0;
-                    transform: translateY(8px);
+                    opacity: 1;
+                    transform: none;
                 }
 
                 .assignment-name {
@@ -465,7 +465,7 @@ print(age >= 18)`
                     height: 1px;
                     margin: 0 auto;
                     background: #e7edf2;
-                    opacity: 0;
+                    opacity: 1;
                 }
 
                 .comparison-result {
@@ -480,8 +480,8 @@ print(age >= 18)`
                     background: #f4fbf7;
                     color: #16834b;
                     font-weight: 700;
-                    opacity: 0;
-                    transform: translateY(8px);
+                    opacity: 1;
+                    transform: none;
                 }
                 `,
 
@@ -777,8 +777,8 @@ print(can_enter)`
                         monospace;
                     font-size: 14px;
                     font-weight: 600;
-                    opacity: 0;
-                    transform: translateY(8px);
+                    opacity: 1;
+                    transform: none;
                 }
 
                 .logic-operator {
@@ -792,13 +792,13 @@ print(can_enter)`
                     color: #3776AB;
                     font-size: 12px;
                     font-weight: 700;
-                    opacity: 0;
+                    opacity: 1;
                 }
 
                 .logic-arrow {
                     color: #9aa8b5;
                     font-size: 20px;
-                    opacity: 0;
+                    opacity: 1;
                 }
 
                 .logic-result {
@@ -814,8 +814,8 @@ print(can_enter)`
                     color: #16834b;
                     font-size: 16px;
                     font-weight: 700;
-                    opacity: 0;
-                    transform: translateY(8px);
+                    opacity: 1;
+                    transform: none;
                 }
                 `,
 
@@ -1017,15 +1017,15 @@ print(not has_ticket)`
                         monospace;
                     font-size: 14px;
                     font-weight: 600;
-                    opacity: 0;
-                    transform: translateY(8px);
+                    opacity: 1;
+                    transform: none;
                 }
 
                 .short-operator {
                     color: #3776AB;
                     font-size: 12px;
                     font-weight: 700;
-                    opacity: 0;
+                    opacity: 1;
                 }
 
                 .short-function {
@@ -1038,7 +1038,7 @@ print(not has_ticket)`
                 .short-arrow {
                     color: #9aa8b5;
                     font-size: 20px;
-                    opacity: 0;
+                    opacity: 1;
                 }
 
                 .short-result {
@@ -1293,8 +1293,8 @@ if username is not None and len(username) > 0:
                         monospace;
                     font-size: 14px;
                     font-weight: 600;
-                    opacity: 0;
-                    transform: translateY(8px);
+                    opacity: 1;
+                    transform: none;
                 }
 
                 .chain-age {
@@ -1306,13 +1306,13 @@ if username is not None and len(username) > 0:
                     color: #3776AB;
                     font-size: 18px;
                     font-weight: 700;
-                    opacity: 0;
+                    opacity: 1;
                 }
 
                 .chain-arrow {
                     color: #9aa8b5;
                     font-size: 20px;
-                    opacity: 0;
+                    opacity: 1;
                 }
 
                 .chain-result {
@@ -1598,14 +1598,14 @@ print(18 <= age <= 60)`
                         monospace;
                     font-size: 13px;
                     font-weight: 600;
-                    opacity: 0;
+                    opacity: 1;
                     transform: translateY(6px);
                 }
 
                 .truth-arrow {
                     color: #9aa8b5;
                     font-size: 18px;
-                    opacity: 0;
+                    opacity: 1;
                 }
 
                 .truth-result.true {
@@ -1936,8 +1936,8 @@ print((a or b) and c)`
                         monospace;
                     font-size: 14px;
                     font-weight: 600;
-                    opacity: 0;
-                    transform: translateY(8px);
+                    opacity: 1;
+                    transform: none;
                 }
 
                 .if-result {
@@ -1956,7 +1956,7 @@ print((a or b) and c)`
                 .if-arrow {
                     color: #9aa8b5;
                     font-size: 20px;
-                    opacity: 0;
+                    opacity: 1;
                 }
                 `,
 
