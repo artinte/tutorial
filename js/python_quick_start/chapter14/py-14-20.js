@@ -160,7 +160,7 @@ class OrderArrayProcessor:
         "minimum": min(item["minimum"] for item in batches),
         "maximum": max(item["maximum"] for item in batches),
         "std": variance ** 0.5
-    }`, "合并批次统计"),
+    }`, "automation/statistics.py"),
         paragraph("第四步是异常值分析。异常值不等于错误数据：负数、NaN 等属于数据校验问题；金额特别高的订单可能是真实业务，也可能需要人工复核。这里使用四分位距 IQR 标记候选异常值，不直接删除它们。为了演示 IQR，需要保留当前分析范围内的金额数组；面对超大规模数据，应改用可维护的抽样或近似分位数算法。"),
         code(`amounts = np.asarray(
     [35, 42, 48, 50, 52, 55, 60, 63, 68, 560],
@@ -225,6 +225,43 @@ class OrderAnalysisPipeline:
 
         self.reporter.write(output_path, result)
         return result`, "automation/pipeline.py"),
+        paragraph("在模块拆分后，先用单元测试确认批次合并的结果与一次性 NumPy 计算一致。这里使用 np.isclose 比较浮点结果，避免把正常的浮点舍入误差误判为失败。"),
+        code(`import unittest
+import numpy as np
+
+from automation.statistics import merge_batch_summaries
+
+
+class BatchStatisticsTests(unittest.TestCase):
+    def test_merged_mean_and_std_match_full_array(self):
+        values = np.asarray(
+            [10, 20, 30, 40, 50, 60, 70],
+            dtype=np.float64
+        )
+
+        first = values[:3]
+        second = values[3:]
+
+        batches = []
+        for part in (first, second):
+            batches.append({
+                "count": int(part.size),
+                "total": float(part.sum()),
+                "mean": float(part.mean()),
+                "minimum": float(part.min()),
+                "maximum": float(part.max()),
+                "std": float(part.std())
+            })
+
+        merged = merge_batch_summaries(batches)
+
+        self.assertEqual(merged["count"], values.size)
+        self.assertTrue(np.isclose(merged["mean"], values.mean()))
+        self.assertTrue(np.isclose(merged["std"], values.std()))
+
+
+if __name__ == "__main__":
+    unittest.main()`, "tests/test_processor.py"),
         paragraph("最后用 Matplotlib 观察结果。图表代码放在独立的展示层，不要塞进数值处理器。对于分批读取的大文件，可以把每批摘要或抽样数据传给图表层；不要为了画一张图而无条件把所有原始记录重新加载到内存。"),
         code(`import matplotlib.pyplot as plt
 import numpy as np
@@ -269,7 +306,7 @@ def plot_batch_means(batch_summaries, output_path):
 py_14_20.outcomes = [
     "复用 CSV 生成器按批次读取订单数据并转换为 NumPy 数组",
     "使用向量化计算完成批次统计、布尔筛选和候选异常值识别",
-    "正确合并不同大小批次的统计结果",
+    "正确合并不同大小批次的统计结果，并用测试与一次性计算交叉验证",
     "将 Loader、NumPy Processor、Pipeline、Reporter 和 Matplotlib 展示层分离",
     "理解大规模数据分析中的内存、统计精度和异常值处理边界"
 ];
