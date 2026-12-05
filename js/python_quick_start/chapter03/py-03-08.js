@@ -38,7 +38,10 @@ countdown(5)`, "倒计时：最直观的递归"),
         paragraph("当 number 等于 0 时，函数执行结束条件并返回。此前每一层函数调用会依次结束，这个过程称为递归返回。可以把它理解为：不断向下拆分，遇到最简单的情况后，再逐层返回。"),
         heading("用递归计算阶乘"),
         code(`def factorial(number):
-    if number <= 1:
+    if number < 0:
+        raise ValueError("阶乘不接受负数")
+
+    if number in (0, 1):
         return 1
 
     return number * factorial(number - 1)
