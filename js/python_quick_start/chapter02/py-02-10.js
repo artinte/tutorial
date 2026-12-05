@@ -12,7 +12,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "一、range(stop)：从 0 开始"
+        "text": "range(stop)：从 0 开始"
     },
     {
         "type": "code",
@@ -26,7 +26,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "二、range(start, stop)：指定起点和终点"
+        "text": "range(start, stop)：指定起点和终点"
     },
     {
         "type": "code",
@@ -40,7 +40,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "三、range(start, stop, step)：指定步长"
+        "text": "range(start, stop, step)：指定步长"
     },
     {
         "type": "code",
@@ -54,7 +54,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "四、倒序遍历"
+        "text": "倒序遍历"
     },
     {
         "type": "code",
@@ -68,7 +68,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "五、range 与列表索引"
+        "text": "range 与列表索引"
     },
     {
         "type": "paragraph",
@@ -86,7 +86,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "六、range 是可迭代对象，不是预先生成的列表"
+        "text": "range 是可迭代对象，不是预先生成的列表"
     },
     {
         "type": "paragraph",
@@ -100,7 +100,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "七、空范围与常见边界错误"
+        "text": "空范围与常见边界错误"
     },
     {
         "type": "paragraph",
@@ -114,7 +114,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "八、根据问题推导 range 参数"
+        "text": "根据问题推导 range 参数"
     },
     {
         "type": "paragraph",
