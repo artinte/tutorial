@@ -1,0 +1,16 @@
+{
+  "name": "artinte-tutorial",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "node scripts/verify_project.mjs",
+    "verify:course": "node scripts/verify_course.mjs",
+    "verify:syntax": "node scripts/verify_syntax.mjs",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.0",
+    "globals": "^16.5.0",
+    "husky": "^9.1.7"
+  }
+}
