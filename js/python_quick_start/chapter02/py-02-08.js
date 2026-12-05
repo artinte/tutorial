@@ -59,6 +59,81 @@ const section = lesson(
 
                     "不要照抄前面的例子。自己完成一个“学生成绩分析器”。"
                 ),
+                paragraph(
+                    "完成挑战前，先把输入、处理和输出分开考虑。输入是成绩列表；处理包括过滤非法值、累计总分、统计及格人数以及更新最高分和最低分；输出则是有效人数、平均分、最高分、最低分和整体评价。把问题拆开后，再选择合适的控制流结构。"
+                ),
+
+                concepts([
+                    "for：逐个检查成绩，适合遍历已有列表",
+                    "if / continue：发现非法数据时跳过本轮",
+                    "if / else：把有效成绩分成及格和不及格",
+                    "计数器：记录有效成绩数量和分类数量",
+                    "累加器：逐项累加总分",
+                    "None：表示最高分或最低分尚未初始化",
+                    "if count > 0：避免空数据时发生除零错误"
+                ]),
+
+                paragraph(
+                    "最高分和最低分可以先设置为 None，表示目前还没有有效成绩。遇到第一条有效数据时，同时初始化最高分和最低分；之后再逐条比较并更新。这样即使输入列表为空，程序也不会把 0 错当成真实的最低分。"
+                ),
+
+                code(
+                    `scores = [92, 58, 76, 88, 45, 100, 67, -5, 120]
+
+total = 0
+count = 0
+passed = 0
+failed = 0
+highest = None
+lowest = None
+
+for score in scores:
+    if not 0 <= score <= 100:
+        print("忽略非法成绩：", score)
+        continue
+
+    total += score
+    count += 1
+
+    if score >= 60:
+        passed += 1
+    else:
+        failed += 1
+
+    if highest is None or score > highest:
+        highest = score
+
+    if lowest is None or score < lowest:
+        lowest = score
+
+if count == 0:
+    print("没有有效成绩，无法生成报告。")
+else:
+    average = total / count
+    print("有效人数：", count)
+    print("总分：", total)
+    print("平均分：", round(average, 2))
+    print("最高分：", highest)
+    print("最低分：", lowest)
+    print("及格人数：", passed)
+    print("不及格人数：", failed)`,
+                    "学生成绩分析器：完整参考实现"
+                ),
+
+                paragraph(
+                    "参考实现用于核对思路，不建议一开始就照着抄。可以先独立完成练习，再对照检查：非法数据是否被排除？count 是否只统计有效成绩？最高分和最低分是否正确初始化？空列表是否会导致除零错误？"
+                ),
+
+                checklist([
+                    "空列表时程序能给出合理提示",
+                    "负数和大于 100 的成绩不会进入统计",
+                    "有效人数与及格、不及格人数相加关系正确",
+                    "总分只累计有效成绩",
+                    "最高分和最低分来自有效成绩",
+                    "平均分只在有效人数大于 0 时计算",
+                    "输出结果与手工计算的结果一致"
+                ]),
+
 
                 paragraph(
                     "程序要求：准备一组学生成绩，例如 [92, 58, 76, 88, 45, 100, 67]。程序需要遍历所有成绩，过滤非法数据，统计有效成绩数量、总分、平均分、最高分、最低分、及格人数和不及格人数。最后根据平均分给出整体评价。"
