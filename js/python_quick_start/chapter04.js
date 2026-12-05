@@ -9,6 +9,7 @@ import { py_04_03 } from "./chapter04/py-04-03.js";
 import { py_04_04 } from "./chapter04/py-04-04.js";
 import { py_04_05 } from "./chapter04/py-04-05.js";
 import { py_04_06 } from "./chapter04/py-04-06.js";
+import { py_04_07 } from "./chapter04/py-04-07.js";
 
 export const chapter04 = {
     id: "chapter-04",
@@ -23,7 +24,8 @@ export const chapter04 = {
         "使用字典组织键值数据并进行安全读取、更新和遍历",
         "使用集合去重并完成交集、并集、差集等集合运算",
         "组合多种数据结构读取和处理嵌套数据",
-        "完成学生成绩分析、商品库存管理和订单金额汇总"
+        "完成学生成绩分析、商品库存管理和订单金额汇总",
+        "使用 JSON 文件保存和恢复收支记录，处理文件异常并编写持久化测试"
     ],
     sections: [
         py_04_01,
@@ -31,7 +33,8 @@ export const chapter04 = {
         py_04_03,
         py_04_04,
         py_04_05,
-        py_04_06
+        py_04_06,
+        py_04_07
     ]
 };
 
