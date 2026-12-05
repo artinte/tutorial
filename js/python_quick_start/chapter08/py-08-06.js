@@ -76,7 +76,7 @@ with open(
                     "写入 CSV"
                 ),
 
-                diagram(
+                image(
                     "CSV 的结构",
                     `
                     <div class="csv-diagram">
