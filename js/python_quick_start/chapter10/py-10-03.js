@@ -55,7 +55,7 @@ print(student2.score)`,
                     "每个实例拥有自己的状态"
                 ),
 
-                diagram(
+                image(
                     "两个独立对象",
                     `
                     <div class="diagram-row">
