@@ -44,8 +44,7 @@ const section = lesson(
 │   └── text/
 │       ├── __init__.py
 │       └── processing.py          # 日期、搜索、TSV
-├── requirements.txt
-└── README.md`, "最终项目目录结构"),
+└── requirements.txt`, "最终项目目录结构"),
         paragraph("这里有三个 Package：expense_tracker 是主 Package，services、storage 和 text 是它下面的子 Package。models.py 和 cli.py 是主 Package 中的普通模块。tests 也是一个独立目录，用于保存自动化测试。data/records.json 是运行时数据，不属于 Python 源代码 Package。"),
         heading("模块依赖应该有清晰方向"),
         paragraph("模块化项目需要避免循环导入。例如 models.py 不应该导入 cli.py，存储模块也不应该反过来调用业务服务。我们采用由外向内的调用关系：cli 调用 services；services 调用 models、storage 和 text；storage 与 text 不依赖 cli。这样每层都能专注自己的职责。"),
