@@ -27,12 +27,10 @@ const section = lesson(
                 ),
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "for 循环到底在做什么？",
-
-                    duration: 2600,
 
                     html:
                         `
@@ -140,63 +138,6 @@ const section = lesson(
                     min-height: 24px;
                     font-weight: 600;
                 }
-                `,
-
-                    js:
-                        `
-                const items =
-                    animationRoot.querySelectorAll(
-                        ".for-item"
-                    );
-
-                const value =
-                    animationRoot.querySelector(
-                        ".for-value"
-                    );
-
-                const result =
-                    animationRoot.querySelector(
-                        ".for-result"
-                    );
-
-                const values = [
-                    "Alice",
-                    "Bob",
-                    "Charlie"
-                ];
-
-                let index = 0;
-
-                function play() {
-
-                    items.forEach(
-                        item => {
-                            item.style.opacity = "0.45";
-                        }
-                    );
-
-                    items[index].style.opacity = "1";
-
-                    value.textContent =
-                        values[index];
-
-                    result.textContent =
-                        values[index];
-
-                    index++;
-
-                    if (index >= values.length) {
-                        index = 0;
-                    }
-
-                }
-
-                play();
-
-                setInterval(
-                    play,
-                    800
-                );
                 `
                 },
 
@@ -217,12 +158,10 @@ for name in names:
                 ),
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "name 的值会怎样一次次变化？",
-
-                    duration: 2600,
 
                     html:
                         `
@@ -282,50 +221,6 @@ for name in names:
                     color: #667085;
                     font-size: 13px;
                 }
-                `,
-
-                    js:
-                        `
-                const nameValue =
-                    animationRoot.querySelector(
-                        ".name-value"
-                    );
-
-                const stepValue =
-                    animationRoot.querySelector(
-                        ".step-value"
-                    );
-
-                const values = [
-                    "Alice",
-                    "Bob",
-                    "Charlie"
-                ];
-
-                let index = 0;
-
-                function update() {
-
-                    nameValue.textContent =
-                        values[index];
-
-                    stepValue.textContent =
-                        index + 1;
-
-                    index++;
-
-                    if (index >= values.length) {
-                        index = 0;
-                    }
-
-                }
-
-                update();
-
-                setInterval(
-                    update,
-                    850
-                );
                 `
                 },
 
@@ -355,12 +250,10 @@ for character in word:
                 ),
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "for 的核心：一个一个处理元素",
-
-                    duration: 2400,
 
                     html:
                         `
@@ -426,64 +319,6 @@ for character in word:
                     color: #667085;
                     font-size: 13px;
                 }
-                `,
-
-                    js:
-                        `
-                const items =
-                    animationRoot.querySelectorAll(
-                        ".process-item"
-                    );
-
-                const value =
-                    animationRoot.querySelector(
-                        ".process-value"
-                    );
-
-                const indexElement =
-                    animationRoot.querySelector(
-                        ".process-index"
-                    );
-
-                const values = [
-                    "10",
-                    "20",
-                    "30",
-                    "40"
-                ];
-
-                let index = 0;
-
-                function update() {
-
-                    items.forEach(
-                        item => {
-                            item.style.opacity = "0.45";
-                        }
-                    );
-
-                    items[index].style.opacity = "1";
-
-                    value.textContent =
-                        values[index];
-
-                    indexElement.textContent =
-                        index + 1;
-
-                    index++;
-
-                    if (index >= values.length) {
-                        index = 0;
-                    }
-
-                }
-
-                update();
-
-                setInterval(
-                    update,
-                    600
-                );
                 `
                 },
 
@@ -502,12 +337,10 @@ for character in word:
                 ),
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "为什么 range(5) 是 0 到 4？",
-
-                    duration: 2600,
 
                     html:
                         `
@@ -589,53 +422,6 @@ for character in word:
                 .range-excluded {
                     color: #98a2b3;
                 }
-                `,
-
-                    js:
-                        `
-                const numbers =
-                    animationRoot.querySelectorAll(
-                        ".range-number"
-                    );
-
-                const stop =
-                    animationRoot.querySelector(
-                        ".range-stop"
-                    );
-
-                let index = 0;
-
-                function update() {
-
-                    numbers.forEach(
-                        item => {
-                            item.style.opacity = "0.45";
-                        }
-                    );
-
-                    stop.style.opacity = "0.35";
-
-                    if (index < numbers.length) {
-
-                        numbers[index]
-                            .style.opacity = "1";
-
-                        index++;
-
-                    } else {
-
-                        index = 0;
-
-                    }
-
-                }
-
-                update();
-
-                setInterval(
-                    update,
-                    450
-                );
                 `
                 },
 
@@ -660,12 +446,10 @@ print(list(range(10, 0, -1)))`,
                 ]),
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "range(start, stop, step) 是怎样工作的？",
-
-                    duration: 2600,
 
                     html:
                         `
@@ -727,46 +511,6 @@ print(list(range(10, 0, -1)))`,
                     font-size: 13px;
                     color: #667085;
                 }
-                `,
-
-                    js:
-                        `
-                const sequence =
-                    animationRoot.querySelectorAll(
-                        ".range-sequence span"
-                    );
-
-                let index = 0;
-
-                function update() {
-
-                    sequence.forEach(
-                        item => {
-                            item.style.opacity = "0.4";
-                        }
-                    );
-
-                    if (index < sequence.length) {
-
-                        sequence[index]
-                            .style.opacity = "1";
-
-                        index++;
-
-                    } else {
-
-                        index = 0;
-
-                    }
-
-                }
-
-                update();
-
-                setInterval(
-                    update,
-                    420
-                );
                 `
                 },
 
@@ -783,12 +527,10 @@ for index, name in enumerate(names, start=1):
                 ),
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "enumerate() 为什么方便？",
-
-                    duration: 2400,
 
                     html:
                         `
@@ -847,60 +589,6 @@ for index, name in enumerate(names, start=1):
                 .enumerate-output {
                     font-family: monospace;
                 }
-                `,
-
-                    js:
-                        `
-                const index =
-                    animationRoot.querySelector(
-                        ".enumerate-index"
-                    );
-
-                const name =
-                    animationRoot.querySelector(
-                        ".enumerate-name"
-                    );
-
-                const output =
-                    animationRoot.querySelector(
-                        ".enumerate-output"
-                    );
-
-                const data = [
-                    [1, "Alice"],
-                    [2, "Bob"],
-                    [3, "Charlie"]
-                ];
-
-                let current = 0;
-
-                function update() {
-
-                    index.textContent =
-                        data[current][0];
-
-                    name.textContent =
-                        data[current][1];
-
-                    output.textContent =
-                        data[current][0] +
-                        " " +
-                        data[current][1];
-
-                    current++;
-
-                    if (current >= data.length) {
-                        current = 0;
-                    }
-
-                }
-
-                update();
-
-                setInterval(
-                    update,
-                    800
-                );
                 `
                 },
 
@@ -918,12 +606,10 @@ for name, score in zip(names, scores):
                 ),
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "zip() 怎样把两个列表配对？",
-
-                    duration: 2500,
 
                     html:
                         `
@@ -979,56 +665,6 @@ for name, score in zip(names, scores):
                     font-family: monospace;
                     font-weight: 600;
                 }
-                `,
-
-                    js:
-                        `
-                const rows =
-                    animationRoot.querySelectorAll(
-                        ".zip-row"
-                    );
-
-                const output =
-                    animationRoot.querySelector(
-                        ".zip-output"
-                    );
-
-                const values = [
-                    "Alice → 95",
-                    "Bob → 88",
-                    "Charlie → 92"
-                ];
-
-                let index = 0;
-
-                function update() {
-
-                    rows.forEach(
-                        row => {
-                            row.style.opacity = "0.4";
-                        }
-                    );
-
-                    rows[index]
-                        .style.opacity = "1";
-
-                    output.textContent =
-                        values[index];
-
-                    index++;
-
-                    if (index >= values.length) {
-                        index = 0;
-                    }
-
-                }
-
-                update();
-
-                setInterval(
-                    update,
-                    800
-                );
                 `
                 },
 
@@ -1051,12 +687,10 @@ for name, score in zip(names, scores):
                 ),
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "嵌套 for 是怎样一层一层执行的？",
-
-                    duration: 2800,
 
                     html:
                         `
@@ -1116,42 +750,6 @@ for name, score in zip(names, scores):
                     font-size: 13px;
                     line-height: 1.7;
                 }
-                `,
-
-                    js:
-                        `
-                const cells =
-                    animationRoot.querySelectorAll(
-                        ".nested-cell"
-                    );
-
-                let index = 0;
-
-                function update() {
-
-                    cells.forEach(
-                        cell => {
-                            cell.style.opacity = "0.4";
-                        }
-                    );
-
-                    cells[index]
-                        .style.opacity = "1";
-
-                    index++;
-
-                    if (index >= cells.length) {
-                        index = 0;
-                    }
-
-                }
-
-                update();
-
-                setInterval(
-                    update,
-                    550
-                );
                 `
                 },
 
