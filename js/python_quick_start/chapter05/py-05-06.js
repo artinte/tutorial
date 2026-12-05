@@ -13,7 +13,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -180,7 +180,7 @@ print(first_unique_char("python"))`,
                     "这里出现了一个非常值得学习的算法套路：先统计，再遍历。第一遍遍历负责建立信息，第二遍遍历负责根据这些信息找到答案。"
                 ),
 
-                diagram(
+                image(
                     "两遍扫描思维",
                     `
 <div class="ds-diagram algorithm-two-pass">
