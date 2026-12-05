@@ -13,7 +13,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -38,7 +38,7 @@ export const py_07_01 = lesson(
                     "这些随 Python 一起提供的模块和包，构成了 Python 标准库（The Python Standard Library）。"
                 ),
 
-                diagram(
+                image(
                     "Python 的三层工具世界",
                     `
                     <div class="stdlib-layer-diagram">
