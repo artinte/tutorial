@@ -12,7 +12,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "一、布尔值：判断表达式的结果"
+        "text": "布尔值：判断表达式的结果"
     },
     {
         "type": "paragraph",
@@ -30,7 +30,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "二、比较运算符与边界"
+        "text": "比较运算符与边界"
     },
     {
         "type": "paragraph",
@@ -54,7 +54,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "三、and、or、not：组合条件"
+        "text": "and、or、not：组合条件"
     },
     {
         "type": "paragraph",
@@ -78,7 +78,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "四、优先级与括号"
+        "text": "优先级与括号"
     },
     {
         "type": "paragraph",
@@ -92,7 +92,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "五、短路求值：后面的表达式不一定执行"
+        "text": "短路求值：后面的表达式不一定执行"
     },
     {
         "type": "paragraph",
@@ -112,7 +112,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "六、真值测试：不一定非要写 == True"
+        "text": "真值测试：不一定非要写 == True"
     },
     {
         "type": "paragraph",
@@ -136,7 +136,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "七、综合示例：订单是否满足优惠条件"
+        "text": "综合示例：订单是否满足优惠条件"
     },
     {
         "type": "code",
