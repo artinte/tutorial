@@ -22,6 +22,7 @@ import py_09_13 from "./chapter09/py-09-13.js";
 import py_09_14 from "./chapter09/py-09-14.js";
 import py_09_15 from "./chapter09/py-09-15.js";
 import py_09_16 from "./chapter09/py-09-16.js";
+import py_09_17 from "./chapter09/py-09-17.js";
 
 
 const chapter09 = {
@@ -43,7 +44,8 @@ const chapter09 = {
         "能够使用 logging 记录运行过程和异常信息",
         "能够识别逻辑错误并检查边界条件",
         "能够使用 unittest 编写并运行基本测试",
-        "能够通过防御式编程和回归测试提高程序可靠性"
+        "能够通过防御式编程和回归测试提高程序可靠性",
+        "能够为二进制文件读取器设计异常类型，并使用 unittest 测试损坏文件和边界条件"
     ],
 
     sections: [
@@ -62,7 +64,8 @@ const chapter09 = {
         py_09_13,
         py_09_14,
         py_09_15,
-        py_09_16
+        py_09_16,
+        py_09_17
     ]
 };
 
