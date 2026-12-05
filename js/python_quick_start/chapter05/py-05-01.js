@@ -13,7 +13,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -56,7 +56,7 @@ print(name2)`,
                     "字符串中的每一个字符都有自己的位置，也就是索引。索引从 0 开始。"
                 ),
 
-                diagram(
+                image(
                     "字符串索引",
                     `
 <div class="ds-diagram string-index-diagram">
