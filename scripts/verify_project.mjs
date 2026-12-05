@@ -157,8 +157,10 @@ for (const [file, result] of parsed) {
         if (node.type === "ImportDeclaration") {
             specifier = node.source.value;
             importedNames = node.specifiers
-                .filter(item => item.type === "ImportSpecifier")
-                .map(item => item.imported.name || item.imported.value);
+                .filter(item => item.type === "ImportSpecifier" || item.type === "ImportDefaultSpecifier")
+                .map(item => item.type === "ImportDefaultSpecifier"
+                    ? "default"
+                    : item.imported.name || item.imported.value);
         } else if (node.type === "ExportNamedDeclaration" && node.source) {
             specifier = node.source.value;
             importedNames = node.specifiers
@@ -292,8 +294,8 @@ for (const [file, result] of parsed) {
             node.callee?.name === "URL" &&
             node.arguments?.[0]?.type === "Literal" &&
             typeof node.arguments[0].value === "string" &&
-            node.arguments[1]?.type === "MemberExpression" &&
-            node.arguments[1].object?.name === "import" &&
+            node.arguments[1]?.type === "MetaProperty" &&
+            node.arguments[1].meta?.name === "import" &&
             node.arguments[1].property?.name === "meta"
         ) {
             resolveAsset(file, node.arguments[0].value,
