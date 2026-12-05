@@ -169,6 +169,12 @@ const section = lesson(
 ]
 );
 
+section.outcomes = [
+    "能够使用 match / case 匹配固定值、多个备选值和通配模式。",
+    "能够使用序列模式、字典模式和守卫条件匹配结构化数据。",
+    "能够判断 match / case 与 if / elif 的适用场景，并识别版本要求和常见匹配错误。"
+];
+
 export const py_02_12 = section;
 
 export default section;
