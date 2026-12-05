@@ -8,7 +8,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -30,7 +30,7 @@ export const py_09_01 = lesson(
                     "程序可能面对错误的输入、缺失的文件、网络问题、数据格式变化、第三方服务异常，甚至开发者自己的逻辑错误。"
                 ),
 
-                diagram(
+                image(
                     "程序运行中的错误来源",
                     `
                     <div class="error-source-diagram">
