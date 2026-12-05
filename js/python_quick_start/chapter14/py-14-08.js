@@ -7,7 +7,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -56,7 +56,7 @@ print(X.mean(axis=1))`,
                     "axis"
                 ),
 
-                diagram(
+                image(
                     "axis 的直觉",
 
                     `
