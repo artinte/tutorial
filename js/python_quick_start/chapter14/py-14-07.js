@@ -44,7 +44,7 @@ print(x + bias)`,
                     "这里 x 的 shape 是 (2, 3)，bias 的 shape 是 (3,)。NumPy 会根据广播规则，让 bias 参与每一行的计算。"
                 ),
 
-                diagram(
+                image(
                     "广播",
 
                     `
