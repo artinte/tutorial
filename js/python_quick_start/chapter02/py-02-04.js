@@ -38,6 +38,65 @@ while count <= 5:
                 paragraph(
                     "while 最重要的一件事情，是确保循环内部最终能够改变条件。否则程序可能永远不会离开循环，这就是常见的无限循环。"
                 ),
+                paragraph(
+                    "理解 while 时，可以把它看成一个反复执行的四步过程：检查条件、执行循环体、更新状态、回到条件处重新检查。只要条件仍然为 True，循环就继续；一旦变成 False，程序才会离开循环。排查 while 问题时，沿着这四步逐项检查，通常比盯着代码猜测更有效。"
+                ),
+
+                code(
+                    `count = 1
+
+while count <= 3:
+    print("循环开始：", count)
+    count += 1
+    print("状态更新为：", count)
+
+print("循环结束：", count)`,
+                    "观察每一轮的状态变化"
+                ),
+
+                paragraph(
+                    "这里 count 是循环状态。第一次检查时它是 1，执行后变成 2；下一轮变成 3；第三轮执行后变成 4。此时 count <= 3 不再成立，循环结束。注意：条件是在每一轮开始时检查的，而不是执行完循环体后才决定是否进入当前这一轮。"
+                ),
+
+                paragraph(
+                    "while 也常用于“输入一个结束标记”的场景。结束标记通常叫 sentinel（哨兵值）：它不是要处理的普通数据，而是告诉程序输入到此为止。下面的例子使用 quit 作为结束标记。"
+                ),
+
+                code(
+                    `total = 0
+count = 0
+
+while True:
+    text = input("输入一个整数，输入 quit 结束：")
+
+    if text.lower() == "quit":
+        break
+
+    if not text.lstrip("-").isdigit():
+        print("输入无效，请输入整数。")
+        continue
+
+    number = int(text)
+    total += number
+    count += 1
+
+if count > 0:
+    print("输入数量：", count)
+    print("总和：", total)
+    print("平均值：", total / count)
+else:
+    print("没有输入任何数字。")`,
+                    "结束标记、输入校验与统计"
+                ),
+
+                paragraph(
+                    "这个例子还处理了两个容易遗漏的边界：用户可能在没有输入数字时直接退出，因此计算平均值前必须检查 count 是否大于 0；用户也可能输入字母，因此要先验证文本，再调用 int()。不要把输入校验和数值转换的顺序颠倒。"
+                ),
+
+                paragraph(
+                    "并不是所有 while 都必须写成 while True。若循环有明确的状态变量，也可以直接把停止条件写在 while 后面。while True + break 更适合退出条件分散在循环体多个位置的情况；普通 while 条件更适合状态变化清晰、停止条件单一的任务。"
+                ),
+
 
                 code(
                     `count = 1
