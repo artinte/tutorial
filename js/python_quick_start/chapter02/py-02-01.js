@@ -43,7 +43,7 @@ print(type(is_adult))`
                 {
                     type: "paragraph",
                     text: "运行后会看到 True 和 <class 'bool'>。这说明 is_adult 保存的不是字符串 \"True\"，而是一个布尔值。字符串是文本，布尔值是逻辑结果。后续使用条件语句时，Python 会直接根据布尔值决定执行路径，不需要先把它转换成文字。"
-                }
+                },
 
 
 
@@ -293,7 +293,7 @@ print(price != 0)`
 age = int(age_text)
 
 print(age >= 18)`
-                }
+                },
 
 
 
@@ -636,7 +636,7 @@ print(password)`
                 {
                     type: "paragraph",
                     text: "上面的 is_correct 保存了比较结果，但 password 仍然是原来的字符串。比较不会把 password 改成 True，也不会把密码内容覆盖掉。阅读代码时，可以把单个等号读作“把右边的值保存给左边的变量”，把两个等号读作“检查左右两边是否相等”。"
-                }
+                },
 
 
 
@@ -713,7 +713,7 @@ can_enter = (
 )
 
 print(can_enter)`
-                }
+                },
 
 
 
@@ -1197,7 +1197,7 @@ if username is not None and len(username) > 0:
                     type: "callout",
                     title: "短路不是跳过整个表达式",
                     text: "短路只会停止计算尚未执行的后续部分。左侧表达式仍然会执行一次；如果左侧已经决定了整体结果，右侧才会被跳过。调试时可以通过函数中的 print() 观察某个函数是否真的被调用。"
-                }
+                },
 
 
 
@@ -1487,7 +1487,7 @@ print(18 <= age <= 60)`
                     type: "callout",
                     title: "链式比较的含义",
                     text: "a < b < c 表示 a < b 且 b < c。Python 会按链式比较规则处理，并且中间表达式只计算一次。"
-                }
+                },
 
 
 
@@ -1759,7 +1759,7 @@ print(bool("0"))
 print(bool(None))
 print(bool(""))
 print(bool(" "))`
-                }
+                },
 
 
 
@@ -1815,7 +1815,7 @@ else:
                 {
                     type: "paragraph",
                     text: "第一项判断只检查原始字符串是否为空，因此三个空格会被当作真值；第二项先使用 strip() 去掉字符串两端的空白字符，再检查剩余内容是否为空。由此可以看出，语法层面的真值判断和业务层面的有效性判断不是同一件事。真正开发程序时，要先明确要检查的规则，再选择合适的表达式。"
-                }
+                },
 
 
 
@@ -1881,7 +1881,7 @@ print((a or b) and c)`
                 {
                     type: "paragraph",
                     text: "前两个表达式含义相同，因为 and 的优先级高于 or；第三个表达式通过括号改变了分组方式，因此结果可能不同。不要把括号看成多余的装饰：它既能表达程序真正的逻辑，也能降低自己和其他开发者阅读、修改代码时出错的概率。"
-                }
+                },
 
 
 
