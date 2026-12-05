@@ -40,7 +40,7 @@ print("dtype:", x.dtype)`,
                     "观察二维数组"
                 ),
 
-                diagram(
+                image(
                     "二维 ndarray",
 
                     `
@@ -80,7 +80,7 @@ print(X.shape)`,
                     "这里可以把每一行理解成一个样本，把每一列理解成一个特征。"
                 ),
 
-                diagram(
+                image(
                     "机器学习中的 X",
 
                     `
