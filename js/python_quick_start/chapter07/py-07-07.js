@@ -81,7 +81,7 @@ print(queue.popleft())`,
                     "deque：高效队列"
                 ),
 
-                diagram(
+                image(
                     "collections 的思路",
                     `
                     <div class="collections-diagram">
