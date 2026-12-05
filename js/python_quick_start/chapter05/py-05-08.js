@@ -243,7 +243,7 @@ sample = [
 print(calculate_category_expenses(sample))`, "按标准化后的分类汇总"),
         paragraph("这里用字典保存分类汇总。字典的键是标准化后的比较值，字典中的 category 则保留用于显示的名称。中文分类不会受到大小写转换影响；英文分类则能合并不同大小写的写法。"),
         heading("第六步：导出为 TSV 文本文件"),
-        paragraph("TSV 是以制表符分隔字段的纯文本格式。它可以用文本编辑器查看，也可以导入电子表格。虽然我们正在学习字符串处理，但如果直接用 split("\\t") 拆分每一行，就必须自己处理备注中出现的制表符、引号和换行符。Python 标准库 csv 已经处理了这些边界情况，只要把 delimiter 设置为制表符即可。"),
+        paragraph("TSV 是以制表符分隔字段的纯文本格式。它可以用文本编辑器查看，也可以导入电子表格。虽然我们正在学习字符串处理，但如果直接调用 split 方法按制表符拆分每一行，就必须自己处理备注中出现的制表符、引号和换行符。Python 标准库 csv 已经处理了这些边界情况，只要把 delimiter 设置为制表符即可。"),
         code(`import csv
 from pathlib import Path
 
