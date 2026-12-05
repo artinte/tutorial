@@ -1,7 +1,7 @@
 /* PYTHON QUICK START · 第 02 章 · py-02-10 */
 import {
     lesson, paragraph, heading, code, practice,
-    thinking, note, callout, concepts, checklist
+    thinking, concepts, checklist
 } from "../../shared/content_blocks.js";
 
 const section = lesson(
