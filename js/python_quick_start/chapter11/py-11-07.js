@@ -6,7 +6,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -33,7 +33,7 @@ for number in numbers():
                     "Generator"
                 ),
 
-                diagram(
+                image(
                     "Generator",
                     `
                     <div class="object-diagram">
