@@ -81,6 +81,8 @@ print("最终价格：", total)`,
 
                 code(
                     `def calculate_average(scores):
+    if not scores:
+        raise ValueError("成绩列表不能为空")
 
     total = 0
 
@@ -248,6 +250,8 @@ def is_passed(score):
 
 
 def calculate_average(scores):
+    if not scores:
+        raise ValueError("成绩列表不能为空")
 
     total = 0
 
