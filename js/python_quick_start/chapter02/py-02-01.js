@@ -2154,4 +2154,10 @@ py_02_01.content = py_02_01.content.map(block => {
     return { ...rest, content: code ?? "" };
 });
 
+py_02_01.objectives = [
+    "能够区分比较运算与逻辑运算，正确使用 ==、!=、>、>=、<、<=、in 和 is None 等表达式描述条件。",
+    "能够解释 True、False 与常见假值的含义，并使用 and、or、not 组合多个判断条件。",
+    "能够根据具体输入推导布尔表达式的结果，识别运算优先级与短路求值对程序执行的影响。"
+];
+
 export default py_02_01;
