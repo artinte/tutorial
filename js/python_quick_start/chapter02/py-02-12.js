@@ -18,7 +18,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "一、match / case 的基本结构"
+        "text": "match / case 的基本结构"
     },
     {
         "type": "code",
@@ -32,7 +32,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "二、匹配多个固定值"
+        "text": "匹配多个固定值"
     },
     {
         "type": "paragraph",
@@ -46,7 +46,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "三、通配符 _ 与变量捕获"
+        "text": "通配符 _ 与变量捕获"
     },
     {
         "type": "paragraph",
@@ -64,7 +64,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "四、序列模式：匹配元组和列表结构"
+        "text": "序列模式：匹配元组和列表结构"
     },
     {
         "type": "paragraph",
@@ -88,7 +88,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "五、守卫条件：模式匹配成功后再增加判断"
+        "text": "守卫条件：模式匹配成功后再增加判断"
     },
     {
         "type": "paragraph",
@@ -102,7 +102,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "六、匹配字典结构"
+        "text": "匹配字典结构"
     },
     {
         "type": "paragraph",
@@ -116,7 +116,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "七、match 与 if / elif 如何选择"
+        "text": "match 与 if / elif 如何选择"
     },
     {
         "type": "paragraph",
@@ -130,7 +130,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "八、常见错误与调试"
+        "text": "常见错误与调试"
     },
     {
         "type": "list",
