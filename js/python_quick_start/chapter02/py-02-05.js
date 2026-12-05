@@ -57,6 +57,69 @@ const section = lesson(
                 paragraph(
                     "continue 则完全不同。它不会结束整个循环，而是跳过本次循环剩余的代码，直接进入下一次迭代。"
                 ),
+                paragraph(
+                    "可以用一句话区分它们：break 结束整个当前循环；continue 只结束当前这一轮。continue 之后的语句不会执行，但下一轮循环仍然会开始。尤其要注意，continue 放在循环体的什么位置，会决定哪些语句被跳过。"
+                ),
+
+                code(
+                    `for number in range(1, 6):
+    if number == 3:
+        continue
+
+    print("处理数字：", number)
+    print("本轮处理完成")
+
+print("循环结束")`,
+                    "continue 会跳过本轮剩余语句"
+                ),
+
+                paragraph(
+                    "在嵌套循环中，break 和 continue 都只作用于它们所在的那一层循环。下面的例子中，内层循环遇到 3 就结束，但外层 row 仍然会进入下一轮，因此每一行都会打印两列。"
+                ),
+
+                code(
+                    `for row in range(1, 4):
+    print("第", row, "行")
+
+    for column in range(1, 5):
+        if column == 3:
+            break
+
+        print("  列：", column)
+
+print("全部完成")`,
+                    "内层 break 不会结束外层循环"
+                ),
+
+                paragraph(
+                    "如果确实需要在内层循环找到目标后，同时结束外层循环，可以使用一个布尔标记，或把搜索过程封装成函数并使用 return。初学阶段先理解 break 的作用范围，不要误以为它会自动跳出所有嵌套层级。"
+                ),
+
+                code(
+                    `matrix = [
+    [3, 8, 12],
+    [5, 9, 14],
+    [7, 11, 18]
+]
+
+target = 9
+found = False
+
+for row_index, row in enumerate(matrix):
+    for column_index, value in enumerate(row):
+        if value == target:
+            print("找到：", row_index, column_index)
+            found = True
+            break
+
+    if found:
+        break
+
+if not found:
+    print("没有找到")`,
+                    "在二维数据中结束两层搜索"
+                ),
+
 
                 code(
                     `for number in range(1, 11):
