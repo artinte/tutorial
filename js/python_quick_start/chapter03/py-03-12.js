@@ -187,7 +187,7 @@ if __name__ == "__main__":
         paragraph("上面的测试假设业务函数已经定义在同一个文件中。正式项目中，通常会把业务代码和测试代码分开放置；本节先用一个文件理解测试思路。运行测试后，每个 test_ 开头的方法都会独立执行。"),
         heading("第六步：组合成完整程序"),
         paragraph("现在把前面的函数组合起来。主流程只处理菜单和用户交互；业务规则仍然由独立函数负责。请把下面代码保存为 expense_tracker.py 后运行。输入错误会提示并重新询问，业务校验失败会显示原因，用户选择 0 则退出程序。"),
-        code(`def validate_transaction(kind, amount, category):
+        code(`import math\n\n\ndef validate_transaction(kind, amount, category):
     if kind not in ("income", "expense"):
         raise ValueError("类型必须是 income 或 expense")
 
