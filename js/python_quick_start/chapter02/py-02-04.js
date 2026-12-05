@@ -12,7 +12,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "一、while 的基本结构"
+        "text": "while 的基本结构"
     },
     {
         "type": "code",
@@ -26,7 +26,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "二、循环的四个关键环节"
+        "text": "循环的四个关键环节"
     },
     {
         "type": "concepts",
@@ -50,7 +50,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "三、用 while 处理未知次数的输入"
+        "text": "用 while 处理未知次数的输入"
     },
     {
         "type": "paragraph",
@@ -68,7 +68,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "四、输入校验：不要假设用户总是输入正确"
+        "text": "输入校验：不要假设用户总是输入正确"
     },
     {
         "type": "paragraph",
@@ -88,7 +88,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "五、while 与 for 如何选择？"
+        "text": "while 与 for 如何选择？"
     },
     {
         "type": "paragraph",
@@ -102,7 +102,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "六、无限循环及其成因"
+        "text": "无限循环及其成因"
     },
     {
         "type": "paragraph",
@@ -116,7 +116,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "七、用循环不变量检查程序"
+        "text": "用循环不变量检查程序"
     },
     {
         "type": "paragraph",
