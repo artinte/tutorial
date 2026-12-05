@@ -56,7 +56,7 @@ scripts/                       自检脚本（见文末）
 import {
     lesson, paragraph, heading, code, practice,
     thinking, note, callout, concepts, checklist, image
-} from "../shared/content_blocks.js";
+} from "../../shared/content_blocks.js";
 
 export const chapter16 = {
     id: "chapter-16",
@@ -195,8 +195,7 @@ animation({
 ### 7. 自检
 
 ```bash
-node scripts/verify_template.mjs          # 只检查第一章（模板基准）
-# verify_template 仅检查第一章的旧式模板基准；全课程由 npm run verify 检查
+node scripts/verify_template.mjs          # 第一章旧式模板基准检查
 ```
 
 - **图形（图片 / 结构图）用 HTML + CSS 写**：`image(title, html, caption)` 的第二个参数就是图形本身，
