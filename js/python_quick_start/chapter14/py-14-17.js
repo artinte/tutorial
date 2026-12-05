@@ -7,7 +7,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -82,7 +82,7 @@ print(prediction)`,
                     "如果程序不知道正确的 w 和 b，我们能不能定义一个“错误有多大”的指标，然后不断调整 w 和 b，让错误越来越小？"
                 ),
 
-                diagram(
+                image(
                     "从 NumPy 进入机器学习",
 
                     `
