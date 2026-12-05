@@ -221,7 +221,7 @@ for (const file of jsFiles) {
 /* 统一解析本地静态资源路径。 */
 function resolveAsset(fromFile, rawValue, line, kind) {
     const value = String(rawValue || "").trim().replace(/^['"]|['"]$/g, "");
-    if (!value || /^(?:https?:|//|data:|blob:|javascript:|mailto:|tel:|#)/i.test(value)) return;
+    if (!value || value.startsWith("//") || /^(?:https?:|data:|blob:|javascript:|mailto:|tel:|#)/i.test(value)) return;
 
     const clean = value.split(/[?#]/, 1)[0];
     if (!clean) return;
