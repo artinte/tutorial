@@ -52,7 +52,9 @@ export const chapter14 = {
         "能够进行矩阵运算并理解 Broadcasting 规则",
         "能够使用 NumPy 完成常见统计和随机数据生成",
         "能够使用 Matplotlib 绘制常见数据图表并观察数据分布",
-        "能够组合 NumPy 与 Matplotlib 完成基础数据分析",\n        "能够将 CSV 数据流水线扩展为分批 NumPy 数值分析系统",\n        "能够正确合并批次统计并区分数据错误与业务异常值",
+        "能够组合 NumPy 与 Matplotlib 完成基础数据分析",
+        "能够将 CSV 数据流水线扩展为分批 NumPy 数值分析系统",
+        "能够正确合并批次统计并区分数据错误与业务异常值",
         "理解机器学习中的样本、Feature、Target、X 与 y",
         "理解 NumPy 到 Tensor 的衔接，为机器学习和深度学习做好准备"
     ],
