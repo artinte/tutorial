@@ -7,7 +7,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -22,7 +22,7 @@ export const py_12_13 = lesson(
                     "在实际 Python 项目中，经常会看到 Repository、Service、Controller 等名字。它们并不一定是严格的设计模式，而是一种非常常见的职责划分方式。"
                 ),
 
-                diagram(
+                image(
                     "常见业务分层",
                     `
                     <div class="object-diagram">
