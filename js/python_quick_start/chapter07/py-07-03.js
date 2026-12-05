@@ -13,6 +13,7 @@ import {
     callout,
     concepts,
     checklist,
+    image,
 
     lesson
 } from "../../shared/content_blocks.js";
@@ -48,7 +49,7 @@ for path in root.glob("*.py"):
                     "如果你不知道 glob 的参数，也没有关系。查看 pathlib 的官方文档，确认 glob 的行为、参数以及返回值。"
                 ),
 
-                diagram(
+                image(
                     "标准库学习路径",
                     `
                     <div class="stdlib-workflow">
