@@ -76,7 +76,7 @@ print(add(10, 20))`,
                     "如果一个 Package 中包含多个模块，可以根据职责继续划分。例如 tools 负责工具，data 负责数据，services 负责业务逻辑。"
                 ),
 
-                diagram(
+                image(
                     "Package 组织项目",
                     `
 <div class="ds-diagram package-tree">
