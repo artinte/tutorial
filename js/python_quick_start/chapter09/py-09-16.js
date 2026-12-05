@@ -8,6 +8,7 @@ import {
     callout,
     concepts,
     checklist,
+    image,
 
     lesson
 } from "../../shared/content_blocks.js";
@@ -80,7 +81,7 @@ main()`,
                     "没有测试"
                 ]),
 
-                diagram(
+                image(
                     "Debug 调查路线",
                     `
                     <div class="debug-investigation">
