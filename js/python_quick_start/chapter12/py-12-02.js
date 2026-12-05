@@ -7,7 +7,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -54,7 +54,7 @@ export const py_12_02 = lesson(
                     "这个类表面上叫 UserService，但实际上承担了用户业务、数据库、邮件和日志四种不同职责。"
                 ),
 
-                diagram(
+                image(
                     "职责分离",
                     `
                     <div class="object-diagram">
