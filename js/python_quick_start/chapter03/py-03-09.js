@@ -110,7 +110,7 @@ updated = add_score(scores, 95)
 
 print("原成绩：", scores)
 print("新成绩：", updated)`),
-        thinking("思考", "如果函数接收一个字典，并执行 profile["level"] = 2，调用者传入的字典会发生什么变化？如果不希望外部数据被修改，你会怎样设计函数？")
+        thinking("思考", '如果函数接收一个字典，并执行 profile["level"] = 2，调用者传入的字典会发生什么变化？如果不希望外部数据被修改，你会怎样设计函数？')
     ]
 );
 
