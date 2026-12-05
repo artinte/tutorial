@@ -29,6 +29,59 @@ const section = lesson(
                 paragraph(
                     "这一节不再单独讲新语法，而是开始训练程序设计能力：先想清楚程序需要做什么，再决定控制流程。"
                 ),
+                paragraph(
+                    "动手之前，先把需求拆成几个可以验证的小步骤。以成绩统计为例：第一步逐个读取成绩；第二步判断数据是否合法；第三步更新总人数、总分和分类计数；第四步在遍历结束后计算平均值；最后输出报告。每一步只负责一件事，程序就更容易检查。"
+                ),
+
+                callout(
+                    "先设计流程，再写代码",
+                    "遍历数据 → 校验数据 → 跳过无效项 → 更新统计状态 → 汇总结果 → 输出报告。遇到复杂需求时，先写出这条流程，再把每一步翻译成 if、for 或 while。"
+                ),
+
+                paragraph(
+                    "这里还要考虑边界情况：列表可能为空，所有成绩都可能无效，平均值就不能直接用总分除以数量。程序不只要在示例数据上运行，还要在空数据和异常数据下保持合理行为。"
+                ),
+
+                code(
+                    `scores = [92, 58, 76, 88, 45, 100, 67, -3, 120]
+
+valid_scores = []
+passed = 0
+failed = 0
+
+for score in scores:
+    if not 0 <= score <= 100:
+        print("跳过非法成绩：", score)
+        continue
+
+    valid_scores.append(score)
+
+    if score >= 60:
+        passed += 1
+    else:
+        failed += 1
+
+if valid_scores:
+    total = 0
+
+    for score in valid_scores:
+        total += score
+
+    average = total / len(valid_scores)
+
+    print("有效人数：", len(valid_scores))
+    print("平均分：", round(average, 2))
+    print("及格人数：", passed)
+    print("不及格人数：", failed)
+else:
+    print("没有可统计的有效成绩。")`,
+                    "先校验，再统计，并处理空数据"
+                ),
+
+                paragraph(
+                    "注意 valid_scores 保存的是通过校验的数据。把原始数据和有效数据分开，可以避免非法成绩污染后续统计，也让后面的平均分、最高分和最低分只基于有效记录。真实项目中，这种“先清洗、再计算”的思路非常常见。"
+                ),
+
 
                 code(
                     `scores = [92, 58, 76, 88, 45, 100, 67]
