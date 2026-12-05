@@ -12,6 +12,7 @@ import { py_06_06 } from "./chapter06/py-06-06.js";
 import { py_06_07 } from "./chapter06/py-06-07.js";
 import { py_06_08 } from "./chapter06/py-06-08.js";
 import { py_06_09 } from "./chapter06/py-06-09.js";
+import { py_06_10 } from "./chapter06/py-06-10.js";
 
 export const chapter06 = {
     id: "chapter-06",
@@ -30,7 +31,10 @@ export const chapter06 = {
         "使用 python -m pip 安装、查看和管理第三方依赖",
         "使用 requirements.txt 记录并复现项目依赖",
         "创建、激活和管理项目虚拟环境",
-        "独立组织包含入口、数据、业务模块和项目环境的多文件程序"
+        "独立组织包含入口、数据、业务模块和项目环境的多文件程序",
+        "将收支记录器拆分为模型、存储、文本处理、业务服务和命令行入口等独立模块",
+        "使用相对导入、__main__.py 和 python -m 组织并启动 Package",
+        "通过虚拟环境和自动化测试维护可复现的多文件项目"
     ],
     sections: [
         py_06_01,
@@ -41,7 +45,8 @@ export const chapter06 = {
         py_06_06,
         py_06_07,
         py_06_08,
-        py_06_09
+        py_06_09,
+        py_06_10
     ]
 };
 
