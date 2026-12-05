@@ -6,7 +6,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -68,7 +68,7 @@ for x, y in loader:
                     "注意这里发生了一件重要的事情：我们并没有手动创建每一个 batch。DataLoader 在迭代过程中不断提供 batch。"
                 ),
 
-                diagram(
+                image(
                     "Batch",
                     `
                     <div class="object-diagram">
