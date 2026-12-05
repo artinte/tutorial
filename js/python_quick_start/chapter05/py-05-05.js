@@ -13,7 +13,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -61,7 +61,7 @@ print(counter)`,
                     "字符频率统计"
                 ),
 
-                diagram(
+                image(
                     "字符频率统计",
                     `
 <div class="ds-diagram frequency-diagram">
