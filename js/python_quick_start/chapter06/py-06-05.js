@@ -52,7 +52,7 @@ export const py_06_05 =         lesson(
                     "如果这个文件被其他模块 import，那么它的 __name__ 通常会变成模块名称。"
                 ),
 
-                diagram(
+                image(
                     "__name__ 的两种情况",
                     `
 <div class="ds-diagram name-diagram">
