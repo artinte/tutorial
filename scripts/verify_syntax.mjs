@@ -137,17 +137,19 @@ for (const file of modules) {
 
         const trimmed = line.trim();
 
-        /* 只看以双引号开头的整行文本 */
+        /*
+         * 只检查对象属性中的双引号字符串值。
+         * 现代课程模块常用 "text": "..." 结构，不能把字段名的引号
+         * 也当成字符串正文中的冲突引号。
+         */
 
-        if (!trimmed.startsWith('"') || !trimmed.endsWith('"')) return;
+        const property = trimmed.match(/^"[^"]+"\\s*:\\s*"(.*)"[,]?$/);
 
-        /* 去掉首尾两个定界引号后，内部不应再有半角双引号 */
+        if (!property) return;
 
-        const inner = trimmed.slice(1, -1);
+        /* 转义引号 \\" 是合法的，先移除再做判断 */
 
-        /* 转义引号 \" 是合法的，先移除再做判断 */
-
-        const cleaned = inner.replace(/\\"/g, "");
+        const cleaned = property[1].replace(/\\\"/g, "");
 
         if (cleaned.includes('"')) {
             suspicious.push(
