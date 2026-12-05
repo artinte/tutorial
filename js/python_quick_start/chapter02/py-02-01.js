@@ -64,13 +64,10 @@ print(type(is_adult))`
 
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "一个条件是怎样变成 True 或 False 的？",
-
-                    duration: 2600,
-
                     html:
                         `
                 <div class="boolean-animation">
@@ -339,13 +336,10 @@ print(age >= 18)`
 
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "赋值和比较到底有什么区别？",
-
-                    duration: 3000,
-
                     html:
                         `
                 <div class="assignment-animation">
@@ -718,13 +712,10 @@ print(can_enter)`
 
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "多个条件是怎样组合起来的？",
-
-                    duration: 3400,
-
                     html:
                         `
                 <div class="logic-animation">
@@ -959,13 +950,10 @@ print(not has_ticket)`
 
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "False and 后面的代码还会执行吗？",
-
-                    duration: 3000,
-
                     html:
                         `
                 <div class="short-circuit-animation">
@@ -1229,13 +1217,10 @@ if username is not None and len(username) > 0:
 
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "18 <= age < 60 是什么意思？",
-
-                    duration: 3200,
-
                     html:
                         `
                 <div class="chain-animation">
@@ -1508,13 +1493,10 @@ print(18 <= age <= 60)`
 
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "不同的数据，也可以被判断成 True 或 False",
-
-                    duration: 3600,
-
                     html:
                         `
                 <div class="truth-animation">
@@ -1886,13 +1868,10 @@ print((a or b) and c)`
 
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "从条件判断走向 if",
-
-                    duration: 3300,
-
                     html:
                         `
                 <div class="if-preview-animation">
