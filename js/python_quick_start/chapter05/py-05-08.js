@@ -421,7 +421,14 @@ class TextFeaturesTests(unittest.TestCase):
                 " 餐饮 ",
                 "午餐\\t和饮料",
                 "2026-12-05"
-            )
+            ),
+            {
+                "type": "expense",
+                "amount": 12.0,
+                "category": "交通",
+                "note": "旧记录",
+                "date": ""
+            }
         ]
 
         with tempfile.TemporaryDirectory() as folder:
