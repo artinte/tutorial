@@ -65,7 +65,7 @@ for path in root.rglob("*.json"):
                     "递归寻找文件"
                 ),
 
-                diagram(
+                image(
                     "文件系统视角",
                     `
                     <div class="filesystem-diagram">
