@@ -12,7 +12,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "一、从列表中依次取得元素"
+        "text": "从列表中依次取得元素"
     },
     {
         "type": "code",
@@ -37,7 +37,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "二、循环变量与数据来源"
+        "text": "循环变量与数据来源"
     },
     {
         "type": "paragraph",
@@ -55,7 +55,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "三、for 可以遍历哪些对象？"
+        "text": "for 可以遍历哪些对象？"
     },
     {
         "type": "paragraph",
@@ -79,7 +79,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "四、循环中的累加、计数与最大值"
+        "text": "循环中的累加、计数与最大值"
     },
     {
         "type": "paragraph",
@@ -97,7 +97,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "五、筛选与转换"
+        "text": "筛选与转换"
     },
     {
         "type": "paragraph",
@@ -111,7 +111,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "六、循环体的执行范围"
+        "text": "循环体的执行范围"
     },
     {
         "type": "paragraph",
@@ -131,7 +131,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "七、何时选择 for？"
+        "text": "何时选择 for？"
     },
     {
         "type": "paragraph",
