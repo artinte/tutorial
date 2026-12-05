@@ -160,6 +160,12 @@ const section = lesson(
 ]
 );
 
+section.outcomes = [
+    "能够使用 enumerate() 同时获取索引和值，并根据需要设置起始编号。",
+    "能够使用 zip() 按位置配对多个序列，并说明它默认在最短序列结束时停止。",
+    "能够组合 enumerate() 与 zip() 处理商品名称、价格、库存等对应数据。"
+];
+
 export const py_02_11 = section;
 
 export default section;
