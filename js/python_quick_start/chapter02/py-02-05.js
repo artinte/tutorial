@@ -12,7 +12,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "一、break：结束当前循环"
+        "text": "break：结束当前循环"
     },
     {
         "type": "code",
@@ -26,7 +26,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "二、continue：跳过本轮剩余代码"
+        "text": "continue：跳过本轮剩余代码"
     },
     {
         "type": "code",
@@ -40,7 +40,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "三、break 与 continue 的区别"
+        "text": "break 与 continue 的区别"
     },
     {
         "type": "concepts",
@@ -60,7 +60,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "四、嵌套循环中只跳出最近一层"
+        "text": "嵌套循环中只跳出最近一层"
     },
     {
         "type": "paragraph",
@@ -84,7 +84,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "五、for...else：没有被 break 终止时执行 else"
+        "text": "for...else：没有被 break 终止时执行 else"
     },
     {
         "type": "paragraph",
@@ -102,7 +102,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "六、while...else 的执行规则"
+        "text": "while...else 的执行规则"
     },
     {
         "type": "code",
@@ -118,7 +118,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "七、用循环 else 实现搜索"
+        "text": "用循环 else 实现搜索"
     },
     {
         "type": "code",
@@ -132,7 +132,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "八、容易误解的地方"
+        "text": "容易误解的地方"
     },
     {
         "type": "list",
