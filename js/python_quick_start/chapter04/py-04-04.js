@@ -10,6 +10,7 @@ import {
     callout,
     concepts,
     checklist,
+    image,
 
     lesson
 } from "../../shared/content_blocks.js";
@@ -40,7 +41,7 @@ print(user[2])`,
                     "这种方式不够直观。Dictionary（字典）可以使用一个 key（键）对应一个 value（值）。"
                 ),
 
-                diagram(
+                image(
                     "Dictionary：Key → Value",
                     `
 <div class="ds-diagram dictionary-diagram">
@@ -174,7 +175,7 @@ print(counter)`,
                     "这类“key → value”的结构在数据分析、配置文件、API 数据、数据库结果等场景中非常常见。"
                 ),
 
-                diagram(
+                image(
                     "四种常见数据结构",
                     `
 <div class="ds-diagram structures-overview">
