@@ -8,7 +8,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -58,7 +58,7 @@ service.register("alice@example.com")`,
                     "委托"
                 ),
 
-                diagram(
+                image(
                     "对象之间的协作",
                     `
                     <div class="object-diagram">
