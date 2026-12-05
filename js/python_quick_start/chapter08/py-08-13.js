@@ -58,7 +58,7 @@ for row in image:
                     "ASCII 图像"
                 ),
 
-                diagram(
+                image(
                     "像素 → 字符",
                     `
                     <div class="ascii-scale">
