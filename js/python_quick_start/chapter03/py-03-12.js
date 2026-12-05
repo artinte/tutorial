@@ -35,8 +35,13 @@ const section = lesson(
     if kind not in ("income", "expense"):
         raise ValueError("类型必须是 income 或 expense")
 
-    if amount <= 0:
-        raise ValueError("金额必须大于 0")
+    if (
+        isinstance(amount, bool)
+        or not isinstance(amount, (int, float))
+        or not math.isfinite(amount)
+        or amount <= 0
+    ):
+        raise ValueError("金额必须是有限的正数")
 
     if not category.strip():
         raise ValueError("分类不能为空")
@@ -110,7 +115,12 @@ print(calculate_summary(records))`, "业务函数只处理数据"),
             print("请输入有效数字，例如 35 或 35.5")
             continue
 
-        if amount <= 0:
+        if (
+        isinstance(amount, bool)
+        or not isinstance(amount, (int, float))
+        or not math.isfinite(amount)
+        or amount <= 0
+    ):
             print("金额必须大于 0")
             continue
 
@@ -191,8 +201,13 @@ if __name__ == "__main__":
     if kind not in ("income", "expense"):
         raise ValueError("类型必须是 income 或 expense")
 
-    if amount <= 0:
-        raise ValueError("金额必须大于 0")
+    if (
+        isinstance(amount, bool)
+        or not isinstance(amount, (int, float))
+        or not math.isfinite(amount)
+        or amount <= 0
+    ):
+        raise ValueError("金额必须是有限的正数")
 
     if not category.strip():
         raise ValueError("分类不能为空")
@@ -240,8 +255,13 @@ def read_amount():
             print("输入无效，请输入数字。")
             continue
 
-        if amount <= 0:
-            print("金额必须大于 0。")
+        if (
+        isinstance(amount, bool)
+        or not isinstance(amount, (int, float))
+        or not math.isfinite(amount)
+        or amount <= 0
+    ):
+            print("金额必须是有限的正数。")
             continue
 
         return amount
