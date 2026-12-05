@@ -5,8 +5,9 @@
 
        node scripts/verify_template.mjs
 
-   第一章被当作后续章节的模板，所以这里把「模板约定」
-   变成可执行的检查，避免新章节写着写着就偏离。
+   这里只检查 Python 第一章的旧式对象模板基准。
+   后续章节和深度学习课程使用不同代际的数据结构，
+   由 verify_course / verify_runtime 等全课程检查覆盖。
 
    检查项：
 
@@ -42,8 +43,6 @@ function check(condition, message) {
    默认只检查第一章（模板基准），加 --all 检查全部章节。
 ========================================================= */
 
-const checkAll = process.argv.includes("--all");
-
 const chapters = [];
 
 for (const [label, modulePath] of [
@@ -54,20 +53,13 @@ for (const [label, modulePath] of [
     const list = mod.chapters || mod.default || [];
 
     for (const chapter of list) {
-        /* 默认只看 Python 第一章（模板本身） */
-        if (!checkAll) {
-            if (label !== "Python") continue;
-            if (chapter.id !== "chapter-01") continue;
-        }
+        /* 第一章是旧式对象模板的唯一基准 */
+        if (label !== "Python" || chapter.id !== "chapter-01") continue;
         chapters.push({ label, chapter });
     }
 }
 
-console.log(
-    checkAll
-        ? "检查范围: 全部章节\n"
-        : "检查范围: Python 第一章（模板基准），加 --all 可检查全部\n"
-);
+console.log("检查范围: Python 第一章（旧式模板基准）\n");
 
 
 /* =========================================================
