@@ -26,7 +26,7 @@ export const py_12_11 = lesson(
                     "MVC 是经典的应用架构思想之一：Model、View、Controller。"
                 ),
 
-                diagram(
+                image(
                     "MVC",
                     `
                     <div class="object-diagram">
