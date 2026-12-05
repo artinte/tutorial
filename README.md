@@ -29,9 +29,12 @@ js/utils/html_escape.js        统一转义
 js/python_quick_start/         Python 课程
     chapters.js                课程元数据 + 15 章汇总 + 统计
     chapter01.js               第 01 章：元数据 + 汇总 16 个小节
-    chapter01/                 第 01 章的 16 个小节，一节一个文件
-        py-01-01.js … py-01-16.js
-    chapter02.js … chapter15.js  其余各章（整章一个文件）
+    chapter01/                 第 01 章的分节文件
+    chapter02.js … chapter15.js 各章元数据与小节汇总入口
+    chapter02/ … chapter15/    各章分节内容（每节一个文件）
+    chapter13/index.js         第 13 章分节导出索引
+    chapter14/index.js         第 14 章分节导出索引
+    chapter15/index.js         第 15 章分节导出索引
     introduction.js            课程前言
     python_quick_start.js      页面引擎（运行环境、AI 助手、首页）
 
@@ -96,28 +99,37 @@ practice(
 ```
 
 
-## 用第一章当模板
+## 章节内容规范
 
-`js/python_quick_start/chapter01/` 里的第一章是后续所有章节的**写作模板**。
-它已经按下面的约定整理过，新章节照它写就不会跑偏。
+第一章保留了较早整理的对象式小节格式，可作为内容组织与视觉密度的参考；后续章节逐步采用共享 `lesson()` 构造器和独立分节文件。新增内容优先使用当前共享构造器，不要为了复刻旧格式而绕开内容组件。
 
-### 1. 小节要有三件套
+### 1. 新小节的基本结构
 
 ```js
-export const py_16_01 = {
-    id: "py-16-01",
-    title: "小节标题",
-    description: "一句话说明本节学什么（会显示在标题下方）",
-    objectives: [
-        "第一条学习目标",
-        "第二条学习目标",
-        "第三条学习目标"
-    ],
-    content: [ /* ... */ ]
-};
+import {
+    lesson, paragraph, heading, code, practice,
+    thinking, note, callout, concepts, checklist
+} from "../../shared/content_blocks.js";
+
+export const py_16_01 = lesson(
+    "py-16-01",
+    "小节标题",
+    "一句话说明本节学什么。",
+    [
+        paragraph("先说明问题与使用场景。"),
+        heading("核心概念"),
+        code('print("Hello, Python")', "运行示例", "python"),
+        practice("练习标题", "练习说明", 'print("从这里开始")')
+    ]
+);
+
+py_16_01.outcomes = [
+    "编写并运行一个完成指定任务的程序",
+    "解释关键语法或 API 在本例中的作用"
+];
 ```
 
-`objectives` 固定 3 条，会渲染成 LEARNING OBJECTIVES。
+新小节应包含稳定的 `id`、清晰的 `title`、具体的 `description`、正文 `content` 和可验证的 `outcomes`。旧章节中的 `objectives` 格式仍由阅读器兼容，不要求为统一字段而机械改写历史内容。
 
 ### 2. 每种内容块只有一个字段名
 
@@ -132,10 +144,9 @@ export const py_16_01 = {
 
 渲染器能兼容旧写法（`text` / `description` 混用），但**新内容请按上表写**。
 
-### 3. 练习编号全章连续
+### 3. 练习标题清晰、编号不冲突
 
-练习标题统一写 `练习 N：xxxx`，`N` 在**整章范围内**从 1 连续递增，不重复、不跳号。
-「小练习」「最终挑战」「挑战升级」这类特殊练习不占编号。
+正式练习使用 `练习 N：xxxx` 的标题格式。编号应在对应章节内保持清晰、连续，不要把多个课程或不同章节的练习合并成同一个编号序列。「小练习」「最终挑战」「挑战升级」等非编号任务可使用描述性标题。
 
 ### 4. 起始代码不能把答案给出去
 
@@ -185,7 +196,7 @@ animation({
 
 ```bash
 node scripts/verify_template.mjs          # 只检查第一章（模板基准）
-node scripts/verify_template.mjs --all    # 检查全部章节，可当改造清单用
+# verify_template 仅检查第一章的旧式模板基准；全课程由 npm run verify 检查
 ```
 
 - **图形（图片 / 结构图）用 HTML + CSS 写**：`image(title, html, caption)` 的第二个参数就是图形本身，
@@ -301,13 +312,15 @@ py -m http.server 8000
 修改内容或样式后，可以运行以下脚本检查（需要 Node.js 18+）：
 
 ```bash
-node scripts/verify_course.mjs    # 课程数据：代码块是否有正文、渲染是否正常、编号是否正确
-node scripts/verify_reader.mjs    # 阅读器：目录 1/1.1、正文 1.1.1、进度、上下节、旧进度兼容
+npm run verify                   # 一次运行全部质量门禁（CI 与本地相同）
+node scripts/verify_course.mjs    # 课程数据：代码块正文、渲染、学习成果、编号
+node scripts/verify_reader.mjs    # 阅读器：目录编号、全部小节打开、进度、上下节、旧进度兼容
 node scripts/verify_pages.mjs     # 页面接线：资源路径、DOM id、模块 import、废弃引用
-node scripts/verify_runtime.mjs   # 运行时冒烟：用 DOM 桩真实执行两门课的页面引擎
+node scripts/verify_runtime.mjs   # 运行时冒烟：用 DOM 桩执行两门课的页面引擎
 node scripts/verify_diagrams.mjs  # 图解样式覆盖：内容里用到的每个类名是否都有 CSS
-node scripts/verify_syntax.mjs    # 语法与内容：模块能否真实导入、引号冲突、空段落
-node scripts/verify_kit.mjs       # 内容模块：块类名是否都有样式、练习/输出框等约定
+node scripts/verify_syntax.mjs    # 内容模块真实导入、引号与空段落检查
+node scripts/verify_kit.mjs       # 内容组件：块类名样式、练习与输出框约定
+node scripts/verify_template.mjs  # 第一章旧式模板基准检查
 ```
 
 `verify_diagrams.mjs` 加 `--detail` 会列出每章缺哪些类名，
@@ -317,6 +330,8 @@ node scripts/verify_kit.mjs       # 内容模块：块类名是否都有样式�
 对 ESM 文件并不可靠**。曾经发生过中文段落里混进半角双引号，
 中文被当成标识符，模块根本无法加载，但 `node --check` 依然显示通过。
 只有真正 `import()` 才会暴露。这个脚本还会顺带检查内容里是否有空段落。
+
+`npm run verify` 已串联上述检查，并由 GitHub Actions 在每次推送时执行。它验证 JavaScript 模块、页面运行时与课程内容结构，但不会执行课程代码块里的 Python 程序；涉及 NumPy、PyTorch、文件系统或第三方依赖的示例，仍需在相应 Python 环境中单独运行验收。
 
 全部脚本通过后再提交，可以避免出现「链接指向不存在的页面」
 「代码块渲染为空」「图解没有样式」「DOM 元素改名导致脚本失效」
