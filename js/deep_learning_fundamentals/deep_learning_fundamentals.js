@@ -1244,6 +1244,7 @@ function createReader() {
             window.scrollTo({ top: 0, behavior: "smooth" });
         },
         onProgress: stats => {
+            if (!reader) return;
             state.completedSections = new Set(
                 reader.getFlatSections()
                     .filter(node => reader.isCompleted(node.section.id))
@@ -1257,6 +1258,11 @@ function createReader() {
 function init() {
     initializeState();
     createReader();
+    state.completedSections = new Set(
+        reader.getFlatSections()
+            .filter(node => reader.isCompleted(node.section.id))
+            .map(node => node.section.id)
+    );
     initContentInteractions($("#readerArticle"));
     renderRoadmap();
     bindSearch();
