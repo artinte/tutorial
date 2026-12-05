@@ -13,7 +13,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -74,7 +74,7 @@ print(result)`,
                     "itertools 和 functools 的学习重点是认识它们解决的问题。真正遇到排列、组合、迭代器组合、缓存等需求时，再查具体 API。"
                 ),
 
-                diagram(
+                image(
                     "标准库中的抽象层",
                     `
                     <div class="stdlib-abstraction">

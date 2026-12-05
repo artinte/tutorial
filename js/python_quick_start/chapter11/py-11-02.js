@@ -7,6 +7,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -58,7 +59,7 @@ print(names)`,
                     "列表推导式可以理解为：遍历一组数据，对每一个元素进行转换，并根据需要过滤元素，最后生成一个新的列表。"
                 ),
 
-                diagram(
+                image(
                     "List Comprehension",
                     `
                     <div class="object-diagram">

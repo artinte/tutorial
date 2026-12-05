@@ -13,7 +13,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -42,7 +42,7 @@ print(content)`,
                     "这里有几个重要概念：文件路径、打开模式、字符编码，以及 with 语句。"
                 ),
 
-                diagram(
+                image(
                     "读取文件的过程",
                     `
                     <div class="file-read-flow">

@@ -6,7 +6,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 

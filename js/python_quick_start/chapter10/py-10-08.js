@@ -8,7 +8,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -47,7 +47,7 @@ class Cat(Animal):
                     "继承"
                 ),
 
-                diagram(
+                image(
                     "继承关系",
                     `
                     <div class="object-diagram">

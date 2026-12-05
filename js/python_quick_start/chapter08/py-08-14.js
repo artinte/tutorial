@@ -14,6 +14,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -54,7 +55,7 @@ print("前 10 个标签：", list(labels[:10]))`,
                     "现在可以把第 0 张图片和第 0 个标签配对，第 1 张图片和第 1 个标签配对，以此类推。"
                 ),
 
-                diagram(
+                image(
                     "MNIST 图像与标签",
                     `
                     <div class="mnist-pairing">

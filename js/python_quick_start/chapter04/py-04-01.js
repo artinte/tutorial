@@ -10,7 +10,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -60,7 +60,7 @@ print(scores[3])`,
                     "列表中的每一个元素都有一个位置编号，这个编号叫做索引（index）。Python 的索引从 0 开始，而不是从 1 开始。"
                 ),
 
-                diagram(
+                image(
                     "List 的索引结构",
                     `
 <div class="ds-diagram list-index-diagram">
@@ -147,7 +147,7 @@ print(names)`,
                     "列表还支持切片（slice）。切片可以一次取得列表中的一部分数据。基本形式是 start:stop:step，其中 stop 不包含在结果中。"
                 ),
 
-                diagram(
+                image(
                     "List 切片",
                     `
 <div class="ds-diagram slice-diagram">

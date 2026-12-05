@@ -7,7 +7,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -64,7 +64,7 @@ def export_pdf():
                     "如果所有功能都堆在一个文件中，代码很快就会变得难以理解。修改一个功能，还可能意外影响另外几个功能。"
                 ),
 
-                diagram(
+                image(
                     "程序复杂度增长",
                     `
                     <div class="object-diagram">

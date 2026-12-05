@@ -13,7 +13,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -54,7 +54,7 @@ print("cols:", cols)`,
                     "这里一次读取了 16 个字节，并按照 4 个无符号整数解释。"
                 ),
 
-                diagram(
+                image(
                     "MNIST 图像文件头",
                     `
                     <div class="mnist-header">

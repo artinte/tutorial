@@ -8,6 +8,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -57,7 +58,7 @@ print(x[0:2, 1:3])`,
                     "二维数组索引"
                 ),
 
-                diagram(
+                image(
                     "二维数组坐标",
 
                     `

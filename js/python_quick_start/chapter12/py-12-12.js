@@ -7,7 +7,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -26,7 +26,7 @@ export const py_12_12 = lesson(
                     "MVP 的一个重要思想是：View 尽量负责显示，Presenter 负责协调界面背后的业务逻辑。"
                 ),
 
-                diagram(
+                image(
                     "MVP",
                     `
                     <div class="object-diagram">

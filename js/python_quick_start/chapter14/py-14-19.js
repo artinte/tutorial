@@ -7,7 +7,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -21,7 +21,7 @@ export const py_14_19 = lesson(
 
             [
 
-                diagram(
+                image(
                     "Python → 数据科学 → 机器学习",
 
                     `

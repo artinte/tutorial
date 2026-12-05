@@ -9,6 +9,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -58,7 +59,7 @@ finally:
                     "finally"
                 ),
 
-                diagram(
+                image(
                     "完整异常流程",
                     `
                     <div class="exception-flow">

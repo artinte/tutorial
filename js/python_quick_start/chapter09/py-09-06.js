@@ -9,6 +9,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -54,7 +55,7 @@ export const py_09_06 = lesson(
                     "raise 的意义不是“让程序崩溃”，而是明确告诉调用者：当前输入或者状态不符合函数要求。调用者可以决定是否捕获这个异常。"
                 ),
 
-                diagram(
+                image(
                     "异常的传播",
                     `
                     <div class="raise-flow">

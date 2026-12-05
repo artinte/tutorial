@@ -13,7 +13,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -34,7 +34,7 @@ export const py_07_06 = lesson(
                     "但是，当问题变成“寻找符合某种模式的文本”时，正则表达式（Regular Expression）会非常有用。Python 标准库通过 re 模块提供正则表达式支持。"
                 ),
 
-                diagram(
+                image(
                     "字符串处理的层次",
                     `
                     <div class="text-tools-diagram">

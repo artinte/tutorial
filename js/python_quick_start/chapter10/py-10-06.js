@@ -9,6 +9,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -27,7 +28,7 @@ export const py_10_06 = lesson(
                     "例如，一个订单通常包含多个订单项；一个购物车包含多个商品；一个播放器可以拥有一个音频设备；一个学校可以包含多个学生。"
                 ),
 
-                diagram(
+                image(
                     "组合关系",
                     `
                     <div class="object-diagram">

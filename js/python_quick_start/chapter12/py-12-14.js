@@ -8,6 +8,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -42,7 +43,7 @@ export const py_12_14 = lesson(
                     "模式应该帮助理解代码，而不是增加理解成本"
                 ]),
 
-                diagram(
+                image(
                     "模式的正确使用方式",
                     `
                     <div class="object-diagram">

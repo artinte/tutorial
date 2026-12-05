@@ -7,6 +7,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -21,7 +22,7 @@ export const py_11_13 = lesson(
                     "现在回头看前面的文件处理、MNIST 和生成器，会发现它们其实可以串成一条完整的数据处理思想。"
                 ),
 
-                diagram(
+                image(
                     "真实数据处理链",
                     `
                     <div class="object-diagram">

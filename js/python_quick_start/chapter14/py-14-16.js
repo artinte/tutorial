@@ -8,6 +8,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -69,7 +70,7 @@ plt.show()`,
                     "如果 Loss 总体下降，通常说明模型正在学习。但如果 Loss 一直不下降、剧烈震荡或者训练集 Loss 很低而验证集 Loss 很高，就需要进一步分析。"
                 ),
 
-                diagram(
+                image(
                     "训练曲线",
 
                     `

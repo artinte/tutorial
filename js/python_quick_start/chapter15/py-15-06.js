@@ -7,7 +7,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -45,7 +45,7 @@ def hello():
                     "这里 Python 程序不再只是“运行一次然后退出”，而是启动一个服务，等待其他程序发送请求。"
                 ),
 
-                diagram(
+                image(
                     "Python Web 服务",
 
                     `

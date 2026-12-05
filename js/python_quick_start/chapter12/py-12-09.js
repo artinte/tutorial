@@ -7,7 +7,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -67,7 +67,7 @@ bus.publish(
                     "发布事件"
                 ),
 
-                diagram(
+                image(
                     "Observer",
                     `
                     <div class="object-diagram">

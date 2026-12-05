@@ -7,7 +7,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -59,7 +59,7 @@ print(y)`,
                     "这不仅让代码更接近数学表达式，也通常能够利用 NumPy 底层经过优化的数值计算实现。"
                 ),
 
-                diagram(
+                image(
                     "向量化思维",
 
                     `

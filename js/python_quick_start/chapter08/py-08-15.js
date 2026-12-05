@@ -13,7 +13,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -34,7 +34,7 @@ export const py_08_15 = lesson(
                     "它至少应该能够：读取图像文件、读取标签文件、验证文件头、获得图片数量、读取指定图片、获得标签，并生成统计报告。"
                 ),
 
-                diagram(
+                image(
                     "MNIST Reader",
                     `
                     <div class="mnist-reader">

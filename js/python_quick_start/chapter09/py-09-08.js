@@ -9,6 +9,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -51,7 +52,7 @@ print(average([10, 20, 30]))`,
                     "检查内部假设"
                 ),
 
-                diagram(
+                image(
                     "raise 与 assert",
                     `
                     <div class="assert-compare">

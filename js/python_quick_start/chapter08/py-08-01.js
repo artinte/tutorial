@@ -14,6 +14,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -34,7 +35,7 @@ export const py_08_01 = lesson(
                     "真实程序需要长期保存数据。例如学习记录、用户信息、配置文件、日志、图片、模型数据、数据库备份等。于是程序必须和文件系统建立联系。"
                 ),
 
-                diagram(
+                image(
                     "内存与文件",
                     `
                     <div class="data-storage-diagram">

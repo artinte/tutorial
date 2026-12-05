@@ -8,6 +8,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -83,7 +84,7 @@ print(
                     "Strategy Pattern"
                 ),
 
-                diagram(
+                image(
                     "Strategy",
                     `
                     <div class="object-diagram">

@@ -9,6 +9,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -60,7 +61,7 @@ logging.error("读取文件失败")`,
                     "不同日志级别"
                 ),
 
-                diagram(
+                image(
                     "日志级别",
                     `
                     <div class="logging-levels">

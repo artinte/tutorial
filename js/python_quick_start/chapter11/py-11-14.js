@@ -7,6 +7,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -58,7 +59,7 @@ for number in numbers:
                     "这里 generator 并没有提前创建 1 亿个结果。程序真正需要多少，就计算多少。"
                 ),
 
-                diagram(
+                image(
                     "List vs Generator",
                     `
                     <div class="object-diagram">

@@ -13,7 +13,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -92,7 +92,7 @@ with open(
                     "保存 JSON 文件"
                 ),
 
-                diagram(
+                image(
                     "JSON 数据流",
                     `
                     <div class="json-flow">

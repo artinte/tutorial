@@ -8,6 +8,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -74,7 +75,7 @@ class OrderFacade:
                     "调用方只需要知道 place_order()，不需要知道库存、支付、物流之间具体如何协作。"
                 ),
 
-                diagram(
+                image(
                     "Facade",
                     `
                     <div class="object-diagram">

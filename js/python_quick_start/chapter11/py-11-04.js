@@ -7,6 +7,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -61,7 +62,7 @@ for name, score in zip(
                     "zip 可以把多组数据按照位置配对起来。"
                 ),
 
-                diagram(
+                image(
                     "zip 数据对齐",
                     `
                     <div class="object-diagram">

@@ -13,7 +13,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -34,7 +34,7 @@ export const py_07_02 = lesson(
                     "例如，当你看到“路径”这个问题时，会想到 pathlib；看到“JSON”时，会想到 json；看到“正则表达式”时，会想到 re；看到“词频统计”时，会想到 collections。具体函数叫什么，可以在需要的时候查文档。"
                 ),
 
-                diagram(
+                image(
                     "问题 → 标准库",
                     `
                     <div class="stdlib-map">

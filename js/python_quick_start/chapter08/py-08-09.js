@@ -14,6 +14,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -55,7 +56,7 @@ print(number)`,
                     "这里的 >I 是一个格式描述。它告诉 struct：按照特定的字节顺序，把数据解释成一个无符号整数。"
                 ),
 
-                diagram(
+                image(
                     "struct 的工作方式",
                     `
                     <div class="struct-diagram">

@@ -8,6 +8,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -21,7 +22,7 @@ export const py_15_13 = lesson(
 
             [
 
-                diagram(
+                image(
                     "下一阶段路线",
 
                     `

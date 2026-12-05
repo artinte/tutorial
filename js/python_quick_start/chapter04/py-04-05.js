@@ -10,7 +10,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -98,7 +98,7 @@ print(numbers)`,
                     "Set 真正强大的地方在于集合运算。两个集合可以求并集、交集和差集。"
                 ),
 
-                diagram(
+                image(
                     "Set 集合关系",
                     `
 <div class="ds-diagram set-diagram">

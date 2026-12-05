@@ -14,6 +14,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -30,7 +31,7 @@ export const py_08_04 = lesson(
                     "当我们写下“Python”“你好”“你好世界”时，计算机最终保存的并不是抽象的汉字，而是一串字节。编码负责规定字符如何转换成字节。"
                 ),
 
-                diagram(
+                image(
                     "字符串与字节",
                     `
                     <div class="encoding-diagram">

@@ -8,6 +8,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -25,7 +26,7 @@ export const py_15_09 = lesson(
                     "如果继续进入深度学习，Python 的作用会进一步发生变化。很多底层高性能计算由 C/C++、CUDA 等系统完成，而 Python 负责组织模型、数据和训练流程。"
                 ),
 
-                diagram(
+                image(
                     "深度学习程序",
 
                     `

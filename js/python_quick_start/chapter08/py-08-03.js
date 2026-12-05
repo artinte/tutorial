@@ -14,6 +14,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -43,7 +44,7 @@ export const py_08_03 = lesson(
                     "追加内容"
                 ),
 
-                diagram(
+                image(
                     "文件打开模式",
                     `
                     <div class="file-mode-diagram">

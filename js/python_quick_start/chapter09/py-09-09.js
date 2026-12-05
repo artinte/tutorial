@@ -8,7 +8,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -30,7 +30,7 @@ export const py_09_09 = lesson(
                     "调试应该是一个有步骤的调查过程。"
                 ),
 
-                diagram(
+                image(
                     "Debug 工作流",
                     `
                     <div class="debug-workflow">

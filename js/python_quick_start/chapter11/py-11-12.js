@@ -7,6 +7,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -25,7 +26,7 @@ export const py_11_12 = lesson(
                     "如果每次模型准备计算时才开始读取文件、解码图片、处理文本，那么 GPU 可能需要等待数据准备完成。"
                 ),
 
-                diagram(
+                image(
                     "没有数据预加载",
                     `
                     <div class="object-diagram">
@@ -49,7 +50,7 @@ export const py_11_12 = lesson(
                     "数据处理太慢时，计算设备可能处于等待状态。"
                 ),
 
-                diagram(
+                image(
                     "数据管道并行",
                     `
                     <div class="object-diagram">

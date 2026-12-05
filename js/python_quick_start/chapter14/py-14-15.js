@@ -8,6 +8,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -51,7 +52,7 @@ print("y shape:", y.shape)`,
                     "X 与 y"
                 ),
 
-                diagram(
+                image(
                     "机器学习数据",
 
                     `

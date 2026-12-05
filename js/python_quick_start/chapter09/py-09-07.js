@@ -9,6 +9,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -65,7 +66,7 @@ def set_score(score):
                     "自定义异常的意义是让调用者可以根据业务语义进行处理，而不是所有问题都只能通过一个模糊的 ValueError 表达。"
                 ),
 
-                diagram(
+                image(
                     "异常层次",
                     `
                     <div class="custom-exception-tree">

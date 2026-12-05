@@ -8,6 +8,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -44,7 +45,7 @@ plt.show()`,
                     "Matplotlib 的核心思想并不复杂：准备数据 → 创建图形 → 添加信息 → 显示或保存。"
                 ),
 
-                diagram(
+                image(
                     "数据可视化流程",
 
                     `

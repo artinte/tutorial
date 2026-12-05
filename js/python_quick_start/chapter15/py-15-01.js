@@ -8,6 +8,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -25,7 +26,7 @@ export const py_15_01 = lesson(
                     "经过前面的学习，你已经接触了 Python 很多不同的能力。但如果把这些内容全部放在一起，你可能会产生一个新的问题：Python 到底是一门什么样的语言？"
                 ),
 
-                diagram(
+                image(
                     "Python 能力地图",
 
                     `

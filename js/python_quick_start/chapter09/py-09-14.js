@@ -8,7 +8,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -68,7 +68,7 @@ if __name__ == "__main__":
                     "unittest"
                 ),
 
-                diagram(
+                image(
                     "测试与 Debug",
                     `
                     <div class="testing-debug-loop">

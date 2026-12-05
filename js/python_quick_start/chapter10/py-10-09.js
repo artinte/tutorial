@@ -8,7 +8,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -50,7 +50,7 @@ for animal in animals:
                     "这里的循环根本不需要判断：if animal is Dog、if animal is Cat。它只需要知道：这个对象可以调用 speak()。"
                 ),
 
-                diagram(
+                image(
                     "共同接口",
                     `
                     <div class="object-diagram">

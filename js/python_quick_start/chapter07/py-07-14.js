@@ -13,7 +13,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -30,7 +30,7 @@ export const py_07_14 = lesson(
                     "Python 世界里有大量第三方库，例如 requests、numpy、pandas、FastAPI 等。它们和标准库的一个重要区别是：通常需要通过包管理工具额外安装。"
                 ),
 
-                diagram(
+                image(
                     "Python 工具生态",
                     `
                     <div class="python-ecosystem">

@@ -13,7 +13,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -38,7 +38,7 @@ export const py_08_10 = lesson(
                     "MNIST 的图像文件和标签文件使用一种叫 IDX 的二进制格式。文件开头包含一些描述数据结构的信息，后面才是真正的数据。"
                 ),
 
-                diagram(
+                image(
                     "MNIST 数据结构",
                     `
                     <div class="mnist-overview">

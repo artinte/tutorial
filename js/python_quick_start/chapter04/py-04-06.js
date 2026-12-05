@@ -10,7 +10,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -31,7 +31,7 @@ const section = lesson(
                     "例如一个电商系统可能有很多订单，每个订单又有订单号、用户信息、商品列表、金额等数据。这时就需要把多个数据结构组合起来。"
                 ),
 
-                diagram(
+                image(
                     "嵌套数据结构",
                     `
 <div class="ds-diagram nested-diagram">
@@ -273,7 +273,7 @@ for order in orders:
                     "这个例子非常值得认真理解。最外层是 List，因为我们有多个订单；每个订单是 Dictionary，因为订单包含多个字段；items 又是一个 List，因为一个订单可能包含多个商品；每个商品又是 Dictionary。"
                 ),
 
-                diagram(
+                image(
                     "订单数据结构",
                     `
 <div class="ds-diagram tree-diagram">

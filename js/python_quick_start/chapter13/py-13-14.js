@@ -8,6 +8,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -25,7 +26,7 @@ export const py_13_14 = lesson(
                     "现在开始本章最重要的项目。你将设计一个可以持续处理数据的小型自动化系统。"
                 ),
 
-                diagram(
+                image(
                     "最终项目架构",
 
                     `

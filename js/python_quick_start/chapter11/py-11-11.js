@@ -6,7 +6,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -25,7 +25,7 @@ export const py_11_11 = lesson(
                     "这个例子故意不使用复杂神经网络，因为本节重点不是模型，而是观察数据从 Dataset 到 DataLoader，再进入训练循环的全过程。"
                 ),
 
-                diagram(
+                image(
                     "完整训练流程",
                     `
                     <div class="object-diagram">

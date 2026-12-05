@@ -7,6 +7,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -44,7 +45,7 @@ print(next(iterator))`,
                     "iter / next"
                 ),
 
-                diagram(
+                image(
                     "Iterator 的工作方式",
                     `
                     <div class="object-diagram">

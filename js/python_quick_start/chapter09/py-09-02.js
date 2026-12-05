@@ -9,6 +9,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -82,7 +83,7 @@ print(user["age"])`,
                     "KeyError"
                 ),
 
-                diagram(
+                image(
                     "常见异常",
                     `
                     <div class="exception-map">

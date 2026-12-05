@@ -9,6 +9,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -26,7 +27,7 @@ export const py_09_15 = lesson(
                     "所谓防御式编程，不是让程序到处写 try/except，而是主动考虑：哪些输入可能不合法？哪些状态不应该出现？哪些外部条件可能失败？"
                 ),
 
-                diagram(
+                image(
                     "错误越早发现越容易处理",
                     `
                     <div class="defensive-programming">

@@ -14,6 +14,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -44,7 +45,7 @@ print(len(data))`,
                     "读取二进制数据"
                 ),
 
-                diagram(
+                image(
                     "文本文件与二进制文件",
                     `
                     <div class="binary-vs-text">

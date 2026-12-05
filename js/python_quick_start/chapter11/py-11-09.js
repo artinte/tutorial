@@ -7,6 +7,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -29,7 +30,7 @@ export const py_11_09 = lesson(
                     "更常见的做法是：数据集负责描述“如何取得一个样本”，数据加载器负责不断取得样本、打乱数据、组成 batch，然后交给训练循环。"
                 ),
 
-                diagram(
+                image(
                     "深度学习数据流",
                     `
                     <div class="object-diagram">

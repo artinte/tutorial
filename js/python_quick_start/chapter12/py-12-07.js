@@ -8,6 +8,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -51,7 +52,7 @@ class WeChatPay:
                     "Adapter"
                 ),
 
-                diagram(
+                image(
                     "Adapter",
                     `
                     <div class="object-diagram">

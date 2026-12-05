@@ -14,6 +14,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -38,7 +39,7 @@ export const py_06_01 =         lesson(
                     "Python 提供了 Module（模块）机制，可以把代码拆分到多个 .py 文件中。一个普通的 Python 文件，本身就可以成为一个 Module。"
                 ),
 
-                diagram(
+                image(
                     "Module 的基本概念",
                     `
 <div class="ds-diagram module-diagram">
@@ -105,7 +106,7 @@ print(math_tools.multiply(3, 4))
                     "这种方式最大的好处是职责分离。main.py 负责程序流程，而 math_tools.py 负责数学工具。"
                 ),
 
-                diagram(
+                image(
                     "模块之间的关系",
                     `
 <div class="ds-diagram module-flow-diagram">

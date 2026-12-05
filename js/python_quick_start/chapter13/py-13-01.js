@@ -7,7 +7,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -29,7 +29,7 @@ export const py_13_01 = lesson(
                     "一个真实任务通常不是一个动作，而是一条流水线：发现任务、读取输入、验证数据、执行处理、保存结果、记录状态、处理异常，最后还要能够再次运行。"
                 ),
 
-                diagram(
+                image(
                     "从脚本到自动化系统",
 
                     `

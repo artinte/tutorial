@@ -8,7 +8,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -54,7 +54,7 @@ except Exception:
                     "不要滥用 Exception"
                 ),
 
-                diagram(
+                image(
                     "try / except",
                     `
                     <div class="try-except-diagram">

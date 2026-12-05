@@ -8,6 +8,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -63,7 +64,7 @@ for path in Path("input").iterdir():
                     "这里有一个非常重要的自动化思想：一个文件失败，不一定意味着整个任务都应该失败。"
                 ),
 
-                diagram(
+                image(
                     "批处理中的错误隔离",
 
                     `

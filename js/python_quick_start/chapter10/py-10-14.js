@@ -8,7 +8,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -32,7 +32,7 @@ export const py_10_14 = lesson(
                     "如果函数和普通数据结构已经足够清晰，就不必强行使用 class"
                 ]),
 
-                diagram(
+                image(
                     "复杂系统的组织方式",
                     `
                     <div class="object-diagram">

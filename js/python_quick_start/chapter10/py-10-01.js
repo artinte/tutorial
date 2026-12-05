@@ -9,6 +9,7 @@ import {
     concepts,
     checklist,
 
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -66,7 +67,7 @@ student.show()`,
                     "这里真正发生的变化并不是“代码变长了”，而是我们把 Student 相关的数据和行为放到了同一个概念里。"
                 ),
 
-                diagram(
+                image(
                     "对象的基本结构",
                     `
                     <div class="object-diagram">
