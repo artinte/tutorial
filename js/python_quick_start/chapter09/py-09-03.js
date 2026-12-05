@@ -44,7 +44,7 @@ main()`,
                     "traceback 通常会告诉你：调用链经过了哪些函数、错误发生在哪个文件和哪一行，以及最后发生了什么异常。"
                 ),
 
-                diagram(
+                image(
                     "Traceback 的阅读方向",
                     `
                     <div class="traceback-diagram">
