@@ -72,7 +72,7 @@ while True:
     if text.lower() == "quit":
         break
 
-    if not text.lstrip("-").isdigit():
+    if not (text.isdigit() or (text.startswith("-") and text[1:].isdigit())):
         print("输入无效，请输入整数。")
         continue
 
