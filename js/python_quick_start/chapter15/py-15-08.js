@@ -7,7 +7,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -25,7 +25,7 @@ export const py_15_08 = lesson(
                     "当你已经理解 NumPy、矩阵、X、y、Feature、Target 和可视化后，机器学习中的很多代码就不会显得突然。"
                 ),
 
-                diagram(
+                image(
                     "机器学习路线",
 
                     `
