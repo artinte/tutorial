@@ -13,7 +13,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -48,7 +48,7 @@ for argument in sys.argv:
                     "命令行参数"
                 ),
 
-                diagram(
+                image(
                     "Python 程序的运行环境",
                     `
                     <div class="runtime-diagram">
