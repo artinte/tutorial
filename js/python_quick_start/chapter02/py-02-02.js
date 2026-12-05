@@ -12,7 +12,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "一、if 的基本结构"
+        "text": "if 的基本结构"
     },
     {
         "type": "code",
@@ -37,7 +37,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "二、if / else：二选一"
+        "text": "if / else：二选一"
     },
     {
         "type": "code",
@@ -51,7 +51,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "三、if / elif / else：多个互斥分支"
+        "text": "if / elif / else：多个互斥分支"
     },
     {
         "type": "paragraph",
@@ -75,7 +75,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "四、边界值与区间设计"
+        "text": "边界值与区间设计"
     },
     {
         "type": "paragraph",
@@ -95,7 +95,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "五、嵌套 if：一个判断内部再判断"
+        "text": "嵌套 if：一个判断内部再判断"
     },
     {
         "type": "paragraph",
@@ -119,7 +119,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "六、条件表达式：简单的二选一赋值"
+        "text": "条件表达式：简单的二选一赋值"
     },
     {
         "type": "code",
@@ -133,7 +133,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "七、分支覆盖：每一种情况都要有去处"
+        "text": "分支覆盖：每一种情况都要有去处"
     },
     {
         "type": "paragraph",
