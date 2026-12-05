@@ -489,7 +489,7 @@ function renderRoadmap() {
                             "
                             type="button"
                             data-open-section="${escapeHTML(section.id)}"
-                            data-open-chapter-id="${escapeHTML(chapter.id)}"
+                            data-open-chapter="${escapeHTML(chapter.id)}"
                         >
 
                             <span class="lesson-link-number">
@@ -1073,7 +1073,7 @@ function bindRoadmapEvents() {
             const lesson = event.target.closest("[data-open-section]");
             if (lesson) {
                 openSection(
-                    lesson.dataset.openChapterId,
+                    lesson.dataset.openChapter,
                     lesson.dataset.openSection
                 );
                 return;
