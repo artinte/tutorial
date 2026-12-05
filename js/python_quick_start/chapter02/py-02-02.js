@@ -30,12 +30,10 @@ const section = lesson(
                 ),
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "程序第一次学会做决定",
-
-                    duration: 3200,
 
                     html:
                         `
@@ -110,8 +108,8 @@ const section = lesson(
                         monospace;
                     font-size: 13px;
                     font-weight: 600;
-                    opacity: 0;
-                    transform: translateY(8px);
+                    opacity: 1;
+                    transform: none;
                 }
 
                 .if-condition {
@@ -135,107 +133,8 @@ const section = lesson(
                 .if-arrow {
                     color: #9aa8b5;
                     font-size: 20px;
-                    opacity: 0;
+                    opacity: 1;
                 }
-                `,
-
-                    js:
-                        `
-                const input =
-                    animationRoot.querySelector(
-                        ".if-input"
-                    );
-
-                const condition =
-                    animationRoot.querySelector(
-                        ".if-condition"
-                    );
-
-                const result =
-                    animationRoot.querySelector(
-                        ".if-result"
-                    );
-
-                const action =
-                    animationRoot.querySelector(
-                        ".if-action"
-                    );
-
-                const arrows =
-                    animationRoot.querySelectorAll(
-                        ".if-arrow"
-                    );
-
-
-                setTimeout(() => {
-
-                    input.style.opacity = "1";
-                    input.style.transform =
-                        "translateY(0)";
-                    input.style.transition =
-                        "all 300ms ease";
-
-                }, 250);
-
-
-                setTimeout(() => {
-
-                    arrows[0].style.opacity = "1";
-                    arrows[0].style.transition =
-                        "opacity 250ms ease";
-
-                }, 650);
-
-
-                setTimeout(() => {
-
-                    condition.style.opacity = "1";
-                    condition.style.transform =
-                        "translateY(0)";
-                    condition.style.transition =
-                        "all 300ms ease";
-
-                }, 900);
-
-
-                setTimeout(() => {
-
-                    arrows[1].style.opacity = "1";
-                    arrows[1].style.transition =
-                        "opacity 250ms ease";
-
-                }, 1350);
-
-
-                setTimeout(() => {
-
-                    result.style.opacity = "1";
-                    result.style.transform =
-                        "translateY(0)";
-                    result.style.transition =
-                        "all 300ms ease";
-
-                }, 1600);
-
-
-                setTimeout(() => {
-
-                    arrows[2].style.opacity = "1";
-                    arrows[2].style.transition =
-                        "opacity 250ms ease";
-
-                }, 2050);
-
-
-                setTimeout(() => {
-
-                    action.style.opacity = "1";
-                    action.style.transform =
-                        "translateY(0)";
-                    action.style.transition =
-                        "all 300ms ease";
-
-                }, 2300);
                 `
                 },
 
@@ -260,12 +159,10 @@ if score >= 60:
 
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "if 到底是怎样工作的？",
-
-                    duration: 3000,
 
                     html:
                         `
@@ -326,8 +223,8 @@ if score >= 60:
                         monospace;
                     font-size: 13px;
                     font-weight: 600;
-                    opacity: 0;
-                    transform: translateY(8px);
+                    opacity: 1;
+                    transform: none;
                 }
 
                 .if-flow-true {
@@ -346,82 +243,8 @@ if score >= 60:
                 .if-flow-arrow {
                     color: #9aa8b5;
                     font-size: 20px;
-                    opacity: 0;
+                    opacity: 1;
                 }
-                `,
-
-                    js:
-                        `
-                const condition =
-                    animationRoot.querySelector(
-                        ".if-flow-condition"
-                    );
-
-                const result =
-                    animationRoot.querySelector(
-                        ".if-flow-true"
-                    );
-
-                const codeBox =
-                    animationRoot.querySelector(
-                        ".if-flow-code"
-                    );
-
-                const arrows =
-                    animationRoot.querySelectorAll(
-                        ".if-flow-arrow"
-                    );
-
-
-                setTimeout(() => {
-
-                    condition.style.opacity = "1";
-                    condition.style.transform =
-                        "translateY(0)";
-                    condition.style.transition =
-                        "all 300ms ease";
-
-                }, 300);
-
-
-                setTimeout(() => {
-
-                    arrows[0].style.opacity = "1";
-                    arrows[0].style.transition =
-                        "opacity 250ms ease";
-
-                }, 800);
-
-
-                setTimeout(() => {
-
-                    result.style.opacity = "1";
-                    result.style.transform =
-                        "translateY(0)";
-                    result.style.transition =
-                        "all 300ms ease";
-
-                }, 1050);
-
-
-                setTimeout(() => {
-
-                    arrows[1].style.opacity = "1";
-                    arrows[1].style.transition =
-                        "opacity 250ms ease";
-
-                }, 1550);
-
-
-                setTimeout(() => {
-
-                    codeBox.style.opacity = "1";
-                    codeBox.style.transform =
-                        "translateY(0)";
-                    codeBox.style.transition =
-                        "all 300ms ease";
-
-                }, 1800);
                 `
                 },
 
@@ -488,12 +311,10 @@ else:
 
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "成绩判断会怎样一路向下检查？",
-
-                    duration: 3600,
 
                     html:
                         `
@@ -549,8 +370,8 @@ else:
                     display: flex;
                     align-items: center;
                     gap: 12px;
-                    opacity: 0;
-                    transform: translateY(8px);
+                    opacity: 1;
+                    transform: none;
                 }
 
                 .grade-condition,
@@ -591,7 +412,7 @@ else:
                 .grade-line {
                     color: #9aa8b5;
                     font-size: 18px;
-                    opacity: 0;
+                    opacity: 1;
                 }
 
                 .grade-final {
@@ -599,83 +420,14 @@ else:
                     color: #3776AB;
                     background: #f5f9fc;
                     border-color: #d7e6f0;
-                    opacity: 0;
-                    transform: translateY(8px);
+                    opacity: 1;
+                    transform: none;
                     font-family:
                         -apple-system,
                         BlinkMacSystemFont,
                         "Segoe UI",
                         sans-serif;
                 }
-                `,
-
-                    js:
-                        `
-                const items =
-                    animationRoot.querySelectorAll(
-                        ".grade-item"
-                    );
-
-                const lines =
-                    animationRoot.querySelectorAll(
-                        ".grade-line"
-                    );
-
-                const final =
-                    animationRoot.querySelector(
-                        ".grade-final"
-                    );
-
-
-                setTimeout(() => {
-
-                    items[0].style.opacity = "1";
-                    items[0].style.transform =
-                        "translateY(0)";
-                    items[0].style.transition =
-                        "all 300ms ease";
-
-                }, 300);
-
-
-                setTimeout(() => {
-
-                    lines[0].style.opacity = "1";
-                    lines[0].style.transition =
-                        "opacity 220ms ease";
-
-                }, 850);
-
-
-                setTimeout(() => {
-
-                    items[1].style.opacity = "1";
-                    items[1].style.transform =
-                        "translateY(0)";
-                    items[1].style.transition =
-                        "all 300ms ease";
-
-                }, 1100);
-
-
-                setTimeout(() => {
-
-                    lines[1].style.opacity = "1";
-                    lines[1].style.transition =
-                        "opacity 220ms ease";
-
-                }, 1650);
-
-
-                setTimeout(() => {
-
-                    final.style.opacity = "1";
-                    final.style.transform =
-                        "translateY(0)";
-                    final.style.transition =
-                        "all 300ms ease";
-
-                }, 1900);
                 `
                 },
 
@@ -828,12 +580,10 @@ print(message)`,
 
 
                 {
-                    type: "animation",
+                    type: "figure",
 
                     title:
                         "从“执行代码”到“选择路径”",
-
-                    duration: 3000,
 
                     html:
                         `
@@ -897,8 +647,8 @@ print(message)`,
                     background: #ffffff;
                     color: #263544;
                     font-weight: 600;
-                    opacity: 0;
-                    transform: translateY(8px);
+                    opacity: 1;
+                    transform: none;
                 }
 
                 .path-condition {
@@ -910,7 +660,7 @@ print(message)`,
                 .path-arrow {
                     color: #9aa8b5;
                     font-size: 20px;
-                    opacity: 0;
+                    opacity: 1;
                 }
 
                 .path-branch {
@@ -928,8 +678,8 @@ print(message)`,
                     padding: 0 12px;
                     border-radius: 7px;
                     font-weight: 700;
-                    opacity: 0;
-                    transform: translateY(8px);
+                    opacity: 1;
+                    transform: none;
                 }
 
                 .path-yes {
@@ -943,87 +693,6 @@ print(message)`,
                     background: #fff7f7;
                     border: 1px solid #efd1d1;
                 }
-                `,
-
-                    js:
-                        `
-                const start =
-                    animationRoot.querySelector(
-                        ".path-start"
-                    );
-
-                const condition =
-                    animationRoot.querySelector(
-                        ".path-condition"
-                    );
-
-                const arrow =
-                    animationRoot.querySelector(
-                        ".path-arrow"
-                    );
-
-                const yes =
-                    animationRoot.querySelector(
-                        ".path-yes"
-                    );
-
-                const no =
-                    animationRoot.querySelector(
-                        ".path-no"
-                    );
-
-
-                setTimeout(() => {
-
-                    start.style.opacity = "1";
-                    start.style.transform =
-                        "translateY(0)";
-                    start.style.transition =
-                        "all 300ms ease";
-
-                }, 300);
-
-
-                setTimeout(() => {
-
-                    arrow.style.opacity = "1";
-                    arrow.style.transition =
-                        "opacity 250ms ease";
-
-                }, 750);
-
-
-                setTimeout(() => {
-
-                    condition.style.opacity = "1";
-                    condition.style.transform =
-                        "translateY(0)";
-                    condition.style.transition =
-                        "all 300ms ease";
-
-                }, 1000);
-
-
-                setTimeout(() => {
-
-                    yes.style.opacity = "1";
-                    yes.style.transform =
-                        "translateY(0)";
-                    yes.style.transition =
-                        "all 300ms ease";
-
-                }, 1600);
-
-
-                setTimeout(() => {
-
-                    no.style.opacity = "1";
-                    no.style.transform =
-                        "translateY(0)";
-                    no.style.transition =
-                        "all 300ms ease";
-
-                }, 1900);
                 `
                 },
 
