@@ -6,6 +6,7 @@ import {
     callout,
     concepts,
     checklist,
+    image,
 
     lesson
 } from "../../shared/content_blocks.js";
@@ -21,7 +22,7 @@ export const py_11_16 = lesson(
                     "到这里，我们已经从最简单的列表推导式，一路走到了生成器、数据管道和 PyTorch DataLoader。看起来知识跨度很大，但它们实际上围绕着同一个问题：如何处理数据。"
                 ),
 
-                diagram(
+                image(
                     "本章知识地图",
                     `
                     <div class="object-diagram">
