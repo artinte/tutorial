@@ -52,6 +52,12 @@ const section = lesson(
         thinking("想一想", "为什么 range(5, 0, -1) 不会输出 0？如果要输出 5 到 0，应该如何修改？")
     ]
 );
+section.objectives = [
+    "能够准确解释 range(stop)、range(start, stop) 和 range(start, stop, step) 的参数含义，以及 stop 不包含在序列中的规则。",
+    "能够使用正步长、负步长和合适的结束边界完成倍数遍历、倒序计数与间隔取值。",
+    "能够使用 enumerate() 获取带索引的数据，使用 zip() 并行处理多个序列，并说明 zip() 默认在最短序列耗尽时停止。"
+];
+
 section.outcomes = ["能够灵活使用 range() 控制循环范围，并用 enumerate()、zip() 清晰地遍历序列。"];
 export const py_02_10 = section;
 export default section;
