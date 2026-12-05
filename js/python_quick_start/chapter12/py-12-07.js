@@ -51,7 +51,7 @@ class WeChatPay:
                     "Adapter"
                 ),
 
-                diagram(
+                image(
                     "Adapter",
                     `
                     <div class="object-diagram">
