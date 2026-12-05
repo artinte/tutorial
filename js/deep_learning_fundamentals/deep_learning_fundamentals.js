@@ -9,6 +9,9 @@ import {
     chapters
 } from "./chapters.js";
 
+import { createCourseReader } from "../shared/course_reader.js";
+import { initContentInteractions } from "../shared/content_renderer.js";
+
 
 /* =========================================================
    DOM 工具
@@ -52,6 +55,8 @@ function scrollToElement(element, offset = 24) {
 /* =========================================================
    状态
    ========================================================= */
+
+let reader = null;
 
 const state = {
     currentChapterId: null,
@@ -476,32 +481,15 @@ function renderRoadmap() {
                         state.completedSections.has(section.id);
 
 
-                    /*
-                     * 小节页面路径
-                     *
-                     * section.id
-                     *     → 课程内部 ID，例如：
-                     *       1-1
-                     *
-                     * section.page
-                     *     → 实际 HTML 文件名，例如：
-                     *       what-is-machine-learning
-                     */
-
-                    const page =
-                        section.page || section.id;
-
-                    const lessonURL =
-                        `./chapters/${encodeURIComponent(page)}.html`;
-
-
                     return `
-                        <a
+                        <button
                             class="
                                 lesson-link
                                 ${completed ? "completed" : ""}
                             "
-                            href="${lessonURL}"
+                            type="button"
+                            data-open-section="${escapeHTML(section.id)}"
+                            data-open-chapter-id="${escapeHTML(chapter.id)}"
                         >
 
                             <span class="lesson-link-number">
@@ -529,7 +517,7 @@ function renderRoadmap() {
                             : ""
                         }
 
-                        </a>
+                        </button>
                     `;
                 }).join("");
 
@@ -634,608 +622,6 @@ function renderRoadmap() {
 
 
 /* =========================================================
-   正文渲染工具
-   ========================================================= */
-
-function renderParagraph(text) {
-    return `<p>${escapeHTML(text)}</p>`;
-}
-
-
-function renderList(items, ordered = false) {
-    const tag = ordered ? "ol" : "ul";
-
-    return `
-        <${tag}>
-            ${(items || []).map(item =>
-        `<li>${escapeHTML(item)}</li>`
-    ).join("")}
-        </${tag}>
-    `;
-}
-
-
-function renderCallout(block) {
-    const type =
-        block.variant === "green"
-            ? "callout-green"
-            : block.variant === "orange"
-                ? "callout-orange"
-                : "";
-
-    return `
-        <div class="article-callout ${type}">
-
-            <strong>
-                ${escapeHTML(block.title || "核心提示")}
-            </strong>
-
-            <p>
-                ${escapeHTML(block.text || "")}
-            </p>
-
-        </div>
-    `;
-}
-
-
-function renderFormula(block) {
-    return `
-        <div class="formula-box">
-            ${escapeHTML(block.text || "")}
-        </div>
-    `;
-}
-
-
-function renderCode(block) {
-    return `
-        <div class="code-block">
-
-            <div class="code-block-header">
-
-                <span>
-                    ${escapeHTML(block.language || "CODE")}
-                </span>
-
-                <button
-                    class="copy-code-button"
-                    type="button"
-                    data-copy-code
-                >
-                    复制代码
-                </button>
-
-            </div>
-
-            <pre><code>${escapeHTML(block.code || "")}</code></pre>
-
-        </div>
-    `;
-}
-
-
-function renderConcepts(block) {
-    return `
-        <div class="concept-grid">
-
-            ${(block.items || []).map(item => `
-                <article class="concept-card">
-
-                    <strong>
-                        ${escapeHTML(item.title || "")}
-                    </strong>
-
-                    <p>
-                        ${escapeHTML(item.text || "")}
-                    </p>
-
-                </article>
-            `).join("")}
-
-        </div>
-    `;
-}
-
-
-function renderPractice(block) {
-    return `
-        <div class="practice-box">
-
-            <span class="practice-label">
-                PRACTICE & EXPERIMENT
-            </span>
-
-            <h3>
-                ${escapeHTML(block.title || "动手实践")}
-            </h3>
-
-            <p>
-                ${escapeHTML(block.text || "")}
-            </p>
-
-            ${block.tasks?.length
-            ? renderList(block.tasks, true)
-            : ""
-        }
-
-        </div>
-    `;
-}
-
-
-function renderThinking(block) {
-    return `
-        <div class="thinking-box">
-
-            <strong>
-                思考与自测
-            </strong>
-
-            ${renderList(block.items || [], true)}
-
-        </div>
-    `;
-}
-
-
-function renderChecklist(block) {
-    return `
-        <div class="article-callout callout-green">
-
-            <strong>
-                本节学习检查
-            </strong>
-
-            ${renderList(block.items || [])}
-
-        </div>
-    `;
-}
-
-
-function renderBlock(block) {
-    if (typeof block === "string") {
-        return renderParagraph(block);
-    }
-
-    switch (block.type) {
-        case "paragraph":
-            return renderParagraph(block.text);
-
-        case "heading":
-            return `<h3>${escapeHTML(block.text || "")}</h3>`;
-
-        case "subheading":
-            return `<h4>${escapeHTML(block.text || "")}</h4>`;
-
-        case "list":
-            return renderList(
-                block.items || [],
-                Boolean(block.ordered)
-            );
-
-        case "note":
-        case "callout":
-            return renderCallout(block);
-
-        case "formula":
-            return renderFormula(block);
-
-        case "code":
-            return renderCode(block);
-
-        case "concepts":
-            return renderConcepts(block);
-
-        case "practice":
-            return renderPractice(block);
-
-        case "thinking":
-            return renderThinking(block);
-
-        case "checklist":
-            return renderChecklist(block);
-
-        default:
-            return "";
-    }
-}
-
-
-/* =========================================================
-   学习目标
-   ========================================================= */
-
-function renderObjectives(objectives) {
-    if (!objectives?.length) {
-        return "";
-    }
-
-    return `
-        <div class="article-callout">
-
-            <strong>
-                学习目标
-            </strong>
-
-            ${renderList(objectives)}
-
-        </div>
-    `;
-}
-
-
-/* =========================================================
-   正文小节
-   ========================================================= */
-function renderSection(section, index) {
-
-    const content =
-        (section.content || [])
-            .map(renderBlock)
-            .join("");
-
-    const page =
-        section.page || section.id;
-
-    return `
-        <section
-            class="article-section"
-            id="lesson-${escapeHTML(section.id)}"
-            data-section-id="${escapeHTML(section.id)}"
-        >
-
-            <div
-                class="lesson-heading"
-                data-page="${escapeHTML(page)}"
-                role="link"
-                tabindex="0"
-            >
-                ${escapeHTML(section.title)}
-            </div>
-
-            ${
-                section.intro
-                    ? `
-                        <p class="lesson-intro">
-                            ${escapeHTML(section.intro)}
-                        </p>
-                    `
-                    : ""
-            }
-
-            ${content}
-
-        </section>
-    `;
-}
-
-/* =========================================================
-   小节标题 → 文章详情页
-   ========================================================= */
-
-function bindLessonLinks() {
-
-    document
-        .querySelectorAll(".lesson-heading")
-        .forEach(heading => {
-
-            heading.addEventListener("click", () => {
-
-                const page =
-                    heading.dataset.page;
-
-                if (!page) {
-                    console.error(
-                        "lesson-heading 缺少 data-page：",
-                        heading
-                    );
-                    return;
-                }
-
-                const lessonURL =
-                    `./chapters/${encodeURIComponent(page)}.html`;
-
-                window.location.href =
-                    lessonURL;
-            });
-
-        });
-}
-
-/* =========================================================
-   本章目录
-   ========================================================= */
-
-function renderTOC(chapter) {
-    const container = $("#tocList");
-
-    if (!container || !chapter) {
-        return;
-    }
-
-    const sections =
-        chapter.sections || [];
-
-    container.innerHTML =
-        sections.map(section => `
-            <a
-                class="toc-link"
-                href="#lesson-${escapeHTML(section.id)}"
-                data-toc-section="${escapeHTML(section.id)}"
-            >
-                ${escapeHTML(section.id)}
-                &nbsp;
-                ${escapeHTML(section.title)}
-            </a>
-        `).join("");
-
-    $("#tocCount").textContent =
-        String(sections.length);
-
-    container.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", event => {
-            event.preventDefault();
-
-            const sectionId =
-                link.dataset.tocSection;
-
-            const target = $(
-                `#lesson-${CSS.escape(sectionId)}`
-            );
-
-            if (target) {
-                history.replaceState(
-                    null,
-                    "",
-                    `#lesson-${encodeURIComponent(sectionId)}`
-                );
-
-                scrollToElement(target, 24);
-            }
-        });
-    });
-}
-
-
-/* =========================================================
-   章节阅读页面
-   ========================================================= */
-
-function renderReader() {
-    const container = $("#readerContent");
-    const chapter = getCurrentChapter();
-
-    if (!container || !chapter) {
-        return;
-    }
-
-    const sections =
-        chapter.sections || [];
-
-    const completed =
-        getChapterProgress(chapter);
-
-    const firstSection =
-        sections[0];
-
-    container.innerHTML = `
-        <div class="article-eyebrow">
-            ${escapeHTML(COURSE_ID.toUpperCase())}
-            /
-            CHAPTER ${escapeHTML(chapter.number)}
-        </div>
-
-        <h1 class="article-title">
-            ${escapeHTML(chapter.title)}
-        </h1>
-
-        <p class="article-lead">
-            ${escapeHTML(chapter.description || "")}
-        </p>
-
-        <div class="article-meta">
-
-            <span>
-                第 ${escapeHTML(chapter.number)} 章
-            </span>
-
-            <span>
-                ${sections.length} 个学习小节
-            </span>
-
-            <span>
-                本章进度 ${completed}%
-            </span>
-
-        </div>
-
-        <div class="article-cover">
-
-            <div class="article-cover-label">
-                CHAPTER ${escapeHTML(chapter.number)}
-                ·
-                ${escapeHTML(chapter.englishTitle || "DEEP LEARNING")}
-            </div>
-
-            <h3>
-                ${escapeHTML(chapter.coverTitle || chapter.title)}
-            </h3>
-
-            <p>
-                ${escapeHTML(
-        chapter.coverDescription ||
-        chapter.description ||
-        ""
-    )}
-            </p>
-
-        </div>
-
-        ${renderObjectives(chapter.objectives)}
-
-        ${sections.map(renderSection).join("")}
-
-        <div class="lesson-completion">
-
-            <div class="lesson-completion-copy">
-
-                <strong>
-                    ${isChapterCompleted(chapter)
-            ? "本章已经完成"
-            : "完成本章学习"
-        }
-                </strong>
-
-                <p>
-                    已完成 ${sections.filter(section =>
-            state.completedSections.has(section.id)
-        ).length}
-                    /
-                    ${sections.length}
-                    个小节。
-                </p>
-
-            </div>
-
-            <button
-                class="complete-lesson-button"
-                id="readerCompleteChapter"
-                type="button"
-            >
-                ${isChapterCompleted(chapter)
-            ? "✓ 已完成"
-            : "✓ 完成本章"
-        }
-            </button>
-
-        </div>
-
-        <div class="chapter-navigation">
-
-            ${getPreviousChapter(chapter)
-            ? `
-                    <button
-                        class="chapter-navigation-button"
-                        type="button"
-                        data-nav-chapter="${escapeHTML(getPreviousChapter(chapter).id)}"
-                    >
-                        <span>← 上一章</span>
-
-                        <strong>
-                            ${escapeHTML(getPreviousChapter(chapter).title)}
-                        </strong>
-                    </button>
-                `
-            : `
-                    <div></div>
-                `
-        }
-
-            ${getNextChapter(chapter)
-            ? `
-                    <button
-                        class="chapter-navigation-button"
-                        type="button"
-                        data-nav-chapter="${escapeHTML(getNextChapter(chapter).id)}"
-                    >
-                        <span>下一章 →</span>
-
-                        <strong>
-                            ${escapeHTML(getNextChapter(chapter).title)}
-                        </strong>
-                    </button>
-                `
-            : `
-                    <div></div>
-                `
-        }
-
-        </div>
-    `;
-
-    renderTOC(chapter);
-    observeSections();
-    updateProgressUI();
-
-    const completionButton =
-        $("#readerCompleteChapter");
-
-    completionButton?.addEventListener(
-        "click",
-        () => markChapterComplete(chapter)
-    );
-
-    /*
-     * 为每个小节添加完成按钮。
-     * 按钮插入在对应小节末尾，不改变章节数据。
-     */
-    sections.forEach(section => {
-        const sectionElement = $(
-            `#lesson-${CSS.escape(section.id)}`,
-            container
-        );
-
-        if (!sectionElement) {
-            return;
-        }
-
-        const alreadyExists = $(
-            ".section-completion-control",
-            sectionElement
-        );
-
-        if (alreadyExists) {
-            return;
-        }
-
-        const button = document.createElement("button");
-
-        button.type = "button";
-        button.className = "section-completion-control";
-
-        button.textContent =
-            state.completedSections.has(section.id)
-                ? "✓ 已完成本节"
-                : "标记本节已完成";
-
-        button.style.cssText = `
-            display: block;
-            margin: 18px 0 0;
-            padding: 8px 12px;
-            color: #5267c7;
-            background: #f4f6ff;
-            border: 1px solid #e2e7ff;
-            border-radius: 7px;
-            font-size: 11px;
-            font-weight: 700;
-        `;
-
-        button.addEventListener("click", () => {
-            toggleSectionComplete(section.id);
-        });
-
-        sectionElement.appendChild(button);
-    });
-
-    bindCopyButtons();
-
-    const firstIncomplete =
-        sections.find(section =>
-            !state.completedSections.has(section.id)
-        );
-
-    state.currentSectionId =
-        firstIncomplete?.id ||
-        firstSection?.id ||
-        null;
-
-    saveProgress();
-}
-
-
-/* =========================================================
    章节前后导航
    ========================================================= */
 
@@ -1307,41 +693,8 @@ function openChapter(chapterId, options = {}) {
    ========================================================= */
 
 function openSection(chapterId, sectionId) {
-    const chapter =
-        getChapter(chapterId);
-
-    if (!chapter) {
-        return;
-    }
-
-    const section =
-        chapter.sections.find(item =>
-            item.id === sectionId
-        );
-
-    if (!section) {
-        return;
-    }
-
-    state.currentChapterId =
-        chapter.id;
-
-    state.currentSectionId =
-        section.id;
-
-    state.expandedChapters.add(
-        chapter.id
-    );
-
-    saveProgress();
-
-    renderRoadmap();
-
-    const page =
-        section.page || section.id;
-
-    window.location.href =
-        `./chapters/${encodeURIComponent(page)}.html`;
+    if (!reader) return false;
+    return reader.open(chapterId, sectionId);
 }
 
 
@@ -1717,6 +1070,15 @@ function bindRoadmapEvents() {
         "click",
         event => {
 
+            const lesson = event.target.closest("[data-open-section]");
+            if (lesson) {
+                openSection(
+                    lesson.dataset.openChapterId,
+                    lesson.dataset.openSection
+                );
+                return;
+            }
+
             const header =
                 event.target.closest(
                     "[data-toggle-chapter]"
@@ -1840,85 +1202,12 @@ function bindRoadmapEvents() {
    ========================================================= */
 
 function bindNavigationEvents() {
-    document.addEventListener(
-        "click",
-        event => {
-            const button =
-                event.target.closest("[data-nav-chapter]");
-
-            if (!button) {
-                return;
-            }
-
-            openChapter(
-                button.dataset.navChapter
-            );
-        }
-    );
-
-    $("#startLearning")?.addEventListener(
-        "click",
-        () => {
-            const firstIncomplete =
-                getAllSections().find(section =>
-                    !state.completedSections.has(section.id)
-                );
-
-            if (firstIncomplete) {
-                openSection(
-                    firstIncomplete.chapterId,
-                    firstIncomplete.id
-                );
-            } else {
-                showToast("全部学习内容已完成，恭喜你！");
-            }
-        }
-    );
-
-    $("#continueLearning")?.addEventListener(
-        "click",
-        () => {
-            const allSections =
-                getAllSections();
-
-            const nextSection =
-                allSections.find(section =>
-                    !state.completedSections.has(section.id)
-                );
-
-            if (!nextSection) {
-                showToast("全部学习内容已完成，恭喜你！");
-                return;
-            }
-
-            openSection(
-                nextSection.chapterId,
-                nextSection.id
-            );
-        }
-    );
-
-    $("#markChapterComplete")?.addEventListener(
-        "click",
-        () => {
-            const chapter =
-                getCurrentChapter();
-
-            if (chapter) {
-                markChapterComplete(chapter);
-            }
-        }
-    );
-
-    $("#fontDecrease")?.addEventListener(
-        "click",
-        () => changeFontSize(-1)
-    );
-
-    $("#fontIncrease")?.addEventListener(
-        "click",
-        () => changeFontSize(1)
-    );
+    $("#startLearning")?.addEventListener("click", () => {
+        const first = reader?.getFlatSections().find(
+            node => !reader.isCompleted(node.section.id)
+        ) || reader?.getFlatSections()[0];
+        if (first) openSection(first.chapter.id, first.section.id);
+    });
 }
 
 
@@ -1926,33 +1215,76 @@ function bindNavigationEvents() {
    启动
    ========================================================= */
 
+function createReader() {
+    reader = createCourseReader({
+        course: { id: COURSE_ID, title: COURSE.title, chapters },
+        tocMount: $("#readerToc"),
+        articleMount: $("#readerArticle"),
+        navMount: $("#readerNav"),
+        runCode: false,
+        labels: {
+            tocTitle: "深度学习基础 · 课程目录",
+            previous: "上一节",
+            next: "下一节",
+            complete: "标记完成",
+            completed: "已完成"
+        },
+        onOpen: ({ chapter, section }) => {
+            state.currentChapterId = chapter.id;
+            state.currentSectionId = section.id;
+            $("#top")?.classList.add("hidden");
+            $("#course-roadmap")?.classList.add("hidden");
+            $(".study-method")?.classList.add("hidden");
+            $(".footer")?.classList.add("hidden");
+            $("#readerSection")?.classList.remove("hidden");
+            const url = new URL(window.location.href);
+            url.searchParams.set("chapter", chapter.id);
+            url.searchParams.set("lesson", section.id);
+            history.replaceState(null, "", url);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+        onProgress: stats => {
+            state.completedSections = new Set(
+                reader.getFlatSections()
+                    .filter(node => reader.isCompleted(node.section.id))
+                    .map(node => node.section.id)
+            );
+            updateProgressUI();
+        }
+    });
+}
+
 function init() {
     initializeState();
-
-    readInitialLocation();
-
+    createReader();
+    initContentInteractions($("#readerArticle"));
+    renderRoadmap();
     bindSearch();
     bindRoadmapEvents();
     bindNavigationEvents();
 
-    renderRoadmap();
+    $("#readerBack")?.addEventListener("click", () => {
+        $("#readerSection")?.classList.add("hidden");
+        $("#top")?.classList.remove("hidden");
+        $("#course-roadmap")?.classList.remove("hidden");
+        $(".study-method")?.classList.remove("hidden");
+        $(".footer")?.classList.remove("hidden");
+        reader?.clearActive();
+        const url = new URL(window.location.href);
+        url.searchParams.delete("chapter");
+        url.searchParams.delete("lesson");
+        history.replaceState(null, "", url);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
-    const hash =
-        decodeURIComponent(
-            location.hash.replace(/^#/, "")
-        );
-
-    if (hash) {
-        requestAnimationFrame(() => {
-            const target = $(
-                `#lesson-${CSS.escape(hash)}`
-            );
-
-            if (target) {
-                scrollToElement(target, 24);
-            }
-        });
+    const params = new URLSearchParams(window.location.search);
+    const chapterId = params.get("chapter");
+    const sectionId = params.get("lesson");
+    if (chapterId && sectionId) {
+        reader.open(chapterId, sectionId, { scroll: false });
     }
+
+    window.DeepLearningFundamentals = { reader, course: COURSE, chapters };
 }
 
 init();
