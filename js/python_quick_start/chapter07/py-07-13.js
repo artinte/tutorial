@@ -13,6 +13,7 @@ import {
     callout,
     concepts,
     checklist,
+    image,
 
     lesson
 } from "../../shared/content_blocks.js";
@@ -30,7 +31,7 @@ export const py_07_13 = lesson(
                     "到这里，你不需要把标准库全部学完。实际上，标准库本身非常庞大。当前阶段更重要的是建立一张可以不断扩展的地图。"
                 ),
 
-                diagram(
+                image(
                     "Python 标准库地图",
                     `
                     <div class="stdlib-overview">
