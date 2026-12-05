@@ -302,6 +302,12 @@ print("总和：", total)
             ]
 );
 
+section.objectives = [
+    "能够使用 break 立即结束当前所在的最内层循环，并使用 continue 跳过本轮剩余语句、进入下一轮。",
+    "能够解释 for...else 和 while...else 的执行条件，区分循环自然结束与通过 break 提前结束。",
+    "能够将循环控制语句用于查找目标、过滤数据和质数检测，并避免把循环 else 误认为 if 的 else。"
+];
+
 section.outcomes = [
     "在搜索和遍历任务中合理使用 break、continue 及循环 else。"
 ];
