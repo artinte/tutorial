@@ -31,7 +31,7 @@ const section = lesson(
         ]),
         heading("第一步：设计数据结构和参数校验"),
         paragraph("先约定一笔记录的数据结构。type 只能是 income 或 expense；amount 必须是大于 0 的数字；category 和 note 使用字符串。校验函数不负责读取用户输入，只负责检查传入的数据是否有效。"),
-        code(`def validate_transaction(kind, amount, category):
+        code(`import math\n\n\ndef validate_transaction(kind, amount, category):
     if kind not in ("income", "expense"):
         raise ValueError("类型必须是 income 或 expense")
 
@@ -363,7 +363,7 @@ class ExpenseTrackerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_transaction("expense", -10, "餐饮")
 
-    def test_empty_category(self):
+    def test_non_finite_and_non_numeric_amount(self):\n        with self.assertRaises(ValueError):\n            create_transaction("expense", float("nan"), "餐饮")\n\n        with self.assertRaises(ValueError):\n            create_transaction("expense", "十元", "餐饮")\n\n    def test_empty_category(self):
         with self.assertRaises(ValueError):
             create_transaction("income", 100, "   ")
 
