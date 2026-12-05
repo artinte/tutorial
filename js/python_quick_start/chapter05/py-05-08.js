@@ -157,6 +157,11 @@ def upgrade_records(records):
 
     return [upgrade_record(item) for item in records]`, "兼容旧记录的数据升级函数"),
         paragraph("如果旧记录本来就有 date 字段，则会校验并规范化；如果没有日期或日期为空，则保留为空。这样第四章的数据文件可以继续使用，不需要用户手动删除或重新录入。JSON 的 version 字段也可以继续保持原来的版本，新增的 date 是兼容性扩展字段。"),
+        code(\`# 在第四章 load_records() 校验 version 之后，
+# 用升级函数替换原来的 validate_records() 返回语句
+records = data.get("records")
+return upgrade_records(records)\`, "接入旧 JSON 文件读取流程"),
+        paragraph("也就是说，load_records() 读取 JSON 后仍然先检查根对象和 version，再把 records 交给 upgrade_records()。保存函数不需要改变 JSON 的根结构，只要把包含 date 字段的 records 写回即可。"),
         heading("第四步：按备注关键词搜索"),
         paragraph("字符串的 lower() 和 casefold() 都能处理英文大小写差异。casefold() 更适合做不区分大小写的文本匹配。搜索前统一去掉关键词两端空格，空关键词直接返回空列表，避免无意中匹配全部记录。"),
         code(`def search_by_note(records, keyword):
@@ -356,6 +361,15 @@ save_records(records)`, "校验全部行后再导入"),
         code(`import tempfile
 import unittest
 from pathlib import Path
+
+from expense_tracker import (
+    create_transaction,
+    normalize_category,
+    normalize_date,
+    search_by_note,
+    export_records,
+    import_records
+)
 
 
 class TextFeaturesTests(unittest.TestCase):
