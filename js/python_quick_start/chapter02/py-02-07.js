@@ -12,7 +12,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "一、赋值与比较混淆"
+        "text": "赋值与比较混淆"
     },
     {
         "type": "code",
@@ -26,7 +26,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "二、区间边界写错"
+        "text": "区间边界写错"
     },
     {
         "type": "code",
@@ -40,7 +40,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "三、分支顺序错误"
+        "text": "分支顺序错误"
     },
     {
         "type": "code",
@@ -50,7 +50,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "四、缩进导致执行次数错误"
+        "text": "缩进导致执行次数错误"
     },
     {
         "type": "code",
@@ -64,7 +64,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "五、循环少一次或多一次"
+        "text": "循环少一次或多一次"
     },
     {
         "type": "paragraph",
@@ -78,7 +78,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "六、while 没有更新状态"
+        "text": "while 没有更新状态"
     },
     {
         "type": "code",
@@ -98,7 +98,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "七、使用跟踪输出观察每一轮"
+        "text": "使用跟踪输出观察每一轮"
     },
     {
         "type": "paragraph",
@@ -112,7 +112,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "八、用最小测试复现问题"
+        "text": "用最小测试复现问题"
     },
     {
         "type": "paragraph",
@@ -126,7 +126,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "九、调试检查顺序"
+        "text": "调试检查顺序"
     },
     {
         "type": "list",
