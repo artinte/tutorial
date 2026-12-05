@@ -1,60 +1,165 @@
 /* PYTHON QUICK START · 第 02 章 · py-02-11 */
-import {
-    lesson, paragraph, heading, code, practice,
-    thinking, note, concepts, checklist
-} from "../../shared/content_blocks.js";
+import { lesson } from "../../shared/content_blocks.js";
 
 const section = lesson(
     "py-02-11",
-    "嵌套循环：处理表格与二维数据",
-    "理解循环嵌套的执行顺序，学会遍历二维列表、统计行列数据，并分析循环次数与常见性能问题。",
+    "enumerate() 与 zip()：同时处理位置和多组数据",
+    "掌握 enumerate 获取索引和值、zip 按位置组合多个可迭代对象，以及严格长度检查和数据配对场景。",
     [
-        paragraph("当数据不再是一条简单列表，而是由多行、多列组成的表格时，一个循环往往不够。嵌套循环就是在一个循环内部再放入另一个循环。外层循环负责行，内层循环负责当前行中的元素。"),
-        heading("先观察两层循环的执行顺序"),
-        code("for row in range(1, 4):\n    for column in range(1, 3):\n        print(row, column)", "每一行都会完整执行内层循环"),
-        paragraph("外层 row 取 1 时，内层 column 会依次取 1、2；内层循环结束后，外层才进入 row=2，再完整执行一次内层循环。总共执行 3 × 2 = 6 次 print。"),
-        heading("遍历二维列表"),
-        code("matrix = [\n    [3, 8, 12],\n    [5, 9, 14],\n    [7, 11, 18]\n]\n\nfor row in matrix:\n    for value in row:\n        print(value, end=' ')\n    print()", "逐行、逐列读取矩阵"),
-        paragraph("matrix 的每个元素本身又是一个列表。外层循环拿到一整行，内层循环再读取这一行中的每个数字。内层循环结束后调用 print() 换行，下一行数据才会显示在新的一行。"),
-        heading("同时取得行号、列号和值"),
-        code("matrix = [\n    [3, 8, 12],\n    [5, 9, 14],\n    [7, 11, 18]\n]\n\nfor row_index, row in enumerate(matrix):\n    for column_index, value in enumerate(row):\n        print(row_index, column_index, value)", "用 enumerate() 追踪二维数据的位置"),
-        paragraph("二维数据中的位置通常由两个索引表示：第几个列表（行号）和这一行中的第几个元素（列号）。Python 列表索引从 0 开始，所以第一行第一列的位置是 (0, 0)。"),
-        heading("按行统计与按列统计"),
-        code("scores = [\n    [80, 90, 85],\n    [70, 88, 92],\n    [95, 91, 89]\n]\n\nfor row_index, row in enumerate(scores):\n    average = sum(row) / len(row)\n    print('第', row_index + 1, '组平均分：', average)", "按行计算平均值"),
-        paragraph("如果每一行代表一名学生的多门成绩，按行统计就很自然。如果每一列代表同一门课程，则需要固定列索引，再遍历每一行。进行列统计前，要确认每一行长度一致，否则某些行可能没有对应列。"),
-        code("scores = [\n    [80, 90, 85],\n    [70, 88, 92],\n    [95, 91, 89]\n]\n\ncolumn_count = len(scores[0])\n\nfor column_index in range(column_count):\n    total = 0\n    for row in scores:\n        total += row[column_index]\n    print('第', column_index + 1, '门课程总分：', total)", "固定列号，遍历每一行"),
-        heading("用嵌套循环生成组合"),
-        code("for hour in range(0, 24):\n    for minute in range(0, 60):\n        if hour < 1 and minute < 3:\n            print(hour, minute)", "小时与分钟的组合"),
-        paragraph("两个范围组合时，执行次数是两个范围长度的乘积。24 个小时和 60 分钟组合会产生 1440 种情况。嵌套循环非常直观，但当数据规模增大时，也要意识到循环次数可能快速增加。"),
-        note("性能提醒", "如果外层有 n 次、内层有 m 次，内层语句大约执行 n × m 次。不要在大数据上无意间写出数十亿次循环；先估算数据规模，再决定算法。"),
-        concepts([
-            "外层循环控制行或第一层任务",
-            "内层循环在每一轮外层循环中完整执行",
-            "二维列表通常使用 matrix[row_index][column_index] 访问元素",
-            "enumerate() 可以同时提供行号、列号和值",
-            "按行统计与按列统计的遍历方式不同",
-            "嵌套循环总次数通常是各层迭代次数的乘积"
-        ]),
-        practice("练习 1：打印矩形", "使用两个 for 循环打印 4 行、每行 6 个星号的矩形。", "rows = 4\ncolumns = 6\n\n# 在这里完成嵌套循环\n"),
-        practice("练习 2：二维列表求和", "遍历二维列表，计算所有数字的总和。不要直接使用 sum(matrix) 作为答案。", "matrix = [[1, 2, 3], [4, 5, 6]]\ntotal = 0\n\n# 在这里完成嵌套循环\n"),
-        practice("练习 3：查找坐标", "在二维列表中查找数字 11，找到后输出它的行索引和列索引。", "matrix = [[2, 4, 6], [8, 10, 11], [13, 15, 17]]\ntarget = 11\n\n# 在这里完成搜索\n"),
-        practice("练习 4：按列统计", "给定一个每行长度相同的成绩表，分别计算每一列的平均分。", "scores = [[80, 90], [70, 88], [95, 91]]\n\n# 在这里完成按列统计\n"),
-        checklist([
-            "能准确描述外层和内层循环的执行顺序",
-            "能遍历二维列表并保留行列结构",
-            "能使用两个索引定位一个元素",
-            "能区分按行统计与按列统计",
-            "能估算嵌套循环的大致执行次数"
-        ]),
-        thinking("想一想", "如果一个二维列表有 100 行、每行 200 列，最内层语句会执行多少次？如果再增加一层循环，次数会怎样变化？")
-    ]
+    {
+        "type": "paragraph",
+        "text": "遍历数据时，经常不仅需要元素本身，还需要它在序列中的位置；也经常需要把两组相关数据按位置配对。enumerate() 和 zip() 分别解决这两个问题，可以让循环代码更清晰。"
+    },
+    {
+        "type": "heading",
+        "text": "一、为什么需要索引？"
+    },
+    {
+        "type": "paragraph",
+        "text": "假设要给列表中的每个任务编号，或者在输出成绩时显示第几位学生。使用 range(len(items)) 可以取得索引，再通过 items[index] 取得元素，但代码会出现两次索引操作。"
+    },
+    {
+        "type": "code",
+        "content": "tasks = [\"整理需求\", \"编写代码\", \"运行测试\"]\n\nfor index in range(len(tasks)):\n    print(index, tasks[index])",
+        "title": "传统索引遍历",
+        "language": "python"
+    },
+    {
+        "type": "heading",
+        "text": "二、enumerate() 同时提供索引和值"
+    },
+    {
+        "type": "code",
+        "content": "tasks = [\"整理需求\", \"编写代码\", \"运行测试\"]\n\nfor index, task in enumerate(tasks):\n    print(index, task)\n\n# 0 整理需求\n# 1 编写代码\n# 2 运行测试",
+        "title": "使用 enumerate",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "enumerate(iterable) 每轮产生一对数据：当前位置索引和当前元素。for index, task in ... 使用序列解包，把这两个值分别绑定到两个变量。默认索引从 0 开始。"
+    },
+    {
+        "type": "heading",
+        "text": "三、使用 start 设置起始编号"
+    },
+    {
+        "type": "code",
+        "content": "chapters = [\"基础语法\", \"控制流程\", \"函数\"]\n\nfor number, title in enumerate(chapters, start=1):\n    print(f\"第 {number} 章：{title}\")",
+        "title": "从 1 开始编号",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "start 只改变 enumerate 提供的编号，不会改变原列表索引。列表的第一个元素仍然位于索引 0；如果用于展示章节序号、排名或行号，可以设置 start=1。"
+    },
+    {
+        "type": "heading",
+        "text": "四、zip()：按位置配对"
+    },
+    {
+        "type": "code",
+        "content": "names = [\"Alice\", \"Bob\", \"Chen\"]\nscores = [92, 85, 90]\n\nfor name, score in zip(names, scores):\n    print(name, score)",
+        "title": "配对姓名和成绩",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "zip() 将多个可迭代对象按相同位置组合。第一轮取每个对象的第一个元素，第二轮取第二个元素，以此类推。每轮返回一个元组，常用解包语法把元组中的值分别赋给变量。"
+    },
+    {
+        "type": "heading",
+        "text": "五、zip 默认在最短序列结束时停止"
+    },
+    {
+        "type": "code",
+        "content": "names = [\"Alice\", \"Bob\", \"Chen\"]\nscores = [92, 85]\n\nfor name, score in zip(names, scores):\n    print(name, score)\n\n# 只会处理 Alice 和 Bob",
+        "title": "长度不同时的默认行为",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "默认 zip 会在最短的可迭代对象耗尽时停止，较长序列多出来的元素会被忽略。若数据长度本来就应该一致，静默丢弃数据可能造成严重问题。Python 3.10 及以上版本可以使用 strict=True，让长度不一致时抛出 ValueError。"
+    },
+    {
+        "type": "code",
+        "content": "names = [\"Alice\", \"Bob\", \"Chen\"]\nscores = [92, 85, 90]\n\nfor name, score in zip(names, scores, strict=True):\n    print(name, score)\n\n# 若两组数据长度不同，会抛出 ValueError",
+        "title": "严格检查长度（Python 3.10+）",
+        "language": "python"
+    },
+    {
+        "type": "note",
+        "title": "版本兼容",
+        "content": "zip(strict=True) 从 Python 3.10 开始支持。若需要兼容更早版本，可以先比较各序列长度，或使用其他明确的数据校验方式。",
+        "variant": ""
+    },
+    {
+        "type": "heading",
+        "text": "六、enumerate 与 zip 组合"
+    },
+    {
+        "type": "code",
+        "content": "names = [\"Alice\", \"Bob\", \"Chen\"]\nscores = [92, 85, 90]\n\nfor index, (name, score) in enumerate(zip(names, scores), start=1):\n    print(f\"第 {index} 位：{name}，成绩 {score}\")",
+        "title": "组合位置编号与多组数据",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "注意括号：zip 提供的是每轮配对元组，enumerate 再给这个元组加上索引，因此循环变量结构是 index, (name, score)。这是一种常见的多层解包形式。"
+    },
+    {
+        "type": "heading",
+        "text": "七、zip 也可以转置二维数据"
+    },
+    {
+        "type": "code",
+        "content": "rows = [\n    [\"Alice\", 80, 90],\n    [\"Bob\", 75, 88],\n    [\"Chen\", 92, 95],\n]\n\nfor column in zip(*rows):\n    print(column)",
+        "title": "使用 zip(*rows) 交换行列",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "星号 * 在函数调用中会把列表中的每一行作为独立参数传给 zip。zip 再按位置配对，于是原来的列就变成了一组元组。这里要求各行长度能够正确对应；行长度不一致时默认仍会按最短长度截断。"
+    },
+    {
+        "type": "heading",
+        "text": "八、真实场景：对齐商品名称、价格和库存"
+    },
+    {
+        "type": "code",
+        "content": "products = [\"键盘\", \"鼠标\", \"显示器\"]\nprices = [299, 89, 1299]\nstocks = [12, 35, 5]\n\nfor index, (name, price, stock) in enumerate(\n    zip(products, prices, stocks, strict=True),\n    start=1\n):\n    print(f\"{index}. {name}：￥{price}，库存 {stock}\")",
+        "title": "三组序列同时配对",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "如果数据之间存在明确的对应关系，zip 很方便；但如果数据字段经常增减、来源不同或需要按名称访问，使用字典列表或专门的数据对象可能更合适。选择数据结构时要考虑后续维护，而不只是当前循环写起来是否短。"
+    },
+    {
+        "type": "practice",
+        "title": "练习：生成成绩单",
+        "description": "给定姓名、语文成绩和数学成绩三个列表。使用 enumerate 与 zip 生成从 1 开始编号的成绩单，并计算每位学生的总分。先验证三个列表长度一致。",
+        "starterCode": "names = [\"Alice\", \"Bob\", \"Chen\"]\nchinese = [88, 92, 79]\nmath_scores = [95, 81, 91]\n\n# 完成成绩单输出\n"
+    },
+    {
+        "type": "thinking",
+        "title": "如果 zip 的两组数据错位，会发生什么？",
+        "description": "例如姓名列表按字母排序，但成绩列表按原始顺序排列。长度相同并不代表数据对应正确。真实数据处理中，如何使用共同 ID 或字典结构保证配对关系？"
+    },
+    {
+        "type": "checklist",
+        "items": [
+            "能使用 enumerate 同时取得索引和值。",
+            "知道 start 不会改变列表真实索引。",
+            "能使用 zip 按位置配对多个序列。",
+            "理解 zip 默认按最短序列停止。",
+            "知道 Python 3.10+ 的 strict=True。",
+            "能组合 enumerate、zip 和序列解包。"
+        ],
+        "ordered": false
+    }
+]
 );
-section.objectives = [
-    "能够使用嵌套 for 循环遍历二维列表，理解外层循环控制行、内层循环控制列的执行关系。",
-    "能够通过行索引和列索引访问、查找和更新二维数据，并完成按行或按列的求和、平均值等统计任务。",
-    "能够估算多层循环的执行次数，识别不必要的嵌套，并根据数据规模判断循环结构是否清晰合理。"
-];
 
-section.outcomes = ["能够使用嵌套循环遍历二维数据、完成行列统计，并估算循环规模。"];
 export const py_02_11 = section;
+
 export default section;

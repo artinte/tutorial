@@ -1,794 +1,176 @@
 /* PYTHON QUICK START · 第 02 章 · py-02-02 */
-import {
-    lesson,
-    paragraph,
-    heading,
-    code,
-    practice,
-    thinking,
-    note,
-    callout,
-    concepts,
-    checklist,
-    formula,
-    list,
-    animation
-} from "../../shared/content_blocks.js";
+import { lesson } from "../../shared/content_blocks.js";
 
 const section = lesson(
     "py-02-02",
-    "if / elif / else",
-    "让程序根据不同条件选择不同的执行路径。学会 if、elif、else、缩进和条件嵌套，让程序第一次真正拥有根据情况做决定的能力。",
+    "if / elif / else：组织条件分支",
+    "掌握条件语句的执行路径、缩进规则、多分支顺序、嵌套判断和条件表达式，并学会用测试验证分支是否完整。",
     [
-
-                paragraph(
-                    "到这里，你已经完成了一个非常重要的转变。前面我们学习了变量、数据、比较运算和布尔逻辑，现在程序终于可以真正开始“做决定”了。"
-                ),
-
-                paragraph(
-                    "现实世界中的很多事情，本质上都是条件判断：如果下雨，就带伞；如果余额不足，就提示用户充值；如果考试成绩达到要求，就通过考试。程序也是一样，它需要根据当前的数据决定下一步应该执行什么。"
-                ),
-
-                {
-                    type: "figure",
-
-                    title:
-                        "程序第一次学会做决定",
-
-                    html:
-                        `
-                <div class="if-decision-animation">
-
-                    <div class="if-input">
-                        score = 86
-                    </div>
-
-                    <div class="if-arrow">
-                        →
-                    </div>
-
-                    <div class="if-condition">
-                        score >= 60 ?
-                    </div>
-
-                    <div class="if-arrow">
-                        →
-                    </div>
-
-                    <div class="if-result">
-                        True
-                    </div>
-
-                    <div class="if-arrow">
-                        →
-                    </div>
-
-                    <div class="if-action">
-                        执行代码
-                    </div>
-
-                </div>
-                `,
-
-                    css:
-                        `
-                .if-decision-animation {
-                    box-sizing: border-box;
-                    min-height: 200px;
-                    padding: 30px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 10px;
-                    flex-wrap: wrap;
-                    font-family:
-                        -apple-system,
-                        BlinkMacSystemFont,
-                        "Segoe UI",
-                        sans-serif;
-                }
-
-                .if-input,
-                .if-condition,
-                .if-result,
-                .if-action {
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    min-width: 90px;
-                    height: 50px;
-                    padding: 0 13px;
-                    border: 1px solid #dce4ec;
-                    border-radius: 8px;
-                    background: #ffffff;
-                    color: #263544;
-                    font-family:
-                        "SFMono-Regular",
-                        Consolas,
-                        monospace;
-                    font-size: 13px;
-                    font-weight: 600;
-                    opacity: 1;
-                    transform: none;
-                }
-
-                .if-condition {
-                    min-width: 120px;
-                    color: #3776AB;
-                    background: #f5f9fc;
-                }
-
-                .if-result {
-                    min-width: 65px;
-                    color: #16834b;
-                    background: #f4fbf7;
-                    border-color: #cfe8da;
-                }
-
-                .if-action {
-                    color: #3776AB;
-                    background: #f5f9fc;
-                }
-
-                .if-arrow {
-                    color: #9aa8b5;
-                    font-size: 20px;
-                    opacity: 1;
-                }
-                `
-                },
-
-
-                paragraph(
-                    "if 语句会先检查一个条件。如果条件的结果是 True，就执行缩进后的代码；如果条件是 False，就跳过这一段代码。"
-                ),
-
-
-                code(
-                    `score = 86
-
-if score >= 60:
-    print("考试通过")`,
-                    "最简单的 if"
-                ),
-
-
-                paragraph(
-                    "注意这里最后的冒号。Python 使用冒号告诉程序：接下来会开始一个新的代码块。而下面缩进的代码，就是这个 if 条件成立以后需要执行的内容。"
-                ),
-
-
-                {
-                    type: "figure",
-
-                    title:
-                        "if 到底是怎样工作的？",
-
-                    html:
-                        `
-                <div class="if-flow-animation">
-
-                    <div class="if-flow-condition">
-                        age >= 18
-                    </div>
-
-                    <div class="if-flow-arrow">
-                        →
-                    </div>
-
-                    <div class="if-flow-true">
-                        True
-                    </div>
-
-                    <div class="if-flow-arrow">
-                        →
-                    </div>
-
-                    <div class="if-flow-code">
-                        print("可以进入")
-                    </div>
-
-                </div>
-                `,
-
-                    css:
-                        `
-                .if-flow-animation {
-                    box-sizing: border-box;
-                    min-height: 180px;
-                    padding: 30px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 12px;
-                    flex-wrap: wrap;
-                }
-
-                .if-flow-condition,
-                .if-flow-true,
-                .if-flow-code {
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    min-width: 105px;
-                    height: 50px;
-                    padding: 0 13px;
-                    border: 1px solid #dce4ec;
-                    border-radius: 8px;
-                    background: #ffffff;
-                    color: #263544;
-                    font-family:
-                        "SFMono-Regular",
-                        Consolas,
-                        monospace;
-                    font-size: 13px;
-                    font-weight: 600;
-                    opacity: 1;
-                    transform: none;
-                }
-
-                .if-flow-true {
-                    min-width: 65px;
-                    color: #16834b;
-                    background: #f4fbf7;
-                    border-color: #cfe8da;
-                }
-
-                .if-flow-code {
-                    min-width: 145px;
-                    color: #3776AB;
-                    background: #f5f9fc;
-                }
-
-                .if-flow-arrow {
-                    color: #9aa8b5;
-                    font-size: 20px;
-                    opacity: 1;
-                }
-                `
-                },
-
-
-                paragraph(
-                    "Python 使用缩进表示代码块。通常使用 4 个空格进行缩进。这里一定要注意：缩进不是单纯为了让代码看起来整齐，而是 Python 语法的一部分。"
-                ),
-
-
-                code(
-                    `age = 20
-
-if age >= 18:
-    print("你已经成年了")
-    print("可以继续执行这里的代码")
-
-print("这句话不属于 if")`,
-                    "理解缩进"
-                ),
-
-
-                paragraph(
-                    "上面的两个 print 都属于 if，因为它们进行了相同层级的缩进。而最后一个 print 没有缩进，所以它属于 if 外面的代码。"
-                ),
-
-
-                {
-                    type: "callout",
-
-                    title:
-                        "一个非常重要的习惯",
-
-                    text:
-                        "看到冒号以后，就要想到“下面可能会出现一个代码块”；看到缩进以后，就要想到“这段代码属于上面的结构”。"
-                },
-
-
-                {
-                    type: "heading",
-
-                    text:
-                        "elif：继续检查其他条件"
-                },
-
-
-                paragraph(
-                    "现实中的判断通常不只有一种情况。例如考试成绩可能是优秀、良好、及格或者不及格。这时候我们可以使用 elif，让 Python 在前一个条件不成立时继续检查下一个条件。"
-                ),
-
-
-                code(
-                    `score = 86
-
-if score >= 90:
-    print("优秀")
-elif score >= 80:
-    print("良好")
-elif score >= 60:
-    print("及格")
-else:
-    print("不及格")`,
-                    "if / elif / else"
-                ),
-
-
-                {
-                    type: "figure",
-
-                    title:
-                        "成绩判断会怎样一路向下检查？",
-
-                    html:
-                        `
-                <div class="grade-flow-animation">
-
-                    <div class="grade-item">
-                        <span class="grade-condition">
-                            score >= 90
-                        </span>
-                        <span class="grade-result">
-                            False
-                        </span>
-                    </div>
-
-                    <div class="grade-line">
-                        ↓
-                    </div>
-
-                    <div class="grade-item">
-                        <span class="grade-condition">
-                            score >= 80
-                        </span>
-                        <span class="grade-result success">
-                            True
-                        </span>
-                    </div>
-
-                    <div class="grade-line">
-                        ↓
-                    </div>
-
-                    <div class="grade-final">
-                        良好
-                    </div>
-
-                </div>
-                `,
-
-                    css:
-                        `
-                .grade-flow-animation {
-                    box-sizing: border-box;
-                    min-height: 260px;
-                    padding: 24px 30px;
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 8px;
-                }
-
-                .grade-item {
-                    display: flex;
-                    align-items: center;
-                    gap: 12px;
-                    opacity: 1;
-                    transform: none;
-                }
-
-                .grade-condition,
-                .grade-result,
-                .grade-final {
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    height: 42px;
-                    padding: 0 14px;
-                    border: 1px solid #dce4ec;
-                    border-radius: 7px;
-                    background: #ffffff;
-                    font-family:
-                        "SFMono-Regular",
-                        Consolas,
-                        monospace;
-                    font-size: 13px;
-                    font-weight: 600;
-                }
-
-                .grade-condition {
-                    color: #263544;
-                }
-
-                .grade-result {
-                    color: #b34a4a;
-                    background: #fff7f7;
-                    border-color: #efd1d1;
-                }
-
-                .grade-result.success {
-                    color: #16834b;
-                    background: #f4fbf7;
-                    border-color: #cfe8da;
-                }
-
-                .grade-line {
-                    color: #9aa8b5;
-                    font-size: 18px;
-                    opacity: 1;
-                }
-
-                .grade-final {
-                    min-width: 90px;
-                    color: #3776AB;
-                    background: #f5f9fc;
-                    border-color: #d7e6f0;
-                    opacity: 1;
-                    transform: none;
-                    font-family:
-                        -apple-system,
-                        BlinkMacSystemFont,
-                        "Segoe UI",
-                        sans-serif;
-                }
-                `
-                },
-
-
-                paragraph(
-                    "这里有一个非常重要的规则：一旦 if 或某一个 elif 条件成立，Python 就会执行对应的代码块，然后跳过后面的 elif 和 else。"
-                ),
-
-
-                paragraph(
-                    "所以如果 score = 95，score >= 90 已经成立，程序输出“优秀”以后，就不会继续检查 score >= 80、score >= 60，也不会执行 else。"
-                ),
-
-
-                {
-                    type: "concepts",
-
-                    items: [
-
-                        "if：第一个条件判断",
-
-                        "elif：前面的条件不成立时继续判断",
-
-                        "else：前面的所有条件都不成立时执行",
-
-                        "一个 if 可以有多个 elif",
-
-                        "else 是可选的",
-
-                        "条件成立后会执行对应代码块，并跳过后面的分支",
-
-                        "代码块通过缩进表示"
-
-                    ]
-                },
-
-
-                {
-                    type: "heading",
-
-                    text:
-                        "嵌套 if"
-                },
-
-
-                paragraph(
-                    "条件判断还可以嵌套。也就是说，在一个 if 里面还可以继续写另一个 if。这在处理多个层级的条件时非常有用。"
-                ),
-
-
-                code(
-                    `age = 22
-has_id = True
-
-if age >= 18:
-    if has_id:
-        print("可以进入")
-    else:
-        print("年龄符合，但缺少证件")
-else:
-    print("年龄不符合")`,
-                    "嵌套 if"
-                ),
-
-
-                paragraph(
-                    "这段代码的逻辑是先判断年龄。如果年龄符合要求，再继续判断有没有证件。这样就形成了两层判断。"
-                ),
-
-
-                {
-                    type: "callout",
-
-                    title:
-                        "不要让嵌套越来越深",
-
-                    text:
-                        "嵌套 if 虽然可以解决问题，但如果层数太深，代码会越来越难读。很多时候，可以使用 and、or 等逻辑运算符把条件组合起来，让代码更加清晰。"
-                },
-
-
-                code(
-                    `age = 22
-has_id = True
-
-if age >= 18 and has_id:
-    print("可以进入")
-else:
-    print("不能进入")`,
-                    "使用逻辑运算简化条件"
-                ),
-
-
-                {
-                    type: "heading",
-
-                    text:
-                        "条件表达式"
-                },
-
-
-                paragraph(
-                    "Python 还提供了一种把简单的 if / else 写成一行的方式，叫做条件表达式。它特别适合非常简单的二选一场景。"
-                ),
-
-
-                code(
-                    `age = 20
-
-message = "成年人" if age >= 18 else "未成年人"
-
-print(message)`,
-                    "条件表达式"
-                ),
-
-
-                paragraph(
-                    "这句话可以理解成：如果 age >= 18 成立，就把“成年人”赋值给 message，否则就把“未成年人”赋值给 message。"
-                ),
-
-
-                note(
-                    "学习建议",
-                    "条件表达式适合非常简单的情况。如果条件复杂，优先使用普通的 if / else，不要为了少写几行代码而牺牲可读性。"
-                ),
-
-
-                {
-                    type: "heading",
-
-                    text:
-                        "你已经开始真正控制程序了"
-                },
-
-
-                {
-                    type: "paragraph",
-
-                    text:
-                        "如果你能走到这里，说明你已经跨过了 Python 学习中非常重要的一道门槛。前面的变量、字符串、数字、比较运算和布尔逻辑，看起来可能都是一个个零散的知识点，而 if / elif / else 会第一次把它们真正连接起来。"
-                },
-
-
-                {
-                    type: "paragraph",
-
-                    text:
-                        "从这一刻开始，你写出的程序已经不再只是从第一行执行到最后一行。它可以根据不同的数据，选择不同的路径。数据不同，程序最终产生的结果也可能完全不同。"
-                },
-
-
-                {
-                    type: "figure",
-
-                    title:
-                        "从“执行代码”到“选择路径”",
-
-                    html:
-                        `
-                <div class="path-choice-animation">
-
-                    <div class="path-start">
-                        开始
-                    </div>
-
-                    <div class="path-arrow">
-                        →
-                    </div>
-
-                    <div class="path-condition">
-                        条件？
-                    </div>
-
-                    <div class="path-branch">
-
-                        <div class="path-yes">
-                            True
-                        </div>
-
-                        <div class="path-no">
-                            False
-                        </div>
-
-                    </div>
-
-                </div>
-                `,
-
-                    css:
-                        `
-                .path-choice-animation {
-                    box-sizing: border-box;
-                    min-height: 220px;
-                    padding: 30px;
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    justify-content: center;
-                    gap: 12px;
-                    font-family:
-                        -apple-system,
-                        BlinkMacSystemFont,
-                        "Segoe UI",
-                        sans-serif;
-                }
-
-                .path-start,
-                .path-condition {
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    min-width: 90px;
-                    height: 48px;
-                    padding: 0 14px;
-                    border: 1px solid #dce4ec;
-                    border-radius: 8px;
-                    background: #ffffff;
-                    color: #263544;
-                    font-weight: 600;
-                    opacity: 1;
-                    transform: none;
-                }
-
-                .path-condition {
-                    min-width: 100px;
-                    color: #3776AB;
-                    background: #f5f9fc;
-                }
-
-                .path-arrow {
-                    color: #9aa8b5;
-                    font-size: 20px;
-                    opacity: 1;
-                }
-
-                .path-branch {
-                    display: flex;
-                    gap: 14px;
-                }
-
-                .path-yes,
-                .path-no {
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    min-width: 76px;
-                    height: 44px;
-                    padding: 0 12px;
-                    border-radius: 7px;
-                    font-weight: 700;
-                    opacity: 1;
-                    transform: none;
-                }
-
-                .path-yes {
-                    color: #16834b;
-                    background: #f4fbf7;
-                    border: 1px solid #cfe8da;
-                }
-
-                .path-no {
-                    color: #b34a4a;
-                    background: #fff7f7;
-                    border: 1px solid #efd1d1;
-                }
-                `
-                },
-
-
-                paragraph(
-                    "你现在已经不只是“在学习 Python 语法”了。你正在学习程序最核心的能力之一：根据条件选择下一步应该做什么。这个能力会一直贯穿后面的循环、函数、项目开发，甚至人工智能程序。"
-                ),
-
-
-                practice(
-                    "练习 17：成绩评级",
-
-                    "设置一个 0～100 的成绩，根据下面规则输出等级：90～100 为 A，80～89 为 B，70～79 为 C，60～69 为 D，低于 60 为 F。",
-
-                    `score = 86
-
-# 在这里完成你的代码
-`
-                ),
-
-
-                practice(
-                    "练习 18：BMI 分类",
-
-                    "设置身高和体重，计算 BMI，并根据 BMI 输出一个简单分类。你可以自行设计分类边界。重点练习如何先计算数据，再使用 if / elif / else 做判断。",
-
-                    `height = 1.75
-weight = 65
-
-# BMI = weight / (height * height)
-
-# 在这里完成你的代码
-`
-                ),
-
-
-                practice(
-                    "练习 19：登录系统",
-
-                    "模拟一个简单登录系统：用户名正确后继续检查密码；用户名或密码错误时给出不同提示。",
-
-                    `username = "admin"
-password = "123456"
-
-# 在这里完成你的代码
-`
-                ),
-
-
-                practice(
-                    "练习 20：票价计算",
-
-                    "根据年龄计算票价：儿童、成年人、老年人使用不同票价。要求至少使用 if / elif / else。",
-
-                    `age = 25
-
-# 在这里完成你的代码
-`
-                ),
-
-
-                {
-                    type: "callout",
-
-                    title:
-                        "恭喜你，已经走到这里了",
-
-                    text:
-                        "如果你已经能够自己写出 if、elif、else，并且理解缩进和条件执行，那么你已经完成了 Python 学习中一个非常重要的阶段。接下来代码会越来越有意思，因为程序终于可以根据不同情况做出不同的选择了。"
-                },
-
-
-                thinking(
-                    "想一想",
-
-                    "如果 score = 95，那么下面几个条件会执行几个？为什么 elif 后面的条件不会继续执行？如果把第一个条件改成 score >= 60，又会发生什么？"
-                ),
-
-
-                paragraph(
-                    "下一步，我们还会让程序不断重复执行某些任务。你已经学会了让程序做选择，接下来就可以学习让程序做重复的事情。当“选择”和“重复”结合起来以后，你会发现程序真正开始拥有解决复杂问题的能力。"
-                )
-
-
-            ]
+    {
+        "type": "paragraph",
+        "text": "上一节学习了如何得到 True 和 False。本节把布尔表达式放进程序执行流程中：条件成立时执行一组语句，不成立时执行另一组语句。条件语句让程序能够根据数据改变行为。"
+    },
+    {
+        "type": "heading",
+        "text": "一、if 的基本结构"
+    },
+    {
+        "type": "code",
+        "content": "temperature = 31\n\nif temperature >= 30:\n    print(\"天气炎热，注意补水\")\n\nprint(\"天气提示结束\")",
+        "title": "最简单的 if",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "Python 先计算 if 后面的条件。如果结果为真，就执行冒号后缩进的代码块；如果结果为假，就跳过这个代码块，继续执行后面的语句。冒号表示代码块开始，缩进表示哪些语句属于这个分支。"
+    },
+    {
+        "type": "concepts",
+        "items": [
+            "if：开始一个条件分支",
+            "条件表达式：结果必须能够进行真值判断",
+            "冒号：标记代码块开始",
+            "缩进：确定代码块的范围",
+            "条件不成立时：跳过当前 if 代码块"
+        ],
+        "ordered": false
+    },
+    {
+        "type": "heading",
+        "text": "二、if / else：二选一"
+    },
+    {
+        "type": "code",
+        "content": "score = 72\n\nif score >= 60:\n    result = \"及格\"\nelse:\n    result = \"未及格\"\n\nprint(result)",
+        "title": "if 与 else",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "else 不需要再写条件，它表示前面的 if 条件不成立时执行的备用路径。一个 if 结构中最多只有一个与之对应的 else。else 应与 if 对齐，而不是缩进到 if 的代码块内部。"
+    },
+    {
+        "type": "heading",
+        "text": "三、if / elif / else：多个互斥分支"
+    },
+    {
+        "type": "paragraph",
+        "text": "当结果有多个等级时，可以使用 elif。Python 从上到下依次检查条件，遇到第一个成立的分支就执行，然后跳过整个分支结构。后面的 elif 不会继续检查。"
+    },
+    {
+        "type": "code",
+        "content": "score = 86\n\nif score >= 90:\n    level = \"优秀\"\nelif score >= 80:\n    level = \"良好\"\nelif score >= 60:\n    level = \"及格\"\nelse:\n    level = \"需要补考\"\n\nprint(level)",
+        "title": "成绩分级",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "分支顺序会改变结果。成绩 95 同时满足 >= 90、>= 80、>= 60，但程序只执行第一个成立的分支。因此应把条件从严格、范围较窄的情况开始排列，再处理较宽泛的情况。若把 score >= 60 放在最前面，后面的优秀和良好分支将永远无法执行。"
+    },
+    {
+        "type": "code",
+        "content": "score = 95\n\n# 错误示范：宽泛条件放在前面\nif score >= 60:\n    print(\"及格\")\nelif score >= 90:\n    print(\"优秀\")\n\n# 输出只有：及格",
+        "title": "分支遮蔽问题",
+        "language": "python"
+    },
+    {
+        "type": "heading",
+        "text": "四、边界值与区间设计"
+    },
+    {
+        "type": "paragraph",
+        "text": "对分数分级、年龄范围、价格区间等规则，先确定区间是否包含端点。可以把规则写成表格：90–100 优秀、80–89 良好、60–79 及格、0–59 未及格。然后选择 >=、< 等运算符，避免区间重叠或遗漏。"
+    },
+    {
+        "type": "code",
+        "content": "score = 89\n\nif 90 <= score <= 100:\n    level = \"优秀\"\nelif 80 <= score < 90:\n    level = \"良好\"\nelif 60 <= score < 80:\n    level = \"及格\"\nelif 0 <= score < 60:\n    level = \"未及格\"\nelse:\n    level = \"成绩超出有效范围\"\n\nprint(level)",
+        "title": "显式写出有效区间",
+        "language": "python"
+    },
+    {
+        "type": "note",
+        "title": "不要遗漏无效输入",
+        "content": "如果 score 可能来自用户输入或文件，除了业务分级，还要考虑 -5、101、空值以及非数字。控制流负责选择路径，但输入校验应在业务计算之前完成。",
+        "variant": ""
+    },
+    {
+        "type": "heading",
+        "text": "五、嵌套 if：一个判断内部再判断"
+    },
+    {
+        "type": "paragraph",
+        "text": "有时只有满足第一个条件后，才需要继续判断第二个条件。例如先判断用户是否登录，再判断账户是否具有管理员权限。嵌套 if 可以表达这种依赖关系。"
+    },
+    {
+        "type": "code",
+        "content": "is_logged_in = True\nrole = \"admin\"\n\nif is_logged_in:\n    if role == \"admin\":\n        print(\"进入管理后台\")\n    else:\n        print(\"当前账户没有管理员权限\")\nelse:\n    print(\"请先登录\")",
+        "title": "登录状态与角色权限",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "嵌套层数过多会让代码难以阅读。可以通过 and 合并简单条件，或者把判断拆成有意义的变量。不要为了减少行数而把所有判断挤成一行；清晰比短小重要。"
+    },
+    {
+        "type": "code",
+        "content": "is_logged_in = True\nrole = \"admin\"\n\nif is_logged_in and role == \"admin\":\n    print(\"进入管理后台\")\nelse:\n    print(\"无法进入管理后台\")",
+        "title": "用逻辑表达式合并简单条件",
+        "language": "python"
+    },
+    {
+        "type": "heading",
+        "text": "六、条件表达式：简单的二选一赋值"
+    },
+    {
+        "type": "code",
+        "content": "score = 75\nresult = \"及格\" if score >= 60 else \"未及格\"\nprint(result)",
+        "title": "条件表达式",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "条件表达式的结构是 value_if_true if condition else value_if_false。它适合简单、结果明确的二选一赋值。若分支中包含多条语句、复杂计算或多层逻辑，仍然应该使用普通 if / else。"
+    },
+    {
+        "type": "heading",
+        "text": "七、分支覆盖：每一种情况都要有去处"
+    },
+    {
+        "type": "paragraph",
+        "text": "可靠的条件结构需要考虑三件事：条件是否覆盖全部合法输入；条件之间是否发生冲突；每个分支是否都能产生合理结果。对于互斥区间，最好明确上下界；对于资格规则，最好把业务条件拆成独立布尔变量。"
+    },
+    {
+        "type": "code",
+        "content": "amount = 240\nis_member = True\n\nif amount < 0:\n    message = \"金额不能为负数\"\nelif amount == 0:\n    message = \"订单金额为 0\"\nelif is_member and amount >= 200:\n    message = \"会员满额优惠\"\nelif amount >= 200:\n    message = \"普通满额活动\"\nelse:\n    message = \"未达到活动门槛\"\n\nprint(message)",
+        "title": "从异常情况到正常业务路径",
+        "language": "python"
+    },
+    {
+        "type": "practice",
+        "title": "练习：订单运费计算",
+        "description": "设计一个运费规则：订单金额达到 199 元免运费；会员订单满 99 元免运费；其他订单收取 12 元。金额小于 0 时输出错误提示。请按正确顺序组织分支，并测试 0、98、99、198、199。",
+        "starterCode": "amount = 120\nis_member = True\n\n# 完成运费判断\n"
+    },
+    {
+        "type": "thinking",
+        "title": "分支顺序为什么重要？",
+        "description": "如果把“订单金额大于等于 99”放在会员判断前面，会发生什么？请给出一个能够暴露错误的测试数据，并解释程序实际执行了哪个分支。"
+    },
+    {
+        "type": "checklist",
+        "items": [
+            "能读懂 if、elif、else 的执行顺序。",
+            "能正确使用冒号和缩进。",
+            "知道多个条件同时成立时只执行第一个匹配分支。",
+            "能设计没有重叠、没有遗漏的区间。",
+            "能判断是否需要嵌套 if。",
+            "能选择普通分支或条件表达式。"
+        ],
+        "ordered": false
+    }
+]
 );
 
-section.objectives = [
-    "能够编写 if、if / else 和多分支 if / elif / else，根据条件选择正确的代码路径，并理解只执行第一个成立分支的规则。",
-    "能够正确使用冒号和四空格缩进组织代码块，读懂分支嵌套结构，并判断哪些语句属于条件代码块。",
-    "能够将成绩等级、年龄资格、登录验证等规则转化为条件判断，合理安排分支顺序，并使用简单条件表达式完成二选一赋值。"
-];
-
-section.outcomes = [
-    "根据多个互斥条件编写 if、elif、else 分支，并用缩进组织嵌套判断。"
-];
-
 export const py_02_02 = section;
+
 export default section;

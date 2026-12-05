@@ -1,313 +1,150 @@
 /* PYTHON QUICK START · 第 02 章 · py-02-06 */
-import {
-    lesson,
-    paragraph,
-    heading,
-    code,
-    practice,
-    thinking,
-    note,
-    callout,
-    concepts,
-    checklist,
-
-    formula,
-    list,
-    animation
-} from "../../shared/content_blocks.js";
+import { lesson } from "../../shared/content_blocks.js";
 
 const section = lesson(
     "py-02-06",
-    "综合实战：把控制流组合起来",
-    "把比较、条件、for、while、break、continue 和数据处理组合成真正可以运行的小程序。",
+    "综合实战：构建成绩统计程序",
+    "把条件、循环、输入校验、累加、计数、最值和结果输出组合起来，完成一个结构清晰、可验证的小型数据处理程序。",
     [
-
-                paragraph(
-                    "真正写程序时，我们很少只使用一个控制流结构。实际程序通常会把 if、for、while、break、continue 组合起来。"
-                ),
-
-                paragraph(
-                    "这一节不再单独讲新语法，而是开始训练程序设计能力：先想清楚程序需要做什么，再决定控制流程。"
-                ),
-                paragraph(
-                    "动手之前，先把需求拆成几个可以验证的小步骤。以成绩统计为例：第一步逐个读取成绩；第二步判断数据是否合法；第三步更新总人数、总分和分类计数；第四步在遍历结束后计算平均值；最后输出报告。每一步只负责一件事，程序就更容易检查。"
-                ),
-
-                callout(
-                    "先设计流程，再写代码",
-                    "遍历数据 → 校验数据 → 跳过无效项 → 更新统计状态 → 汇总结果 → 输出报告。遇到复杂需求时，先写出这条流程，再把每一步翻译成 if、for 或 while。"
-                ),
-
-                paragraph(
-                    "这里还要考虑边界情况：列表可能为空，所有成绩都可能无效，平均值就不能直接用总分除以数量。程序不只要在示例数据上运行，还要在空数据和异常数据下保持合理行为。"
-                ),
-
-                code(
-                    `scores = [92, 58, 76, 88, 45, 100, 67, -3, 120]
-
-valid_scores = []
-passed = 0
-failed = 0
-
-for score in scores:
-    if not 0 <= score <= 100:
-        print("跳过非法成绩：", score)
-        continue
-
-    valid_scores.append(score)
-
-    if score >= 60:
-        passed += 1
-    else:
-        failed += 1
-
-if valid_scores:
-    total = 0
-
-    for score in valid_scores:
-        total += score
-
-    average = total / len(valid_scores)
-
-    print("有效人数：", len(valid_scores))
-    print("平均分：", round(average, 2))
-    print("及格人数：", passed)
-    print("不及格人数：", failed)
-else:
-    print("没有可统计的有效成绩。")`,
-                    "先校验，再统计，并处理空数据"
-                ),
-
-                paragraph(
-                    "注意 valid_scores 保存的是通过校验的数据。把原始数据和有效数据分开，可以避免非法成绩污染后续统计，也让后面的平均分、最高分和最低分只基于有效记录。真实项目中，这种“先清洗、再计算”的思路非常常见。"
-                ),
-
-
-                code(
-                    `scores = [92, 58, 76, 88, 45, 100, 67]
-
-passed = 0
-failed = 0
-
-for score in scores:
-
-    if score < 0 or score > 100:
-        print("发现非法成绩：", score)
-        continue
-
-    if score >= 60:
-        passed += 1
-    else:
-        failed += 1
-
-print("及格人数：", passed)
-print("不及格人数：", failed)`,
-                    "综合示例：成绩统计"
-                ),
-
-                paragraph(
-                    "再看一个更加接近实际程序的例子：一个简单的命令行菜单。用户可以不断选择操作，直到主动退出。"
-                ),
-
-                code(
-                    `while True:
-
-    print()
-    print("====== Python 小工具 ======")
-    print("1. 查看欢迎信息")
-    print("2. 计算 1 到 100 的总和")
-    print("3. 输出 1 到 20 的偶数")
-    print("4. 退出")
-
-    choice = input("请选择：")
-
-    if choice == "1":
-
-        print("欢迎学习 Python！")
-
-    elif choice == "2":
-
-        total = 0
-
-        for number in range(1, 101):
-            total += number
-
-        print("总和：", total)
-
-    elif choice == "3":
-
-        for number in range(1, 21):
-
-            if number % 2 != 0:
-                continue
-
-            print(number)
-
-    elif choice == "4":
-
-        print("程序结束。")
-        break
-
-    else:
-
-        print("无效选项，请重新输入。")`,
-                    "综合实战：命令行菜单"
-                ),
-
-                callout(
-                    "程序设计思维",
-
-                    "看到一个问题时，不要马上开始写代码。先问自己：需要判断吗？需要重复吗？什么时候停止？哪些情况应该跳过？这些问题实际上就是在设计控制流程。"
-                ),
-
-                paragraph(
-                    "最后完成一个真正的小程序：猜数字游戏。这个程序会综合使用变量、输入、比较、if、while、break 和计数。"
-                ),
-
-                code(
-                    `import random
-
-answer = random.randint(1, 100)
-
-attempts = 0
-max_attempts = 7
-
-print("猜数字游戏")
-print("我已经想好了一个 1～100 的数字。")
-print(f"你最多有 {max_attempts} 次机会。")
-
-while attempts < max_attempts:
-
-    text = input("请输入你的猜测：")
-
-    if not text.isdigit():
-        print("请输入一个整数。")
-        continue
-
-    guess = int(text)
-
-    attempts += 1
-
-    if guess == answer:
-
-        print(
-            f"恭喜你，猜中了！"
-            f"一共用了 {attempts} 次。"
-        )
-
-        break
-
-    elif guess < answer:
-
-        print("太小了。")
-
-    else:
-
-        print("太大了。")
-
-else:
-
-    print()
-    print("机会已经用完。")
-    print("正确答案是：", answer)`,
-                    "综合实战：猜数字游戏"
-                ),
-
-                practice(
-                    "练习 35：升级猜数字",
-
-                    "在上面的猜数字游戏基础上增加功能：记录最佳成绩、允许用户重新开始、显示剩余次数，并在输入非法内容时不给程序造成错误。",
-
-                    `import random
-
-while True:
-
-    answer = random.randint(1, 100)
-    attempts = 0
-    max_attempts = 7
-
-    print()
-    print("====== 猜数字游戏 ======")
-
-    # 在这里完成游戏
-
-    again = input("再玩一次？(y/n)：")
-
-    if again.lower() != "y":
-        break
-`
-                ),
-
-                practice(
-                    "练习 36：数字统计器",
-
-                    "让用户不断输入数字。输入 quit 后结束。程序最后输出：输入数字的个数、总和、平均值、最大值和最小值。",
-
-                    `numbers = []
-
-while True:
-
-    text = input(
-        "请输入数字，输入 quit 结束："
-    )
-
-    if text.lower() == "quit":
-        break
-
-    # 在这里完成你的代码
-
-print("输入数量：", len(numbers))
-
-# 在这里继续完成统计
-`
-                ),
-
-                practice(
-                    "练习 37：简单 ATM",
-
-                    "实现一个简单 ATM：初始余额为 1000 元。用户可以选择查询余额、存款、取款、退出。取款金额不能超过余额，输入金额必须大于 0。",
-
-                    `balance = 1000
-
-while True:
-
-    print()
-    print("====== ATM ======")
-    print("1. 查询余额")
-    print("2. 存款")
-    print("3. 取款")
-    print("4. 退出")
-
-    choice = input("请选择：")
-
-    # 在这里完成你的代码
-`
-                ),
-
-                practice(
-                    "练习 38：FizzBuzz",
-
-                    "输出 1～100。如果数字能被 3 整除，输出 Fizz；能被 5 整除，输出 Buzz；同时能被 3 和 5 整除，输出 FizzBuzz；否则输出数字本身。",
-
-                    `for number in range(1, 101):
-
-    # 在这里完成你的代码
-    pass
-`
-                )
-
-            ]
+    {
+        "type": "paragraph",
+        "text": "前面的课程分别讲解了条件与循环。真正写程序时，它们通常会组合出现。本节通过一个成绩统计任务，练习从需求拆解、数据校验到统计汇总的完整过程。"
+    },
+    {
+        "type": "heading",
+        "text": "一、先明确程序需求"
+    },
+    {
+        "type": "paragraph",
+        "text": "程序接收一组学生成绩，忽略无效数据，统计有效人数、总分、平均分、最高分、最低分和及格人数，并根据平均分给出整体评价。为了让示例聚焦控制流，先把成绩放在列表中，后续学习文件和输入时再扩展数据来源。"
+    },
+    {
+        "type": "list",
+        "items": [
+            "输入：一组成绩数据。",
+            "校验：成绩必须是数字，并且处于 0 到 100。",
+            "统计：人数、总分、最高分、最低分、及格人数。",
+            "计算：平均分。",
+            "输出：统计报告与无数据提示。"
+        ],
+        "ordered": true
+    },
+    {
+        "type": "heading",
+        "text": "二、先实现最小版本"
+    },
+    {
+        "type": "code",
+        "content": "scores = [82, 91, 67, 58, 105, -3, 76]\n\ntotal = 0\ncount = 0\npassed = 0\n\nfor score in scores:\n    if score < 0 or score > 100:\n        continue\n\n    total += score\n    count += 1\n\n    if score >= 60:\n        passed += 1\n\nif count > 0:\n    average = total / count\n    print(\"有效人数：\", count)\n    print(\"平均分：\", round(average, 2))\n    print(\"及格人数：\", passed)\nelse:\n    print(\"没有有效成绩\")",
+        "title": "先完成核心统计",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "这里使用 continue 跳过无效成绩。total 和 count 只统计有效数据；passed 只对有效成绩进行判断。平均分必须在 count 大于 0 时计算，否则会出现除零错误。"
+    },
+    {
+        "type": "heading",
+        "text": "三、加入最高分和最低分"
+    },
+    {
+        "type": "paragraph",
+        "text": "最值统计需要一个初始值。最简单的方式是在确认至少有一个有效成绩后，用第一个有效成绩初始化最高分和最低分；也可以使用 None 表示尚未发现有效数据。下面采用 None，能清楚表达“目前还没有统计值”。"
+    },
+    {
+        "type": "code",
+        "content": "scores = [82, 91, 67, 58, 105, -3, 76]\n\ntotal = 0\ncount = 0\npassed = 0\nhighest = None\nlowest = None\n\nfor score in scores:\n    if not 0 <= score <= 100:\n        continue\n\n    total += score\n    count += 1\n    if score >= 60:\n        passed += 1\n\n    if highest is None or score > highest:\n        highest = score\n    if lowest is None or score < lowest:\n        lowest = score\n\nif count:\n    print(\"平均分：\", total / count)\n    print(\"最高分：\", highest)\n    print(\"最低分：\", lowest)\nelse:\n    print(\"没有有效成绩\")",
+        "title": "安全初始化最值",
+        "language": "python"
+    },
+    {
+        "type": "heading",
+        "text": "四、把统计过程分成阶段"
+    },
+    {
+        "type": "paragraph",
+        "text": "一个循环可以同时统计多项指标，但当逻辑继续增长时，可以把程序拆成几个阶段：验证数据、遍历统计、汇总计算、格式化输出。每个阶段都应有明确的输入和输出。这样即使还没有把代码封装成多个函数，也能保持程序结构清晰。"
+    },
+    {
+        "type": "code",
+        "content": "scores = [82, 91, 67, 58, 105, -3, 76]\nvalid_scores = []\ninvalid_scores = []\n\n# 阶段 1：数据校验\nfor score in scores:\n    if isinstance(score, (int, float)) and 0 <= score <= 100:\n        valid_scores.append(score)\n    else:\n        invalid_scores.append(score)\n\n# 阶段 2：统计汇总\nif valid_scores:\n    total = sum(valid_scores)\n    average = total / len(valid_scores)\n    passed = 0\n    for score in valid_scores:\n        if score >= 60:\n            passed += 1\n\n    print(\"有效成绩：\", valid_scores)\n    print(\"无效数据：\", invalid_scores)\n    print(\"平均分：\", round(average, 2))\n    print(\"及格人数：\", passed)\nelse:\n    print(\"没有有效成绩\")",
+        "title": "把校验与统计分开",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "分阶段的优点是可以单独检查 valid_scores 和 invalid_scores，确认数据校验是否正确。缺点是可能多遍历一次数据。对于初学者，清晰的流程通常比过早追求少一次循环更重要。"
+    },
+    {
+        "type": "heading",
+        "text": "五、用条件分支生成评价"
+    },
+    {
+        "type": "code",
+        "content": "average = 78.5\n\nif average >= 90:\n    comment = \"表现优秀\"\nelif average >= 80:\n    comment = \"表现良好\"\nelif average >= 60:\n    comment = \"达到基本要求\"\nelse:\n    comment = \"需要加强练习\"\n\nprint(comment)",
+        "title": "根据平均分生成评价",
+        "language": "python"
+    },
+    {
+        "type": "heading",
+        "text": "六、加入二维数据：按班级统计"
+    },
+    {
+        "type": "paragraph",
+        "text": "如果有多个班级，可以用二维列表保存数据：外层列表表示班级，内层列表表示该班级的成绩。外层循环遍历班级，内层循环统计每个班级的成绩。"
+    },
+    {
+        "type": "code",
+        "content": "classes = {\n    \"一班\": [82, 91, 67, 58],\n    \"二班\": [75, 88, 93, 81],\n    \"三班\": [60, 55, 72, 90]\n}\n\nfor class_name, scores in classes.items():\n    if not scores:\n        print(class_name, \"暂无成绩\")\n        continue\n\n    total = 0\n    passed = 0\n    for score in scores:\n        total += score\n        if score >= 60:\n            passed += 1\n\n    average = total / len(scores)\n    print(class_name, \"平均分：\", round(average, 1), \"及格人数：\", passed)",
+        "title": "嵌套统计多个班级",
+        "language": "python"
+    },
+    {
+        "type": "heading",
+        "text": "七、完整程序应该测试哪些情况？"
+    },
+    {
+        "type": "list",
+        "items": [
+            "正常情况：包含多个有效成绩。",
+            "边界情况：0、60、100。",
+            "无效情况：负数、超过 100、文本或 None。",
+            "空数据：列表为空。",
+            "全部无效：没有任何成绩进入统计。",
+            "单条数据：只有一个有效成绩。"
+        ],
+        "ordered": false
+    },
+    {
+        "type": "paragraph",
+        "text": "程序没有报错，并不代表结果正确。应为每类输入准备预期结果，尤其检查 count=0、恰好 60 分、最高分和最低分相同等情况。"
+    },
+    {
+        "type": "practice",
+        "title": "练习：完善成绩分析报告",
+        "description": "在现有程序中增加优秀人数（成绩不低于 90）、不及格人数、及格率，并输出一个包含统计结果的报告。请确保空列表时不会除零，并且无效数据不参与任何统计。",
+        "starterCode": "scores = [82, 91, 67, 58, 105, -3, 76]\n\n# 完善成绩分析程序\n"
+    },
+    {
+        "type": "thinking",
+        "title": "一次遍历和多次遍历如何取舍？",
+        "description": "把校验和统计写在一个循环里，可以减少遍历次数；分成两个循环则更容易理解和测试。对于几百条数据，这两种方式差异通常不大。什么时候清晰度更重要？什么时候性能才值得优先考虑？"
+    },
+    {
+        "type": "checklist",
+        "items": [
+            "能从需求中拆出输入、校验、统计和输出。",
+            "能用 continue 跳过无效数据。",
+            "能组合累加、计数和最值统计。",
+            "能处理空列表与全部无效数据。",
+            "能用嵌套循环统计多个班级。",
+            "能设计覆盖正常值和边界值的测试。"
+        ],
+        "ordered": false
+    }
+]
 );
 
-section.objectives = [
-    "能够把条件判断、for、while、break 和 continue 组合起来，将一段业务规则拆解为清晰的执行步骤。",
-    "能够实现带有输入校验、菜单选择、余额更新、数据收集或分类统计的交互式小程序。",
-    "能够独立分析综合任务的输入、状态、分支和结束条件，并通过多组测试数据检查程序结果。"
-];
-
-section.outcomes = [
-    "组合条件判断和循环，独立完成一个带有输入校验、筛选或统计逻辑的小程序。"
-];
-
 export const py_02_06 = section;
+
 export default section;

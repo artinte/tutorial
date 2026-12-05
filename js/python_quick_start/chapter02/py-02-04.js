@@ -1,246 +1,153 @@
 /* PYTHON QUICK START · 第 02 章 · py-02-04 */
-import {
-    lesson,
-    paragraph,
-    heading,
-    code,
-    practice,
-    thinking,
-    note,
-    callout,
-    concepts,
-    checklist,
-
-    formula,
-    list,
-    animation
-} from "../../shared/content_blocks.js";
+import { lesson } from "../../shared/content_blocks.js";
 
 const section = lesson(
     "py-02-04",
-    "while 循环",
-    "理解 while 的条件循环模型，学习循环计数、用户输入和避免无限循环。",
+    "while 循环：由条件控制重复",
+    "掌握 while 的条件检查模型、状态更新、计数循环、输入循环、哨兵值和无限循环排查。",
     [
-
-                paragraph(
-                    "for 通常适合遍历一组已有的数据，而 while 更适合表达“只要某个条件成立，就继续执行”。因此 while 特别适合用户输入、菜单程序、游戏以及需要等待某个条件发生的场景。"
-                ),
-
-                code(
-                    `count = 1
-
-while count <= 5:
-    print(count)
-    count += 1`,
-                    "while 基础"
-                ),
-
-                paragraph(
-                    "while 最重要的一件事情，是确保循环内部最终能够改变条件。否则程序可能永远不会离开循环，这就是常见的无限循环。"
-                ),
-                paragraph(
-                    "理解 while 时，可以把它看成一个反复执行的四步过程：检查条件、执行循环体、更新状态、回到条件处重新检查。只要条件仍然为 True，循环就继续；一旦变成 False，程序才会离开循环。排查 while 问题时，沿着这四步逐项检查，通常比盯着代码猜测更有效。"
-                ),
-
-                code(
-                    `count = 1
-
-while count <= 3:
-    print("循环开始：", count)
-    count += 1
-    print("状态更新为：", count)
-
-print("循环结束：", count)`,
-                    "观察每一轮的状态变化"
-                ),
-
-                paragraph(
-                    "这里 count 是循环状态。第一次检查时它是 1，执行后变成 2；下一轮变成 3；第三轮执行后变成 4。此时 count <= 3 不再成立，循环结束。注意：条件是在每一轮开始时检查的，而不是执行完循环体后才决定是否进入当前这一轮。"
-                ),
-
-                paragraph(
-                    "while 也常用于“输入一个结束标记”的场景。结束标记通常叫 sentinel（哨兵值）：它不是要处理的普通数据，而是告诉程序输入到此为止。下面的例子使用 quit 作为结束标记。"
-                ),
-
-                code(
-                    `total = 0
-count = 0
-
-while True:
-    text = input("输入一个整数，输入 quit 结束：")
-
-    if text.lower() == "quit":
-        break
-
-    if not (text.isdigit() or (text.startswith("-") and text[1:].isdigit())):
-        print("输入无效，请输入整数。")
-        continue
-
-    number = int(text)
-    total += number
-    count += 1
-
-if count > 0:
-    print("输入数量：", count)
-    print("总和：", total)
-    print("平均值：", total / count)
-else:
-    print("没有输入任何数字。")`,
-                    "结束标记、输入校验与统计"
-                ),
-
-                paragraph(
-                    "这个例子还处理了两个容易遗漏的边界：用户可能在没有输入数字时直接退出，因此计算平均值前必须检查 count 是否大于 0；用户也可能输入字母，因此要先验证文本，再调用 int()。不要把输入校验和数值转换的顺序颠倒。"
-                ),
-
-                paragraph(
-                    "并不是所有 while 都必须写成 while True。若循环有明确的状态变量，也可以直接把停止条件写在 while 后面。while True + break 更适合退出条件分散在循环体多个位置的情况；普通 while 条件更适合状态变化清晰、停止条件单一的任务。"
-                ),
-
-
-                code(
-                    `count = 1
-
-while count <= 5:
-    print(count)
-    count += 1`,
-                    "让循环条件最终失效"
-                ),
-
-                code(
-                    `# 不要运行这段代码
-#
-# count = 1
-#
-# while count <= 5:
-#     print(count)
-#
-# count 永远没有变化，
-# 因此循环永远不会结束。`,
-                    "典型无限循环"
-                ),
-
-                paragraph(
-                    "while 非常适合处理“直到某件事情发生”为止的程序。比如不断要求用户输入，直到用户输入 quit。"
-                ),
-
-                code(
-                    `while True:
-
-    text = input("请输入内容，输入 quit 退出：")
-
-    if text == "quit":
-        break
-
-    print("你输入的是：", text)`,
-                    "while + break"
-                ),
-
-                paragraph(
-                    "while 也经常和计数器一起使用。计数器是初学阶段必须掌握的一个重要模式。"
-                ),
-
-                code(
-                    `count = 10
-
-while count >= 1:
-
-    print(count)
-
-    count -= 1
-
-print("开始！")`,
-                    "倒计时"
-                ),
-
-                paragraph(
-                    "需要特别注意：count += 1、count -= 1 等写法是在更新变量。while 本身不会自动改变变量。"
-                ),
-
-                concepts([
-                    "先检查 while 条件",
-                    "条件为 True 执行循环体",
-                    "循环体执行完后重新检查条件",
-                    "条件变成 False 后退出循环",
-                    "循环内部通常需要改变某个状态",
-                    "break 可以提前结束循环"
-                ]),
-
-                practice(
-                    "练习 27：倒计时",
-
-                    "使用 while 从 10 倒数到 1，然后输出“开始！”。",
-
-                    `count = 10
-
-# 在这里完成你的代码
-`
-                ),
-
-                practice(
-                    "练习 28：输入直到结束",
-
-                    "不断让用户输入内容。如果输入 quit 就结束，否则输出用户输入的内容。",
-
-                    `while True:
-
-    text = input("请输入内容：")
-
-    # 在这里完成你的代码
-`
-                ),
-
-                practice(
-                    "练习 29：猜数字",
-
-                    "设置一个秘密数字，让用户不断输入数字。如果太大就提示“太大”，太小就提示“太小”，猜中后结束。",
-
-                    `answer = 42
-
-while True:
-
-    guess = int(input("请输入数字："))
-
-    # 在这里完成你的代码
-`
-                ),
-
-                practice(
-                    "练习 30：密码重试",
-
-                    "设置正确密码，最多允许用户输入 3 次。如果输入正确就登录成功，否则达到次数后锁定。",
-
-                    `correct_password = "python123"
-attempts = 0
-
-while attempts < 3:
-
-    password = input("请输入密码：")
-
-    # 在这里完成你的代码
-
-    attempts += 1
-`
-                ),
-
-                thinking(
-                    "思考",
-
-                    "什么时候应该使用 for，什么时候应该使用 while？如果你知道循环次数，和不知道循环次数时，通常分别会怎么选择？"
-                )
-
-            ]
+    {
+        "type": "paragraph",
+        "text": "for 通常适合遍历一组已有的数据；while 则适合表达“只要条件成立，就继续执行”。当循环次数事先无法确定，或者程序需要等待用户输入、状态变化时，while 很有用。"
+    },
+    {
+        "type": "heading",
+        "text": "一、while 的基本结构"
+    },
+    {
+        "type": "code",
+        "content": "count = 1\n\nwhile count <= 5:\n    print(count)\n    count += 1\n\nprint(\"循环结束\")",
+        "title": "从 1 输出到 5",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "执行 while 时，Python 先检查条件。如果条件为 True，就执行循环体；执行完后回到 while，再次检查条件。条件变成 False 时，循环结束。与 if 不同，while 会反复检查同一个条件。"
+    },
+    {
+        "type": "heading",
+        "text": "二、循环的四个关键环节"
+    },
+    {
+        "type": "concepts",
+        "items": [
+            "初始化：设置循环开始时的状态",
+            "条件：决定是否继续执行",
+            "循环体：完成当前一轮任务",
+            "状态更新：改变变量，使程序逐渐接近结束条件"
+        ],
+        "ordered": false
+    },
+    {
+        "type": "code",
+        "content": "count = 1                 # 初始化\n\nwhile count <= 3:         # 条件检查\n    print(\"本轮：\", count)  # 循环体\n    count += 1            # 状态更新\n\nprint(\"最终：\", count)",
+        "title": "把 while 拆成四个环节",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "如果缺少初始化，变量可能没有定义；如果条件写错，循环可能一次也不执行或永远执行；如果状态没有更新，循环可能无法结束。排查 while 时，逐项检查这四个环节。"
+    },
+    {
+        "type": "heading",
+        "text": "三、用 while 处理未知次数的输入"
+    },
+    {
+        "type": "paragraph",
+        "text": "用户可能输入任意多个数字，程序无法预先知道输入多少次。可以使用 while 反复读取输入，直到用户输入约定的结束标记。结束标记也称为哨兵值（sentinel），它用于通知程序停止接收数据。"
+    },
+    {
+        "type": "code",
+        "content": "total = 0\ncount = 0\n\nwhile True:\n    text = input(\"输入整数，输入 q 结束：\")\n\n    if text.lower() == \"q\":\n        break\n\n    number = int(text)\n    total += number\n    count += 1\n\nif count:\n    print(\"数量：\", count)\n    print(\"总和：\", total)\n    print(\"平均值：\", total / count)\nelse:\n    print(\"没有输入数字\")",
+        "title": "输入结束标记与统计",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "这里使用 while True 表示先进入循环，再由内部条件决定何时 break。count 用来记录有效输入数量。退出后必须先判断 count 是否为 0，才能计算平均值，否则会发生除零错误。"
+    },
+    {
+        "type": "heading",
+        "text": "四、输入校验：不要假设用户总是输入正确"
+    },
+    {
+        "type": "paragraph",
+        "text": "int(text) 只能转换符合整数格式的文本。如果用户输入 abc、3.5 或空字符串，就会出现 ValueError。异常处理会在后续章节系统学习；本节先使用 isdigit() 演示简单校验，同时注意它对负数的处理限制。"
+    },
+    {
+        "type": "code",
+        "content": "while True:\n    text = input(\"请输入一个非负整数，q 退出：\").strip()\n\n    if text.lower() == \"q\":\n        print(\"退出输入\")\n        break\n\n    if not text.isdigit():\n        print(\"输入无效，请重新输入\")\n        continue\n\n    number = int(text)\n    print(\"你输入的是：\", number)",
+        "title": "简单的非负整数输入校验",
+        "language": "python"
+    },
+    {
+        "type": "note",
+        "title": "isdigit() 的适用范围",
+        "content": "isdigit() 适合演示非负整数文本校验，但它不能直接接受负号，也不适合所有数字格式。实际项目中更稳妥的做法是尝试转换并处理 ValueError，后续异常处理章节会详细讲解。",
+        "variant": ""
+    },
+    {
+        "type": "heading",
+        "text": "五、while 与 for 如何选择？"
+    },
+    {
+        "type": "paragraph",
+        "text": "如果有一个列表要逐项处理，for 通常更直接；如果要“持续询问直到输入 q”“等待计数器达到阈值”“重复尝试直到成功或超时”，while 更自然。不要为了使用 while 而手动维护一个本来可以直接遍历的数据索引。"
+    },
+    {
+        "type": "code",
+        "content": "items = [\"a\", \"b\", \"c\"]\n\n# 遍历已有集合：for 更自然\nfor item in items:\n    print(item)\n\n# 根据条件决定何时停止：while 更自然\nattempts = 0\nwhile attempts < 3:\n    print(\"尝试次数：\", attempts + 1)\n    attempts += 1",
+        "title": "选择合适的循环",
+        "language": "python"
+    },
+    {
+        "type": "heading",
+        "text": "六、无限循环及其成因"
+    },
+    {
+        "type": "paragraph",
+        "text": "无限循环并不总是语法错误。程序可能运行正常，却一直无法离开循环。常见原因包括：循环变量没有更新；更新方向与条件相反；条件永远为真；continue 跳过了更新语句。"
+    },
+    {
+        "type": "code",
+        "content": "# 错误：count 从未变化\ncount = 1\nwhile count <= 3:\n    print(count)\n    # 忘记 count += 1\n\n# 修正：每轮都更新状态\ncount = 1\nwhile count <= 3:\n    print(count)\n    count += 1",
+        "title": "检查循环变量是否推进",
+        "language": "python"
+    },
+    {
+        "type": "heading",
+        "text": "七、用循环不变量检查程序"
+    },
+    {
+        "type": "paragraph",
+        "text": "循环不变量是每轮循环开始或结束时都应该成立的事实。例如累加列表时，total 始终等于已经处理过元素的和；倒计时时，count 始终表示还剩多少次。给变量赋予明确含义，有助于检查更新语句是否正确。"
+    },
+    {
+        "type": "practice",
+        "title": "练习：账户余额模拟",
+        "description": "初始余额为 1000 元。使用 while 循环模拟每月扣除 120 元，余额不足 120 元时停止。每轮输出月份和余额，并保证循环能够结束。",
+        "starterCode": "balance = 1000\nmonth = 0\n\n# 使用 while 完成模拟\n"
+    },
+    {
+        "type": "thinking",
+        "title": "while True 一定是坏写法吗？",
+        "description": "while True 本身没有问题，关键在于是否存在清晰、可达的退出条件。检查循环中所有 break 的触发条件，并确认用户输入或状态变化确实能够到达这些条件。"
+    },
+    {
+        "type": "checklist",
+        "items": [
+            "能描述 while 每轮的条件检查过程。",
+            "知道初始化、条件、循环体和状态更新的作用。",
+            "能使用 while 处理未知次数的输入。",
+            "能设计哨兵值与退出条件。",
+            "能识别常见无限循环原因。",
+            "能判断 for 与 while 的适用场景。"
+        ],
+        "ordered": false
+    }
+]
 );
 
-section.objectives = [
-    "能够解释 while 循环先检查条件、条件成立才执行循环体的运行方式，并根据任务选择合适的循环条件。",
-    "能够通过初始化、条件判断和状态更新编写计数循环、输入循环与重复尝试程序，确保循环能够在预期时结束。",
-    "能够识别并修复无限循环、计数遗漏和循环边界错误，理解 for 与 while 在已知次数和条件驱动场景中的适用区别。"
-];
-
-section.outcomes = [
-    "使用 while 根据条件重复执行任务，并正确更新循环状态以避免无限循环。"
-];
-
 export const py_02_04 = section;
+
 export default section;

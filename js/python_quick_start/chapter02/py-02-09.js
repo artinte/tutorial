@@ -1,57 +1,149 @@
 /* PYTHON QUICK START · 第 02 章 · py-02-09 */
-import {
-    lesson, paragraph, heading, code, practice,
-    thinking, concepts, checklist
-} from "../../shared/content_blocks.js";
+import { lesson } from "../../shared/content_blocks.js";
 
 const section = lesson(
     "py-02-09",
-    "条件设计：组合判断与边界测试",
-    "从会写 if 进阶到会设计可靠的判断规则：拆分条件、处理区间边界、减少嵌套，并用边界测试验证每一种情况。",
+    "条件设计：组合规则与边界测试",
+    "从会写条件进阶到能把业务规则转化为可验证的逻辑，学习条件拆分、真值表、边界测试和防止条件遗漏。",
     [
-        paragraph("真实程序里的条件通常不是一个简单的比较。一个订单是否享受优惠，可能同时取决于会员身份、订单金额、商品类别和活动时间。写这类代码时，最重要的不是把 and、or 堆在一起，而是先把规则说清楚，再把规则转换成条件。"),
-        heading("先把业务规则拆成独立问题"),
-        paragraph("假设某项优惠要求用户是会员，并且订单金额达到 200 元；如果是指定商品，即使不是会员也可以参加。先写成自然语言：会员且金额达标，或者购买指定商品。再使用括号表达组合关系。"),
-        code("is_member = True\namount = 230\nis_special_item = False\n\neligible = (is_member and amount >= 200) or is_special_item\nprint(eligible)", "把业务规则翻译成布尔表达式"),
-        paragraph("括号不仅能改变运算顺序，也能把业务规则分组，让读代码的人看出哪些条件必须同时成立、哪些条件只需满足其一。复杂条件宁可多写几个括号，也不要依赖读者记忆运算优先级。"),
-        heading("区间判断与边界值"),
-        paragraph("范围判断要明确端点是否包含在内。18 到 60 岁（含 18 和 60）应写成 18 <= age <= 60。若规则是年满 18 岁但未满 60 岁，则右侧应使用小于号。符号差一个等号，边界行为就会不同。"),
-        code("age = 60\n\nif 18 <= age < 60:\n    print('符合年龄范围')\nelse:\n    print('不在年龄范围内')", "链式比较表达半开区间"),
-        paragraph("测试条件时，不要只测试一个普通值。对于 18 到 60 的范围，至少检查 17、18、19、59、60、61。它们分别覆盖下界之外、下界本身、范围内部、上界附近、上界本身和上界之外。"),
-        heading("用卫语句减少嵌套"),
-        paragraph("当某些情况应该立即结束处理时，可以先检查这些例外情况并提前返回或跳过。这样的写法常被称为卫语句（guard clause）。本例用函数展示：先排除无效输入，再处理正常情况。"),
-        code("def calculate_discount(amount, is_member):\n    if amount < 0:\n        return '订单金额不能为负数'\n\n    if not is_member:\n        return '当前订单不享受会员优惠'\n\n    if amount < 200:\n        return '未达到优惠门槛'\n\n    return '可以享受会员优惠'\n\nprint(calculate_discount(260, True))", "先处理异常和不满足条件的情况"),
-        paragraph("卫语句并不是把所有逻辑都改成 return。它适合函数中存在清晰的提前结束条件；如果几个分支都需要继续执行后续公共步骤，普通 if / elif / else 往往更清楚。"),
-        heading("避免条件覆盖和遗漏"),
-        code("score = 85\n\n# 按从高到低的顺序划分互斥区间\nif not 0 <= score <= 100:\n    level = '无效成绩'\nelif score >= 90:\n    level = 'A'\nelif score >= 80:\n    level = 'B'\nelif score >= 70:\n    level = 'C'\nelif score >= 60:\n    level = 'D'\nelse:\n    level = 'F'\n\nprint(level)", "先校验总范围，再划分等级"),
-        paragraph("多个 elif 按顺序执行，第一个成立的分支会被选中。因此等级判断从高到低写，避免 95 分先被 score >= 60 捕获。还要先判断数据是否在 0 到 100 之间，否则 120 也会被误判为 A。"),
-        concepts([
-            "先用自然语言列出规则，再写布尔表达式",
-            "and 表示所有必要条件都成立，or 表示至少一个条件成立",
-            "使用括号明确复杂条件的分组",
-            "用 <= 表达包含端点的范围，用 < 表达不包含端点",
-            "多个有重叠可能的分支要注意判断顺序",
-            "卫语句可以提前处理无效输入或例外情况"
-        ]),
-        practice("练习 1：运费判断", "订单满 99 元免运费；会员订单满 69 元免运费；其他情况收取 8 元运费。请写出条件并分别测试普通用户 99 元、会员 69 元和普通用户 98 元。", "amount = 98\nis_member = False\n\n# 在这里计算 shipping_fee\n"),
-        practice("练习 2：年龄边界", "某活动只允许 16 至 25 岁（含两端）参加。编写判断，并测试 15、16、25、26 四个年龄。", "age = 16\n\n# 在这里完成判断\n"),
-        practice("练习 3：成绩校验", "成绩必须在 0 到 100 之间。有效成绩再按 90、80、60 分划分等级；无效成绩输出明确提示。", "score = 105\n\n# 在这里完成判断\n"),
-        checklist([
-            "能把一句业务规则拆成独立条件",
-            "能解释 and 与 or 在当前规则中的含义",
-            "能正确判断区间两端是否包含",
-            "能测试边界值，而不只测试普通值",
-            "能识别分支顺序造成的条件覆盖问题"
-        ]),
-        thinking("想一想", "如果一个折扣条件写成 is_member and amount >= 200 or is_special_item，和 is_member and (amount >= 200 or is_special_item) 有什么区别？请分别找一组输入，让两种写法得到不同结果。")
-    ]
+    {
+        "type": "paragraph",
+        "text": "真实系统中的判断通常由多条规则共同决定。优惠资格可能取决于会员身份、金额、商品类别和活动状态。直接把所有条件堆在 if 后面，容易出现逻辑错误。本节重点训练：先解释规则，再设计条件，最后用测试数据证明判断正确。"
+    },
+    {
+        "type": "heading",
+        "text": "一、把自然语言规则拆成原子条件"
+    },
+    {
+        "type": "paragraph",
+        "text": "假设活动规则是：普通商品订单满 200 元且用户是会员可以享受优惠；指定商品无论是否会员，只要活动仍有效就可以参加。先给每个条件起名字：is_member、amount_reached、is_special_item、campaign_active。"
+    },
+    {
+        "type": "code",
+        "content": "is_member = True\namount = 180\nis_special_item = True\ncampaign_active = True\n\namount_reached = amount >= 200\nmember_offer = is_member and amount_reached\nspecial_offer = is_special_item and campaign_active\neligible = member_offer or special_offer\n\nprint(eligible)  # True",
+        "title": "拆解业务规则再组合",
+        "language": "python"
+    },
+    {
+        "type": "paragraph",
+        "text": "拆分后的表达式更容易阅读，也便于定位错误。如果结果不符合预期，可以分别打印每个子条件，判断问题出在会员资格、金额门槛还是活动状态，而不必面对一个很长的表达式猜测。"
+    },
+    {
+        "type": "heading",
+        "text": "二、用真值表理解 and 与 or"
+    },
+    {
+        "type": "paragraph",
+        "text": "当只有两个布尔条件时，可以列出四种组合。and 只有两个条件都为 True 时才为 True；or 只要至少一个条件为 True 就为 True。真值表尤其适合检查权限规则、资格规则和多个开关之间的关系。"
+    },
+    {
+        "type": "code",
+        "content": "cases = [\n    (True, True),\n    (True, False),\n    (False, True),\n    (False, False),\n]\n\nfor a, b in cases:\n    print(a, b, \"AND:\", a and b, \"OR:\", a or b)",
+        "title": "枚举两个条件的全部组合",
+        "language": "python"
+    },
+    {
+        "type": "heading",
+        "text": "三、区分“必须同时满足”和“满足其一”"
+    },
+    {
+        "type": "paragraph",
+        "text": "中文规则中“并且”“同时”“均需”通常对应 and；“或者”“任一”“至少一个”通常对应 or。但自然语言有时存在歧义，例如“会员或订单满 200 元且使用优惠券”可能有不同解释。遇到这种情况，先写出括号分组，再和需求方确认。"
+    },
+    {
+        "type": "code",
+        "content": "is_member = True\namount = 150\nhas_coupon = False\n\n# 解释 A：会员，或者（金额达标且有券）\nrule_a = is_member or (amount >= 200 and has_coupon)\n\n# 解释 B：（会员或者金额达标）并且有券\nrule_b = (is_member or amount >= 200) and has_coupon\n\nprint(rule_a)  # True\nprint(rule_b)  # False",
+        "title": "括号体现业务规则的不同解释",
+        "language": "python"
+    },
+    {
+        "type": "heading",
+        "text": "四、边界测试：重点检查临界值"
+    },
+    {
+        "type": "paragraph",
+        "text": "边界测试不是随机挑几个数字，而是围绕规则临界点设计用例。若门槛为 200，至少检查 199、200、201；若合法年龄是 18 到 60 岁（包含端点），至少检查 17、18、60、61。边界两侧的结果最容易暴露 > 和 >= 写错的问题。"
+    },
+    {
+        "type": "code",
+        "content": "def is_adult(age):\n    return age >= 18\n\nfor age in [17, 18, 19]:\n    print(age, is_adult(age))\n\n# 预期：17 False，18 True，19 True",
+        "title": "围绕门槛测试",
+        "language": "python"
+    },
+    {
+        "type": "heading",
+        "text": "五、等价类测试：减少重复测试"
+    },
+    {
+        "type": "paragraph",
+        "text": "如果年龄范围很大，不必测试每一个年龄。可以把输入划分为等价类：小于 18、18 到 60、超过 60，以及无效输入。每个等价类先选一个代表值，再重点测试边界。金额、成绩、折扣率也可以使用同样方法。"
+    },
+    {
+        "type": "code",
+        "content": "def classify_age(age):\n    if not isinstance(age, int):\n        return \"年龄必须是整数\"\n    if age < 0:\n        return \"年龄不能为负数\"\n    if age < 18:\n        return \"未成年\"\n    if age <= 60:\n        return \"成年\"\n    return \"老年\"\n\nfor value in [-1, 12, 35, 70, \"18\"]:\n    print(value, classify_age(value))",
+        "title": "使用代表值覆盖不同输入类别",
+        "language": "python"
+    },
+    {
+        "type": "heading",
+        "text": "六、避免条件重叠和遗漏"
+    },
+    {
+        "type": "paragraph",
+        "text": "条件结构有两种常见风险。重叠：同一个输入同时满足多个分支，导致后面的分支被遮蔽；遗漏：某些合法输入不满足任何预期条件，最终落入错误的默认分支。对区间判断，可以画数轴或列出区间表检查。"
+    },
+    {
+        "type": "code",
+        "content": "def grade(score):\n    if not 0 <= score <= 100:\n        return \"无效成绩\"\n    if score >= 90:\n        return \"A\"\n    if score >= 80:\n        return \"B\"\n    if score >= 70:\n        return \"C\"\n    if score >= 60:\n        return \"D\"\n    return \"F\"\n\nfor score in [-1, 0, 59, 60, 69, 70, 79, 80, 89, 90, 100, 101]:\n    print(score, grade(score))",
+        "title": "分级前先验证整体有效范围",
+        "language": "python"
+    },
+    {
+        "type": "heading",
+        "text": "七、把条件规则写成可测试函数"
+    },
+    {
+        "type": "paragraph",
+        "text": "条件判断一旦具有业务意义，就可以封装为函数。函数让规则有名字，也方便重复调用。当前章节还没有深入学习函数的全部知识，但你已经可以使用第一章学过的 def 和 return，把判断逻辑独立出来。"
+    },
+    {
+        "type": "code",
+        "content": "def can_receive_free_shipping(amount, is_member):\n    if amount < 0:\n        return False\n    return amount >= 199 or (is_member and amount >= 99)\n\ncases = [\n    (98, False),\n    (99, True),\n    (198, False),\n    (199, False),\n]\n\nfor amount, member in cases:\n    print(amount, member, can_receive_free_shipping(amount, member))",
+        "title": "规则封装与测试用例",
+        "language": "python"
+    },
+    {
+        "type": "note",
+        "title": "测试用例要有预期结果",
+        "content": "仅仅运行代码、看到没有报错，并不能证明判断正确。每个测试用例都应该有预期结果；如果实际结果与预期不同，说明规则实现或测试理解存在问题。",
+        "variant": ""
+    },
+    {
+        "type": "practice",
+        "title": "练习：设计会员积分兑换资格",
+        "description": "规则：账户必须处于启用状态；积分不少于 500；并且用户满足会员身份或参加过本月活动。请先定义四个输入，再写出最终判断。至少测试积分 499、500，以及账户关闭的情况。",
+        "starterCode": "account_active = True\npoints = 500\nis_member = False\njoined_campaign = True\n\n# 写出资格判断\n"
+    },
+    {
+        "type": "thinking",
+        "title": "如何证明一个条件结构没有遗漏？",
+        "description": "你能否列出输入的合法范围、非法范围、临界值和不同条件组合？如果条件很多，考虑用真值表、等价类和边界值三种方法分别检查。"
+    },
+    {
+        "type": "checklist",
+        "items": [
+            "能把自然语言规则拆成简单条件。",
+            "能正确使用 and、or 和括号。",
+            "能用真值表检查两个布尔条件。",
+            "能围绕临界值设计边界测试。",
+            "能使用等价类减少重复测试。",
+            "能识别条件重叠、条件遗漏和分支遮蔽。"
+        ],
+        "ordered": false
+    }
+]
 );
-section.objectives = [
-    "能够把自然语言业务规则拆分为可读、可维护的布尔条件，并正确组合 and、or 和 not。",
-    "能够设计包含端点与不包含端点的数值区间，识别条件重叠和分支顺序问题，并使用卫语句提前处理无效输入。",
-    "能够为每条判断规则设计边界测试，至少检查区间下限、上限及其相邻值，验证所有分支都能按预期执行。"
-];
 
-section.outcomes = ["能够把业务规则拆解为清晰的条件表达式，并通过边界测试验证判断逻辑。"];
 export const py_02_09 = section;
+
 export default section;
