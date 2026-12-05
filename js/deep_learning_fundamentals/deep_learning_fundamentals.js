@@ -1240,7 +1240,7 @@ function createReader() {
             const url = new URL(window.location.href);
             url.searchParams.set("chapter", chapter.id);
             url.searchParams.set("lesson", section.id);
-            history.replaceState(null, "", url);
+            window.history.pushState(null, "", url);
             window.scrollTo({ top: 0, behavior: "smooth" });
         },
         onProgress: stats => {
