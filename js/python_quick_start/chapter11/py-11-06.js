@@ -44,7 +44,7 @@ print(next(iterator))`,
                     "iter / next"
                 ),
 
-                diagram(
+                image(
                     "Iterator 的工作方式",
                     `
                     <div class="object-diagram">
