@@ -1251,6 +1251,7 @@ function createReader() {
                     .map(node => node.section.id)
             );
             updateProgressUI();
+            renderRoadmap();
         }
     });
 }
@@ -1279,7 +1280,7 @@ function init() {
         const url = new URL(window.location.href);
         url.searchParams.delete("chapter");
         url.searchParams.delete("lesson");
-        history.replaceState(null, "", url);
+        window.history.pushState(null, "", url);
         window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
