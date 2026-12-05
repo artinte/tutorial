@@ -167,6 +167,12 @@ const section = lesson(
 ]
 );
 
+section.outcomes = [
+    "能够识别赋值与比较混淆、区间边界错误和分支顺序错误。",
+    "能够定位缩进、循环次数和 while 状态更新造成的问题，并解释错误原因。",
+    "能够使用跟踪输出和最小测试复现问题、定位错误并修复代码。"
+];
+
 export const py_02_07 = section;
 
 export default section;
