@@ -27,7 +27,7 @@ export const py_10_15 = lesson(
                     "系统至少包含 Product、OrderItem、Order、Payment 等不同职责。重点不是代码量，而是思考每个对象应该负责什么。"
                 ),
 
-                diagram(
+                image(
                     "订单系统结构",
                     `
                     <div class="object-diagram">
