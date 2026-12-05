@@ -8,7 +8,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -43,7 +43,7 @@ print(bob.school)`,
                     "类属性"
                 ),
 
-                diagram(
+                image(
                     "类属性与实例属性",
                     `
                     <div class="object-diagram">
