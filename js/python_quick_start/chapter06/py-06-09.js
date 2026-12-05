@@ -13,6 +13,7 @@ import {
     callout,
     concepts,
     checklist,
+    image,
 
     lesson
 } from "../../shared/content_blocks.js";
@@ -143,7 +144,7 @@ if __name__ == "__main__":
                     "现在这个程序已经不再是一个简单的单文件脚本，而是一个真正具有基本项目结构的 Python 程序。"
                 ),
 
-                diagram(
+                image(
                     "完整项目结构",
                     `
 <div class="ds-diagram project-architecture">
