@@ -58,7 +58,7 @@ finally:
                     "finally"
                 ),
 
-                diagram(
+                image(
                     "完整异常流程",
                     `
                     <div class="exception-flow">
