@@ -12,7 +12,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "一、把自然语言规则拆成原子条件"
+        "text": "把自然语言规则拆成原子条件"
     },
     {
         "type": "paragraph",
@@ -30,7 +30,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "二、用真值表理解 and 与 or"
+        "text": "用真值表理解 and 与 or"
     },
     {
         "type": "paragraph",
@@ -44,7 +44,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "三、区分“必须同时满足”和“满足其一”"
+        "text": "区分“必须同时满足”和“满足其一”"
     },
     {
         "type": "paragraph",
@@ -58,7 +58,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "四、边界测试：重点检查临界值"
+        "text": "边界测试：重点检查临界值"
     },
     {
         "type": "paragraph",
@@ -72,7 +72,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "五、等价类测试：减少重复测试"
+        "text": "等价类测试：减少重复测试"
     },
     {
         "type": "paragraph",
@@ -86,7 +86,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "六、避免条件重叠和遗漏"
+        "text": "避免条件重叠和遗漏"
     },
     {
         "type": "paragraph",
@@ -100,7 +100,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "七、把条件规则写成可测试函数"
+        "text": "把条件规则写成可测试函数"
     },
     {
         "type": "paragraph",
