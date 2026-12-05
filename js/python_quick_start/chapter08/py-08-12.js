@@ -68,7 +68,7 @@ print(len(image[0]))`,
                     "bytes → 二维像素数组"
                 ),
 
-                diagram(
+                image(
                     "28 × 28 MNIST 图像",
                     `
                     <div class="mnist-grid">
