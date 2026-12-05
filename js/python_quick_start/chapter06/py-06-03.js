@@ -67,7 +67,7 @@ print(math_tools.circle_area(10))`,
                     "这种隔离非常重要。假设两个模块都有一个叫 data 的变量，它们不会因为名字相同就互相覆盖。"
                 ),
 
-                diagram(
+                image(
                     "模块名称空间",
                     `
 <div class="ds-diagram namespace-diagram">
