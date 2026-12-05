@@ -51,7 +51,7 @@ print(point[1])`,
                 image(
                     "List 与 Tuple",
                     `
-<div class="ds-image compare-image">
+<div class="ds-diagram compare-diagram">
 
     <div class="compare-card">
         <div class="compare-title">List</div>
