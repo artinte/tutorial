@@ -1024,6 +1024,16 @@
     overflow-x: auto;
 }
 
+/* 图解与代码示例分开呈现，避免两个大模块视觉上粘连。 */
+.ck-content > .ck-figure + .ck-code,
+.ck-content > .ck-code + .ck-figure {
+    margin-top: 36px;
+}
+
+.ck-content > .ck-figure {
+    margin-bottom: 28px;
+}
+
 .ck-figure-caption {
     margin-top: 10px;
 
