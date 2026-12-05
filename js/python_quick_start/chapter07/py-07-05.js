@@ -30,7 +30,7 @@ export const py_07_05 = lesson(
                     "当程序需要把数据保存下来，或者和其他程序交换数据时，就需要一种共同的数据格式。JSON 和 CSV 是实际开发中非常常见的格式。"
                 ),
 
-                diagram(
+                image(
                     "程序内部数据与外部文件",
                     `
                     <div class="data-format-diagram">
