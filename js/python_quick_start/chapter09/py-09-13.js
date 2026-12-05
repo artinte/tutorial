@@ -73,7 +73,7 @@ print(value == 0.3)`,
                     "浮点数问题"
                 ),
 
-                diagram(
+                image(
                     "Bug 的冰山",
                     `
                     <div class="bug-iceberg">
