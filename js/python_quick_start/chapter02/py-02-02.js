@@ -171,6 +171,12 @@ const section = lesson(
 ]
 );
 
+section.outcomes = [
+    "能够编写 if、if / else 和 if / elif / else，根据条件选择执行路径。",
+    "能够正确使用冒号、缩进和嵌套判断，说明每条语句属于哪个分支。",
+    "能够为成绩等级、资格判断等任务设计完整分支，并使用测试检查边界情况。"
+];
+
 export const py_02_02 = section;
 
 export default section;
