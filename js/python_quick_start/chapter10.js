@@ -22,6 +22,7 @@ import py_10_13 from "./chapter10/py-10-13.js";
 import py_10_14 from "./chapter10/py-10-14.js";
 import py_10_15 from "./chapter10/py-10-15.js";
 import py_10_16 from "./chapter10/py-10-16.js";
+import py_10_17 from "./chapter10/py-10-17.js";
 
 
 const chapter10 = {
@@ -45,7 +46,8 @@ const chapter10 = {
         "区分实例方法、类方法和静态方法",
         "理解特殊方法以及类属性和实例属性",
         "能够根据职责和变化原因设计清晰的类",
-        "能够使用对象、组合和多态实现一个小型订单系统"
+        "能够使用对象、组合和多态实现一个小型订单系统",
+        "能够将 MNIST IDX 读取器重构为职责清晰的类，并使用组合组织数据集对象"
     ],
 
     sections: [
@@ -64,7 +66,8 @@ const chapter10 = {
         py_10_13,
         py_10_14,
         py_10_15,
-        py_10_16
+        py_10_16,
+        py_10_17
     ]
 };
 
