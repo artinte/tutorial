@@ -18,6 +18,7 @@ import py_08_12 from "./chapter08/py-08-12.js";
 import py_08_13 from "./chapter08/py-08-13.js";
 import py_08_14 from "./chapter08/py-08-14.js";
 import py_08_15 from "./chapter08/py-08-15.js";
+import py_08_16 from "./chapter08/py-08-16.js";
 
 const chapter08 = {
 
@@ -42,7 +43,8 @@ const chapter08 = {
         "使用 struct 按照明确的字节布局解析二进制数据。",
         "理解 MNIST IDX 文件头、图像像素和标签的组织方式。",
         "将原始字节转换为可操作的 Python 数据结构。",
-        "组合标准库实现可校验、可扩展的真实数据读取器。"
+        "组合标准库实现可校验、可扩展的真实数据读取器。",
+        "使用文件偏移量和生成器实现二进制数据的随机访问与流式读取。"
     ],
 
     sections: [
@@ -60,7 +62,8 @@ const chapter08 = {
         py_08_12,
         py_08_13,
         py_08_14,
-        py_08_15
+        py_08_15,
+        py_08_16
     ]
 
 };
