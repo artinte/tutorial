@@ -12,7 +12,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "一、为什么需要索引？"
+        "text": "为什么需要索引？"
     },
     {
         "type": "paragraph",
@@ -26,7 +26,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "二、enumerate() 同时提供索引和值"
+        "text": "enumerate() 同时提供索引和值"
     },
     {
         "type": "code",
@@ -40,7 +40,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "三、使用 start 设置起始编号"
+        "text": "使用 start 设置起始编号"
     },
     {
         "type": "code",
@@ -54,7 +54,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "四、zip()：按位置配对"
+        "text": "zip()：按位置配对"
     },
     {
         "type": "code",
@@ -68,7 +68,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "五、zip 默认在最短序列结束时停止"
+        "text": "zip 默认在最短序列结束时停止"
     },
     {
         "type": "code",
@@ -94,7 +94,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "六、enumerate 与 zip 组合"
+        "text": "enumerate 与 zip 组合"
     },
     {
         "type": "code",
@@ -108,7 +108,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "七、zip 也可以转置二维数据"
+        "text": "zip 也可以转置二维数据"
     },
     {
         "type": "code",
@@ -122,7 +122,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "八、真实场景：对齐商品名称、价格和库存"
+        "text": "真实场景：对齐商品名称、价格和库存"
     },
     {
         "type": "code",
