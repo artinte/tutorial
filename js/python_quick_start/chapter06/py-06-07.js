@@ -13,6 +13,7 @@ import {
     callout,
     concepts,
     checklist,
+    image,
 
     lesson
 } from "../../shared/content_blocks.js";
@@ -45,7 +46,7 @@ print(random.randint(1, 10))`,
                     "但现实世界的 Python 项目通常还需要大量第三方 Package。例如 HTTP 请求、Web 开发、数据分析、机器学习、图像处理等领域都有大量优秀的社区库。"
                 ),
 
-                diagram(
+                image(
                     "Python Package 生态",
                     `
 <div class="ds-diagram package-ecosystem">
