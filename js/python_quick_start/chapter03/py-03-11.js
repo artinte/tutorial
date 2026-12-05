@@ -27,7 +27,7 @@ greeting = say_hello
 
 print(greeting("小林"))
 print(say_hello("小周"))`, "把函数赋值给另一个变量"),
-        paragraph("这里 greeting = say_hello 没有调用函数，因为 say_hello 后面没有括号。它只是让 greeting 也指向同一个函数。调用 greeting("小林") 时，才真正执行函数。注意区分函数对象 say_hello 和函数调用 say_hello(...)。"),
+        paragraph("这里 greeting = say_hello 没有调用函数，因为 say_hello 后面没有括号。它只是让 greeting 也指向同一个函数。调用 greeting(“小林”) 时，才真正执行函数。注意区分函数对象 say_hello 和函数调用 say_hello(...)。"),
         heading("把函数作为参数传入"),
         code(`def apply_operation(number, operation):
     return operation(number)
