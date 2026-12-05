@@ -69,7 +69,7 @@ for path in root.iterdir():
                     "批量生成目标路径"
                 ),
 
-                diagram(
+                image(
                     "文件自动化",
                     `
                     <div class="automation-diagram">
