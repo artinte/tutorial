@@ -56,8 +56,18 @@ print(display_date)`, "保存格式与展示格式"),
     return parsed.date().isoformat()
 
 
+def format_transaction_date(value):
+    if not value:
+        return "日期未记录"
+
+    normalized = normalize_date(value)
+    parsed = datetime.strptime(normalized, "%Y-%m-%d")
+    return parsed.strftime("%Y年%m月%d日")
+
+
 print(normalize_date("2026-12-05"))
-# print(normalize_date("2026-02-30"))  # ValueError`, "校验并统一日期格式"),
+print(format_transaction_date("2026-12-05"))
+# print(normalize_date("2026-02-30"))  # ValueError`, "校验、保存与显示日期"),
         note("为什么不直接保存中文日期？", "日期字符串采用 YYYY-MM-DD 格式时，按字符串排序也能得到正确的年月日顺序。中文日期适合展示，标准日期适合存储和处理。"),
         heading("第二步：升级创建记录的函数"),
         paragraph("第四章的 create_transaction() 负责检查类型、金额和分类。本节给它增加 date 参数：用户没有指定日期时使用今天；用户导入历史记录时可以传入原始日期。分类名称在创建记录时统一清理。"),
@@ -294,13 +304,16 @@ export_records(records, "data/records.tsv")`, "导出为制表符分隔的文本
 
         for line_number, row in enumerate(reader, start=2):
             try:
+                date_value = (row.get("date") or "").strip()
                 transaction = create_transaction(
                     row["type"],
                     float(row["amount"]),
                     row["category"],
                     row.get("note", ""),
-                    row["date"]
+                    date_value or None
                 )
+                if not date_value:
+                    transaction["date"] = ""
             except (TypeError, ValueError) as error:
                 raise ValueError(
                     f"第 {line_number} 行数据无效：{error}"
@@ -327,7 +340,7 @@ save_records(records)`, "校验全部行后再导入"),
         return
 
     for item in results:
-        date_text = item.get("date") or "日期未记录"
+        date_text = format_transaction_date(item.get("date", ""))
         print(
             f"{date_text} | {item['category']} | "
             f"{item['amount']:.2f} | {item['note']}"
