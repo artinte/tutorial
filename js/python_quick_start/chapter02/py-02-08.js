@@ -12,7 +12,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "一、先数清楚执行次数"
+        "text": "先数清楚执行次数"
     },
     {
         "type": "code",
@@ -26,7 +26,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "二、遍历二维列表"
+        "text": "遍历二维列表"
     },
     {
         "type": "code",
@@ -40,7 +40,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "三、同时取得行号、列号和值"
+        "text": "同时取得行号、列号和值"
     },
     {
         "type": "code",
@@ -54,7 +54,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "四、按行统计与按列统计"
+        "text": "按行统计与按列统计"
     },
     {
         "type": "code",
@@ -74,7 +74,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "五、处理不规则二维数据"
+        "text": "处理不规则二维数据"
     },
     {
         "type": "paragraph",
@@ -88,7 +88,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "六、生成组合与乘法表"
+        "text": "生成组合与乘法表"
     },
     {
         "type": "code",
@@ -102,7 +102,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "七、循环嵌套的性能直觉"
+        "text": "循环嵌套的性能直觉"
     },
     {
         "type": "paragraph",
