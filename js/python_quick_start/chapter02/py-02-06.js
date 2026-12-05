@@ -145,6 +145,12 @@ const section = lesson(
 ]
 );
 
+section.outcomes = [
+    "能够把条件判断和循环组合起来，拆解成绩分析任务的处理步骤。",
+    "能够遍历成绩数据，计算有效数量、总分、平均分、最高分和最低分。",
+    "能够使用条件分支生成评价并测试空数据、边界分数和多组班级数据。"
+];
+
 export const py_02_06 = section;
 
 export default section;
