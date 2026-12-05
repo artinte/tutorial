@@ -7,7 +7,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -48,7 +48,7 @@ print(a is b)`,
                     "Singleton"
                 ),
 
-                diagram(
+                image(
                     "Singleton",
                     `
                     <div class="object-diagram">
