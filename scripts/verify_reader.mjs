@@ -293,7 +293,7 @@ for (const node of pyReader.getFlatSections()) {
 }
 
 check(
-    pyOpened === 194,
+    pyOpened === pyReader.getFlatSections().length,
     `Python 课程 ${pyOpened} 个小节都能打开`
 );
 
