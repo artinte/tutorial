@@ -7,7 +7,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -25,7 +25,7 @@ export const py_13_16 = lesson(
                     "到了这里，你应该已经能够明显感觉到：Python 的价值并不只是某个函数、某个语法或者某个库。真正重要的是把这些基础能力组合起来。"
                 ),
 
-                diagram(
+                image(
                     "Python 自动化能力树",
 
                     `
