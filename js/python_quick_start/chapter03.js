@@ -10,6 +10,7 @@ import { py_03_07 } from "./chapter03/py-03-07.js";
 import { py_03_08 } from "./chapter03/py-03-08.js";
 import { py_03_09 } from "./chapter03/py-03-09.js";
 import { py_03_10 } from "./chapter03/py-03-10.js";
+import { py_03_11 } from "./chapter03/py-03-11.js";
 
 export const chapter03 = {
     id: "chapter-03",
