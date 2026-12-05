@@ -55,7 +55,7 @@ print(calculate(10, 20))`,
                     "调试器：帮助开发者观察程序运行过程"
                 ]),
 
-                diagram(
+                image(
                     "调试器的视角",
                     `
                     <div class="debugger-view">
