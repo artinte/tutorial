@@ -171,6 +171,12 @@ const section = lesson(
 ]
 );
 
+section.outcomes = [
+    "能够使用 break 结束循环，使用 continue 跳过当前轮次的剩余语句。",
+    "能够解释 for...else 和 while...else 的执行条件，区分自然结束与 break 退出。",
+    "能够使用循环控制语句完成查找、过滤和搜索任务，并避免常见逻辑错误。"
+];
+
 export const py_02_05 = section;
 
 export default section;
