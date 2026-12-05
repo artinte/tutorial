@@ -13,7 +13,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -68,7 +68,7 @@ print(value)`,
                     "文本 → 日期时间"
                 ),
 
-                diagram(
+                image(
                     "时间问题的几个维度",
                     `
                     <div class="datetime-diagram">
