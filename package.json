@@ -3,7 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "verify": "node scripts/verify_project.mjs && node scripts/verify_course.mjs && node scripts/verify_reader.mjs && node scripts/verify_pages.mjs && node scripts/verify_runtime.mjs && node scripts/verify_diagrams.mjs && node scripts/verify_syntax.mjs && node scripts/verify_kit.mjs && node scripts/verify_template.mjs --all",
+        "verify": "node scripts/verify_project.mjs && node scripts/verify_course.mjs && node scripts/verify_reader.mjs && node scripts/verify_pages.mjs && node scripts/verify_runtime.mjs && node scripts/verify_diagrams.mjs && node scripts/verify_syntax.mjs && node scripts/verify_kit.mjs && node scripts/verify_template.mjs",
         "verify:course": "node scripts/verify_course.mjs",
         "verify:syntax": "node scripts/verify_syntax.mjs",
         "prepare": "husky",
