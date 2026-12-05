@@ -7,7 +7,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -52,7 +52,7 @@ export const py_12_04 = lesson(
                     "依赖注入"
                 ),
 
-                diagram(
+                image(
                     "Dependency Injection",
                     `
                     <div class="object-diagram">
