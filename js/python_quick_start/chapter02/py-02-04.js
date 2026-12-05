@@ -148,6 +148,12 @@ const section = lesson(
 ]
 );
 
+section.outcomes = [
+    "能够解释 while 循环先检查条件再执行循环体的运行方式。",
+    "能够通过初始化、条件判断和状态更新编写计数循环、输入循环与重复尝试程序。",
+    "能够识别并修复无限循环和状态未更新问题，并判断 for 与 while 的适用场景。"
+];
+
 export const py_02_04 = section;
 
 export default section;
