@@ -21,7 +21,7 @@ export const py_13_11 = lesson(
 
             [
 
-                diagram(
+                image(
                     "自动化系统的四类信息",
 
                     `
