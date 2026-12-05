@@ -30,7 +30,7 @@ export const py_07_12 = lesson(
                     "现实中的任务通常不会只需要一个模块。例如，一个“分析项目目录”的程序可能同时需要 pathlib 扫描文件、json 读取配置、collections 统计数据、datetime 生成报告时间。"
                 ),
 
-                diagram(
+                image(
                     "标准库组合",
                     `
                     <div class="stdlib-composition">
