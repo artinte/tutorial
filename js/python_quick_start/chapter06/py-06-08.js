@@ -13,7 +13,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -30,7 +30,7 @@ export const py_06_08 =         lesson(
                     "假设你的电脑上同时有两个 Python 项目。项目 A 需要 requests 的旧版本，而项目 B 需要新版本。如果所有 Package 都安装到同一个全局 Python 环境中，就可能发生版本冲突。"
                 ),
 
-                diagram(
+                image(
                     "为什么需要虚拟环境",
                     `
 <div class="ds-diagram venv-diagram">
@@ -154,7 +154,7 @@ export const py_06_08 =         lesson(
                     "这样就形成了一个非常经典的 Python 项目工作流。"
                 ),
 
-                diagram(
+                image(
                     "Python 项目环境工作流",
                     `
 <div class="ds-diagram environment-flow">
