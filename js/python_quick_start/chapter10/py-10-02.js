@@ -42,7 +42,7 @@ print(dog2)`,
                     "dog1 和 dog2 都来自 Dog，但它们是两个不同的对象。类描述“这类对象有什么能力”，实例则代表某一个具体对象。"
                 ),
 
-                diagram(
+                image(
                     "Class 与 Instance",
                     `
                     <div class="object-diagram">
