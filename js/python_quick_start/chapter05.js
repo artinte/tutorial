@@ -10,6 +10,7 @@ import { py_05_04 } from "./chapter05/py-05-04.js";
 import { py_05_05 } from "./chapter05/py-05-05.js";
 import { py_05_06 } from "./chapter05/py-05-06.js";
 import { py_05_07 } from "./chapter05/py-05-07.js";
+import { py_05_08 } from "./chapter05/py-05-08.js";
 
 export const chapter05 = {
     id: "chapter-05",
@@ -25,7 +26,8 @@ export const chapter05 = {
         "清洗和标准化大小写、空白及格式不一致的文本",
         "使用 List、Dictionary 和 Set 完成文本统计与去重",
         "运用循环、条件和函数解决常见字符串算法问题",
-        "独立完成具备词频统计和摘要输出能力的文本分析器"
+        "独立完成具备词频统计和摘要输出能力的文本分析器",
+        "使用日期格式化、备注搜索、分类标准化和 TSV 文本导入导出升级收支记录器"
     ],
     sections: [
         py_05_01,
@@ -34,7 +36,8 @@ export const chapter05 = {
         py_05_04,
         py_05_05,
         py_05_06,
-        py_05_07
+        py_05_07,
+        py_05_08
     ]
 };
 
