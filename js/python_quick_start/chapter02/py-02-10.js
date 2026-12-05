@@ -152,6 +152,12 @@ const section = lesson(
 ]
 );
 
+section.outcomes = [
+    "能够解释 range() 的 stop 不包含规则，以及 start、stop 和 step 的含义。",
+    "能够使用正步长、负步长和合适的边界完成区间遍历、间隔遍历和倒序遍历。",
+    "能够根据任务推导 range 参数，并避免空范围、索引越界等常见错误。"
+];
+
 export const py_02_10 = section;
 
 export default section;
