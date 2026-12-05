@@ -13,6 +13,7 @@ import {
     callout,
     concepts,
     checklist,
+    image,
 
     lesson
 } from "../../shared/content_blocks.js";
@@ -34,7 +35,7 @@ export const py_07_15 = lesson(
                     "程序接收一个项目目录，扫描其中的 Python、JSON、HTML、CSS、JavaScript 等文件，并统计文件类型和数量，同时生成一份 JSON 报告。"
                 ),
 
-                diagram(
+                image(
                     "项目文件分析器架构",
                     `
                     <div class="project-analyzer">
