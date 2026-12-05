@@ -284,7 +284,7 @@ def export_records(records, file_path):
 
 
 export_records(records, "data/records.tsv")`, "导出为制表符分隔的文本"),
-        paragraph("导出文件包含表头，字段顺序固定。utf-8-sig 可以让部分电子表格软件更容易识别 UTF-8 中文；newline="" 是 csv 模块读写文件时推荐的方式。导出操作不会改变 JSON 主数据，也不会修改内存中的 records。"),
+        paragraph("导出文件包含表头，字段顺序固定。utf-8-sig 可以让部分电子表格软件更容易识别 UTF-8 中文；newline 参数设置为空字符串是 csv 模块读写文件时推荐的方式。导出操作不会改变 JSON 主数据，也不会修改内存中的 records。"),
         heading("第七步：安全地从 TSV 导入记录"),
         paragraph("导入文件也属于外部输入，不能直接把 DictReader 读出的字符串字典追加进 records。必须把每行字段转换为正确类型，并复用 create_transaction() 校验金额、类型、分类和日期。我们先把所有行读取并校验到临时列表，全部成功后再返回；中途失败时不会得到一份只导入一半的结果。"),
         code(`def import_records(file_path):
