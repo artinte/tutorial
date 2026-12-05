@@ -192,7 +192,7 @@ records = [
 
 for item in search_by_note(records, "餐"):
     print(item["category"], item["note"])`, "按备注内容查找记录"),
-        paragraph("搜索结果仍然是一个列表，里面的元素仍然是原来的记录字典。我们没有复制或修改 records，因此搜索只是筛选，不会改变原始账本。你还可以把 keyword in item["category"] 加入条件，实现按分类搜索。"),
+        paragraph("搜索结果仍然是一个列表，里面的元素仍然是原来的记录字典。我们没有复制或修改 records，因此搜索只是筛选，不会改变原始账本。你还可以把 keyword in item.category 加入条件，实现按分类搜索。"),
         heading("第五步：让分类名称保持一致"),
         paragraph("用户可能输入“餐饮”、“ 餐饮 ”或“餐饮   ”。保存前用 normalize_category() 可以清除多余空白。对于英文分类，还可能出现 Food、food 和 FOOD。可以用 casefold() 构造比较键，但保留第一次出现的显示名称。"),
         code(`def category_key(category):
