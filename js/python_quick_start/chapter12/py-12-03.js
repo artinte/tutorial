@@ -26,7 +26,7 @@ export const py_12_03 = lesson(
                     "高内聚意味着一个模块内部的代码都围绕一个比较明确的问题展开。低耦合意味着模块之间不要互相依赖太多内部细节。"
                 ),
 
-                diagram(
+                image(
                     "高内聚",
                     `
                     <div class="object-diagram">
@@ -41,7 +41,7 @@ export const py_12_03 = lesson(
                     "一个模块内部的功能围绕同一个领域。"
                 ),
 
-                diagram(
+                image(
                     "低耦合",
                     `
                     <div class="object-diagram">
