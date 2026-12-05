@@ -213,8 +213,7 @@ def save_records(records, file_path):
         paragraph("allow_nan=False 可以阻止 NaN 和 Infinity 这样的非标准 JSON 数值写入文件。临时文件与目标文件放在同一目录，替换操作更容易保持在同一文件系统中。这里仍然要让 OSError 向上抛出，由交互层决定如何提示用户。"),
         heading("第五步：测试文件持久化"),
         paragraph("文件读写测试不应该依赖项目目录中真实的 records.json。unittest 的 tempfile.TemporaryDirectory() 可以创建临时目录，测试结束后自动清理。测试至少覆盖首次读取、保存后重新读取、非法 JSON，以及结构或记录字段不合法的情况。"),
-        code(`import json
-import tempfile
+        code(`import tempfile
 import unittest
 from pathlib import Path
 
@@ -257,7 +256,7 @@ class StorageTests(unittest.TestCase):
             path = Path(folder) / "records.json"
             path.write_text("{ invalid json", encoding="utf-8")
 
-            with self.assertRaises(json.JSONDecodeError):
+            with self.assertRaises(ValueError):
                 load_records(path)`, "使用临时目录测试文件读写"),
         paragraph("还应为 validate_records() 增加测试：记录不是字典、缺少必需字段、金额为负数、类型不合法时都应抛出 ValueError。测试重点不是只验证“能写出文件”，而是验证程序面对错误文件时不会悄悄丢失数据。"),
         heading("第六步：整合成可以长期使用的项目"),
