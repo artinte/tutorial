@@ -91,7 +91,7 @@ print(today)`,
                     "datetime alias"
                 ),
 
-                diagram(
+                image(
                     "三种常见 import",
                     `
 <div class="ds-diagram import-compare">
