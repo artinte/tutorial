@@ -46,6 +46,12 @@ const section = lesson(
         thinking("想一想", "如果一个折扣条件写成 is_member and amount >= 200 or is_special_item，和 is_member and (amount >= 200 or is_special_item) 有什么区别？请分别找一组输入，让两种写法得到不同结果。")
     ]
 );
+section.objectives = [
+    "能够把自然语言业务规则拆分为可读、可维护的布尔条件，并正确组合 and、or 和 not。",
+    "能够设计包含端点与不包含端点的数值区间，识别条件重叠和分支顺序问题，并使用卫语句提前处理无效输入。",
+    "能够为每条判断规则设计边界测试，至少检查区间下限、上限及其相邻值，验证所有分支都能按预期执行。"
+];
+
 section.outcomes = ["能够把业务规则拆解为清晰的条件表达式，并通过边界测试验证判断逻辑。"];
 export const py_02_09 = section;
 export default section;
