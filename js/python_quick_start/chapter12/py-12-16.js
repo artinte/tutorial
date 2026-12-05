@@ -7,6 +7,7 @@ import {
     callout,
     concepts,
     checklist,
+    image,
 
     lesson
 } from "../../shared/content_blocks.js";
@@ -22,7 +23,7 @@ export const py_12_16 = lesson(
                     "这一章真正学习的不是几个设计模式的名字，而是一种面对复杂程序的方法。"
                 ),
 
-                diagram(
+                image(
                     "Python 工程思维",
                     `
                     <div class="object-diagram">
