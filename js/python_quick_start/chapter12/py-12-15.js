@@ -7,7 +7,7 @@ import {
     callout,
     concepts,
     checklist,
-    diagram,
+    image,
     lesson
 } from "../../shared/content_blocks.js";
 
@@ -31,7 +31,7 @@ export const py_12_15 = lesson(
                     "未来可能更换数据库"
                 ]),
 
-                diagram(
+                image(
                     "最终架构",
                     `
                     <div class="object-diagram">
