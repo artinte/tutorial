@@ -13,6 +13,7 @@ import {
     callout,
     concepts,
     checklist,
+    image,
 
     lesson
 } from "../../shared/content_blocks.js";
@@ -120,7 +121,7 @@ print(result)`,
                     "join()"
                 ),
 
-                diagram(
+                image(
                     "split 与 join",
                     `
 <div class="ds-diagram split-join-diagram">
