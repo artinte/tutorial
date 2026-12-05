@@ -1,0 +1,131 @@
+/* =========================================================
+   Tutorial Studio · Shared Site Shell
+   教程中心公共站点外壳
+========================================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    min-height: 68px;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #e4e7ec;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.site-header-inner {
+    width: min(1800px, calc(100% - 4%));
+    min-height: 68px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    color: #202939;
+    text-decoration: none;
+}
+
+.site-brand-mark {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 11px;
+    background: linear-gradient(145deg, #5687f7, #2854c8);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 850;
+    letter-spacing: -.4px;
+}
+
+.site-brand-copy {
+    display: grid;
+    gap: 2px;
+    line-height: 1.25;
+}
+
+.site-brand-copy strong {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.site-brand-copy small {
+    color: #98a2b3;
+    font-size: 11px;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.site-nav a {
+    min-height: 38px;
+    padding: 0 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: #667085;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+    border-color: #dce6ff;
+    background: #edf3ff;
+    color: #356ae6;
+}
+
+.site-nav a:focus-visible,
+.site-brand:focus-visible {
+    outline: 3px solid rgba(53, 106, 230, .24);
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .site-header-inner {
+        min-height: 60px;
+        gap: 12px;
+    }
+
+    .site-brand-copy small {
+        display: none;
+    }
+
+    .site-nav {
+        gap: 2px;
+    }
+
+    .site-nav a {
+        min-height: 35px;
+        padding: 0 9px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .site-brand-copy strong {
+        font-size: 12px;
+    }
+
+    .site-nav a {
+        padding: 0 7px;
+        font-size: 11px;
+    }
+}
