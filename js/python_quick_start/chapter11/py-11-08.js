@@ -21,7 +21,7 @@ export const py_11_08 = lesson(
                     "真实的数据处理通常不是一步完成的。一个数据源可能需要经过读取、清洗、转换、过滤和批处理，最后才进入业务逻辑。"
                 ),
 
-                diagram(
+                image(
                     "数据管道",
                     `
                     <div class="object-diagram">
