@@ -83,7 +83,7 @@ print(
                     "Strategy Pattern"
                 ),
 
-                diagram(
+                image(
                     "Strategy",
                     `
                     <div class="object-diagram">
