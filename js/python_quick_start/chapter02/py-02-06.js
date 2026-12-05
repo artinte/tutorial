@@ -12,7 +12,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "一、先明确程序需求"
+        "text": "先明确程序需求"
     },
     {
         "type": "paragraph",
@@ -31,7 +31,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "二、先实现最小版本"
+        "text": "先实现最小版本"
     },
     {
         "type": "code",
@@ -45,7 +45,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "三、加入最高分和最低分"
+        "text": "加入最高分和最低分"
     },
     {
         "type": "paragraph",
@@ -59,7 +59,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "四、把统计过程分成阶段"
+        "text": "把统计过程分成阶段"
     },
     {
         "type": "paragraph",
@@ -77,7 +77,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "五、用条件分支生成评价"
+        "text": "用条件分支生成评价"
     },
     {
         "type": "code",
@@ -87,7 +87,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "六、加入二维数据：按班级统计"
+        "text": "加入二维数据：按班级统计"
     },
     {
         "type": "paragraph",
@@ -101,7 +101,7 @@ const section = lesson(
     },
     {
         "type": "heading",
-        "text": "七、完整程序应该测试哪些情况？"
+        "text": "完整程序应该测试哪些情况？"
     },
     {
         "type": "list",
