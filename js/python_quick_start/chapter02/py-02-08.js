@@ -146,6 +146,12 @@ const section = lesson(
 ]
 );
 
+section.outcomes = [
+    "能够分析嵌套循环的执行次数，并解释外层循环与内层循环的职责。",
+    "能够遍历二维列表，使用行列索引访问数据并完成按行、按列统计。",
+    "能够处理不规则二维数据、生成组合，并估算嵌套循环的计算量。"
+];
+
 export const py_02_08 = section;
 
 export default section;
