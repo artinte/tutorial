@@ -144,6 +144,12 @@ const section = lesson(
 ]
 );
 
+section.outcomes = [
+    "能够把自然语言业务规则拆解为独立的布尔条件。",
+    "能够使用真值表、and 和 or 表达必须同时满足或满足其一的规则。",
+    "能够使用边界测试和等价类测试检查条件重叠、遗漏，并将规则写成可测试函数。"
+];
+
 export const py_02_09 = section;
 
 export default section;
