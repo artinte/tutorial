@@ -11,6 +11,7 @@ import { py_03_08 } from "./chapter03/py-03-08.js";
 import { py_03_09 } from "./chapter03/py-03-09.js";
 import { py_03_10 } from "./chapter03/py-03-10.js";
 import { py_03_11 } from "./chapter03/py-03-11.js";
+import { py_03_12 } from "./chapter03/py-03-12.js";
 
 export const chapter03 = {
     id: "chapter-03",
@@ -29,7 +30,8 @@ export const chapter03 = {
         "将复杂任务拆分为职责清晰、可复用的函数",
         "理解递归的结束条件与递归步骤，并比较递归和循环",
         "使用文档字符串、类型注解和断言表达、检查函数行为",
-        "组合函数、条件和循环完成小型程序"
+        "组合函数、条件和循环完成小型程序",
+        "通过综合项目掌握参数校验、异常处理、函数拆分和自动化测试"
     ],
     sections: [
         py_03_01,
@@ -41,7 +43,9 @@ export const chapter03 = {
         py_03_05,
         py_03_08,
         py_03_10,
-        py_03_06
+        py_03_11,
+        py_03_06,
+        py_03_12
     ]
 };
 
