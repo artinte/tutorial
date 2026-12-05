@@ -163,6 +163,12 @@ const section = lesson(
 ]
 );
 
+section.outcomes = [
+    "能够使用 for 遍历列表、字符串和字典，并解释循环变量每一轮取得的值。",
+    "能够使用 range()、enumerate() 和 zip() 完成范围遍历、索引获取和并行处理。",
+    "能够使用嵌套循环处理二维数据，并完成计数、累加、筛选和基础统计。"
+];
+
 export const py_02_03 = section;
 
 export default section;
