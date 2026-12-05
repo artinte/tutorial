@@ -47,6 +47,12 @@ const section = lesson(
         thinking("想一想", "如果把 case (x, y) 放到 case (0, y) 前面，会发生什么？为什么更宽泛的模式通常应该放在后面？")
     ]
 );
+section.objectives = [
+    "能够说明 match / case 的基本语法与 Python 3.10 及以上版本要求，并使用 case 匹配固定值和多个备选值。",
+    "能够使用通配模式 _ 处理未匹配情况，理解模式匹配的顺序，并通过元组等结构模式提取数据。",
+    "能够根据问题类型选择 match / case 或 if / elif：固定选项优先考虑 match，范围判断和复杂布尔条件通常使用 if / elif。"
+];
+
 section.outcomes = ["能够使用 match / case 处理固定选项和简单结构模式，并判断何时应继续使用 if / elif。"];
 export const py_02_12 = section;
 export default section;
