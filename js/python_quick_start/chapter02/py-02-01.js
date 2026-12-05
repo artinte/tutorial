@@ -174,6 +174,12 @@ const section = lesson(
 ]
 );
 
+section.outcomes = [
+    "能够区分布尔值、比较运算和逻辑运算，并正确写出常见比较表达式。",
+    "能够使用 and、or、not 组合条件，并解释括号、运算优先级和短路求值。",
+    "能够使用真值测试判断字符串、数字和容器是否为空，并分析订单优惠条件。"
+];
+
 export const py_02_01 = section;
 
 export default section;
