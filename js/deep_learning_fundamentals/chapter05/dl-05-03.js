@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-05-03
-   PyTorch nn.Transformer
-   Source: docs/nn_transformer.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-05-03 · Source: docs/nn_transformer.html */
 
 export const dl_05_03 = {
     id: "dl-05-03",
@@ -13,7 +9,7 @@ export const dl_05_03 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/nn_transformer.html",
     sourcePath: "docs/nn_transformer.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

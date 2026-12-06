@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-09-08
-   自编码器入门
-   Source: docs/intro_auto_encoder.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-09-08 · Source: docs/intro_auto_encoder.html */
 
 export const dl_09_08 = {
     id: "dl-09-08",
@@ -13,7 +9,7 @@ export const dl_09_08 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/intro_auto_encoder.html",
     sourcePath: "docs/intro_auto_encoder.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

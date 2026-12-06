@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-07-01
-   使用 Transformer 预测 MIDI
-   Source: docs/trans_transformer.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-07-01 · Source: docs/trans_transformer.html */
 
 export const dl_07_01 = {
     id: "dl-07-01",
@@ -13,7 +9,7 @@ export const dl_07_01 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/trans_transformer.html",
     sourcePath: "docs/trans_transformer.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

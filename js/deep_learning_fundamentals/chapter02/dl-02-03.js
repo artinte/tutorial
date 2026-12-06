@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-02-03
-   PyTorch 基础
-   Source: docs/pytorch_basics.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-02-03 · Source: docs/pytorch_basics.html */
 
 export const dl_02_03 = {
     id: "dl-02-03",
@@ -13,7 +9,7 @@ export const dl_02_03 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/pytorch_basics.html",
     sourcePath: "docs/pytorch_basics.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

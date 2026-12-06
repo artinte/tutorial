@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-02-04
-   激活函数
-   Source: docs/activation_function.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-02-04 · Source: docs/activation_function.html */
 
 export const dl_02_04 = {
     id: "dl-02-04",
@@ -13,7 +9,7 @@ export const dl_02_04 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/activation_function.html",
     sourcePath: "docs/activation_function.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

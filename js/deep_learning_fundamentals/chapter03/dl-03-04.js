@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-03-04
-   U-Net 图像分割网络
-   Source: docs/u_net.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-03-04 · Source: docs/u_net.html */
 
 export const dl_03_04 = {
     id: "dl-03-04",
@@ -13,7 +9,7 @@ export const dl_03_04 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/u_net.html",
     sourcePath: "docs/u_net.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

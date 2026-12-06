@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-01-04
-   深度学习原理
-   Source: docs/principle_learn.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-01-04 · Source: docs/principle_learn.html */
 
 export const dl_01_04 = {
     id: "dl-01-04",
@@ -13,7 +9,7 @@ export const dl_01_04 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/principle_learn.html",
     sourcePath: "docs/principle_learn.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

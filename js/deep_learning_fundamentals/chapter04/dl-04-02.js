@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-04-02
-   文本预处理与词嵌入
-   Source: docs/word_embed.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-04-02 · Source: docs/word_embed.html */
 
 export const dl_04_02 = {
     id: "dl-04-02",
@@ -13,7 +9,7 @@ export const dl_04_02 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/word_embed.html",
     sourcePath: "docs/word_embed.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

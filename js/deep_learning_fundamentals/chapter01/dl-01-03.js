@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-01-03
-   数据表示
-   Source: docs/data_represent.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-01-03 · Source: docs/data_represent.html */
 
 export const dl_01_03 = {
     id: "dl-01-03",
@@ -13,7 +9,7 @@ export const dl_01_03 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/data_represent.html",
     sourcePath: "docs/data_represent.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

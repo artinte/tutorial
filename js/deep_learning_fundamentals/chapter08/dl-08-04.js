@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-08-04
-   音乐转录
-   Source: docs/music_transcription.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-08-04 · Source: docs/music_transcription.html */
 
 export const dl_08_04 = {
     id: "dl-08-04",
@@ -13,7 +9,7 @@ export const dl_08_04 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/music_transcription.html",
     sourcePath: "docs/music_transcription.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

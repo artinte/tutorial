@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-05-07
-   BERT 预训练模型
-   Source: docs/bert.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-05-07 · Source: docs/bert.html */
 
 export const dl_05_07 = {
     id: "dl-05-07",
@@ -13,7 +9,7 @@ export const dl_05_07 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/bert.html",
     sourcePath: "docs/bert.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

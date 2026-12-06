@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-03-05
-   DenseNet 密集连接网络
-   Source: docs/dense_net.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-03-05 · Source: docs/dense_net.html */
 
 export const dl_03_05 = {
     id: "dl-03-05",
@@ -13,7 +9,7 @@ export const dl_03_05 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/dense_net.html",
     sourcePath: "docs/dense_net.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

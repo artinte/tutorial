@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-03-01
-   从零实现卷积神经网络
-   Source: docs/cnn_classify_stratch.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-03-01 · Source: docs/cnn_classify_stratch.html */
 
 export const dl_03_01 = {
     id: "dl-03-01",
@@ -13,7 +9,7 @@ export const dl_03_01 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/cnn_classify_stratch.html",
     sourcePath: "docs/cnn_classify_stratch.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

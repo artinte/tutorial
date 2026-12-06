@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-05-04
-   多头注意力
-   Source: docs/multihead_attention.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-05-04 · Source: docs/multihead_attention.html */
 
 export const dl_05_04 = {
     id: "dl-05-04",
@@ -13,7 +9,7 @@ export const dl_05_04 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/multihead_attention.html",
     sourcePath: "docs/multihead_attention.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

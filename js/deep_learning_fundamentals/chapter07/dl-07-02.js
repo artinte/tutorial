@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-07-02
-   EasyOCR 文本识别
-   Source: docs/easy_ocr.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-07-02 · Source: docs/easy_ocr.html */
 
 export const dl_07_02 = {
     id: "dl-07-02",
@@ -13,7 +9,7 @@ export const dl_07_02 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/easy_ocr.html",
     sourcePath: "docs/easy_ocr.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-02-06
-   优化器
-   Source: docs/optimizer.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-02-06 · Source: docs/optimizer.html */
 
 export const dl_02_06 = {
     id: "dl-02-06",
@@ -13,7 +9,7 @@ export const dl_02_06 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/optimizer.html",
     sourcePath: "docs/optimizer.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

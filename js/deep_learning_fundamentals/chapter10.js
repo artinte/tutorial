@@ -1,7 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · CHAPTER 10
-   强化学习 / Reinforcement Learning
-========================================================= */
+/* Deep Learning Fundamentals · Chapter 10 */
 
 import { dl_10_01 } from "./chapter10/dl-10-01.js";
 import { dl_10_02 } from "./chapter10/dl-10-02.js";
@@ -15,7 +12,7 @@ export const chapter10 = {
     number: "10",
     title: "强化学习",
     englishTitle: "Reinforcement Learning",
-    description: "本章迁移自 artinte/deep-learning 的 Reinforcement Learning 主题。课程内容拆分为独立小节，后续按 Python Quick Start 的教材组织方式逐节补充完整讲解、公式、代码、输出分析与练习。",
+    description: "本章迁移自 artinte/deep-learning 的 Reinforcement Learning 主题。每个小节独立维护，后续按 Python Quick Start 的教材组织方式逐节补充完整讲解、公式、代码、输出分析与练习。",
     objectives: [
         "建立本章主题的整体知识框架",
         "理解各小节中的核心概念、数学表达和模型结构",

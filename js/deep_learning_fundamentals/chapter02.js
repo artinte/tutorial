@@ -1,7 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · CHAPTER 02
-   全连接神经网络 / Fully Connected Network
-========================================================= */
+/* Deep Learning Fundamentals · Chapter 02 */
 
 import { dl_02_01 } from "./chapter02/dl-02-01.js";
 import { dl_02_02 } from "./chapter02/dl-02-02.js";
@@ -15,7 +12,7 @@ export const chapter02 = {
     number: "02",
     title: "全连接神经网络",
     englishTitle: "Fully Connected Network",
-    description: "本章迁移自 artinte/deep-learning 的 Fully Connected Network 主题。课程内容拆分为独立小节，后续按 Python Quick Start 的教材组织方式逐节补充完整讲解、公式、代码、输出分析与练习。",
+    description: "本章迁移自 artinte/deep-learning 的 Fully Connected Network 主题。每个小节独立维护，后续按 Python Quick Start 的教材组织方式逐节补充完整讲解、公式、代码、输出分析与练习。",
     objectives: [
         "建立本章主题的整体知识框架",
         "理解各小节中的核心概念、数学表达和模型结构",

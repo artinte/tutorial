@@ -1,7 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · CHAPTER 15
-   图神经网络 / Graph Neural Network
-========================================================= */
+/* Deep Learning Fundamentals · Chapter 15 */
 
 import { dl_15_01 } from "./chapter15/dl-15-01.js";
 import { dl_15_02 } from "./chapter15/dl-15-02.js";
@@ -14,7 +11,7 @@ export const chapter15 = {
     number: "15",
     title: "图神经网络",
     englishTitle: "Graph Neural Network",
-    description: "本章迁移自 artinte/deep-learning 的 Graph Neural Network 主题。课程内容拆分为独立小节，后续按 Python Quick Start 的教材组织方式逐节补充完整讲解、公式、代码、输出分析与练习。",
+    description: "本章迁移自 artinte/deep-learning 的 Graph Neural Network 主题。每个小节独立维护，后续按 Python Quick Start 的教材组织方式逐节补充完整讲解、公式、代码、输出分析与练习。",
     objectives: [
         "建立本章主题的整体知识框架",
         "理解各小节中的核心概念、数学表达和模型结构",

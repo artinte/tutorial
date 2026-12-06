@@ -1,10 +1,5 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · COURSE ENTRY
-   ---------------------------------------------------------
-   Course → Chapter → Lesson
-   Each chapter and each lesson is maintained independently,
-   following the module organization of Python Quick Start.
-========================================================= */
+/* Deep Learning Fundamentals · Course Entry
+   Course → Chapter → Lesson; one lesson per independent module. */
 
 import { chapter01 } from "./chapter01.js";
 import { chapter02 } from "./chapter02.js";
@@ -23,22 +18,21 @@ import { chapter14 } from "./chapter14.js";
 import { chapter15 } from "./chapter15.js";
 
 export const COURSE_ID = "deep_learning_fundamentals";
-
 export const COURSE = {
     id: COURSE_ID,
     title: "深度学习基础",
     englishTitle: "Deep Learning with PyTorch",
     description: "以 artinte/deep-learning 原始课程为基础，系统学习张量与梯度、全连接网络、CNN、RNN、Transformer、扩散模型，以及文本、音频、视觉、强化学习和深度学习工程实践。",
-    version: "2.0.0",
+    version: "2.0.1",
     language: "zh-CN",
     sourceRepository: "https://github.com/artinte/deep-learning",
     level: "基础 → 进阶 → 工程实践",
     duration: "按小节学习",
     features: [
         "15 个章节，84 个独立小节",
-        "章节与课时分别维护，目录清晰",
+        "章节与课时分别维护，采用 Python Quick Start 的模块组织方式",
         "迁移原项目 README 中已有的内容摘要和代码片段",
-        "保留每节原始文档地址，便于继续核对和迁移",
+        "保留每节原始文档地址，便于后续完整迁移与核对",
         "复用共享阅读器、公式和代码内容渲染"
     ],
     goals: [
@@ -51,7 +45,6 @@ export const COURSE = {
         "能够阅读并逐步实现 PyTorch 深度学习项目"
     ]
 };
-
 export const chapters = [
     chapter01,
     chapter02,
@@ -69,10 +62,8 @@ export const chapters = [
     chapter14,
     chapter15
 ];
-
 export const COURSE_STATS = {
     chapters: chapters.length,
     lessons: chapters.reduce((sum, chapter) => sum + chapter.sections.length, 0)
 };
-
 export default chapters;

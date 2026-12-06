@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-05-08
-   视觉 Transformer（ViT）
-   Source: docs/vision_transformer.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-05-08 · Source: docs/vision_transformer.html */
 
 export const dl_05_08 = {
     id: "dl-05-08",
@@ -13,7 +9,7 @@ export const dl_05_08 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/vision_transformer.html",
     sourcePath: "docs/vision_transformer.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

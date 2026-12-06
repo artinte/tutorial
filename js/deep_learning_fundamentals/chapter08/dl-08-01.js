@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-08-01
-   语音特征提取
-   Source: docs/speech_feature.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-08-01 · Source: docs/speech_feature.html */
 
 export const dl_08_01 = {
     id: "dl-08-01",
@@ -13,7 +9,7 @@ export const dl_08_01 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/speech_feature.html",
     sourcePath: "docs/speech_feature.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

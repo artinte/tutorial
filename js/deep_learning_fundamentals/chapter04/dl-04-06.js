@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-04-06
-   基于注意力的机器翻译
-   Source: docs/attention_nmt.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-04-06 · Source: docs/attention_nmt.html */
 
 export const dl_04_06 = {
     id: "dl-04-06",
@@ -13,7 +9,7 @@ export const dl_04_06 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/attention_nmt.html",
     sourcePath: "docs/attention_nmt.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

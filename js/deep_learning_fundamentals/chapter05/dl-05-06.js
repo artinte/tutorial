@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-05-06
-   GPT 语言模型
-   Source: docs/nano_gpt.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-05-06 · Source: docs/nano_gpt.html */
 
 export const dl_05_06 = {
     id: "dl-05-06",
@@ -13,7 +9,7 @@ export const dl_05_06 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/nano_gpt.html",
     sourcePath: "docs/nano_gpt.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

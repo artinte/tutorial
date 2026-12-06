@@ -1,7 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · CHAPTER 13
-   模型优化 / Model Optimization
-========================================================= */
+/* Deep Learning Fundamentals · Chapter 13 */
 
 import { dl_13_01 } from "./chapter13/dl-13-01.js";
 import { dl_13_02 } from "./chapter13/dl-13-02.js";
@@ -13,7 +10,7 @@ export const chapter13 = {
     number: "13",
     title: "模型优化",
     englishTitle: "Model Optimization",
-    description: "本章迁移自 artinte/deep-learning 的 Model Optimization 主题。课程内容拆分为独立小节，后续按 Python Quick Start 的教材组织方式逐节补充完整讲解、公式、代码、输出分析与练习。",
+    description: "本章迁移自 artinte/deep-learning 的 Model Optimization 主题。每个小节独立维护，后续按 Python Quick Start 的教材组织方式逐节补充完整讲解、公式、代码、输出分析与练习。",
     objectives: [
         "建立本章主题的整体知识框架",
         "理解各小节中的核心概念、数学表达和模型结构",

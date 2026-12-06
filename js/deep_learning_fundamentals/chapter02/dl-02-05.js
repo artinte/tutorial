@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-02-05
-   损失函数
-   Source: docs/loss_function.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-02-05 · Source: docs/loss_function.html */
 
 export const dl_02_05 = {
     id: "dl-02-05",
@@ -13,7 +9,7 @@ export const dl_02_05 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/loss_function.html",
     sourcePath: "docs/loss_function.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-05-02
-   论文解读：Attention Is All You Need
-   Source: docs/transformer_paper.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-05-02 · Source: docs/transformer_paper.html */
 
 export const dl_05_02 = {
     id: "dl-05-02",
@@ -13,7 +9,7 @@ export const dl_05_02 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/transformer_paper.html",
     sourcePath: "docs/transformer_paper.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

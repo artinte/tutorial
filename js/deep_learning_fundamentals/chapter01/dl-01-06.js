@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-01-06
-   梯度下降
-   Source: docs/gradient_descent.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-01-06 · Source: docs/gradient_descent.html */
 
 export const dl_01_06 = {
     id: "dl-01-06",
@@ -13,7 +9,7 @@ export const dl_01_06 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/gradient_descent.html",
     sourcePath: "docs/gradient_descent.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

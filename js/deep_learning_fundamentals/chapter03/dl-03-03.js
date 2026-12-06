@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-03-03
-   ResNet 残差网络
-   Source: docs/res_net.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-03-03 · Source: docs/res_net.html */
 
 export const dl_03_03 = {
     id: "dl-03-03",
@@ -13,7 +9,7 @@ export const dl_03_03 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/res_net.html",
     sourcePath: "docs/res_net.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-01-05
-   微积分基础
-   Source: docs/calculus.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-01-05 · Source: docs/calculus.html */
 
 export const dl_01_05 = {
     id: "dl-01-05",
@@ -13,7 +9,7 @@ export const dl_01_05 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/calculus.html",
     sourcePath: "docs/calculus.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

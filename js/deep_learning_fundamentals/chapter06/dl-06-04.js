@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-06-04
-   从零实现扩散模型
-   Source: docs/diffusion_scratch.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-06-04 · Source: docs/diffusion_scratch.html */
 
 export const dl_06_04 = {
     id: "dl-06-04",
@@ -13,7 +9,7 @@ export const dl_06_04 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/diffusion_scratch.html",
     sourcePath: "docs/diffusion_scratch.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

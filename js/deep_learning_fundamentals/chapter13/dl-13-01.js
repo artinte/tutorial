@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-13-01
-   LoRA 低秩适配
-   Source: docs/lora.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-13-01 · Source: docs/lora.html */
 
 export const dl_13_01 = {
     id: "dl-13-01",
@@ -13,7 +9,7 @@ export const dl_13_01 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/lora.html",
     sourcePath: "docs/lora.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

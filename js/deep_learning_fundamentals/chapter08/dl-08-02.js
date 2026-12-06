@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-08-02
-   自动语音识别
-   Source: docs/speech_recognition.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-08-02 · Source: docs/speech_recognition.html */
 
 export const dl_08_02 = {
     id: "dl-08-02",
@@ -13,7 +9,7 @@ export const dl_08_02 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/speech_recognition.html",
     sourcePath: "docs/speech_recognition.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

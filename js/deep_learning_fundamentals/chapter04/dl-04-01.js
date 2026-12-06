@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-04-01
-   从零实现循环神经网络
-   Source: docs/rnn_classify_scratch.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-04-01 · Source: docs/rnn_classify_scratch.html */
 
 export const dl_04_01 = {
     id: "dl-04-01",
@@ -13,7 +9,7 @@ export const dl_04_01 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/rnn_classify_scratch.html",
     sourcePath: "docs/rnn_classify_scratch.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

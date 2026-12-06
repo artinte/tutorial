@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-05-01
-   注意力机制
-   Source: docs/attention_mechanism.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-05-01 · Source: docs/attention_mechanism.html */
 
 export const dl_05_01 = {
     id: "dl-05-01",
@@ -13,7 +9,7 @@ export const dl_05_01 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/attention_mechanism.html",
     sourcePath: "docs/attention_mechanism.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

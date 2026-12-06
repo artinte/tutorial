@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-02-02
-   点分类任务
-   Source: docs/point_classify.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-02-02 · Source: docs/point_classify.html */
 
 export const dl_02_02 = {
     id: "dl-02-02",
@@ -13,7 +9,7 @@ export const dl_02_02 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/point_classify.html",
     sourcePath: "docs/point_classify.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

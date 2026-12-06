@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-01-01
-   安装 PyTorch
-   Source: docs/pytorch_install.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-01-01 · Source: docs/pytorch_install.html */
 
 export const dl_01_01 = {
     id: "dl-01-01",
@@ -13,7 +9,7 @@ export const dl_01_01 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/pytorch_install.html",
     sourcePath: "docs/pytorch_install.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

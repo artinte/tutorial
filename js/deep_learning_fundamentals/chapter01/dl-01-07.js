@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-01-07
-   从零实现神经网络
-   Source: docs/network_scratch.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-01-07 · Source: docs/network_scratch.html */
 
 export const dl_01_07 = {
     id: "dl-01-07",
@@ -13,7 +9,7 @@ export const dl_01_07 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/network_scratch.html",
     sourcePath: "docs/network_scratch.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

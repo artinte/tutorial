@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-02-01
-   线性代数
-   Source: docs/linear_algebra.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-02-01 · Source: docs/linear_algebra.html */
 
 export const dl_02_01 = {
     id: "dl-02-01",
@@ -13,7 +9,7 @@ export const dl_02_01 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/linear_algebra.html",
     sourcePath: "docs/linear_algebra.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

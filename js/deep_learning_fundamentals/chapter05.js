@@ -1,7 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · CHAPTER 05
-   Transformer 架构 / Transformer
-========================================================= */
+/* Deep Learning Fundamentals · Chapter 05 */
 
 import { dl_05_01 } from "./chapter05/dl-05-01.js";
 import { dl_05_02 } from "./chapter05/dl-05-02.js";
@@ -17,7 +14,7 @@ export const chapter05 = {
     number: "05",
     title: "Transformer 架构",
     englishTitle: "Transformer",
-    description: "本章迁移自 artinte/deep-learning 的 Transformer 主题。课程内容拆分为独立小节，后续按 Python Quick Start 的教材组织方式逐节补充完整讲解、公式、代码、输出分析与练习。",
+    description: "本章迁移自 artinte/deep-learning 的 Transformer 主题。每个小节独立维护，后续按 Python Quick Start 的教材组织方式逐节补充完整讲解、公式、代码、输出分析与练习。",
     objectives: [
         "建立本章主题的整体知识框架",
         "理解各小节中的核心概念、数学表达和模型结构",

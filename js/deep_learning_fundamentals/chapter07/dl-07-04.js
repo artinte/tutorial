@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-07-04
-   聊天机器人
-   Source: docs/chatbots.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-07-04 · Source: docs/chatbots.html */
 
 export const dl_07_04 = {
     id: "dl-07-04",
@@ -13,7 +9,7 @@ export const dl_07_04 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/chatbots.html",
     sourcePath: "docs/chatbots.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

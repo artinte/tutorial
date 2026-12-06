@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-04-05
-   神经机器翻译
-   Source: docs/nmt_align.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-04-05 · Source: docs/nmt_align.html */
 
 export const dl_04_05 = {
     id: "dl-04-05",
@@ -13,7 +9,7 @@ export const dl_04_05 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/nmt_align.html",
     sourcePath: "docs/nmt_align.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

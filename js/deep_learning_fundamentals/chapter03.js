@@ -1,7 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · CHAPTER 03
-   卷积神经网络 / Convolutional Network
-========================================================= */
+/* Deep Learning Fundamentals · Chapter 03 */
 
 import { dl_03_01 } from "./chapter03/dl-03-01.js";
 import { dl_03_02 } from "./chapter03/dl-03-02.js";
@@ -14,7 +11,7 @@ export const chapter03 = {
     number: "03",
     title: "卷积神经网络",
     englishTitle: "Convolutional Network",
-    description: "本章迁移自 artinte/deep-learning 的 Convolutional Network 主题。课程内容拆分为独立小节，后续按 Python Quick Start 的教材组织方式逐节补充完整讲解、公式、代码、输出分析与练习。",
+    description: "本章迁移自 artinte/deep-learning 的 Convolutional Network 主题。每个小节独立维护，后续按 Python Quick Start 的教材组织方式逐节补充完整讲解、公式、代码、输出分析与练习。",
     objectives: [
         "建立本章主题的整体知识框架",
         "理解各小节中的核心概念、数学表达和模型结构",

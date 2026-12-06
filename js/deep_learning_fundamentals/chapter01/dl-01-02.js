@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-01-02
-   张量简介
-   Source: docs/tensor_intro.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-01-02 · Source: docs/tensor_intro.html */
 
 export const dl_01_02 = {
     id: "dl-01-02",
@@ -13,7 +9,7 @@ export const dl_01_02 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/tensor_intro.html",
     sourcePath: "docs/tensor_intro.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {

@@ -1,8 +1,4 @@
-/* =========================================================
-   DEEP LEARNING FUNDAMENTALS · dl-04-03
-   Word2Vec 词向量
-   Source: docs/word2vec.html
-   ========================================================= */
+/* Deep Learning Fundamentals · dl-04-03 · Source: docs/word2vec.html */
 
 export const dl_04_03 = {
     id: "dl-04-03",
@@ -13,7 +9,7 @@ export const dl_04_03 = {
     sourceLanguage: "en",
     sourceUrl: "https://artinte.github.io/deep-learning/word2vec.html",
     sourcePath: "docs/word2vec.html",
-    contentStatus: readme-summary-migrated,
+    contentStatus: "readme-summary-migrated",
     objectives: [],
     content: [
     {
