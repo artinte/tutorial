@@ -1,233 +1,52 @@
-/* =========================================================
-   PYTHON QUICK START · 第六章
-   py-06-09
-========================================================= */
+import { paragraph, heading, code, practice, thinking, note, concepts, checklist, lesson } from "../../shared/content_blocks.js";
 
-import {
-    paragraph,
-    heading,
-    code,
-    practice,
-    thinking,
-    note,
-    callout,
-    concepts,
-    checklist,
-    image,
-
-    lesson
-} from "../../shared/content_blocks.js";
-
-export const py_06_09 =         lesson(
-            "py-06-09",
-
-            "综合项目：搭建一个多文件 Python 程序",
-
-            "把 Module、Package、函数、数据结构和程序入口组合成一个真正的小型项目。",
-
-            [
-
-                paragraph(
-                    "前面的内容都是单独学习模块、Package、pip 和虚拟环境。现在把它们组合起来。"
-                ),
-
-                paragraph(
-                    "我们制作一个简单的“学生成绩分析器”。项目结构如下："
-                ),
-
-                code(
-                    `student_app/
-│
-├── .venv/
-│
-├── main.py
-│
-├── analysis/
-│   ├── __init__.py
-│   └── scores.py
-│
-├── data/
-│   ├── __init__.py
-│   └── students.py
-│
-└── requirements.txt`,
-                    "项目结构",
-                    "text"
-                ),
-
-                paragraph(
-                    "data/students.py 负责保存学生数据。"
-                ),
-
-                code(
-                    `students = [
-    {
-        "name": "Alice",
-        "scores": [90, 95, 88]
-    },
-    {
-        "name": "Bob",
-        "scores": [82, 86, 91]
-    },
-    {
-        "name": "Charlie",
-        "scores": [95, 97, 94]
-    }
-]`,
-                    "data/students.py"
-                ),
-
-                paragraph(
-                    "analysis/scores.py 负责成绩计算。"
-                ),
-
-                code(
-                    `def average(scores):
-
-    return sum(scores) / len(scores)
-
-
-def highest_score(scores):
-
-    return max(scores)
-
-
-def lowest_score(scores):
-
-    return min(scores)`,
-                    "analysis/scores.py"
-                ),
-
-                paragraph(
-                    "main.py 负责组织整个程序。"
-                ),
-
-                code(
-                    `from data.students import students
-
-from analysis.scores import (
-    average,
-    highest_score,
-    lowest_score
-)
-
-
-def main():
-
-    for student in students:
-
-        scores = student["scores"]
-
-        avg = average(scores)
-
-        high = highest_score(scores)
-
-        low = lowest_score(scores)
-
-        print(
-            student["name"],
-            "平均分：",
-            round(avg, 2),
-            "最高：",
-            high,
-            "最低：",
-            low
-        )
-
-
-if __name__ == "__main__":
-    main()`,
-                    "main.py"
-                ),
-
-                paragraph(
-                    "现在这个程序已经不再是一个简单的单文件脚本，而是一个真正具有基本项目结构的 Python 程序。"
-                ),
-
-                image(
-                    "完整项目结构",
-                    `
-<div class="ds-diagram project-architecture">
-
-    <div class="project-root">
-        student_app
-    </div>
-
-    <div class="project-columns">
-
-        <div class="project-column">
-            <strong>main.py</strong>
-            <span>程序入口</span>
-        </div>
-
-        <div class="project-column">
-            <strong>data</strong>
-            <span>学生数据</span>
-        </div>
-
-        <div class="project-column">
-            <strong>analysis</strong>
-            <span>成绩分析</span>
-        </div>
-
-        <div class="project-column">
-            <strong>.venv</strong>
-            <span>项目环境</span>
-        </div>
-
-    </div>
-
-</div>
-                    `,
-                    "一个项目通常可以按照数据、业务逻辑、入口和环境等职责进行组织。"
-                ),
-
-                callout(
-                    "从这一章开始",
-                    "你已经从“写 Python 代码”开始进入“组织 Python 项目”。这是从初学者走向真正开发的重要一步。"
-                ),
-
-                practice(
-                    "综合练习：重构一个旧项目",
-                    "选择前面写过的一个程序，把它拆成至少两个 Module，并使用 main() 作为程序入口。"
-                ),
-
-                practice(
-                    "综合练习：建立自己的 tools Package",
-                    "创建 tools package，加入 calculator.py、text.py 和 date.py，并在 main.py 中分别调用。"
-                ),
-
-                checklist([
-                    "我理解什么是 Module",
-                    "我知道一个 .py 文件可以成为 Module",
-                    "我会使用 import",
-                    "我会使用 from ... import",
-                    "我理解 alias",
-                    "我理解模块名称空间",
-                    "我理解 Package",
-                    "我知道如何从 Package 导入 Module",
-                    "我理解 __name__",
-                    "我会使用 if __name__ == '__main__'",
-                    "我知道 python -m 的基本作用",
-                    "我知道标准库和第三方 Package 的区别",
-                    "我会使用 pip 安装 Package",
-                    "我知道 requirements.txt 的作用",
-                    "我理解虚拟环境",
-                    "我会创建 .venv",
-                    "我能组织一个基本的多文件 Python 项目"
-                ]),
-
-                note(
-                    "下一章",
-                    "下一章将进入 Python 标准库。你会开始真正认识 Python 自带的工具箱：pathlib、datetime、json、random、collections、itertools 等，并学习如何利用标准库减少重复造轮子。"
-                )
-            ]
-        );
-
-py_06_09.outcomes = [
-    "能设计包含入口、数据模块和业务模块的多文件项目结构",
-    "能使用 Package、函数和数据结构组织完整程序",
-    "能创建虚拟环境、安装依赖并通过依赖清单复现项目环境"
-];
-
-export default py_06_09;
+const section = lesson("py-06-09", "综合项目：构建可运行、可测试、可复现的成绩分析工具", "把模块、Package、导入机制、入口保护、python -m、pip 和虚拟环境整合成一个完整项目，并通过测试与故障排查验收。", [
+paragraph("前八节分别学习了模块、导入、包、入口、模块运行方式、第三方依赖和虚拟环境。现在把它们组合成一个小型命令行项目。目标不是堆更多语法，而是体验真实开发中的完整过程：先划分职责，再组织包结构，明确入口，验证运行方式，最后编写测试并让其他人能够重建环境。"),
+heading("1. 项目需求与验收目标"),
+paragraph("我们要开发一个学生成绩分析工具。输入学生记录，输出每位学生的平均分、最高分、最低分和等级，并生成班级汇总。项目需要处理空成绩、非法数据和文件路径；业务计算不能依赖终端打印；模块被导入时不能自动运行整套程序。"),
+concepts(["数据层：保存和读取学生记录。","业务层：计算平均分、等级和班级统计。","展示层：把结果格式化为文本。","应用入口：解析命令行参数并协调各层。","测试层：验证业务规则和边界条件。"]),
+heading("2. 项目目录"),
+code("student_report/\n├── .venv/                    # 本地虚拟环境，不提交 Git\n├── requirements.txt         # 第三方依赖清单（本项目核心功能使用标准库）\n├── README.md\n├── student_report/\n│   ├── __init__.py\n│   ├── __main__.py\n│   ├── cli.py\n│   ├── data/\n│   │   ├── __init__.py\n│   │   └── sample_data.py\n│   ├── services/\n│   │   ├── __init__.py\n│   │   └── analysis.py\n│   └── presentation/\n│       ├── __init__.py\n│       └── formatter.py\n└── tests/\n    └── test_analysis.py", "最终项目结构", "text"),
+paragraph("外层 student_report 是项目根目录，内层 student_report 是可导入的 Python 包。两者同名在真实项目中可以使用，但初学时要注意命令执行位置：下面所有 python -m 命令都从外层项目根目录执行。"),
+heading("3. 第一步：准备数据模块"),
+code("# student_report/data/sample_data.py\nSTUDENTS = [\n    {\"name\": \"林青\", \"scores\": [88, 92, 79]},\n    {\"name\": \"周宁\", \"scores\": [95, 86, 91]},\n    {\"name\": \"陈晓\", \"scores\": [67, 73, 70]},\n    {\"name\": \"许安\", \"scores\": []},\n]", "sample_data.py"),
+paragraph("数据模块只提供示例数据，不负责计算和打印。第四条记录故意使用空列表，后面用它验证边界处理。实际项目中数据可能来自 CSV、JSON 或数据库，但数据来源变化不应迫使成绩计算函数重写。"),
+heading("4. 第二步：实现业务规则"),
+code("# student_report/services/analysis.py\ndef validate_scores(scores):\n    if not isinstance(scores, (list, tuple)):\n        raise TypeError(\"scores 必须是列表或元组\")\n    if not scores:\n        raise ValueError(\"成绩列表不能为空\")\n    for score in scores:\n        if not isinstance(score, (int, float)) or isinstance(score, bool):\n            raise TypeError(\"成绩必须是数字\")\n        if not 0 <= score <= 100:\n            raise ValueError(\"成绩必须在 0 到 100 之间\")\n\ndef average(scores):\n    validate_scores(scores)\n    return sum(scores) / len(scores)\n\ndef grade(score):\n    if not isinstance(score, (int, float)) or isinstance(score, bool):\n        raise TypeError(\"score 必须是数字\")\n    if not 0 <= score <= 100:\n        raise ValueError(\"score 必须在 0 到 100 之间\")\n    if score >= 90:\n        return \"优秀\"\n    if score >= 80:\n        return \"良好\"\n    if score >= 60:\n        return \"及格\"\n    return \"不及格\"\n\ndef analyze_student(student):\n    scores = student[\"scores\"]\n    avg = average(scores)\n    return {\n        \"name\": student[\"name\"],\n        \"average\": avg,\n        \"highest\": max(scores),\n        \"lowest\": min(scores),\n        \"grade\": grade(avg),\n    }", "services/analysis.py"),
+paragraph("validate_scores 把输入规则集中管理；average 不负责读取数据或打印；analyze_student 组合多个计算函数并返回字典。这里明确把空列表定义为无效输入，调用方必须决定如何呈现该学生，而不是让 sum(scores) / len(scores) 在运行时产生未解释的 ZeroDivisionError。"),
+heading("5. 第三步：实现展示模块"),
+code("# student_report/presentation/formatter.py\ndef format_student(result):\n    return (\n        f\"{result['name']}：平均分 {result['average']:.1f}，\"\n        f\"最高 {result['highest']}，最低 {result['lowest']}，\"\n        f\"等级 {result['grade']}\"\n    )\n\ndef format_error(student_name, error):\n    return f\"{student_name}：无法分析（{error}）\"", "presentation/formatter.py"),
+paragraph("格式化函数只负责把结果转换成字符串，不负责 print。这样它可以被命令行、网页或文件导出功能复用。"),
+heading("6. 第四步：编写应用入口"),
+code("# student_report/cli.py\nfrom student_report.data.sample_data import STUDENTS\nfrom student_report.services.analysis import analyze_student\nfrom student_report.presentation.formatter import format_student, format_error\n\ndef main():\n    results = []\n    for student in STUDENTS:\n        try:\n            result = analyze_student(student)\n        except (TypeError, ValueError) as error:\n            print(format_error(student[\"name\"], error))\n        else:\n            results.append(result)\n            print(format_student(result))\n\n    if results:\n        class_average = sum(item[\"average\"] for item in results) / len(results)\n        print(f\"班级平均分：{class_average:.1f}\")\n\nif __name__ == \"__main__\":\n    main()", "cli.py"),
+paragraph("入口负责把数据、业务和展示串起来，并决定如何处理单个学生的错误。注意：这里捕获的是预期的输入异常，不使用 except Exception 把所有程序错误都吞掉。这样真正的编程错误仍能暴露出来。"),
+heading("7. 第五步：为 Package 添加统一入口"),
+code("# student_report/__main__.py\nfrom student_report.cli import main\n\nmain()", "__main__.py"),
+paragraph("有了 __main__.py，就可以从项目根目录运行 python -m student_report。__main__.py 保持薄而明确，实际流程仍由 cli.main() 管理。"),
+heading("8. 第六步：运行项目"),
+code("# 在外层 student_report 项目根目录执行\npython -m student_report", "启动命令", "bash"),
+code("林青：平均分 86.3，最高 92，最低 79，等级 良好\n周宁：平均分 90.7，最高 95，最低 86，等级 优秀\n陈晓：平均分 70.0，最高 73，最低 67，等级 及格\n许安：无法分析（成绩列表不能为空）\n班级平均分：82.3", "预期输出", "text"),
+paragraph("预期输出按示例数据和当前规则计算。若本地结果不同，先检查文件内容是否完整、是否在外层项目根目录运行、导入路径是否命中当前项目，以及是否修改了示例成绩。"),
+heading("9. 第七步：编写测试"),
+code("# tests/test_analysis.py\nimport unittest\n\nfrom student_report.services.analysis import average, grade, analyze_student\n\nclass AnalysisTests(unittest.TestCase):\n    def test_average(self):\n        self.assertEqual(average([80, 90, 100]), 90)\n\n    def test_grade_boundaries(self):\n        self.assertEqual(grade(90), \"优秀\")\n        self.assertEqual(grade(80), \"良好\")\n        self.assertEqual(grade(60), \"及格\")\n        self.assertEqual(grade(59.9), \"不及格\")\n\n    def test_empty_scores(self):\n        with self.assertRaises(ValueError):\n            average([])\n\n    def test_out_of_range_score(self):\n        with self.assertRaises(ValueError):\n            average([101])\n\n    def test_analyze_student(self):\n        result = analyze_student({\"name\": \"测试\", \"scores\": [80, 100]})\n        self.assertEqual(result[\"average\"], 90)\n        self.assertEqual(result[\"highest\"], 100)\n\nif __name__ == \"__main__\":\n    unittest.main()", "tests/test_analysis.py"),
+code("python -m unittest discover -s tests -v", "运行测试", "bash"),
+paragraph("测试直接导入业务模块，不会自动启动命令行程序。这正是模块职责分离和入口保护带来的收益。测试重点覆盖正常输入、等级边界、空数据和越界数据，而不是只验证程序能打印一行文字。"),
+heading("10. 第八步：环境与依赖"),
+paragraph("这个综合项目只使用 Python 标准库，因此不需要第三方依赖。仍然可以为项目创建虚拟环境，保证后续扩展依赖时有清晰边界。"),
+code("python -m venv .venv\n# 激活 .venv 后\npython -m pip --version\npython -m unittest discover -s tests -v", "创建环境并运行测试", "bash"),
+code("# requirements.txt\n# 当前项目仅使用 Python 标准库，无需第三方依赖", "requirements.txt"),
+paragraph("如果后续引入第三方库，再把经过验证的直接依赖加入 requirements.txt。不要为了显得项目完整而安装并不需要的包。"),
+heading("11. 运行方式与导入方式验收"),
+concepts(["从项目根目录运行 python -m student_report，确认包入口工作。","运行 python -m unittest discover -s tests -v，确认测试能导入业务模块。","执行 python -c \"import student_report.services.analysis as a; print(a.__file__)\"，确认导入的是本项目文件。","尝试从错误目录运行模块，观察为什么顶层包可能无法被找到，再回到项目根目录运行。"]),
+heading("12. 常见故障排查"),
+concepts(["No module named student_report：确认当前目录是外层项目根目录，且内层包目录名称正确。","attempted relative import：检查是否直接运行包内文件；本项目统一使用 python -m student_report。","测试时意外执行 CLI：检查 cli.py 是否有 if __name__ == \"__main__\" 保护。","成绩为空导致异常：确认 analyze_student 的调用方按业务规则处理 ValueError。","本地导入到其他同名包：查看模块的 __file__，并检查当前工作目录与环境。"]),
+practice("综合练习一：增加 JSON 数据输入", "增加 data/loader.py，使用 pathlib 和 json 从 data/students.json 读取记录。数据读取失败应给出明确错误；analysis.py 不应直接依赖 JSON 文件格式。", "def load_students(path):\n    # 使用 pathlib.Path 与 json.load\n    # 返回学生记录列表"),
+practice("综合练习二：增加班级统计", "实现 analyze_class(students)，返回有效人数、无效人数、班级平均分、最高平均分学生和最低平均分学生。为每个边界编写 unittest。", "def analyze_class(students):\n    # 组合 analyze_student，不要重复实现平均分规则"),
+practice("综合练习三：整理 README", "写明 Python 版本要求、创建虚拟环境、安装依赖、运行程序、运行测试的完整命令，并注明所有命令应从项目根目录执行。", "## Setup\npython -m venv .venv\n\n## Run\npython -m student_report\n\n## Test\npython -m unittest discover -s tests -v"),
+thinking("从能运行到可维护", "如果现在要把成绩数据来源从 Python 列表改为 CSV 文件，哪些模块应该变化，哪些模块不应该变化？请用依赖方向解释为什么。"),
+note("本章项目的完成标准", "不仅要看到预期输出，还要确认：从项目根目录可以通过 python -m 启动；测试能独立导入业务模块；空数据和越界数据有明确处理；虚拟环境可以重建；README 中的命令在干净环境下仍然成立。"),
+checklist(["项目按数据、业务、展示和入口拆分。","所有包目录具有正确的 __init__.py。","能从项目根目录使用 python -m student_report 启动。","导入业务模块不会自动启动命令行流程。","业务规则覆盖空列表和越界数据。","测试覆盖正常值、边界值和异常输入。","能够使用 unittest 运行测试。","理解 requirements.txt 与虚拟环境在本项目中的作用。","README 记录可复现的运行与测试步骤。"])
+]);
+section.outcomes = ["能够独立设计包含多个 Package 和职责模块的 Python 项目。","能够使用 __main__.py、python -m 和入口保护构建稳定启动流程。","能够通过 unittest 验证业务规则、边界条件和模块复用。","能够说明虚拟环境、依赖清单和 README 如何帮助他人复现项目。"];
+export const py_06_09 = section;
+export default section;

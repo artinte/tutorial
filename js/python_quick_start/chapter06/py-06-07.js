@@ -1,172 +1,56 @@
-/* =========================================================
-   PYTHON QUICK START · 第六章
-   py-06-07
-========================================================= */
+import { paragraph, heading, code, practice, thinking, note, concepts, checklist, lesson } from "../../shared/content_blocks.js";
 
-import {
-    paragraph,
-    heading,
-    code,
-    practice,
-    thinking,
-    note,
-    callout,
-    concepts,
-    checklist,
-    image,
+const section = lesson("py-06-07", "第三方 Package 与 pip：管理项目依赖", "区分内置功能、标准库与第三方发行包，掌握 pip 安装、查询、版本约束和依赖清单的基本工作流。", [
+paragraph("Python 自带大量功能，但并不会把所有领域的工具都放进解释器。项目经常使用社区维护的第三方库。本节要解决三个问题：一个库属于哪一类、如何把它安装到正确的 Python 环境、如何让其他开发者知道项目依赖什么。"),
+heading("1. 内置功能、标准库与第三方发行包"),
+concepts([
+{title:"内置功能（Built-ins）",text:"解释器直接提供的名称和类型，例如 print、len、dict、list，不需要 import。"},
+{title:"标准库（Standard Library）",text:"随 Python 安装提供的模块，例如 pathlib、json、datetime、statistics、sqlite3。"},
+{title:"第三方包（Third-party distributions）",text:"需要额外安装的项目，例如 requests、pytest、fastapi。通常通过 PyPI 等包索引分发。"}
+]),
+paragraph("注意“发行包名称”和“导入名称”不一定相同。例如安装包名和 import 名称可能存在连字符、下划线或不同命名；安装成功后应以项目文档中的导入方式为准。"),
+heading("2. pip 是什么"),
+paragraph("pip 是 Python 最常见的第三方发行包安装工具。它会根据当前环境和配置，从包索引下载发行包及其依赖，并安装到对应环境。pip 本身并不是 Python 语言关键字，也不是标准库模块。"),
+code("python -m pip --version\npython -m pip install requests", "检查 pip 并安装 requests", "bash"),
+paragraph("推荐使用 python -m pip，而不是不加判断地直接执行 pip。这样可以明确由当前 python 解释器启动 pip，减少“包装在 A 环境、程序却运行在 B 环境”的问题。"),
+heading("3. 查询、升级和卸载"),
+code("python -m pip show requests\npython -m pip list\npython -m pip install --upgrade requests\npython -m pip uninstall requests", "常用 pip 命令", "bash"),
+paragraph("show 查看单个发行包的元信息；list 查看环境中已安装的发行包；install --upgrade 尝试升级；uninstall 卸载。升级前应考虑项目兼容性，不要在生产环境中无验证地批量升级依赖。"),
+heading("4. 版本约束为什么重要"),
+paragraph("同一个包的新旧版本可能存在 API 变化。项目如果只写 requests，其他人安装时可能得到不同版本。requirements.txt 可以记录版本约束，让环境更容易复现。"),
+code("requests==2.32.3\npytest>=8.0,<9.0", "版本约束示例", "text"),
+paragraph("== 表示固定版本；>= 表示不低于某版本；< 表示低于某版本；逗号表示约束同时成立。教学示例中的版本号用于说明语法，真实项目应根据实际测试结果选择并维护版本，不要盲目复制旧版本号。"),
+heading("5. requirements.txt 工作流"),
+code("# requirements.txt\nrequests==2.32.3\npytest>=8.0,<9.0", "依赖清单"),
+code("python -m pip install -r requirements.txt", "根据依赖清单安装", "bash"),
+paragraph("requirements.txt 是常见的依赖清单格式。它可以让其他开发者安装项目需要的包，但并不自动包含 Python 解释器版本、操作系统级依赖、数据库服务或系统库。项目文档仍应说明这些外部前提。"),
+heading("6. pip freeze 与手工维护依赖"),
+code("python -m pip freeze > requirements.txt\npython -m pip freeze", "导出当前环境中的已安装发行包", "bash"),
+paragraph("pip freeze 会列出当前环境中安装的发行包及版本，适合记录一个已验证环境的快照。但如果开发环境装了许多与项目无关的工具，直接 freeze 可能把它们也写进去。小项目可以手工维护直接依赖；团队项目则应区分直接依赖与间接依赖，并考虑锁定工具或 pyproject.toml 等现代项目配置方式。"),
+heading("7. 安装包与导入模块的区别"),
+code("python -m pip install beautifulsoup4", "安装发行包", "bash"),
+code("from bs4 import BeautifulSoup", "在代码中导入模块"),
+paragraph("安装动作发生在终端环境管理层；import 发生在 Python 程序运行时。pip install 成功不代表任何目录下的任意 Python 都能导入它：必须确保运行程序的解释器与安装包的环境一致。"),
+heading("8. 依赖安全与维护习惯"),
+concepts(["只安装项目确实需要的依赖，减少攻击面和维护负担。","优先选择维护活跃、文档清楚、许可证适合项目的发行包。","升级依赖后运行测试，避免只看安装成功就认为项目兼容。","不要把包含账号、令牌或私有索引凭据的 pip 配置提交到仓库。","不要把虚拟环境目录 .venv 提交到 Git；提交依赖声明和项目说明。"]),
 
-    lesson
-} from "../../shared/content_blocks.js";
+heading("9. 直接依赖与间接依赖"),
+paragraph("如果你的代码直接 import requests，那么 requests 是项目的直接依赖。如果 requests 又依赖其他发行包，那些包通常属于间接依赖。安装工具会解析并安装依赖关系，但维护项目时应优先明确声明自己直接使用的库，而不是把某个环境中所有间接依赖都当成业务依赖手工维护。"),
+heading("10. 检查依赖是否存在冲突"),
+code("python -m pip check\npython -m pip show requests\npython -m pip list --outdated", "检查依赖关系和可升级项", "bash"),
+paragraph("pip check 会检查已安装发行包的依赖要求是否满足；它不能证明你的业务代码与新版本 API 完全兼容。pip list --outdated 只是列出可升级信息，不代表应该立即升级。升级之后仍要运行项目测试。"),
+heading("11. requirements.txt 中可以写什么"),
+code("# 项目直接依赖\nrequests>=2.32,<3\npytest>=8,<9\n\n# 本地开发时可额外安装的工具可单独记录\n# pytest-cov>=5,<7", "依赖清单示例"),
+paragraph("requirements.txt 支持注释和版本约束，也支持从其他 requirements 文件引入约束。大型项目可以拆分运行依赖和开发依赖，避免生产环境安装只用于测试或格式化的工具。文件格式与 pyproject.toml 的项目元数据不同，不要把两者的用途混为一谈。"),
+heading("12. 包名与模块名不同的例子"),
+code("python -m pip install beautifulsoup4\n\n# Python 代码中使用的导入名称\nfrom bs4 import BeautifulSoup", "发行包名称与导入名称"),
+paragraph("安装命令里的 beautifulsoup4 是发行包名，代码中的 bs4 是导入包名。判断某个库如何导入，应查看该项目文档，而不是机械地把 pip install 后的字符串复制到 import 后面。"),
 
-export const py_06_07 =         lesson(
-            "py-06-07",
-
-            "pip 与第三方 Package",
-
-            "理解 Python 标准库、第三方 Package、依赖和 requirements.txt。",
-
-            [
-
-                paragraph(
-                    "Python 本身已经提供了非常丰富的标准库，例如 math、datetime、json、pathlib、random 等。"
-                ),
-
-                code(
-                    `import math
-import random
-import datetime
-import json
-
-print(math.sqrt(16))
-print(random.randint(1, 10))`,
-                    "标准库"
-                ),
-
-                paragraph(
-                    "但现实世界的 Python 项目通常还需要大量第三方 Package。例如 HTTP 请求、Web 开发、数据分析、机器学习、图像处理等领域都有大量优秀的社区库。"
-                ),
-
-                image(
-                    "Python Package 生态",
-                    `
-<div class="ds-diagram package-ecosystem">
-
-    <div class="ecosystem-center">
-        Python
-    </div>
-
-    <div class="ecosystem-items">
-
-        <span>标准库</span>
-        <span>Web</span>
-        <span>数据分析</span>
-        <span>AI</span>
-        <span>图像处理</span>
-        <span>自动化</span>
-
-    </div>
-
-</div>
-                    `,
-                    "Python 的生态系统包含标准库和大量第三方 Package。"
-                ),
-
-                paragraph(
-                    "pip 是 Python 生态中最常见的 Package 管理工具之一。"
-                ),
-
-                code(
-                    `python -m pip install requests`,
-                    "安装第三方 Package",
-                    "bash"
-                ),
-
-                paragraph(
-                    "安装以后，就可以在 Python 中使用。"
-                ),
-
-                code(
-                    `import requests
-
-print(requests.__version__)`,
-                    "使用 requests"
-                ),
-
-                paragraph(
-                    "可以查看已经安装的 Package。"
-                ),
-
-                code(
-                    `python -m pip list`,
-                    "查看已安装 Package",
-                    "bash"
-                ),
-
-                paragraph(
-                    "也可以查看某一个 Package 的详细信息。"
-                ),
-
-                code(
-                    `python -m pip show requests`,
-                    "查看 Package 信息",
-                    "bash"
-                ),
-
-                paragraph(
-                    "真实项目中最重要的问题之一，是如何告诉别人：这个项目到底依赖哪些 Package？"
-                ),
-
-                paragraph(
-                    "一个常见的做法就是使用 requirements.txt。"
-                ),
-
-                code(
-                    `requests==2.32.5
-fastapi==0.116.1
-uvicorn==0.35.0`,
-                    "requirements.txt"
-                ),
-
-                paragraph(
-                    "其他开发者拿到项目以后，就可以根据这个文件安装依赖。"
-                ),
-
-                code(
-                    `python -m pip install -r requirements.txt`,
-                    "安装项目依赖",
-                    "bash"
-                ),
-
-                concepts([
-                    "标准库：Python 自带",
-                    "第三方 Package：社区提供",
-                    "pip：常见 Package 管理工具",
-                    "pip list：查看安装列表",
-                    "pip show：查看 Package 信息",
-                    "requirements.txt：记录项目依赖"
-                ]),
-
-                practice(
-                    "练习 62：安装一个 Package",
-                    "安装 requests，并查看它的版本。"
-                ),
-
-                practice(
-                    "练习 63：创建 requirements.txt",
-                    "创建一个 requirements.txt，记录你的项目需要的第三方 Package。"
-                ),
-
-                note(
-                    "重要",
-                    "requirements.txt 只是记录依赖的一种常见方式。现代 Python 项目还存在 pyproject.toml 等更现代的项目配置方式，后面的课程可以继续学习。"
-                )
-            ]
-        );
-
-py_06_07.outcomes = [
-    "能区分 Python 内置功能、标准库和第三方 Package",
-    "能使用 python -m pip 安装、升级和查看第三方依赖",
-    "能通过 requirements.txt 导出和安装项目依赖"
-];
-
-export default py_06_07;
+practice("练习一：安装并验证 requests", "在虚拟环境中使用 python -m pip 安装 requests，输出 requests.__version__ 与 requests.__file__，并确认它来自当前项目环境。", "import requests\nprint(requests.__version__)\nprint(requests.__file__)"),
+practice("练习二：维护依赖清单", "为一个使用 requests 和 pytest 的小项目创建 requirements.txt，安装依赖，再用 pip show 与 pip list 检查。说明为什么 freeze 结果可能比项目直接依赖更多。", "requests>=2.32,<3\npytest>=8,<9"),
+thinking("可复现不只是一个文件", "两台电脑都执行 pip install -r requirements.txt，为什么仍可能出现运行结果不同？请考虑 Python 版本、操作系统、系统依赖、环境变量和外部服务。"),
+checklist(["能区分内置功能、标准库和第三方发行包。","能使用 python -m pip 安装、查询、升级和卸载包。","能理解发行包名称与 import 名称可能不同。","能编写并使用 requirements.txt。","理解 pip freeze 的用途与局限。","知道依赖升级需要测试验证。"])
+]);
+section.outcomes = ["能够区分 Python 内置功能、标准库和第三方发行包。","能够使用当前解释器对应的 pip 管理依赖。","能够编写依赖清单并理解版本约束、freeze 快照和可复现环境的边界。"];
+export const py_06_07 = section;
+export default section;
