@@ -11,27 +11,60 @@
     <title>Tutorial Studio · 教程中心</title>
 
     <link rel="stylesheet" href="./css/tutorial.css">
-    <link rel="stylesheet" href="./css/site-shell.css">
+    <link rel="stylesheet" href="./css/site-header.css">
 </head>
 
 <body>
 
-    <header class="site-header">
-        <div class="site-header-inner">
-            <a class="site-brand" href="./index.html" aria-label="Tutorial Studio 教程中心首页">
-                <span class="site-brand-mark" aria-hidden="true">TS</span>
-                <span class="site-brand-copy">
-                    <strong>Tutorial Studio</strong>
-                    <small>让知识变得清晰、直观、可理解</small>
-                </span>
+    <header class="site-header" id="siteHeader">
+        <div class="header-container">
+            <a href="/" class="brand" aria-label="Tutorial Studio 首页">
+                <div class="brand-icon">
+                    <span>T</span>
+                </div>
+                <div class="brand-name">
+                    Tutorial<span>Studio</span>
+                </div>
             </a>
 
-            <nav class="site-nav" aria-label="主导航">
-                <a href="#categoryTabs" data-nav="categories">课程分类</a>
-                <a href="#courseGrid" data-nav="courses">全部课程</a>
+            <nav class="desktop-nav" aria-label="主导航">
+                <a href="/templates">模板中心</a>
+                <a href="/tools">设计工具</a>
+                <a href="/tutorial" aria-current="page">学习资源</a>
             </nav>
+
+            <div class="header-actions">
+                <a href="/workspace" class="header-account" data-account-link>登录 / 注册</a>
+                <a href="/main" class="header-start">
+                    开始创作
+                    <span>↗</span>
+                </a>
+
+                <button
+                    class="mobile-menu-button"
+                    id="mobileMenuButton"
+                    type="button"
+                    aria-label="打开导航菜单"
+                    aria-controls="mobileMenu"
+                    aria-expanded="false"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
     </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <nav aria-label="移动端导航">
+            <a href="/templates">模板中心</a>
+            <a href="/tools">设计工具</a>
+            <a href="/tutorial" aria-current="page">学习资源</a>
+            <a href="/workspace" class="mobile-account" data-account-link>登录 / 注册</a>
+            <a href="/templates" class="mobile-start">浏览设计模板 →</a>
+        </nav>
+    </div>
 
     <main class="tutorial-main">
         <nav class="category-tabs" id="categoryTabs" aria-label="课程分类">
@@ -70,7 +103,8 @@
         </div>
     </footer>
 
+    <script src="/js/public-account.js" defer></script>
+    <script src="./js/site-header.js" defer></script>
     <script type="module" src="./js/tutorial.js"></script>
-    <script type="module" src="./js/site-shell.js"></script>
 </body>
 </html>
