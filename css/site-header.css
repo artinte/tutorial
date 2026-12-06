@@ -9,8 +9,8 @@
     z-index: 1000;
     width: 100%;
     height: 76px;
-    background: rgba(255, 255, 255, 0.92);
-    border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+    background: rgba(255, 255, 255, 0.88);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.65);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
 }
@@ -87,12 +87,14 @@
 }
 
 .header-account {
+    height: 40px;
     min-height: 40px;
     padding: 0 12px;
     display: inline-flex;
     align-items: center;
-    border: 1px solid #e5e8ef;
+    border: 1px solid transparent;
     border-radius: 9px;
+    background: transparent;
     color: #59657b;
     font-size: 12px;
     font-weight: 700;
@@ -102,18 +104,20 @@
 }
 
 .header-account:hover {
-    color: #6366f1;
-    border-color: #cbd3ef;
+    color: #4f46e5;
+    background: rgba(99, 102, 241, .06);
+    border-color: rgba(99, 102, 241, .12);
 }
 
 .header-start {
-    min-height: 42px;
-    padding: 0 20px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 16px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    border-radius: 10px;
+    gap: 9px;
+    border-radius: 9px;
     background: #111827;
     color: #ffffff;
     font-size: 13px;
@@ -125,7 +129,7 @@
 
 .header-start:hover {
     background: #6366f1;
-    transform: translateY(-2px);
+    transform: translateY(-1px);
 }
 
 .header-start span {
