@@ -771,13 +771,16 @@ function renderChecklist(block) {
 ========================================================= */
 
 function renderFormula(block) {
+    const formula = String(block.text ?? "").trim();
+    const latex = `\\[ ${formula} \\]`;
+
     return `
         <div
             class="ck-block ck-formula highlight-math"
             style="text-align: center; overflow-x: auto;"
             role="math"
         >
-            ${attr(block.text)}
+            ${attr(latex)}
         </div>
     `;
 }

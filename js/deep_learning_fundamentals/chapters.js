@@ -494,7 +494,7 @@ const chapter01 = chapter(
                 ],
 
                 formula:
-                    "h₁ = σ(W₁x + b₁)，h₂ = σ(W₂h₁ + b₂)，ŷ = g(W₃h₂ + b₃)",
+                    "h_1 = \\sigma(W_1x+b_1),\\quad h_2 = \\sigma(W_2h_1+b_2),\\quad \\hat{y}=g(W_3h_2+b_3)",
 
                 concepts: [
                     {
@@ -620,7 +620,7 @@ const chapter01 = chapter(
 
             {
                 formula:
-                    "θ ← θ − η · ∇θ L(θ)",
+                    "\\theta \\leftarrow \\theta-\\eta\\nabla_{\\theta}\\mathcal{L}(\\theta)",
 
                 concepts: [
                     {
@@ -878,7 +878,7 @@ const chapter02 = chapter(
 
             {
                 formula:
-                    "元素数量 = 各维度长度的乘积",
+                    "\\text{元素数量}=\\prod_{k=1}^{n} d_k",
 
                 concepts: [
                     {
@@ -951,7 +951,7 @@ print(x.numel()) # 6`
 
             {
                 formula:
-                    "a · b = Σᵢ aᵢbᵢ",
+                    "\\mathbf{a}\\cdot\\mathbf{b}=\\sum_i a_i b_i",
 
                 code: {
                     language: "python",
@@ -1024,7 +1024,7 @@ print(a * b)`
 
             {
                 formula:
-                    "[B, D] × [D, H] → [B, H]",
+                    "[B,D]\\times[D,H]\\rightarrow[B,H]",
 
                 code: {
                     language: "python",
@@ -1087,7 +1087,7 @@ print(y.shape)  # [8, 4]`
 
             {
                 formula:
-                    "均值 μ = (1/N) Σxᵢ；方差 σ² = (1/N) Σ(xᵢ − μ)²",
+                    "\\mu=\\frac{1}{N}\\sum_{i=1}^{N}x_i,\\quad \\sigma^2=\\frac{1}{N}\\sum_{i=1}^{N}(x_i-\\mu)^2",
 
                 concepts: [
                     {
@@ -1145,7 +1145,7 @@ print(y.shape)  # [8, 4]`
 
             {
                 formula:
-                    "f'(x) = limₕ→₀ [f(x+h) − f(x)] / h",
+                    "f'(x)=\\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}",
 
                 code: {
                     language: "python",
@@ -1202,7 +1202,7 @@ print(x.grad)  # 6.0`
 
             {
                 formula:
-                    "θₜ₊₁ = θₜ − η∇L(θₜ)",
+                    "\\theta_{t+1}=\\theta_t-\\eta\\nabla\\mathcal{L}(\\theta_t)",
 
                 concepts: [
                     {
@@ -1260,7 +1260,7 @@ print(x.grad)  # 6.0`
 
             {
                 formula:
-                    "若 y = f(g(x))，则 dy/dx = (df/dg) · (dg/dx)",
+                    "y=f(g(x)),\\quad \\frac{dy}{dx}=\\frac{df}{dg}\\cdot\\frac{dg}{dx}",
 
                 code: {
                     language: "python",
@@ -1626,7 +1626,7 @@ print(x[mask])`
 
             {
                 formula:
-                    "兼容条件：对应维度相等，或至少一个维度长度为 1",
+                    "\\text{兼容条件：对应维度相等，或至少一个维度长度为 }1",
 
                 code: {
                     language: "python",
@@ -1959,7 +1959,7 @@ const chapter04 = chapter(
 
             {
                 formula:
-                    "标准化：z = (x − μ_train) / σ_train",
+                    "z=\\frac{x-\\mu_{\\mathrm{train}}}{\\sigma_{\\mathrm{train}}}",
 
                 practice: {
                     title: "建立预处理清单",
@@ -2053,7 +2053,7 @@ print(logits.shape)  # [16, 3]`
 
             {
                 formula:
-                    "MSE = (1/N) Σ(ŷᵢ − yᵢ)²",
+                    "\\mathrm{MSE}=\\frac{1}{N}\\sum_{i=1}^{N}(\\hat{y}_i-y_i)^2",
 
                 code: {
                     language: "python",
@@ -2311,7 +2311,7 @@ const chapter05 = chapter(
 
             {
                 formula:
-                    "ŷ = wx + b",
+                    "\\hat{y}=wx+b",
 
                 code: {
                     language: "python",
@@ -2365,7 +2365,7 @@ print(prediction)  # 7.0`
 
             {
                 formula:
-                    "ŷ = Xw + b",
+                    "\\hat{\\mathbf{y}}=X\\mathbf{w}+b",
 
                 concepts: [
                     {
@@ -2423,7 +2423,7 @@ print(prediction)  # 7.0`
 
             {
                 formula:
-                    "MSE = (1/N) Σ(ŷᵢ − yᵢ)²",
+                    "\\mathrm{MSE}=\\frac{1}{N}\\sum_{i=1}^{N}(\\hat{y}_i-y_i)^2",
 
                 code: {
                     language: "python",
@@ -2474,7 +2474,7 @@ print(mse.item())`
 
             {
                 formula:
-                    "w ← w − η · ∂L/∂w",
+                    "w\\leftarrow w-\\eta\\frac{\\partial\\mathcal{L}}{\\partial w}",
 
                 practice: {
                     title: "实现手工梯度下降",
@@ -2705,7 +2705,7 @@ const chapter06 = chapter(
 
             {
                 formula:
-                    "h = Wx + b",
+                    "h=Wx+b",
 
                 code: {
                     language: "python",
@@ -2761,7 +2761,7 @@ print(y.shape)  # [16, 4]`
 
             {
                 formula:
-                    "ReLU(x) = max(0, x)",
+                    "\\operatorname{ReLU}(x)=\\max(0,x)",
 
                 code: {
                     language: "python",
@@ -2892,7 +2892,7 @@ print(logits.shape)  # [16, 3]`
 
             {
                 formula:
-                    "softmax(zᵢ) = exp(zᵢ) / Σⱼ exp(zⱼ)",
+                    "\\operatorname{softmax}(z_i)=\\frac{\\exp(z_i)}{\\sum_j\\exp(z_j)}",
 
                 code: {
                     language: "python",
@@ -2952,7 +2952,7 @@ print(predictions)`
 
             {
                 formula:
-                    "L = −log(p_true)",
+                    "\\mathcal{L}=-\\log(p_{\\mathrm{true}})",
 
                 code: {
                     language: "python",
@@ -3127,7 +3127,7 @@ const chapter07 = chapter(
 
             {
                 formula:
-                    "输出尺寸 = floor((输入尺寸 + 2P − K) / S) + 1",
+                    "\\text{输出尺寸}=\\left\\lfloor\\frac{\\text{输入尺寸}+2P-K}{S}\\right\\rfloor+1",
 
                 code: {
                     language: "python",
@@ -3786,7 +3786,7 @@ const chapter09 = chapter(
 
             {
                 formula:
-                    "hₜ = tanh(Wₓxₜ + Wₕhₜ₋₁ + b)",
+                    "h_t=\\tanh(W_xx_t+W_hh_{t-1}+b)",
 
                 concepts: [
                     {
@@ -4108,7 +4108,7 @@ const chapter10 = chapter(
 
             {
                 formula:
-                    "Attention(Q, K, V) = softmax(QKᵀ / √dₖ)V",
+                    "\\operatorname{Attention}(Q,K,V)=\\operatorname{softmax}\\left(\\frac{QK^{\\mathsf T}}{\\sqrt{d_k}}\\right)V",
 
                 concepts: [
                     {
@@ -4166,7 +4166,7 @@ const chapter10 = chapter(
 
             {
                 formula:
-                    "S = QKᵀ / √dₖ；A = softmax(S)；O = AV",
+                    "S=\\frac{QK^{\\mathsf T}}{\\sqrt{d_k}},\\quad A=\\operatorname{softmax}(S),\\quad O=AV",
 
                 code: {
                     language: "python",
@@ -4225,7 +4225,7 @@ print(output.shape)   # [2, 4, 12]`
 
             {
                 formula:
-                    "MultiHead(Q,K,V) = Concat(head₁,…,headₕ)Wᴼ",
+                    "\\operatorname{MultiHead}(Q,K,V)=\\operatorname{Concat}(\\operatorname{head}_1,\\ldots,\\operatorname{head}_h)W^O",
 
                 practice: {
                     title: "拆分与合并注意力头",
