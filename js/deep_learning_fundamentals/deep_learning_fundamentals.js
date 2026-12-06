@@ -1202,11 +1202,32 @@ function bindRoadmapEvents() {
    ========================================================= */
 
 function bindNavigationEvents() {
-    $("#startLearning")?.addEventListener("click", () => {
+    const continueLearning = () => {
         const first = reader?.getFlatSections().find(
             node => !reader.isCompleted(node.section.id)
         ) || reader?.getFlatSections()[0];
         if (first) openSection(first.chapter.id, first.section.id);
+    };
+
+    $("#startLearning")?.addEventListener("click", continueLearning);
+    $("#topbarStartLearning")?.addEventListener("click", continueLearning);
+
+    const returnToOverview = target => {
+        if (!$("#readerSection")?.classList.contains("hidden")) {
+            $("#readerBack")?.click();
+        }
+        const element = $(target);
+        if (element) scrollToElement(element, 92);
+    };
+
+    $("#topbarRoadmapButton")?.addEventListener("click", event => {
+        event.preventDefault();
+        returnToOverview("#course-roadmap");
+    });
+
+    $("#topbarStudyButton")?.addEventListener("click", event => {
+        event.preventDefault();
+        returnToOverview("#study-method");
     });
 }
 
