@@ -1242,13 +1242,16 @@ function createReader() {
         tocMount: $("#readerToc"),
         articleMount: $("#readerArticle"),
         navMount: $("#readerNav"),
+        progressMount: $("#readerProgress"),
         runCode: false,
         labels: {
             tocTitle: "深度学习基础 · 课程目录",
             previous: "上一节",
             next: "下一节",
             complete: "标记完成",
-            completed: "已完成"
+            completed: "已完成",
+            progress: "当前课程",
+            sectionUnit: "节"
         },
         onOpen: ({ chapter, section }) => {
             state.currentChapterId = chapter.id;
