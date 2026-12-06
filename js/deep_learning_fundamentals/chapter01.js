@@ -1,5 +1,6 @@
 /* Deep Learning Fundamentals · Chapter 01 */
 
+import { chapters as legacyChapters } from "./legacy_chapters_v1.js";
 import { dl_01_01 } from "./chapter01/dl-01-01.js";
 import { dl_01_02 } from "./chapter01/dl-01-02.js";
 import { dl_01_03 } from "./chapter01/dl-01-03.js";
@@ -21,6 +22,8 @@ export const chapter01 = {
         "了解本章技术在实际深度学习任务中的应用"
     ],
     sections: [
+        // 保留此前已编写并完善过的课程导读，兼容旧链接 ?lesson=1-1。
+        legacyChapters[0].sections[0],
         dl_01_01,
         dl_01_02,
         dl_01_03,
