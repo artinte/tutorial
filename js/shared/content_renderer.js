@@ -772,12 +772,15 @@ function renderChecklist(block) {
 
 function renderFormula(block) {
     return `
-        <div class="ck-block ck-formula">
+        <div
+            class="ck-block ck-formula highlight-math"
+            style="text-align: center; overflow-x: auto;"
+            role="math"
+        >
             ${attr(block.text)}
         </div>
     `;
 }
-
 
 /* =========================================================
    List

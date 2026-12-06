@@ -385,6 +385,30 @@ export function createCourseReader(options) {
             objectives,
             runCode
         });
+
+        // 正文是动态插入的，MathJax 首次加载完成后及后续切换小节时都需要重新排版。
+        const typesetArticleMath = () => {
+            const mathJax = window.MathJax;
+
+            if (!mathJax?.typesetPromise) {
+                return;
+            }
+
+            mathJax.typesetClear?.([articleMount]);
+            mathJax.typesetPromise([articleMount]).catch(error => {
+                console.warn("[Reader] 数学公式排版失败：", error);
+            });
+        };
+
+        if (window.MathJax?.typesetPromise) {
+            typesetArticleMath();
+        } else {
+            window.addEventListener(
+                "mathjax-ready",
+                typesetArticleMath,
+                { once: true }
+            );
+        }
     }
 
 
