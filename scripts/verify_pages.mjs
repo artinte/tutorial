@@ -83,7 +83,8 @@ for (const page of pages) {
         ...html.matchAll(/<script[^>]+src="([^"]+)"/g)
     ]
         .map(match => match[1])
-        .filter(href => !/^https?:|^\/\//.test(href));
+        .filter(href => !/^https?:|^\/\//.test(href) && !href.startsWith("/"))
+        .map(href => href.split(/[?#]/, 1)[0]);
 
     let missing = 0;
 
@@ -110,7 +111,7 @@ for (const page of pages) {
 
     const dynamicImports = [
         ...html.matchAll(/import\(\s*"([^"]+)"\s*\)/g)
-    ].map(match => match[1]);
+    ].map(match => match[1].split(/[?#]/, 1)[0]);
 
     let badImport = 0;
 
