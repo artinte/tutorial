@@ -1,4 +1,4 @@
-import { COURSE_ID, COURSE, chapters } from "./course_data.js";
+import { COURSE_ID, COURSE, chapters } from "./chapters.js";
 import { escapeHTML } from "../utils/html_escape.js";
 import { createCourseReader } from "../shared/course_reader.js";
 import { initContentInteractions } from "../shared/content_renderer.js";
