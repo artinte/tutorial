@@ -290,7 +290,7 @@ function numberingCheck() {
 const courses = [
     await loadCourse("js/python_quick_start/chapters.js", "Python 快速入门"),
     await loadCourse("js/deep_learning_fundamentals/chapters.js", "深度学习基础"),
-    await loadCourse("js/stock_quant/course_data.js", "股票量化分析")
+    await loadCourse("js/stock_quant/chapters.js", "股票量化分析")
 ];
 
 for (const course of courses) {
