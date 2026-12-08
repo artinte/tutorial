@@ -349,6 +349,62 @@ check(
 );
 
 
+/* =========================================================
+   股票量化课程
+========================================================= */
+
+console.log("\n=== 股票量化分析 ===");
+
+const stockQuantDom = installDom(
+    "html/stock_quant/index.html"
+);
+
+await import(
+    pathToFileURL(
+        path.join(base, "js/stock_quant/stock_quant.js")
+    ).href
+);
+
+stockQuantDom.fire("DOMContentLoaded");
+
+const stockQuantApi = globalThis.window.StockQuantCourse;
+
+check(
+    Boolean(stockQuantApi?.reader),
+    "股票量化课程阅读器已初始化"
+);
+
+check(
+    stockQuantDom.elements.get("chapterNavigation").innerHTML.includes("ck-toc"),
+    "股票量化课程目录已渲染"
+);
+
+check(
+    stockQuantDom.elements.get("chapterGrid").innerHTML.includes("chapter-card"),
+    "股票量化课程章节卡片已渲染"
+);
+
+const firstStockQuant = stockQuantApi.reader.getFlatSections()[0];
+stockQuantApi.reader.open(firstStockQuant.chapter.id, firstStockQuant.section.id);
+
+const stockQuantArticle = stockQuantDom.elements.get("lessonContent").innerHTML;
+
+check(
+    stockQuantArticle.includes("ck-article-title"),
+    "股票量化课程正文标题渲染成功"
+);
+
+check(
+    stockQuantArticle.includes("highlight-math"),
+    "股票量化课程公式块已交给 MathJax 渲染"
+);
+
+check(
+    stockQuantDom.elements.get("lessonActions").innerHTML.includes("data-ck-complete"),
+    "股票量化课程出现标记完成按钮"
+);
+
+
 console.log(
     failures === 0
         ? "\n全部检查通过。"
