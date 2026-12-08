@@ -11,60 +11,12 @@
     <title>Tutorial Studio · 教程中心</title>
 
     <link rel="stylesheet" href="./css/tutorial.css">
-    <link rel="stylesheet" href="/css/site-header.css?v=4">
+    <link rel="stylesheet" href="/css/site-shell.css?v=4">
 </head>
 
 <body>
 
-    <header class="site-header" id="siteHeader">
-        <div class="header-container">
-            <a href="/" class="brand" aria-label="Tutorial Studio 首页">
-                <div class="brand-icon">
-                    <span>T</span>
-                </div>
-                <div class="brand-name">
-                    Tutorial<span>Studio</span>
-                </div>
-            </a>
-
-            <nav class="desktop-nav" aria-label="主导航">
-                <a href="/templates">模板中心</a>
-                <a href="/tools">设计工具</a>
-                <a href="/tutorial" aria-current="page">学习资源</a>
-            </nav>
-
-            <div class="header-actions">
-                <a href="/workspace" class="header-account" data-account-link>登录 / 注册</a>
-                <a href="/main" class="header-start">
-                    开始创作
-                    <span>↗</span>
-                </a>
-
-                <button
-                    class="mobile-menu-button"
-                    id="mobileMenuButton"
-                    type="button"
-                    aria-label="打开导航菜单"
-                    aria-controls="mobileMenu"
-                    aria-expanded="false"
-                >
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <div class="mobile-menu" id="mobileMenu">
-        <nav aria-label="移动端导航">
-            <a href="/templates">模板中心</a>
-            <a href="/tools">设计工具</a>
-            <a href="/tutorial" aria-current="page">学习资源</a>
-            <a href="/workspace" class="mobile-account" data-account-link>登录 / 注册</a>
-            <a href="/templates" class="mobile-start">浏览设计模板 →</a>
-        </nav>
-    </div>
+    <!-- 主项目运行时由共享 site-shell 注入统一导航；独立运行时可不显示平台导航 -->
 
     <main class="tutorial-main">
         <nav class="category-tabs" id="categoryTabs" aria-label="课程分类">
@@ -103,8 +55,7 @@
         </div>
     </footer>
 
-    <script src="/js/public-account.js" defer></script>
-    <script src="/js/site-header.js?v=4" defer></script>
+    <script src="/js/site-shell.js?v=4" defer></script>
     <script type="module" src="./js/tutorial.js"></script>
 </body>
 </html>
