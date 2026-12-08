@@ -179,7 +179,7 @@ const empties = [];
 for (const [label, modulePath] of [
     ["Python", "js/python_quick_start/chapters.js"],
     ["深度学习", "js/deep_learning_fundamentals/chapters.js"],
-    ["股票量化", "js/stock_quant/course_data.js"]
+    ["股票量化", "js/stock_quant/chapters.js"]
 ]) {
 
     const mod = await import(
