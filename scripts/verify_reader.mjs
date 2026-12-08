@@ -319,7 +319,7 @@ check(
 
 const stockQuantModule = await import(
     pathToFileURL(
-        path.join(base, "js/stock_quant/course_data.js")
+        path.join(base, "js/stock_quant/chapters.js")
     ).href
 );
 
