@@ -304,6 +304,42 @@ check(
 
 
 /* ---------------------------------------------------------
+   股票量化课程：逐节打开与自动编号
+--------------------------------------------------------- */
+
+const stockQuantModule = await import(
+    pathToFileURL(
+        path.join(base, "js/stock_quant/course_data.js")
+    ).href
+);
+
+const stockQuantReader = createCourseReader({
+    course: {
+        id: stockQuantModule.COURSE_ID,
+        title: stockQuantModule.COURSE.title,
+        chapters: stockQuantModule.chapters
+    },
+    tocMount: createMount("stock-quant-toc"),
+    articleMount: createMount("stock-quant-article"),
+    navMount: createMount("stock-quant-nav"),
+    runCode: false
+});
+
+let stockQuantOpened = 0;
+for (const node of stockQuantReader.getFlatSections()) {
+    if (stockQuantReader.open(node.chapter.id, node.section.id)) {
+        stockQuantOpened += 1;
+        if (!stockQuantReader.getCurrent()) failures += 1;
+    }
+}
+
+check(
+    stockQuantOpened === 24,
+    `股票量化课程全部 24 节都能打开（${stockQuantOpened}/24）`
+);
+
+
+/* ---------------------------------------------------------
    6. 兼容旧进度键
 --------------------------------------------------------- */
 
