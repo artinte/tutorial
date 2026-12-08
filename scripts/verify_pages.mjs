@@ -58,6 +58,10 @@ const pages = [
     {
         html: "html/deep_learning_fundamentals/index.html",
         script: "js/deep_learning_fundamentals/deep_learning_fundamentals.js"
+    },
+    {
+        html: "html/stock_quant/index.html",
+        script: "js/stock_quant/stock_quant.js"
     }
 ];
 
