@@ -64,6 +64,7 @@ const base = process.cwd();
 globalThis.window = {
     addEventListener() { },
     removeEventListener() { },
+    MathJax: { typesetPromise: () => Promise.resolve(), typesetClear() { } },
     scrollTo() { },
     history: { pushState() { } },
     location: { href: "http://localhost/", search: "", pathname: "/" }
