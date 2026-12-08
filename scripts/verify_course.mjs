@@ -100,7 +100,7 @@ function inspectCourse(course) {
             }
 
             // 已采用新模板的章节，必须明确学生学完后能够完成的任务。
-            if (course.id === "python_quick_start" && ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15"].includes(String(chapter.number || "").padStart(2, "0"))) {
+            if (["python_quick_start", "stock_quant"].includes(course.id)) {
                 const outcomes = Array.isArray(section.outcomes)
                     ? section.outcomes
                     : [];
@@ -289,7 +289,8 @@ function numberingCheck() {
 
 const courses = [
     await loadCourse("js/python_quick_start/chapters.js", "Python 快速入门"),
-    await loadCourse("js/deep_learning_fundamentals/chapters.js", "深度学习基础")
+    await loadCourse("js/deep_learning_fundamentals/chapters.js", "深度学习基础"),
+    await loadCourse("js/stock_quant/course_data.js", "股票量化分析")
 ];
 
 for (const course of courses) {
