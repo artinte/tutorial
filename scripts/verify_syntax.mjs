@@ -44,6 +44,7 @@ function check(condition, message) {
 
 const pythonDir = path.join(base, "js/python_quick_start");
 const dlDir = path.join(base, "js/deep_learning_fundamentals");
+const stockQuantDir = path.join(base, "js/stock_quant");
 
 const modules = [];
 
@@ -66,6 +67,7 @@ function collect(dir) {
         if (/_visual\.js$/.test(entry.name)) continue;
         if (entry.name === "python_quick_start.js") continue;
         if (entry.name === "deep_learning_fundamentals.js") continue;
+        if (entry.name === "stock_quant.js") continue;
 
         modules.push(full);
     }
@@ -74,6 +76,7 @@ function collect(dir) {
 collect(path.join(pythonDir, "chapter01"));
 collect(pythonDir);
 collect(dlDir);
+collect(stockQuantDir);
 
 
 /* =========================================================
@@ -175,7 +178,8 @@ const empties = [];
 
 for (const [label, modulePath] of [
     ["Python", "js/python_quick_start/chapters.js"],
-    ["深度学习", "js/deep_learning_fundamentals/chapters.js"]
+    ["深度学习", "js/deep_learning_fundamentals/chapters.js"],
+    ["股票量化", "js/stock_quant/course_data.js"]
 ]) {
 
     const mod = await import(
