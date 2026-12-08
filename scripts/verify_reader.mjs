@@ -61,7 +61,13 @@ globalThis.localStorage = {
 const base = process.cwd();
 
 // The shared reader checks MathJax through window when rendering lessons.
-globalThis.window = {};
+globalThis.window = {
+    addEventListener() { },
+    removeEventListener() { },
+    scrollTo() { },
+    history: { pushState() { } },
+    location: { href: "http://localhost/", search: "", pathname: "/" }
+};
 
 const { createCourseReader } = await import(
     pathToFileURL(
