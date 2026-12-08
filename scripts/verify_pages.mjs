@@ -138,7 +138,49 @@ for (const page of pages) {
 
 
 /* =========================================================
-   2. DOM id 接线
+   2. Stock Quant 教材目录
+========================================================= */
+
+console.log("\n=== Stock Quant 教材目录 ===");
+
+const stockQuantHtml = read("html/stock_quant/index.html");
+const stockQuantScript = read("js/stock_quant/stock_quant.js");
+const sourceCategories = [
+    ...stockQuantHtml.matchAll(
+        /href="\.\/source\/([^/]+)\/index\.html"/g
+    )
+].map(match => match[1]);
+const expectedCategories = [
+    "stock_basic",
+    "market_data",
+    "technical_analysis",
+    "quant_analysis"
+];
+
+check(
+    JSON.stringify(sourceCategories) === JSON.stringify(expectedCategories) &&
+        expectedCategories.every(category =>
+            exists(`html/stock_quant/source/${category}/index.html`)
+        ),
+    "主目录与 4 个实际教材子目录一一对应"
+);
+
+check(
+    stockQuantHtml.indexOf('class="source-library-section"') <
+        stockQuantHtml.indexOf('class="chapters-section"') &&
+        stockQuantHtml.includes("导学路线（补充）") &&
+        stockQuantScript.includes(
+            '$("#startButton").addEventListener("click",showSourceDirectory)'
+        ) &&
+        /function showSourceDirectory\(\)\s*\{\s*\$\("#sourceDirectory"\)\.scrollIntoView\(/.test(
+            stockQuantScript
+        ),
+    "教材目录优先展示，开始入口定位目录，导学路线标为补充"
+);
+
+
+/* =========================================================
+   3. DOM id 接线
 ========================================================= */
 
 console.log("\n=== DOM 接线 ===");
@@ -179,7 +221,7 @@ for (const page of pages) {
 
 
 /* =========================================================
-   3. 模块 import 路径
+   4. 模块 import 路径
 ========================================================= */
 
 console.log("\n=== 模块 import ===");
@@ -238,7 +280,7 @@ check(
 
 
 /* =========================================================
-   4. 废弃元素
+   5. 废弃元素
 ========================================================= */
 
 console.log("\n=== 废弃引用 ===");
