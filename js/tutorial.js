@@ -53,6 +53,8 @@ const TUTORIAL_CONFIG = Object.freeze({
 ========================================================= */
 
 const tutorials = [
+    { id: "stock_quant", title: "股票量化分析", category: "finance", categoryName: "金融与量化", icon: "∑", description: "从 A 股行情数据、因子构建、量化选股到组合管理、回测评估与实盘工程，系统建立可复现的量化研究方法。", lessons: 24, duration: "20～30 小时", level: "入门到进阶", status: "available", url: "./html/stock_quant/index.html", keywords: ["股票","量化","A股","因子","选股","回测","风险管理","Python","交易系统"] },
+
 
     {
         id: "deep-learning-fundamentals",

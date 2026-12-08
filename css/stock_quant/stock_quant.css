@@ -1,0 +1,11 @@
+/* 股票量化课程：复用 Python Quick Start 阅读器与共享正文组件。 */
+.stock-quant-course{--accent:#167b72;--accent-dark:#11645d;--accent-soft:#e8f5f3;--blue:#167b72;--blue-dark:#11645d;--blue-soft:#e8f5f3;--surface:#fff;--surface-soft:#f7faf9;--border:#e4ebe9;--border-strong:#d4dfdc;--text:#1c2927;--text-secondary:#53635f;--text-muted:#82908c;background:#f5f8f7}
+.stock-quant-course .topbar{border-bottom:1px solid #e4ebe9}.stock-quant-course .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#20312e}
+.stock-brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#e8f5f3;color:#167b72;font-size:23px;font-weight:700}.stock-brand-title{font-size:12px;letter-spacing:.14em;font-weight:800}
+.stock-quant-course .top-button{text-decoration:none}.stock-quant-course .main{max-width:none}.stock-quant-course .stock-hero{border:1px solid #e2ebe8;background:linear-gradient(135deg,#fff 0%,#f0f8f6 100%)}
+.stock-quant-course .hero h1 span{color:#167b72}.stock-course-intro,.stock-course-note{margin:24px 0;padding:26px 30px;border:1px solid #e4ebe9;border-radius:14px;background:#fff}
+.stock-course-intro h2{margin:6px 0 16px;font-size:22px}.stock-course-intro ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px;margin:0;padding-left:20px;color:#53635f;line-height:1.8}
+.stock-course-note{background:#f8faf9}.stock-course-note p{margin:8px 0 0;color:#687873;line-height:1.8}.stock-quant-course .chapter-card{cursor:pointer}
+.stock-quant-course .ck-article{max-width:980px;margin:0 auto}.stock-quant-course .ck-formula{overflow-x:auto;text-align:center}.stock-quant-course .ck-objectives{border-left-color:#167b72}
+.stock-quant-course .ck-article-title{color:#1c2927}.stock-quant-course .ck-heading-number{color:#167b72}.stock-quant-course .ck-btn-primary{background:#167b72}
+@media(max-width:760px){.stock-course-intro,.stock-course-note{padding:20px}.stock-course-intro ul{grid-template-columns:1fr}.stock-brand-title{display:none}}
