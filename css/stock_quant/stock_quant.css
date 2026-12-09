@@ -1,16 +1,31 @@
-/* 股票量化课程：复用 Python Quick Start 阅读器与共享正文组件。 */
-.stock-quant-course{--accent:#167b72;--accent-dark:#11645d;--accent-soft:#e8f5f3;--blue:#167b72;--blue-dark:#11645d;--blue-soft:#e8f5f3;--surface:#fff;--surface-soft:#f7faf9;--border:#e4ebe9;--border-strong:#d4dfdc;--text:#1c2927;--text-secondary:#53635f;--text-muted:#82908c;background:#f5f8f7}
-.stock-quant-course .topbar{border-bottom:1px solid #e4ebe9}.stock-quant-course .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#20312e}
-.stock-brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#e8f5f3;color:#167b72;font-size:23px;font-weight:700}.stock-brand-title{font-size:12px;letter-spacing:.14em;font-weight:800}
-.stock-quant-course .top-button{text-decoration:none}.stock-quant-course .main{max-width:none}.stock-quant-course .stock-hero{border:1px solid #e2ebe8;background:linear-gradient(135deg,#fff 0%,#f0f8f6 100%)}
-.stock-quant-course .hero h1 span{color:#167b72}.stock-course-intro,.stock-course-note{margin:24px 0;padding:26px 30px;border:1px solid #e4ebe9;border-radius:14px;background:#fff}
-.stock-course-intro h2{margin:6px 0 16px;font-size:22px}.stock-course-intro ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px;margin:0;padding-left:20px;color:#53635f;line-height:1.8}
-.stock-course-note{background:#f8faf9}.stock-course-note p{margin:8px 0 0;color:#687873;line-height:1.8}.stock-quant-course .chapter-card{cursor:pointer}
-.stock-quant-course .ck-article{max-width:980px;margin:0 auto}.stock-quant-course .ck-formula{overflow-x:auto;text-align:center}.stock-quant-course .ck-objectives{border-left-color:#167b72}
-.stock-quant-course .ck-article-title{color:#1c2927}.stock-quant-course .ck-heading-number{color:#167b72}.stock-quant-course .ck-btn-primary{background:#167b72}
-@media(max-width:760px){.stock-course-intro,.stock-course-note{padding:20px}.stock-course-intro ul{grid-template-columns:1fr}.stock-brand-title{display:none}}
-
-/* 原始教材库：四大知识领域入口。 */
+/* 股票量化课程目录：以八大知识板块作为唯一主导航。 */
+.stock-quant-course{--accent:#167b72;--accent-dark:#11645d;--accent-soft:#e8f5f3;--surface:#fff;--surface-soft:#f7faf9;--border:#e4ebe9;--text:#1c2927;--text-secondary:#53635f;background:#f5f8f7}
+.stock-quant-course .topbar{border-bottom:1px solid #e4ebe9}
+.stock-quant-course .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#20312e}
+.stock-brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#e8f5f3;color:#167b72;font-size:23px;font-weight:700}
+.stock-brand-title{font-size:12px;letter-spacing:.14em;font-weight:800}
+.stock-quant-course .top-button{text-decoration:none}
+.stock-quant-course .main{max-width:none}
+.stock-quant-course .stock-hero{border:1px solid #e2ebe8;background:linear-gradient(135deg,#fff 0%,#f0f8f6 100%)}
+.stock-quant-course .hero h1 span{color:#167b72}
+.stock-course-intro,.stock-course-note{margin:24px 0;padding:26px 30px;border:1px solid #e4ebe9;border-radius:14px;background:#fff}
+.stock-course-intro h2{margin:6px 0 16px;font-size:22px}
+.stock-course-intro ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px;margin:0;padding-left:20px;color:#53635f;line-height:1.8}
+.stock-course-note{background:#f8faf9}
+.stock-course-note p{margin:8px 0 0;color:#687873;line-height:1.8}
+.stock-directory-app{align-items:stretch}
+.stock-directory-sidebar{position:sticky;top:0;align-self:flex-start;height:calc(100vh - 64px);overflow-y:auto}
+.stock-directory-sidebar .sidebar-header h2{margin-bottom:8px}
+.stock-directory-nav{display:flex;flex-direction:column;gap:5px;padding:8px 14px 20px}
+.stock-directory-nav a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px 12px;border:1px solid transparent;border-radius:9px;color:#344540;text-decoration:none;transition:background .16s,border-color .16s,color .16s}
+.stock-directory-nav a>span:first-child{font-size:19px}
+.stock-directory-nav a>span:nth-child(2){display:flex;flex-direction:column;gap:3px;font-size:14px;font-weight:650}
+.stock-directory-nav small{color:#82918c;font-size:10px;font-weight:750;letter-spacing:.1em}
+.stock-directory-nav b{color:#9aa7a2;font-size:11px;font-variant-numeric:tabular-nums}
+.stock-directory-nav a:hover,.stock-directory-nav a.is-active{border-color:#d7e9e4;background:#edf7f4;color:#11645d}
+.stock-directory-nav a.is-active small,.stock-directory-nav a.is-active b{color:#167b72}
+.stock-directory-sidebar .sidebar-footer{padding:16px 22px}
+.stock-directory-sidebar .sidebar-footer a{color:#167b72;font-size:13px;font-weight:700;text-decoration:none}
 .source-library-section{margin:30px 0;padding:28px 30px;border:1px solid #e4ebe9;border-radius:16px;background:#fff}
 .source-library-section .section-heading{margin-bottom:20px}
 .source-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -20,6 +35,13 @@
 .source-library-card h3{margin:12px 0 8px;font-size:19px}
 .source-library-card p{margin:0;color:#667671;line-height:1.75;font-size:14px}
 .source-library-link{margin-top:auto;padding-top:18px;color:#167b72;font-size:13px;font-weight:700}
-.source-library-footnote{margin-top:18px;padding:14px 16px;border-radius:9px;background:#f4f8f6;color:#687873;font-size:13px;line-height:1.8}
-.source-library-footnote a{margin-left:8px;color:#167b72;font-weight:700;text-decoration:none}
-@media(max-width:760px){.source-library-section{padding:20px}.source-library-grid{grid-template-columns:1fr}.source-library-card{min-height:160px}}
+.stock-learning-path{margin:30px 0;padding:28px 30px;border:1px solid #e4ebe9;border-radius:16px;background:#fff}
+.stock-path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stock-path-grid a{display:flex;align-items:center;gap:14px;padding:17px;border:1px solid #e6ece9;border-radius:11px;color:#263631;text-decoration:none}
+.stock-path-grid a:hover{border-color:#a9cec4;background:#f7fbf9}
+.stock-path-grid b{color:#167b72;font-size:21px;font-weight:750}
+.stock-path-grid span{display:flex;flex-direction:column;gap:5px}
+.stock-path-grid strong{font-size:14px}
+.stock-path-grid small{color:#77857f;font-size:12px}
+@media(max-width:1000px){.stock-directory-sidebar{width:250px}.stock-path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.stock-directory-app{display:block}.stock-directory-sidebar{position:relative;top:auto;width:100%;height:auto;max-height:none}.stock-directory-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.stock-directory-sidebar .sidebar-footer{display:none}.stock-course-intro,.stock-course-note,.source-library-section,.stock-learning-path{padding:20px}.stock-course-intro ul,.source-library-grid,.stock-path-grid{grid-template-columns:1fr}.stock-brand-title{display:none}}
