@@ -1,19 +1,68 @@
-<!DOCTYPE html>
-<html lang="zh-CN"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="股票量化分析课程：从 A 股数据、因子研究、选股策略到回测、风险管理和实盘工程。">
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="股票量化分析学习体系：从股票基础、行情数据到技术分析、基本面、估值、量化策略、数据接口与 AI 研究。">
 <title>股票量化分析 · Tutorial Studio</title>
 <link rel="stylesheet" href="../../css/python_quick_start/python_quick_start.css">
-<link rel="stylesheet" href="../../css/shared/content_kit.css"><link rel="stylesheet" href="../../css/shared/reader.css"><link rel="stylesheet" href="../../css/shared/diagram.css"><link rel="stylesheet" href="../../css/stock_quant/stock_quant.css">
-<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onload="window.dispatchEvent(new Event('mathjax-ready'))"></script>
-</head><body class="stock-quant-course">
-<header class="topbar"><div class="topbar-left"><a href="../../index.html" class="brand" aria-label="返回教程中心"><span class="stock-brand-mark">∑</span><span class="stock-brand-title">STOCK QUANT</span></a></div><div class="topbar-right"><button id="backOverviewButton" class="top-button" type="button">课程目录</button><a class="top-button stock-lab-link" href="https://github.com/artinte/stock-lab" target="_blank" rel="noopener noreferrer">Stock Lab 项目</a></div></header>
-<div class="app"><aside class="sidebar"><div class="sidebar-header"><div class="sidebar-eyebrow">STOCK QUANTITATIVE RESEARCH</div><h2>补充导学</h2><p>按研究流程编排的量化学习路线。</p></div><nav id="chapterNavigation" class="chapter-navigation" aria-label="补充导学章节"></nav><div class="sidebar-footer"><div class="sidebar-progress-title">导学进度</div><div id="sidebarProgressText" class="sidebar-progress">0 / 24</div><div class="sidebar-progress-track"><div id="sidebarProgressBar" class="sidebar-progress-value"></div></div></div></aside>
-<main class="main"><section id="overviewView" class="overview-view">
-<section class="hero stock-hero"><div class="hero-content"><div class="hero-kicker">STOCK MARKET · DATA · FACTOR · BACKTEST</div><h1>股票量化分析 <span>从研究到实践</span></h1><p class="hero-description">从 A 股市场和研究假设开始，逐步学习行情数据、因子构建、量化选股、组合管理、回测评估和实盘工程。重点不是寻找“稳赚策略”，而是建立严谨、可复核的研究方法。</p><div class="hero-actions"><button id="startButton" class="button button-primary" type="button">浏览教材目录</button><button id="continueButton" class="button button-secondary" type="button">继续导学</button></div><div class="hero-stats"><div class="hero-stat"><strong id="lessonCount">24</strong><span>知识点</span></div><div class="hero-stat"><strong id="practiceCount">24</strong><span>研究练习</span></div><div class="hero-stat"><strong>4</strong><span>教材目录</span></div></div></div></section>
-<section class="stock-course-intro"><div><span class="section-kicker">LEARNING OBJECTIVES</span><h2>完成课程后，你将能够</h2></div><ul><li>把投资想法拆解成明确、可证伪的研究假设</li><li>构建行情与财务数据处理流程，避免时间口径错误</li><li>计算技术因子和基本面因子，并检验其有效性</li><li>设计选股策略、组合权重和风险约束</li><li>搭建考虑交易成本、滑点和交易限制的回测流程</li><li>识别常见回测偏差，理解模拟盘与实盘系统</li></ul></section>
-<section id="sourceDirectory" class="source-library-section"><div class="section-heading"><div><div class="section-kicker">STOCK LAB · SOURCE LIBRARY</div><h2>实际教材目录</h2></div><p>主目录按 source 下的实际子目录组织。点击分类进入对应教材目录，保留原文结构、公式、示例和配套导航。</p></div><div class="source-library-grid"><a class="source-library-card" href="./source/stock_basic/index.html"><span class="source-library-count">14 篇正文</span><h3>股票基础与公司研究</h3><p>股票本质、市场机制、公司分析、财务报表、成长竞争力、估值、投资框架与风险。</p><span class="source-library-link">阅读教材 →</span></a><a class="source-library-card" href="./source/market_data/index.html"><span class="source-library-count">10 篇正文 · 9 个待补主题</span><h3>行情数据与数据工程</h3><p>实时行情、历史行情、K 线、行情字段、价格变化、交易状态、Tick 与盘口，以及数据工程专题。</p><span class="source-library-link">阅读教材 →</span></a><a class="source-library-card" href="./source/technical_analysis/index.html"><span class="source-library-count">4 篇正文</span><h3>技术分析</h3><p>技术分析总览、移动平均线、量价关系、支撑阻力与技术指标。</p><span class="source-library-link">阅读教材 →</span></a><a class="source-library-card" href="./source/quant_analysis/index.html"><span class="source-library-count">1 篇完整长文</span><h3>量化分析与策略研究</h3><p>从研究目标、数据工程、因子、选股、信号、回测到组合、模拟盘与实盘系统的完整路线。</p><span class="source-library-link">阅读教材 →</span></a></div><div class="source-library-footnote">迁移说明：原始文件为空的 9 个行情数据主题已建立明确的待编页面；这些页面标记源文件为空，不伪装成已完成课程。<a href="./source/index.html">打开完整教材总目录</a></div></section>
-<section class="chapters-section"><div class="section-heading"><div><div class="section-kicker">GUIDED LEARNING PATH</div><h2>量化分析导学路线（补充）</h2></div><p>这套补充导学按研究流程编排为 8 章、24 个知识点；它与上方按实际子目录组织的原始教材目录相互补充。</p></div><div id="chapterGrid" class="chapter-grid"></div></section>\n<section class="stock-course-note"><strong>学习说明</strong><p>课程用于教育和研究方法学习。历史回测不代表未来收益，真实交易前应独立核查数据、交易制度、费用和风险约束。</p></section>
-</section><section id="lessonView" class="lesson-view hidden"><div class="lesson-layout"><article class="lesson-content" id="lessonContent"></article><div class="lesson-actions" id="lessonActions"></div></div></section></main></div>
-<div id="toast" class="toast" role="status" aria-live="polite"></div><script type="module" src="../../js/stock_quant/stock_quant.js"></script></body></html>
+<link rel="stylesheet" href="../../css/stock_quant/stock_quant.css">
+</head>
+<body class="stock-quant-course">
+<header class="topbar">
+  <div class="topbar-left"><a href="../../index.html" class="brand" aria-label="返回教程中心"><span class="stock-brand-mark">∑</span><span class="stock-brand-title">STOCK QUANT</span></a></div>
+  <div class="topbar-right"><a class="top-button" href="./source/index.html">完整学习目录</a><a class="top-button stock-lab-link" href="https://github.com/artinte/stock-lab" target="_blank" rel="noopener noreferrer">Stock Lab 项目</a></div>
+</header>
+<div class="app stock-directory-app">
+  <aside class="sidebar stock-directory-sidebar">
+    <div class="sidebar-header"><div class="sidebar-eyebrow">STOCK QUANTITATIVE RESEARCH</div><h2>学习目录</h2><p>从股票基础开始，逐步进入专业研究与量化分析。</p></div>
+    <nav class="stock-directory-nav" aria-label="股票量化分析学习目录">
+      <a href="./source/stock_basic/index.html"><span>📈</span><span><small>BEGINNER</small>股票基础</span><b>01</b></a>
+      <a href="./source/market_data/index.html"><span>📊</span><span><small>DATA</small>行情数据</span><b>02</b></a>
+      <a href="./source/technical_analysis/index.html"><span>📐</span><span><small>TECHNICAL</small>技术分析</span><b>03</b></a>
+      <a href="./source/fundamental_analysis/index.html"><span>🏢</span><span><small>FUNDAMENTAL</small>基本面分析</span><b>04</b></a>
+      <a href="./source/stock_valuation/index.html"><span>💰</span><span><small>VALUATION</small>股票估值</span><b>05</b></a>
+      <a href="./source/quant_analysis/index.html"><span>🧮</span><span><small>QUANT</small>量化分析</span><b>06</b></a>
+      <a href="./source/data_api/index.html"><span>🔌</span><span><small>API</small>数据接口</span><b>07</b></a>
+      <a href="./source/ai_research/index.html"><span>🤖</span><span><small>AI</small>AI 股票研究</span><b>08</b></a>
+    </nav>
+    <div class="sidebar-footer"><a href="./source/index.html">查看完整教材目录 →</a></div>
+  </aside>
+  <main class="main stock-directory-main">
+    <section class="hero stock-hero"><div class="hero-content">
+      <div class="hero-kicker">STOCK MARKET · DATA · RESEARCH · QUANT</div>
+      <h1>股票量化分析 <span>从基础到专业研究</span></h1>
+      <p class="hero-description">从认识股票和 A 股市场开始，逐步掌握行情数据、技术分析、企业基本面与估值方法，再进入因子研究、量化策略、数据工程和 AI 辅助研究，建立完整、可复核的投资研究体系。</p>
+      <div class="hero-actions"><a class="button button-primary" href="./source/index.html">浏览全部课程</a><a class="button button-secondary" href="./source/stock_basic/index.html">从股票基础开始</a></div>
+      <div class="hero-stats"><div class="hero-stat"><strong>08</strong><span>学习板块</span></div><div class="hero-stat"><strong>06</strong><span>学习阶段</span></div><div class="hero-stat"><strong>A股</strong><span>主要研究市场</span></div></div>
+    </div></section>
+    <section class="stock-course-intro"><div><span class="section-kicker">LEARNING OBJECTIVES</span><h2>从投资常识走向系统化研究</h2></div><ul><li>理解股票、A 股市场结构与交易制度</li><li>掌握实时行情、历史行情、K 线与数据质量</li><li>运用技术指标分析价格、成交与趋势</li><li>阅读财务报表，分析企业经营与盈利质量</li><li>使用 PE、PB、PEG 等方法理解估值</li><li>构建因子、选股策略并开展严谨回测</li><li>理解数据接口、数据标准化与研究工程</li><li>使用 AI 辅助财报、新闻和研究资料分析</li></ul></section>
+    <section class="source-library-section" id="learning-content">
+      <div class="section-heading"><div><div class="section-kicker">LEARNING CONTENT</div><h2>学习内容</h2></div><p>八大知识板块构成统一课程目录。点击左侧目录或下方卡片进入对应教材。</p></div>
+      <div class="source-library-grid">
+        <a class="source-library-card" href="./source/stock_basic/index.html"><span class="source-library-count">BEGINNER · 01</span><h3>股票基础</h3><p>从股票的起源、基本概念到 A 股市场与交易制度，系统建立股票投资所需的基础知识。</p><span class="source-library-link">开始学习 →</span></a>
+        <a class="source-library-card" href="./source/market_data/index.html"><span class="source-library-count">DATA · 02</span><h3>行情数据</h3><p>从实时行情、历史行情与 K 线开始，系统理解价格、成交、复权、数据源与行情数据体系。</p><span class="source-library-link">开始学习 →</span></a>
+        <a class="source-library-card" href="./source/technical_analysis/index.html"><span class="source-library-count">TECHNICAL · 03</span><h3>技术分析</h3><p>学习均线、MACD、KDJ、RSI 等常用技术分析指标，理解价格趋势与量价关系。</p><span class="source-library-link">开始学习 →</span></a>
+        <a class="source-library-card" href="./source/fundamental_analysis/index.html"><span class="source-library-count">FUNDAMENTAL · 04</span><h3>基本面分析</h3><p>从财务报表、盈利能力、现金流和企业经营情况分析公司基本面。</p><span class="source-library-link">开始学习 →</span></a>
+        <a class="source-library-card" href="./source/stock_valuation/index.html"><span class="source-library-count">VALUATION · 05</span><h3>股票估值</h3><p>学习 PE、PB、PEG 等估值指标以及企业价值分析方法，理解价格与价值。</p><span class="source-library-link">开始学习 →</span></a>
+        <a class="source-library-card" href="./source/quant_analysis/index.html"><span class="source-library-count">QUANT · 06</span><h3>量化分析</h3><p>从因子、策略、选股到回测，逐步构建完整的量化研究体系。</p><span class="source-library-link">开始学习 →</span></a>
+        <a class="source-library-card" href="./source/data_api/index.html"><span class="source-library-count">API · 07</span><h3>数据接口</h3><p>了解股票数据接口、数据源、字段规范以及统一数据访问方式。</p><span class="source-library-link">开始学习 →</span></a>
+        <a class="source-library-card" href="./source/ai_research/index.html"><span class="source-library-count">AI · 08</span><h3>AI 股票研究</h3><p>使用 AI、大模型和舆情分析提升财报阅读、信息整理与股票研究效率。</p><span class="source-library-link">开始学习 →</span></a>
+      </div>
+    </section>
+    <section class="stock-learning-path"><div class="section-heading"><div><div class="section-kicker">RECOMMENDED LEARNING PATH</div><h2>推荐学习路线</h2></div><p>按照知识依赖关系循序渐进，从基础认知逐步进入量化研究。</p></div>
+      <div class="stock-path-grid">
+        <a href="./source/stock_basic/index.html"><b>01</b><span><strong>股票基础</strong><small>了解股票和 A 股市场</small></span></a>
+        <a href="./source/market_data/index.html"><b>02</b><span><strong>行情与 K 线</strong><small>掌握市场数据和价格走势</small></span></a>
+        <a href="./source/technical_analysis/index.html"><b>03</b><span><strong>技术分析</strong><small>掌握常用技术指标</small></span></a>
+        <a href="./source/fundamental_analysis/index.html"><b>04</b><span><strong>基本面与估值</strong><small>从财务数据分析企业价值</small></span></a>
+        <a href="./source/quant_analysis/index.html"><b>05</b><span><strong>量化研究</strong><small>构建因子和选股策略</small></span></a>
+        <a href="./source/ai_research/index.html"><b>06</b><span><strong>AI 研究</strong><small>使用 AI 提升研究效率</small></span></a>
+      </div>
+    </section>
+    <section class="stock-course-note"><strong>学习说明</strong><p>本课程用于投资知识与量化研究方法学习，不构成投资建议。历史回测不代表未来收益；真实交易前应独立核查数据、交易制度、费用和风险约束。</p></section>
+  </main>
+</div>
+<script type="module" src="../../js/stock_quant/stock_quant.js"></script>
+</body>
+</html>
