@@ -74,3 +74,38 @@
  .stock-directory-nav{max-height:440px;overflow-y:auto;padding:6px 12px 16px}
  .stock-directory-sidebar .sidebar-footer{display:none}
 }
+
+
+/* Hero: editorial introduction paired with a restrained candlestick illustration. */
+.stock-quant-course .stock-hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(360px,.98fr);align-items:center;gap:clamp(24px,4vw,58px);padding:clamp(34px,4vw,58px) clamp(28px,4vw,56px);overflow:hidden}
+.stock-hero-visual{position:relative;min-width:0;padding:18px 0}
+.stock-chart-panel{position:relative;z-index:1;padding:22px 22px 16px;border:1px solid rgba(208,225,219,.9);border-radius:18px;background:rgba(255,255,255,.94);box-shadow:0 22px 60px rgba(35,83,71,.10),0 3px 10px rgba(35,83,71,.04)}
+.stock-chart-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.stock-chart-heading{display:flex;flex-direction:column;gap:5px}
+.stock-chart-symbol{color:#8b9d97;font-size:9px;font-weight:800;letter-spacing:.16em}
+.stock-chart-heading strong{color:#203b34;font-size:17px;letter-spacing:.01em}
+.stock-chart-period{display:flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid #e4eeea;border-radius:6px;color:#6c8179;font-size:9px;font-weight:800;letter-spacing:.1em}
+.stock-chart-period i{width:6px;height:6px;border-radius:50%;background:#299b7b}
+.stock-chart-meta{display:flex;gap:clamp(10px,2vw,24px);margin-top:20px;color:#a0ada8;font-size:8px;letter-spacing:.08em}
+.stock-chart-meta b{display:block;margin-top:4px;color:#60756d;font-size:10px;font-weight:600;letter-spacing:0}
+.stock-candlestick-chart{display:block;width:100%;height:auto;margin-top:5px;overflow:visible}
+.stock-chart-grid path{fill:none;stroke:#edf2ef;stroke-width:1;stroke-dasharray:3 5}
+.stock-chart-axis{fill:#9aa9a3;font-size:9px;font-family:inherit}
+.stock-chart-area{fill:url(#stockChartWash)}
+.stock-chart-average{fill:none;stroke:url(#stockChartLine);stroke-width:2;stroke-linecap:round;stroke-dasharray:5 5;opacity:.8}
+.stock-candles path{fill:none;stroke-width:1.5;stroke-linecap:round}
+.stock-candles path:nth-child(odd){stroke:#159a78}.stock-candles path:nth-child(even){stroke:#e36f68}
+.candle-up{fill:#159a78}.candle-down{fill:#e36f68}
+.stock-chart-volume rect{fill:#b9d9ce;opacity:.8}.stock-chart-volume rect:nth-child(3n){fill:#edc1bc}
+.stock-chart-foot{display:flex;align-items:center;gap:14px;padding-top:7px;border-top:1px solid #edf2ef;color:#778981;font-size:10px}
+.stock-chart-foot>span{display:flex;align-items:center;gap:5px}
+.stock-legend-up,.stock-legend-down{width:7px;height:7px;border-radius:2px;background:#159a78}.stock-legend-down{background:#e36f68}
+.stock-chart-foot .stock-chart-note{margin-left:auto;color:#a0ada8;font-size:8px;letter-spacing:.08em}
+.stock-chart-float{position:absolute;z-index:2;display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid #e4eee9;border-radius:9px;background:rgba(255,255,255,.96);box-shadow:0 8px 24px rgba(35,83,71,.09)}
+.stock-chart-float-top{top:0;right:-12px;flex-direction:column;align-items:flex-start;gap:3px}
+.stock-chart-float-top span{color:#84958e;font-size:9px}.stock-chart-float-top strong{color:#1c786c;font-size:10px;letter-spacing:.08em}
+.stock-chart-float-bottom{bottom:0;left:-14px;color:#547067;font-size:10px;font-weight:650}
+.stock-float-dot{width:7px;height:7px;border-radius:50%;background:#249879;box-shadow:0 0 0 4px #e5f4ee}
+@media(max-width:1050px){.stock-quant-course .stock-hero{grid-template-columns:minmax(0,1fr) minmax(300px,.88fr);gap:24px;padding:34px 28px}.stock-chart-panel{padding:17px 15px 13px}}
+@media(max-width:760px){.stock-quant-course .stock-hero{grid-template-columns:minmax(0,1fr);gap:24px;padding:30px 22px}.stock-hero-visual{width:min(100%,560px);margin:0 auto;padding:14px 0}.stock-chart-float-top{right:-4px}.stock-chart-float-bottom{left:-4px}}
+@media(prefers-reduced-motion:no-preference){.stock-chart-average{animation:stock-chart-draw 1.4s ease-out both}@keyframes stock-chart-draw{from{stroke-dashoffset:100;opacity:0}to{stroke-dashoffset:0;opacity:.8}}}
