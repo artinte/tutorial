@@ -643,7 +643,7 @@
                 <strong>将模糊的投资想法转化为明确的规则，再使用历史数据检验这些规则。</strong>
             </p>
 
-            <h3>
+            <h3 id="topic-01">
                 量化不等于高频交易
             </h3>
 
@@ -797,7 +797,7 @@
                 而是把整个研究和交易流程标准化。
             </p>
 
-            <h3>
+            <h3 id="topic-02">
                 2.1 从人工判断到可执行规则
             </h3>
 
@@ -845,7 +845,7 @@
 
             </ol>
 
-            <h3>
+            <h3 id="topic-03">
                 2.2 量化系统的基本闭环
             </h3>
 
@@ -1153,7 +1153,7 @@
 
             </div>
 
-            <h3>
+            <h3 id="topic-04">
                 3.1 研究系统与交易系统的区别
             </h3>
 
@@ -1219,7 +1219,7 @@
                 不同目标需要完全不同的数据、策略和回测方式。
             </p>
 
-            <h3>
+            <h3 id="topic-05">
                 4.1 先确定市场
             </h3>
 
@@ -1257,7 +1257,7 @@
                 这些都会影响策略能否真实执行。
             </p>
 
-            <h3>
+            <h3 id="topic-06">
                 4.2 再确定投资周期</h3>
 
             <div class="table-wrapper">
@@ -1356,7 +1356,7 @@
 
             </div>
 
-            <h3>
+            <h3 id="topic-07">
                 4.3 写下研究假设
             </h3>
 
@@ -1424,7 +1424,7 @@
                 如果数据存在错误，后面再复杂的因子和模型也没有意义。
             </p>
 
-            <h3>
+            <h3 id="topic-08">
                 5.1 量化系统需要哪些数据？
             </h3>
 
@@ -1588,7 +1588,7 @@
 
             </div>
 
-            <h3>
+            <h3 id="topic-09">
                 5.2 原始数据与计算数据必须分开
             </h3>
 
@@ -1644,7 +1644,7 @@ amount
 
             </ul>
 
-            <h3>
+            <h3 id="topic-10">
                 5.3 数据接口应该统一
             </h3>
 
@@ -1708,7 +1708,7 @@ history = data.get_daily_bars(
                 量化研究真正困难的部分之一，是确保数据在时间上、字段上和统计意义上可靠。
             </p>
 
-            <h3>
+            <h3 id="topic-11">
                 6.1 数据清洗
             </h3>
 
@@ -1752,7 +1752,7 @@ history = data.get_daily_bars(
 
             </ul>
 
-            <h3>
+            <h3 id="topic-12">
                 6.2 复权是什么？
             </h3>
 
@@ -1871,7 +1871,7 @@ history = data.get_daily_bars(
 
             </div>
 
-            <h3>
+            <h3 id="topic-13">
                 6.3 财务数据更需要“时间意识”
             </h3>
 
@@ -1935,7 +1935,7 @@ history = data.get_daily_bars(
                 <strong>把原始数据转换成可以用于比较、排序或建模的数值。</strong>
             </p>
 
-            <h3>
+            <h3 id="topic-14">
                 7.1 从原始数据到因子
             </h3>
 
@@ -1967,7 +1967,7 @@ Volatility20 = daily_return.rolling(20).std()
                 这些计算结果就是可以用于量化研究的因子或特征。
             </p>
 
-            <h3>
+            <h3 id="topic-15">
                 7.2 常见因子分类
             </h3>
 
@@ -2131,7 +2131,7 @@ Volatility20 = daily_return.rolling(20).std()
 
             </div>
 
-            <h3>
+            <h3 id="topic-16">
                 7.3 因子不是策略
             </h3>
 
@@ -2197,7 +2197,7 @@ Volatility20 = daily_return.rolling(20).std()
                 是最适合入门量化研究的一类因子。
             </p>
 
-            <h3>
+            <h3 id="topic-17">
                 8.1 收益率因子
             </h3>
 
@@ -2225,7 +2225,7 @@ Volatility20 = daily_return.rolling(20).std()
                 例如 Momentum20 表示过去 20 个交易日的价格变化。
             </p>
 
-            <h3>
+            <h3 id="topic-18">
                 8.2 均线因子
             </h3>
 
@@ -2263,7 +2263,7 @@ trend_up = (
 )
         </pre>
 
-            <h3>
+            <h3 id="topic-19">
                 8.3 波动率因子
             </h3>
 
@@ -2284,7 +2284,7 @@ trend_up = (
                 它更多描述的是风险和价格行为特征。
             </p>
 
-            <h3>
+            <h3 id="topic-20">
                 8.4 成交量因子
             </h3>
 
@@ -2323,7 +2323,7 @@ trend_up = (
 
             </ul>
 
-            <h3>
+            <h3 id="topic-21">
                 8.5 Python 示例：计算技术因子
             </h3>
 
@@ -2410,7 +2410,7 @@ def calculate_technical_factors(
                 基本面因子主要来自财务报表、估值数据和公司经营信息。
             </p>
 
-            <h3>
+            <h3 id="topic-22">
                 9.1 价值因子
             </h3>
 
@@ -2520,7 +2520,7 @@ def calculate_technical_factors(
                 盈利模式和估值区间可能差异很大。
             </p>
 
-            <h3>
+            <h3 id="topic-23">
                 9.2 质量因子
             </h3>
 
@@ -2560,7 +2560,7 @@ def calculate_technical_factors(
 
             </ul>
 
-            <h3>
+            <h3 id="topic-24">
                 9.3 成长因子
             </h3>
 
@@ -2587,7 +2587,7 @@ def calculate_technical_factors(
                 其可持续性可能较弱。
             </p>
 
-            <h3>
+            <h3 id="topic-25">
                 9.4 财务因子必须使用可用数据
             </h3>
 
@@ -2623,7 +2623,7 @@ def calculate_technical_factors(
                 这个特征是否与未来收益存在稳定、可重复、具有经济意义的关系？
             </p>
 
-            <h3>
+            <h3 id="topic-26">
                 10.1 因子研究的基本流程
             </h3>
 
@@ -2727,7 +2727,7 @@ def calculate_technical_factors(
 
             </div>
 
-            <h3>
+            <h3 id="topic-27">
                 10.2 什么是分组回测？
             </h3>
 
@@ -2890,7 +2890,7 @@ def calculate_technical_factors(
 
             </ul>
 
-            <h3>
+            <h3 id="topic-28">
                 10.3 IC：因子与未来收益的相关性
             </h3>
 
@@ -2952,7 +2952,7 @@ def calculate_technical_factors(
                 但它不是收益保证，也不能脱离样本和统计显著性单独判断。
             </p>
 
-            <h3>
+            <h3 id="topic-29">
                 10.4 因子中性化
             </h3>
 
@@ -3005,7 +3005,7 @@ def calculate_technical_factors(
                 因子研究的下一步，是将因子转换为实际的选股规则。
             </p>
 
-            <h3>
+            <h3 id="topic-30">
                 11.1 最简单的单因子选股
             </h3>
 
@@ -3039,7 +3039,7 @@ def calculate_technical_factors(
                 这已经是一个完整的量化策略雏形。
             </p>
 
-            <h3>
+            <h3 id="topic-31">
                 11.2 多因子选股
             </h3>
 
@@ -3115,7 +3115,7 @@ def calculate_technical_factors(
                 因此复杂度必须与样本量和研究目标匹配。
             </p>
 
-            <h3>
+            <h3 id="topic-32">
                 11.3 因子标准化
             </h3>
 
@@ -3178,7 +3178,7 @@ def calculate_technical_factors(
                 一个好的策略定义必须能够回答“何时、买什么、买多少、何时卖”。
             </p>
 
-            <h3>
+            <h3 id="topic-33">
                 12.1 策略的四个核心部分
             </h3>
 
@@ -3258,7 +3258,7 @@ def calculate_technical_factors(
 
             </div>
 
-            <h3>
+            <h3 id="topic-34">
                 12.2 示例：均线趋势策略
             </h3>
 
@@ -3325,7 +3325,7 @@ exit = (
                 这些细节决定了回测结果是否可信。
             </p>
 
-            <h3>
+            <h3 id="topic-35">
                 12.3 信号与订单不是一回事
             </h3>
 
@@ -3403,7 +3403,7 @@ exit = (
                 而是检查策略在历史样本中的行为和风险特征。
             </p>
 
-            <h3>
+            <h3 id="topic-36">
                 13.1 回测系统需要模拟什么？
             </h3>
 
@@ -3531,7 +3531,7 @@ exit = (
 
             </div>
 
-            <h3>
+            <h3 id="topic-37">
                 13.2 回测的基本时间循环
             </h3>
 
@@ -3635,7 +3635,7 @@ exit = (
 
             </div>
 
-            <h3>
+            <h3 id="topic-38">
                 13.3 向量化回测与事件驱动回测
             </h3>
 
@@ -3699,7 +3699,7 @@ exit = (
 
             </div>
 
-            <h3>
+            <h3 id="topic-39">
                 13.4 一个教学版向量化回测示例
             </h3>
 
@@ -3820,7 +3820,7 @@ def backtest_ma_strategy(
                 可能并不适合实际投资。
             </p>
 
-            <h3>
+            <h3 id="topic-40">
                 14.1 累计收益率
             </h3>
 
@@ -3835,7 +3835,7 @@ def backtest_ma_strategy(
                 它描述从开始到结束的总收益。
             </p>
 
-            <h3>
+            <h3 id="topic-41">
                 14.2 年化收益率 CAGR
             </h3>
 
@@ -3852,7 +3852,7 @@ def backtest_ma_strategy(
                 年化收益率用于将不同时间长度的策略进行一定程度的比较。
             </p>
 
-            <h3>
+            <h3 id="topic-42">
                 14.3 最大回撤 Maximum Drawdown
             </h3>
 
@@ -3871,7 +3871,7 @@ def backtest_ma_strategy(
                 最大回撤是投资者实际体验风险的重要指标。
             </p>
 
-            <h3>
+            <h3 id="topic-43">
                 14.4 夏普比率 Sharpe Ratio
             </h3>
 
@@ -3894,7 +3894,7 @@ def backtest_ma_strategy(
                 不同实现方式可能导致数值差异。
             </p>
 
-            <h3>
+            <h3 id="topic-44">
                 14.5 其他重要指标
             </h3>
 
@@ -4044,7 +4044,7 @@ def backtest_ma_strategy(
                 真正决定组合风险的，还有买多少、持有多少以及如何控制集中度。
             </p>
 
-            <h3>
+            <h3 id="topic-45">
                 15.1 等权组合
             </h3>
 
@@ -4063,7 +4063,7 @@ def backtest_ma_strategy(
                 是量化选股的常见起点。
             </p>
 
-            <h3>
+            <h3 id="topic-46">
                 15.2 市值加权
             </h3>
 
@@ -4077,7 +4077,7 @@ def backtest_ma_strategy(
                 缺点是可能对大市值股票产生较高集中度。
             </p>
 
-            <h3>
+            <h3 id="topic-47">
                 15.3 因子加权
             </h3>
 
@@ -4091,7 +4091,7 @@ def backtest_ma_strategy(
                 组合可能失去分散化效果。
             </p>
 
-            <h3>
+            <h3 id="topic-48">
                 15.4 常见风险约束
             </h3>
 
@@ -4131,7 +4131,7 @@ def backtest_ma_strategy(
 
             </ul>
 
-            <h3>
+            <h3 id="topic-49">
                 15.5 风险管理不是策略失败后的补救
             </h3>
 
@@ -4164,7 +4164,7 @@ def backtest_ma_strategy(
                 在加入交易成本后可能明显变差。
             </p>
 
-            <h3>
+            <h3 id="topic-50">
                 16.1 交易成本包括什么？
             </h3>
 
@@ -4200,7 +4200,7 @@ def backtest_ma_strategy(
 
             </ul>
 
-            <h3>
+            <h3 id="topic-51">
                 16.2 什么是滑点？
             </h3>
 
@@ -4231,7 +4231,7 @@ def backtest_ma_strategy(
                 即使单次滑点很小，长期累计影响也可能很大。
             </p>
 
-            <h3>
+            <h3 id="topic-52">
                 16.3 换手率为什么重要？
             </h3>
 
@@ -4296,7 +4296,7 @@ def backtest_ma_strategy(
                 这类问题会让策略看起来远比现实优秀。
             </p>
 
-            <h3>
+            <h3 id="topic-53">
                 17.1 什么是未来函数？
             </h3>
 
@@ -4323,7 +4323,7 @@ signal = future_return > 0
                 但绝对不能直接作为历史交易时点的可用信号。
             </p>
 
-            <h3>
+            <h3 id="topic-54">
                 17.2 常见未来函数来源
             </h3>
 
@@ -4455,7 +4455,7 @@ signal = future_return > 0
 
             </div>
 
-            <h3>
+            <h3 id="topic-55">
                 17.3 幸存者偏差
             </h3>
 
@@ -4470,7 +4470,7 @@ signal = future_return > 0
                 结果可能会比当时真实可投资的股票池更乐观。
             </p>
 
-            <h3>
+            <h3 id="topic-56">
                 17.4 过拟合
             </h3>
 
@@ -4528,7 +4528,7 @@ MACD = 某个参数
 
             </ul>
 
-            <h3>
+            <h3 id="topic-57">
                 17.5 Walk-forward 分析
             </h3>
 
@@ -4568,7 +4568,7 @@ MACD = 某个参数
                 在回测之后，通常还需要进行模拟盘或纸面交易。
             </p>
 
-            <h3>
+            <h3 id="topic-58">
                 18.1 为什么需要模拟盘？
             </h3>
 
@@ -4616,7 +4616,7 @@ MACD = 某个参数
 
             </ul>
 
-            <h3>
+            <h3 id="topic-59">
                 18.2 模拟盘应该验证什么？
             </h3>
 
@@ -4656,7 +4656,7 @@ MACD = 某个参数
 
             </div>
 
-            <h3>
+            <h3 id="topic-60">
                 18.3 回测、模拟盘和实盘的关系
             </h3>
 
@@ -4736,7 +4736,7 @@ MACD = 某个参数
                 回测可以重新运行，实盘则需要面对真实资金、真实订单和真实故障。
             </p>
 
-            <h3>
+            <h3 id="topic-61">
                 19.1 实盘系统的核心模块
             </h3>
 
@@ -4876,7 +4876,7 @@ MACD = 某个参数
 
             </div>
 
-            <h3>
+            <h3 id="topic-62">
                 19.2 为什么需要订单管理器？
             </h3>
 
@@ -4965,7 +4965,7 @@ if signal:
 
             </ul>
 
-            <h3>
+            <h3 id="topic-63">
                 19.3 风控必须在订单发送之前
             </h3>
 
@@ -5170,7 +5170,7 @@ if signal:
                 └── api.py
             </div>
 
-            <h3>
+            <h3 id="topic-64">
                 20.1 为什么这样分层？
             </h3>
 
@@ -5279,7 +5279,7 @@ if signal:
 
             </div>
 
-            <h3>
+            <h3 id="topic-65">
                 20.2 因子接口可以怎么设计？
             </h3>
 
@@ -5341,7 +5341,7 @@ momentum = momentum_factor.calculate(data)
                 而不需要知道因子的具体计算细节。
             </p>
 
-            <h3>
+            <h3 id="topic-66">
                 20.3 策略接口可以怎么设计？
             </h3>
 
@@ -5400,7 +5400,7 @@ class Strategy(ABC):
                 更合理的方法是先做出一个能够验证完整闭环的 MVP。
             </p>
 
-            <h3>
+            <h3 id="topic-67">
                 阶段一：数据与指标
             </h3>
 
@@ -5464,7 +5464,7 @@ class Strategy(ABC):
 
             </div>
 
-            <h3>
+            <h3 id="topic-68">
                 阶段二：单策略回测
             </h3>
 
@@ -5528,7 +5528,7 @@ class Strategy(ABC):
 
             </div>
 
-            <h3>
+            <h3 id="topic-69">
                 阶段三：多股票量化选股
             </h3>
 
@@ -5592,7 +5592,7 @@ class Strategy(ABC):
 
             </div>
 
-            <h3>
+            <h3 id="topic-70">
                 阶段四：研究质量
             </h3>
 
@@ -5656,7 +5656,7 @@ class Strategy(ABC):
 
             </div>
 
-            <h3>
+            <h3 id="topic-71">
                 阶段五：模拟盘与实盘
             </h3>
 
@@ -5752,7 +5752,7 @@ class Strategy(ABC):
                 但它不是量化系统的起点，也不是策略有效的保证。
             </p>
 
-            <h3>
+            <h3 id="topic-72">
                 22.1 传统量化与机器学习量化的区别
             </h3>
 
@@ -5852,7 +5852,7 @@ class Strategy(ABC):
 
             </div>
 
-            <h3>
+            <h3 id="topic-73">
                 22.2 机器学习量化的基本流程
             </h3>
 
@@ -5886,7 +5886,7 @@ class Strategy(ABC):
 
             </div>
 
-            <h3>
+            <h3 id="topic-74">
                 22.3 特征与标签
             </h3>
 
@@ -5912,7 +5912,7 @@ target = "future_return_20"
                 <strong>特征只能使用预测时点已经知道的信息，标签可以来自未来，但不能泄漏回特征。</strong>
             </p>
 
-            <h3>
+            <h3 id="topic-75">
                 22.4 为什么 AI 不应该直接决定买卖？
             </h3>
 
@@ -5976,7 +5976,7 @@ target = "future_return_20"
                 23. 量化系统中最重要的工程原则
             </h2>
 
-            <h3>
+            <h3 id="topic-76">
                 原则一：先保证数据正确，再追求策略复杂
             </h3>
 
@@ -5986,7 +5986,7 @@ target = "future_return_20"
                 通常比增加一个新指标更重要。
             </p>
 
-            <h3>
+            <h3 id="topic-77">
                 原则二：研究逻辑与交易执行分离
             </h3>
 
@@ -5995,7 +5995,7 @@ target = "future_return_20"
                 不应该直接管理所有券商接口细节。
             </p>
 
-            <h3>
+            <h3 id="topic-78">
                 原则三：回测和实盘尽量共享核心逻辑
             </h3>
 
@@ -6004,7 +6004,7 @@ target = "future_return_20"
                 两者很容易出现行为不一致。
             </p>
 
-            <h3>
+            <h3 id="topic-79">
                 原则四：每个结果都应该可以追溯
             </h3>
 
@@ -6044,7 +6044,7 @@ target = "future_return_20"
 
             </ul>
 
-            <h3>
+            <h3 id="topic-80">
                 原则五：不要把历史收益当作未来承诺
             </h3>
 
