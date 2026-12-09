@@ -27,6 +27,34 @@
       <p class="hero-description">从认识股票和 A 股市场开始，逐步掌握行情数据、技术分析、企业基本面与估值方法，再进入因子研究、量化策略、数据工程和 AI 辅助研究，建立完整、可复核的投资研究体系。</p>
       <div class="hero-actions"><a class="button button-primary" href="./source/index.html">浏览全部课程</a><a class="button button-secondary" href="./source/stock_basic/index.html">从股票基础开始</a></div>
       <div class="hero-stats"><div class="hero-stat"><strong>08</strong><span>学习板块</span></div><div class="hero-stat"><strong>06</strong><span>学习阶段</span></div><div class="hero-stat"><strong>A股</strong><span>主要研究市场</span></div></div>
+
+    </div>
+    <div class="stock-hero-visual" aria-label="示意 K 线图，展示价格走势与成交量，不代表真实行情">
+      <div class="stock-chart-panel">
+        <div class="stock-chart-top">
+          <div class="stock-chart-heading"><span class="stock-chart-symbol">MARKET OVERVIEW</span><strong>价格走势</strong></div>
+          <span class="stock-chart-period">DAILY <i></i></span>
+        </div>
+        <div class="stock-chart-meta"><span>OPEN <b>开盘</b></span><span>HIGH <b>最高</b></span><span>LOW <b>最低</b></span><span>CLOSE <b>收盘</b></span></div>
+        <svg class="stock-candlestick-chart" viewBox="0 0 620 310" role="img" aria-label="红绿蜡烛图和成交量柱组成的示意行情图">
+          <defs>
+            <linearGradient id="stockChartWash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9eee8" stop-opacity=".58"/><stop offset="1" stop-color="#d9eee8" stop-opacity="0"/></linearGradient>
+            <linearGradient id="stockChartLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9abbb0"/><stop offset="1" stop-color="#167b72"/></linearGradient>
+          </defs>
+          <g class="stock-chart-grid"><path d="M42 34H594 M42 88H594 M42 142H594 M42 196H594 M42 250H594"/><path d="M42 24V250 M180 24V250 M318 24V250 M456 24V250 M594 24V250"/></g>
+          <g class="stock-chart-axis"><text x="6" y="38">3,600</text><text x="6" y="92">3,500</text><text x="6" y="146">3,400</text><text x="6" y="200">3,300</text><text x="6" y="254">3,200</text><text x="42" y="276">09:30</text><text x="180" y="276">10:30</text><text x="318" y="276">11:30</text><text x="456" y="276">13:30</text><text x="594" y="276" text-anchor="end">15:00</text></g>
+          <path class="stock-chart-area" d="M48 205 C76 190 83 171 108 178 S151 157 176 166 S217 128 244 142 S281 153 306 126 S350 112 374 123 S417 91 442 105 S482 81 508 91 S551 56 588 64 L588 250 L48 250Z"/>
+          <path class="stock-chart-average" d="M48 205 C76 190 83 171 108 178 S151 157 176 166 S217 128 244 142 S281 153 306 126 S350 112 374 123 S417 91 442 105 S482 81 508 91 S551 56 588 64"/>
+          <g class="stock-candles">
+            <path d="M62 156V210 M92 146V190 M122 151V202 M152 132V181 M182 124V174 M212 105V157 M242 111V166 M272 98V148 M302 88V143 M332 92V153 M362 79V130 M392 71V122 M422 77V134 M452 60V111 M482 54V104 M512 48V98 M542 42V91 M572 36V82"/>
+            <rect x="55" y="174" width="14" height="22" rx="2" class="candle-up"/><rect x="85" y="157" width="14" height="20" rx="2" class="candle-down"/><rect x="115" y="166" width="14" height="24" rx="2" class="candle-up"/><rect x="145" y="143" width="14" height="26" rx="2" class="candle-down"/><rect x="175" y="139" width="14" height="18" rx="2" class="candle-up"/><rect x="205" y="119" width="14" height="24" rx="2" class="candle-down"/><rect x="235" y="126" width="14" height="22" rx="2" class="candle-up"/><rect x="265" y="113" width="14" height="21" rx="2" class="candle-down"/><rect x="295" y="102" width="14" height="23" rx="2" class="candle-down"/><rect x="325" y="110" width="14" height="25" rx="2" class="candle-up"/><rect x="355" y="92" width="14" height="22" rx="2" class="candle-down"/><rect x="385" y="84" width="14" height="20" rx="2" class="candle-down"/><rect x="415" y="93" width="14" height="23" rx="2" class="candle-up"/><rect x="445" y="73" width="14" height="21" rx="2" class="candle-down"/><rect x="475" y="66" width="14" height="20" rx="2" class="candle-down"/><rect x="505" y="60" width="14" height="22" rx="2" class="candle-up"/><rect x="535" y="51" width="14" height="20" rx="2" class="candle-down"/><rect x="565" y="47" width="14" height="18" rx="2" class="candle-down"/>
+          </g>
+          <g class="stock-chart-volume"><rect x="55" y="292" width="14" height="12"/><rect x="85" y="286" width="14" height="18"/><rect x="115" y="289" width="14" height="15"/><rect x="145" y="280" width="14" height="24"/><rect x="175" y="287" width="14" height="17"/><rect x="205" y="276" width="14" height="28"/><rect x="235" y="284" width="14" height="20"/><rect x="265" y="279" width="14" height="25"/><rect x="295" y="270" width="14" height="34"/><rect x="325" y="282" width="14" height="22"/><rect x="355" y="274" width="14" height="30"/><rect x="385" y="278" width="14" height="26"/><rect x="415" y="284" width="14" height="20"/><rect x="445" y="268" width="14" height="36"/><rect x="475" y="274" width="14" height="30"/><rect x="505" y="278" width="14" height="26"/><rect x="535" y="264" width="14" height="40"/><rect x="565" y="270" width="14" height="34"/></g>
+        </svg>
+        <div class="stock-chart-foot"><span><i class="stock-legend-up"></i>上涨</span><span><i class="stock-legend-down"></i>下跌</span><span class="stock-chart-note">ILLUSTRATIVE DATA · 示意行情</span></div>
+      </div>
+      <div class="stock-chart-float stock-chart-float-top"><span>趋势研究</span><strong>PRICE ACTION</strong></div>
+      <div class="stock-chart-float stock-chart-float-bottom"><span class="stock-float-dot"></span><span>数据 · 策略 · 回测</span></div>
     </div></section>
     <section class="stock-course-intro"><div><span class="section-kicker">LEARNING OBJECTIVES</span><h2>从投资常识走向系统化研究</h2></div><ul><li>理解股票、A 股市场结构与交易制度</li><li>掌握实时行情、历史行情、K 线与数据质量</li><li>运用技术指标分析价格、成交与趋势</li><li>阅读财务报表，分析企业经营与盈利质量</li><li>使用 PE、PB、PEG 等方法理解估值</li><li>构建因子、选股策略并开展严谨回测</li><li>理解数据接口、数据标准化与研究工程</li><li>使用 AI 辅助财报、新闻和研究资料分析</li></ul></section>
     <section class="source-library-section" id="learning-content">
