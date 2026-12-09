@@ -704,38 +704,70 @@ const COURSE_NAVIGATION = [
     ]
   }
 ];
+
 const navigation = document.querySelector("#stockCourseNavigation");
+
 function escapeText(value) {
-  return String(value).replace(/[&<>"']/g, character => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[character]);
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
 }
+
 function renderCourseNavigation() {
   if (!navigation) return;
+
   const currentPath = window.location.pathname;
   const currentHash = window.location.hash;
-  navigation.innerHTML = COURSE_NAVIGATION.map((category, index) => {
-    const categoryPath = new URL(category.href, window.location.href).pathname;
-    const isCurrent = currentPath.endsWith(categoryPath);
-    const isOpen = isCurrent || index === 0;
-    const lessonLinks = category.lessons.map((lesson, lessonIndex) => {
-      const lessonUrl = new URL(lesson.href, window.location.href);
-      const active = isCurrent && currentHash && lessonUrl.hash === currentHash;
-      return '<a class="stock-nav-lesson' + (active ? ' is-current' : '') + '" href="' + lesson.href + '"' + (active ? ' aria-current="location"' : '') + '>' +
-        '<span class="stock-nav-lesson-number">' + String(lessonIndex + 1).padStart(2, "0") + '</span><span>' + escapeText(lesson.title) + '</span></a>';
-    }).join("");
-    return '<section class="stock-nav-group' + (isOpen ? ' is-open' : '') + (isCurrent ? ' is-active' : '') + '">' +
-      '<div class="stock-nav-heading"><a class="stock-nav-category" href="' + category.href + '"' + (isCurrent ? ' aria-current="page"' : '') + '>' +
-      '<span class="stock-nav-icon">' + category.icon + '</span><span class="stock-nav-category-copy"><small>' + category.english + '</small>' + escapeText(category.title) + '</span>' +
-      '<span class="stock-nav-index">' + String(index + 1).padStart(2, "0") + '</span></a>' +
-      '<button class="stock-nav-toggle" type="button" aria-label="展开或收起' + escapeText(category.title) + '" aria-expanded="' + isOpen + '">' +
-      '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' +
-      '<div class="stock-nav-lessons"><a class="stock-nav-lesson stock-nav-overview" href="' + category.href + '">课程总览</a>' + lessonLinks + '</div></section>';
-  }).join("");
-  navigation.querySelectorAll(".stock-nav-toggle").forEach(button => {
+
+  navigation.innerHTML = `
+    <nav class="ck-toc" aria-label="股票量化分析课程目录">
+      ${COURSE_NAVIGATION.map((chapter, chapterIndex) => {
+        const chapterPath = new URL(chapter.href, window.location.href).pathname;
+        const isCurrentChapter = currentPath.endsWith(chapterPath);
+        const expanded = isCurrentChapter || (!currentPath.includes("/source/") && chapterIndex === 0);
+
+        const sections = chapter.lessons.map((lesson, sectionIndex) => {
+          const lessonUrl = new URL(lesson.href, window.location.href);
+          const active = isCurrentChapter && lessonUrl.hash === currentHash && Boolean(currentHash);
+          const sectionNumber = `${chapterIndex + 1}.${sectionIndex + 1}`;
+
+          return `
+            <a class="ck-toc-section stock-toc-link${active ? " is-active" : ""}"
+               href="${lesson.href}"${active ? ' aria-current="location"' : ""}>
+              <span class="ck-toc-section-num">${sectionNumber}</span>
+              <span class="ck-toc-section-label">${escapeText(lesson.title)}</span>
+            </a>
+          `;
+        }).join("");
+
+        return `
+          <section class="ck-toc-chapter${expanded ? " is-open" : ""}${isCurrentChapter ? " is-current" : ""}"
+                   data-stock-chapter="${chapter.id}">
+            <div class="stock-toc-chapter-row">
+              <button class="ck-toc-chapter-btn" type="button"
+                      data-stock-toggle="${chapter.id}" aria-expanded="${expanded}">
+                <span class="ck-toc-num">${chapterIndex + 1}</span>
+                <span class="ck-toc-label">${escapeText(chapter.title)}</span>
+                <span class="ck-toc-count">${chapter.lessons.length} 节</span>
+              </button>
+              <a class="stock-toc-overview" href="${chapter.href}" aria-label="进入${escapeText(chapter.title)}课程总览">↗</a>
+            </div>
+            <div class="ck-toc-sections">
+              ${sections}
+            </div>
+          </section>
+        `;
+      }).join("")}
+    </nav>
+  `;
+
+  navigation.querySelectorAll("[data-stock-toggle]").forEach(button => {
     button.addEventListener("click", () => {
-      const group = button.closest(".stock-nav-group");
-      const open = group.classList.toggle("is-open");
-      button.setAttribute("aria-expanded", String(open));
+      const chapter = button.closest(".ck-toc-chapter");
+      const expanded = chapter.classList.toggle("is-open");
+      button.setAttribute("aria-expanded", String(expanded));
     });
   });
 }
+
 renderCourseNavigation();
