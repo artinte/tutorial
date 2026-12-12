@@ -1,71 +1,34 @@
-# Stock Lab 原始教材迁移清单
+# 股票量化分析原始教材
 
 - 来源仓库：`artinte/stock-lab`
 - 来源分支：`develop`
 - 来源目录：`docs/document/`
 - 目标目录：`artinte/tutorial/html/stock_quant/source/`
-- 迁移策略：保留原始 HTML 正文、章节结构、公式、代码示例和分类导航；课程首页新增四大分类入口。
-- 样式：原文依赖的 `docs/css/article.css` 已复制为 `html/stock_quant/css/article.css`，原页面相对路径保持可用。
+- 迁移原则：保留原始 HTML 正文、专题结构、公式、代码示例与分类入口；不以课程摘要替代原始教材。
+- 阅读入口：`html/stock_quant/index.html`。
+- 阅读器：课程化的 8 章 / 24 节内容由 `js/shared/course_reader.js` 统一渲染；完整专题原文通过下方八个分类入口访问。
+- 样式：原始专题页使用 `html/stock_quant/css/article.css`，课程阅读器复用 `css/shared/content_kit.css`、`reader.css` 和 `diagram.css`。
 
-## 完整正文与目录页
+## 八大原始专题目录
 
-### 根目录
-- `index.html`
+| 分类 | 入口 | 内容范围 |
+| --- | --- | --- |
+| 股票基础 | `stock_basic/index.html` | 股票、公司、市场、指数、财务指标、投资框架与风险 |
+| 行情数据 | `market_data/index.html` | 实时与历史行情、K 线、Tick、交易状态、成交和复权 |
+| 技术分析 | `technical_analysis/index.html` | 趋势、均线、量价、支撑阻力与实践 |
+| 基本面分析 | `fundamental_analysis/index.html` | 财报、盈利能力、成长质量、现金流、负债与竞争力 |
+| 股票估值 | `stock_valuation/index.html` | PE、PB、PEG、股息率、企业价值、DCF 与安全边际 |
+| 量化分析 | `quant_analysis/index.html` | 量化研究流程、数据、因子、策略、回测、风险与实盘 |
+| 数据接口 | `data_api/index.html` | 数据源、接口鉴权、字段规范、数据质量和缓存 |
+| AI 股票研究 | `ai_research/index.html` | 财报与公告、新闻舆情、产业链研究、RAG 与事实核查 |
 
-### 股票基础 `stock_basic/`
-- `index.html`
-- `stock_origin.html`
-- `stock_company.html`
-- `stock_types.html`
-- `stock_quote.html`
-- `stock_market.html`
-- `stock_index.html`
-- `company_analysis.html`
-- `company_growth.html`
-- `financial_statements.html`
-- `financial_metrics.html`
-- `stock_valuation.html`
-- `investment_framework.html`
-- `investment_risk.html`
-- `market_cycle.html`
+## 独立专题文件
 
-### 行情数据 `market_data/`
-- `index.html`
-- `market_data_basics.html`
-- `realtime_quote.html`
-- `quote_fields.html`
-- `trading_status.html`
-- `historical_data.html`
-- `kline_basics.html`
-- `kline_periods.html`
-- `tick_order_book.html`
-- `price_change.html`
-- `price_limits.html`
+专题页面保留原始 HTML 结构，用户可从对应分类页继续进入独立主题。行情数据、股票基础和技术分析等分类包含多个单独页面；其他分类目前以完整专题总览页为主。空白或待补主题不应被误认为已完成正文。
 
-### 技术分析 `technical_analysis/`
-- `index.html`
-- `backtest.html`
-- `moving_average.html`
-- `price_volume.html`
-- `support_resistance.html`
+## 后续维护约定
 
-### 量化分析 `quant_analysis/`
-- `index.html`
-
-## 源仓库中 0 字节的待补主题
-
-以下 9 个文件在来源分支中存在，但内容为空。目标目录为它们建立了状态页，明确标记“源文件为空 / 待编写”，没有虚构原文：
-
-- `market_data/adjustment.html` — 复权与除权除息
-- `market_data/amount.html` — 成交额
-- `market_data/change.html` — 涨跌额与涨跌幅
-- `market_data/data_quality.html` — 行情数据质量
-- `market_data/data_source.html` — 行情数据源
-- `market_data/data_standardization.html` — 行情数据标准化
-- `market_data/market_data_api.html` — 行情 API 与数据接口
-- `market_data/market_data_system.html` — 行情数据系统
-- `market_data/volume.html` — 成交量
-
-## 后续教学化整理
-
-原文档已完整进入教程仓库并可直接阅读。下一阶段可逐篇将正文拆成 Tutorial Reader 的课时数据，补充统一的学习目标、概念讲解、公式、Python 实践、错误分析与练习；应以本目录原文为依据，避免另起炉灶覆盖原稿。
+1. 新增专题应归入上述八类之一，避免再建立平行导航体系。
+2. 新的系统化课程应拆分为独立章节与小节模块，复用共享阅读器。
+3. 需要将原始专题正文转成课程小节时，应保留原文并逐节核对公式、代码、图片和链接。
+4. 不得用短摘要、空状态页或仅有链接的占位页冒充正文迁移完成。
