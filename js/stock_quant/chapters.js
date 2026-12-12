@@ -8,8 +8,9 @@ import { chapter05 } from "./chapter05.js";
 import { chapter06 } from "./chapter06.js";
 import { chapter07 } from "./chapter07.js";
 import { chapter08 } from "./chapter08.js";
-
-export const COURSE_ID = "stock_quant";
-export const COURSE = { ...courseMeta, introduction };
-export const chapters = [chapter01, chapter02, chapter03, chapter04, chapter05, chapter06, chapter07, chapter08];
+import { loadOriginalArticleChapters } from "./legacy_articles.js";
+export const COURSE_ID="stock_quant";
+export const COURSE={...courseMeta,introduction};
+export const chapters=[chapter01,chapter02,chapter03,chapter04,chapter05,chapter06,chapter07,chapter08];
+export async function loadCourseChapters(){return [...await loadOriginalArticleChapters(),...chapters];}
 export default chapters;

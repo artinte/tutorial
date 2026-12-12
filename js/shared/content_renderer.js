@@ -920,6 +920,9 @@ export function renderBlock(rawBlock, ctx) {
     }
 
     switch (block.type) {
+        case "html":
+            return `<div class="ck-legacy-html">${block.html || ""}</div>`;
+
         case "paragraph":
             return renderParagraph(block);
 
