@@ -343,9 +343,10 @@ for (const node of stockQuantReader.getFlatSections()) {
     }
 }
 
+const stockQuantTotal = stockQuantReader.getFlatSections().length;
 check(
-    stockQuantOpened === 24,
-    `股票量化课程全部 24 节都能打开（${stockQuantOpened}/24）`
+    stockQuantOpened === stockQuantTotal && stockQuantTotal > 24,
+    `股票量化课程全部 ${stockQuantTotal} 个小节都能打开（${stockQuantOpened}/${stockQuantTotal}）`
 );
 
 
