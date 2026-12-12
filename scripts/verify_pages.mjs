@@ -145,26 +145,23 @@ console.log("\n=== Stock Quant 教材与共享阅读器 ===");
 
 const stockQuantHtml = read("html/stock_quant/index.html");
 const stockQuantScript = read("js/stock_quant/stock_quant.js");
-const expectedCategories = [
-    "stock_basic",
-    "market_data",
-    "technical_analysis",
-    "fundamental_analysis",
-    "stock_valuation",
-    "quant_analysis",
-    "data_api",
-    "ai_research"
+const migratedArticleFiles = [
+    "stock_origin.html", "stock_company.html", "stock_types.html",
+    "stock_market.html", "stock_index.html", "market_cycle.html",
+    "stock_quote.html", "company_analysis.html", "financial_statements.html",
+    "financial_metrics.html", "company_growth.html", "investment_risk.html",
+    "stock_valuation.html", "investment_framework.html",
+    "market_data_basics.html", "realtime_quote.html", "historical_data.html",
+    "kline_basics.html", "kline_periods.html", "quote_fields.html",
+    "tick_order_book.html", "price_change.html", "price_limits.html",
+    "trading_status.html", "price_volume.html", "support_resistance.html",
+    "moving_average.html", "backtest.html", "index.html"
 ];
-const sourceCategories = [
-    ...stockQuantHtml.matchAll(/href="\.\/source\/([^/]+)\/index\.html"/g)
-].map(match => match[1]);
 
 check(
-    expectedCategories.every(category =>
-        exists(`html/stock_quant/source/${category}/index.html`) &&
-        sourceCategories.includes(category)
-    ) && new Set(sourceCategories).size === expectedCategories.length,
-    "八大原始专题教材均有独立入口且目录无重复"
+    migratedArticleFiles.every(file => exists(`html/stock_quant/content/${file}`)) &&
+        !exists("html/stock_quant/source"),
+    "29 篇原始正文已纳入统一课程内容，旧专题目录已移除"
 );
 
 check(
@@ -176,7 +173,9 @@ check(
         stockQuantHtml.includes('css/shared/content_kit.css') &&
         stockQuantHtml.includes('css/shared/reader.css') &&
         stockQuantScript.includes("createCourseReader") &&
-        stockQuantScript.includes("initContentInteractions"),
+        stockQuantScript.includes("initContentInteractions") &&
+        stockQuantScript.includes("loadCourseChapters") &&
+        stockQuantScript.includes("data-stock-target"),
     "股票量化课程已接入共享阅读器、正文渲染器与课程视图"
 );
 

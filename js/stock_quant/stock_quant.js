@@ -1,182 +1,22 @@
-import { COURSE_ID, COURSE, chapters } from "./chapters.js";
-import { createCourseReader } from "../shared/course_reader.js";
-import { initContentInteractions } from "../shared/content_renderer.js";
-
-const $ = (selector, root = document) => root.querySelector(selector);
-const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-
-let reader = null;
-let currentChapterId = null;
-
-document.addEventListener("DOMContentLoaded", init);
-
-function init() {
-    createReader();
-    renderCourseStats();
-    renderChapterGrid();
-    bindEvents();
-    initContentInteractions($("#lessonContent"));
-    restoreRoute();
-
-    window.StockQuantCourse = {
-        reader,
-        course: COURSE,
-        chapters,
-        getStats: () => reader.getOverallStats()
-    };
-}
-
-function createReader() {
-    reader = createCourseReader({
-        course: { id: COURSE_ID, title: COURSE.title, chapters },
-        tocMount: $("#chapterNavigation"),
-        articleMount: $("#lessonContent"),
-        navMount: $("#lessonActions"),
-        progressMount: $("#sidebarProgressText"),
-        runCode: false,
-        labels: {
-            tocTitle: "股票量化分析 · 学习目录",
-            previous: "上一节",
-            next: "下一节",
-            complete: "标记完成",
-            completed: "已完成"
-        },
-        onOpen: ({ chapter, section }) => {
-            currentChapterId = chapter.id;
-            $("#overviewView")?.classList.add("hidden");
-            $("#lessonView")?.classList.remove("hidden");
-            updateRoute(chapter.id, section.id);
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        },
-        onProgress: ({ completed, total, percent }) => {
-            const progressText = $("#sidebarProgressText");
-            if (progressText) progressText.textContent = `${completed} / ${total}`;
-            const progressBar = $("#sidebarProgressBar");
-            if (progressBar) progressBar.style.width = `${percent}%`;
-            renderChapterGrid();
-        }
-    });
-}
-
-function getPracticeCount() {
-    return chapters.reduce((total, chapter) => total + (chapter.sections || []).reduce(
-        (count, section) => count + (section.content || []).reduce((sum, block) => {
-            if (block.type === "practice") return sum + 1;
-            if (block.type === "checklist") return sum + (block.items || []).length;
-            return sum;
-        }, 0),
-        0
-    ), 0);
-}
-
-function renderCourseStats() {
-    const stats = reader.getOverallStats();
-    if ($("#lessonCount")) $("#lessonCount").textContent = stats.total;
-    if ($("#practiceCount")) $("#practiceCount").textContent = getPracticeCount();
-    if ($("#sidebarProgressText")) $("#sidebarProgressText").textContent = `${stats.completed} / ${stats.total}`;
-    if ($("#sidebarProgressBar")) $("#sidebarProgressBar").style.width = `${stats.percent}%`;
-}
-
-function renderChapterGrid() {
-    const container = $("#chapterGrid");
-    if (!container || !reader) return;
-
-    container.innerHTML = chapters.map((chapter, index) => {
-        const stats = reader.getChapterStats(chapter);
-        const done = stats.total > 0 && stats.completed === stats.total;
-        return `
-            <button class="chapter-card stock-chapter-card" type="button" data-chapter-id="${escapeHTML(chapter.id)}">
-                <span class="chapter-card-top">
-                    <span class="chapter-number">CHAPTER ${String(index + 1).padStart(2, "0")}</span>
-                    ${done ? '<span class="chapter-status">✓ 已完成</span>' : ""}
-                </span>
-                <strong>${escapeHTML(chapter.title)}</strong>
-                <span class="chapter-english">${escapeHTML(chapter.englishTitle || "")}</span>
-                <span class="chapter-description">${escapeHTML(chapter.description || "")}</span>
-                <span class="chapter-meta">${stats.total} 个知识点 · ${stats.completed} 已完成 · 进入学习 →</span>
-            </button>
-        `;
-    }).join("");
-
-    $$(".stock-chapter-card", container).forEach(card => {
-        card.addEventListener("click", () => openChapter(card.dataset.chapterId));
-    });
-}
-
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, character => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    })[character]);
-}
-
-function openChapter(chapterId) {
-    const chapter = chapters.find(item => item.id === chapterId);
-    const first = chapter?.sections?.[0];
-    if (first) openLesson(chapterId, first.id);
-}
-
-function openLesson(chapterId, lessonId) {
-    reader.open(chapterId, lessonId);
-}
-
-function showOverview() {
-    $("#lessonView")?.classList.add("hidden");
-    $("#overviewView")?.classList.remove("hidden");
-    if (currentChapterId) reader.setActiveChapter(currentChapterId);
-    else reader.clearActive();
-    updateRoute(currentChapterId, null);
-    renderChapterGrid();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function startCourse() {
-    const first = reader.getFlatSections()[0];
-    if (first) openLesson(first.chapter.id, first.section.id);
-}
-
-function continueCourse() {
-    const next = reader.getFlatSections().find(item => !reader.isCompleted(item.section.id));
-    if (next) openLesson(next.chapter.id, next.section.id);
-    else startCourse();
-}
-
-function buildRouteUrl(chapterId, lessonId) {
-    const url = new URL(window.location.href);
-    url.searchParams.delete("chapter");
-    url.searchParams.delete("lesson");
-    if (chapterId) url.searchParams.set("chapter", chapterId);
-    if (lessonId) url.searchParams.set("lesson", lessonId);
-    return url;
-}
-
-function updateRoute(chapterId, lessonId) {
-    const url = buildRouteUrl(chapterId, lessonId);
-    if (url.href !== window.location.href) window.history.pushState({}, "", url);
-}
-
-function restoreRoute() {
-    const params = new URLSearchParams(window.location.search);
-    const chapterId = params.get("chapter");
-    const lessonId = params.get("lesson");
-
-    if (chapterId && lessonId && reader.open(chapterId, lessonId)) return;
-
-    if (chapterId && chapters.some(chapter => chapter.id === chapterId)) {
-        currentChapterId = chapterId;
-        reader.setActiveChapter(chapterId);
-    } else {
-        currentChapterId = null;
-        reader.clearActive();
-    }
-
-    $("#lessonView")?.classList.add("hidden");
-    $("#overviewView")?.classList.remove("hidden");
-}
-
-function bindEvents() {
-    $("#startButton")?.addEventListener("click", startCourse);
-    $("#continueButton")?.addEventListener("click", continueCourse);
-    $("#backOverviewButton")?.addEventListener("click", showOverview);
-    $("#lessonBackButton")?.addEventListener("click", showOverview);
-    window.addEventListener("popstate", restoreRoute);
-}
+import {COURSE_ID,COURSE,chapters as coreChapters,loadCourseChapters} from "./chapters.js";
+import {createCourseReader} from "../shared/course_reader.js";
+import {initContentInteractions} from "../shared/content_renderer.js";
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let reader=null,chapters=[],currentChapterId=null;
+document.addEventListener("DOMContentLoaded",init);
+function publishCourseApi(){window.StockQuantCourse={reader,course:COURSE,chapters,getStats:()=>reader.getOverallStats()};}
+function init(){chapters=coreChapters;createReader(chapters);renderCourseStats();renderChapterGrid();bindEvents();initContentInteractions($("#lessonContent"));restoreRoute();publishCourseApi();loadCourseChapters().then(loaded=>{chapters=loaded;createReader(chapters);renderCourseStats();renderChapterGrid();restoreRoute();publishCourseApi();}).catch(error=>console.error("[StockQuant] 原始课程内容加载失败：",error));}
+function createReader(chapterList=chapters){reader=createCourseReader({course:{id:COURSE_ID,title:COURSE.title,chapters:chapterList},tocMount:$("#chapterNavigation"),articleMount:$("#lessonContent"),navMount:$("#lessonActions"),progressMount:$("#sidebarProgressText"),runCode:false,labels:{tocTitle:"股票量化分析 · 统一课程目录",previous:"上一节",next:"下一节",complete:"标记完成",completed:"已完成"},onOpen:({chapter,section})=>{currentChapterId=chapter.id;$("#overviewView")?.classList.add("hidden");$("#lessonView")?.classList.remove("hidden");updateRoute(chapter.id,section.id);window.scrollTo({top:0,behavior:"smooth"});},onProgress:({completed,total,percent})=>{if($("#sidebarProgressText"))$("#sidebarProgressText").textContent=`${completed} / ${total}`;if($("#sidebarProgressBar"))$("#sidebarProgressBar").style.width=`${percent}%`;renderChapterGrid();}});}
+function getPracticeCount(){return chapters.reduce((t,c)=>t+(c.sections||[]).reduce((n,s)=>n+(s.content||[]).reduce((v,b)=>v+(b.type==="practice"?1:b.type==="checklist"?(b.items||[]).length:0),0),0),0);}
+function renderCourseStats(){const s=reader.getOverallStats();if($("#lessonCount"))$("#lessonCount").textContent=s.total;if($("#chapterCount"))$("#chapterCount").textContent=chapters.length;if($("#practiceCount"))$("#practiceCount").textContent=getPracticeCount();if($("#sidebarProgressText"))$("#sidebarProgressText").textContent=`${s.completed} / ${s.total}`;if($("#sidebarProgressBar"))$("#sidebarProgressBar").style.width=`${s.percent}%`;}
+function renderChapterGrid(){const c=$("#chapterGrid");if(!c||!reader)return;c.innerHTML=chapters.map((chapter,i)=>{const s=reader.getChapterStats(chapter),done=s.total>0&&s.completed===s.total;return `<button class="chapter-card stock-chapter-card" type="button" data-chapter-id="${escapeHTML(chapter.id)}"><span class="chapter-card-top"><span class="chapter-number">CHAPTER ${String(i+1).padStart(2,"0")}</span>${done?'<span class="chapter-status">✓ 已完成</span>':""}</span><strong>${escapeHTML(chapter.title)}</strong><span class="chapter-english">${escapeHTML(chapter.englishTitle||"")}</span><span class="chapter-description">${escapeHTML(chapter.description||"")}</span><span class="chapter-meta">${s.total} 个小节 · ${s.completed} 已完成 · 进入学习 →</span></button>`;}).join("");$$(".stock-chapter-card",c).forEach(b=>b.addEventListener("click",()=>openChapter(b.dataset.chapterId)));}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function openChapter(id){const c=chapters.find(x=>x.id===id),s=c?.sections?.[0];if(s)openLesson(id,s.id);}
+function openLesson(c,s){reader.open(c,s);}
+function showOverview(){$("#lessonView")?.classList.add("hidden");$("#overviewView")?.classList.remove("hidden");if(currentChapterId)reader.setActiveChapter(currentChapterId);else reader.clearActive();updateRoute(currentChapterId,null);renderChapterGrid();window.scrollTo({top:0,behavior:"smooth"});}
+function startCourse(){const n=reader.getFlatSections()[0];if(n)openLesson(n.chapter.id,n.section.id);}
+function continueCourse(){const n=reader.getFlatSections().find(x=>!reader.isCompleted(x.section.id));if(n)openLesson(n.chapter.id,n.section.id);else startCourse();}
+function buildRouteUrl(c,s){const u=new URL(window.location.href);u.searchParams.delete("chapter");u.searchParams.delete("lesson");if(c)u.searchParams.set("chapter",c);if(s)u.searchParams.set("lesson",s);return u;}
+function updateRoute(c,s){const u=buildRouteUrl(c,s);if(u.href!==window.location.href)window.history.pushState({},"",u);}
+function restoreRoute(){const p=new URLSearchParams(window.location.search),c=p.get("chapter"),s=p.get("lesson");if(c&&s&&reader.open(c,s))return;if(c&&chapters.some(x=>x.id===c)){currentChapterId=c;reader.setActiveChapter(c);}else{currentChapterId=null;reader.clearActive();}$("#lessonView")?.classList.add("hidden");$("#overviewView")?.classList.remove("hidden");}
+function bindEvents(){$("#startButton")?.addEventListener("click",startCourse);$("#continueButton")?.addEventListener("click",continueCourse);$("#backOverviewButton")?.addEventListener("click",showOverview);$("#lessonBackButton")?.addEventListener("click",showOverview);$("#lessonContent")?.addEventListener("click",e=>{const a=e.target.closest("[data-stock-target]");if(!a)return;e.preventDefault();const n=reader.getFlatSections().find(x=>x.section.id===a.dataset.stockTarget);if(n)reader.open(n.chapter.id,n.section.id);});window.addEventListener("popstate", restoreRoute);}
