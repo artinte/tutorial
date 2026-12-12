@@ -22,7 +22,7 @@ export const migratedChapters=groups.map(group=>({
  sections:group.order.flatMap(name=>{
   const article=articles.find(item=>item.file===name+".html");
   if(!article)throw new Error("Missing migrated article: "+name);
-  return article.sections;
+  return article.sections.map(section=>({...section,outcomes:[`能够解释“${section.title}”的核心概念，并归纳其在股票研究中的应用场景。`]}));
  })
 }));
 
