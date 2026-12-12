@@ -158,10 +158,19 @@ const migratedArticleFiles = [
     "moving_average.html", "backtest.html", "index.html"
 ];
 
+const migratedArticleModules = [
+    "js/stock_quant/migrated_articles.js",
+    "js/stock_quant/migrated_articles_part1.js",
+    "js/stock_quant/migrated_articles_part2.js",
+    "js/stock_quant/migrated_articles_part3.js",
+    "js/stock_quant/migrated_articles_part4.js"
+].map(read).join("\\n");
+
 check(
-    migratedArticleFiles.every(file => exists(`html/stock_quant/content/${file}`)) &&
-        !exists("html/stock_quant/source"),
-    "29 篇原始正文已纳入统一课程内容，旧专题目录已移除"
+    migratedArticleFiles.every(file => migratedArticleModules.includes(file)) &&
+        !exists("html/stock_quant/content") &&
+        !exists("js/stock_quant/legacy_articles.js"),
+    "29 篇原始正文已转换为原生课程数据块，旧 HTML 专题正文已移除"
 );
 
 check(
@@ -174,8 +183,8 @@ check(
         stockQuantHtml.includes('css/shared/reader.css') &&
         stockQuantScript.includes("createCourseReader") &&
         stockQuantScript.includes("initContentInteractions") &&
-        stockQuantScript.includes("loadCourseChapters") &&
-        stockQuantScript.includes("data-stock-target"),
+        stockQuantScript.includes("courseChapters") &&
+        !stockQuantScript.includes("loadCourseChapters"),
     "股票量化课程已接入共享阅读器、正文渲染器与课程视图"
 );
 

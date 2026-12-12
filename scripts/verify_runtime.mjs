@@ -384,26 +384,62 @@ check(
     "股票量化课程章节卡片已渲染"
 );
 
-const firstStockQuant = stockQuantApi.reader.getFlatSections()[0];
-stockQuantApi.reader.open(firstStockQuant.chapter.id, firstStockQuant.section.id);
-
-const stockQuantArticle = stockQuantDom.elements.get("lessonContent").innerHTML;
-
-check(
-    stockQuantArticle.includes("ck-article-title"),
-    "股票量化课程正文标题渲染成功"
+const stockQuantSections = stockQuantApi.reader.getFlatSections();
+const stockQuantBlocks = stockQuantApi.chapters.flatMap(chapter =>
+    (chapter.sections || []).flatMap(section => section.content || [])
 );
 
 check(
-    stockQuantArticle.includes("highlight-math"),
-    "股票量化课程公式块已交给 MathJax 渲染"
+    stockQuantApi.chapters.length === 12,
+    "统一课程包含 4 个迁入专题和原有 8 章量化主课程"
+);
+
+check(
+    stockQuantBlocks.length > 1000 &&
+        stockQuantBlocks.every(block => block.type !== "html"),
+    "迁入正文全部使用原生数据块，不再包含 HTML 内容块"
+);
+
+check(
+    stockQuantBlocks.some(block => block.type === "paragraph") &&
+        stockQuantBlocks.some(block => block.type === "formula") &&
+        stockQuantBlocks.some(block => block.type === "code") &&
+        stockQuantBlocks.some(block => block.type === "list"),
+    "原生课程覆盖段落、公式、代码和列表等内容类型"
+);
+
+const firstStockQuant = stockQuantSections[0];
+stockQuantApi.reader.open(firstStockQuant.chapter.id, firstStockQuant.section.id);
+
+check(
+    stockQuantDom.elements.get("lessonContent").innerHTML.includes("ck-article-title"),
+    "股票量化课程正文标题渲染成功"
+);
+
+const formulaLesson = stockQuantSections.find(item =>
+    item.section.content?.some(block => block.type === "formula")
+);
+stockQuantApi.reader.open(formulaLesson.chapter.id, formulaLesson.section.id);
+
+check(
+    stockQuantDom.elements.get("lessonContent").innerHTML.includes("highlight-math"),
+    "原生公式块已交给 MathJax 渲染"
+);
+
+const codeLesson = stockQuantSections.find(item =>
+    item.section.content?.some(block => block.type === "code")
+);
+stockQuantApi.reader.open(codeLesson.chapter.id, codeLesson.section.id);
+
+check(
+    stockQuantDom.elements.get("lessonContent").innerHTML.includes("ck-code"),
+    "原始代码示例已转换为共享代码块"
 );
 
 check(
     stockQuantDom.elements.get("lessonActions").innerHTML.includes("data-ck-complete"),
     "股票量化课程出现标记完成按钮"
 );
-
 
 console.log(
     failures === 0
