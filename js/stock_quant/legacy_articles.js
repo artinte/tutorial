@@ -20,6 +20,13 @@ function splitSections(doc,root,articleId,title){
  const parts=[...root.querySelectorAll(":scope > .article-section")];
  if(parts.length)return parts.map((node,i)=>{const h=node.querySelector("h2,h3,h4"),copy=node.cloneNode(true);copy.querySelector("h2,h3,h4")?.remove();return{id:i===0?articleId:`${articleId}-${node.id||i+1}`,title:h?.textContent.trim()||`${title} · ${i+1}`,content:[{type:"html",html:copy.outerHTML}]};});
  if(root.classList.contains("document-content")){
+  const steps=[...root.querySelectorAll(":scope > .step-content")];
+  if(steps.length){
+   const sections=[];const intro=root.querySelector(":scope > .notice");
+   if(intro)sections.push({id:articleId,title:"量化研究导读",content:[{type:"html",html:intro.outerHTML}]});
+   steps.forEach((node,i)=>{const heading=node.querySelector("h2,h3,h4"),copy=node.cloneNode(true);copy.querySelector("h2,h3,h4")?.remove();sections.push({id:!intro&&i===0?articleId:`${articleId}-step-${i+1}`,title:heading?.textContent.trim()||`${title} · ${i+1}`,content:[{type:"html",html:copy.outerHTML}]});});
+   return sections;
+  }
   const groups=[];let current=null;
   [...root.children].forEach(node=>{if(node.tagName==="H2"){if(current)groups.push(current);current={title:node.textContent.trim(),nodes:[node.cloneNode(true)]};}else if(current){current.nodes.push(node.cloneNode(true));}else if(node.tagName!=="H1"){current={title,nodes:[node.cloneNode(true)]};}});
   if(current)groups.push(current);
