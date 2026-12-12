@@ -239,7 +239,6 @@ function resolveAsset(fromFile, rawValue, line, kind) {
 for (const file of htmlFiles) {
     stats.html += 1;
     const source = fs.readFileSync(file, "utf8");
-    const isUnifiedCourseContent = relative(file).startsWith("html/stock_quant/content/");
 
     const attributes = ["src", "href", "poster", "data-src"];
     const attrPattern = new RegExp(
@@ -249,9 +248,7 @@ for (const file of htmlFiles) {
 
     for (const match of source.matchAll(attrPattern)) {
         const line = source.slice(0, match.index).split("\n").length;
-        const value = match[2].trim();
-        if (isUnifiedCourseContent && ["../../css/article.css", "../../js/article.js"].includes(value)) continue;
-        resolveAsset(file, value, line, "HTML");
+        resolveAsset(file, match[2], line, "HTML");
     }
 
     for (const match of source.matchAll(/\bsrcset\s*=\s*(["'])(.*?)\1/gi)) {
