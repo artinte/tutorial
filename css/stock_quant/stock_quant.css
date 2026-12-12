@@ -109,3 +109,43 @@
 @media(max-width:1050px){.stock-quant-course .stock-hero{grid-template-columns:minmax(0,1fr) minmax(300px,.88fr);gap:24px;padding:34px 28px}.stock-chart-panel{padding:17px 15px 13px}}
 @media(max-width:760px){.stock-quant-course .stock-hero{grid-template-columns:minmax(0,1fr);gap:24px;padding:30px 22px}.stock-hero-visual{width:min(100%,560px);margin:0 auto;padding:14px 0}.stock-chart-float-top{right:-4px}.stock-chart-float-bottom{left:-4px}}
 @media(prefers-reduced-motion:no-preference){.stock-chart-average{animation:stock-chart-draw 1.4s ease-out both}@keyframes stock-chart-draw{from{stroke-dashoffset:100;opacity:0}to{stroke-dashoffset:0;opacity:.8}}}
+
+
+/* Shared reader integration */
+.stock-quant-course .stock-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.85fr);gap:32px;align-items:center}
+.stock-quant-course .stock-hero-visual{min-width:0}
+.stock-quant-course .stock-chart-panel{padding:24px;border:1px solid #e1ebe7;border-radius:16px;background:rgba(255,255,255,.88);box-shadow:0 18px 48px rgba(26,67,57,.07)}
+.stock-quant-course .stock-chart-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.stock-quant-course .stock-chart-heading{display:flex;flex-direction:column;gap:7px}
+.stock-quant-course .stock-chart-symbol,.stock-quant-course .stock-chart-period{color:#78908a;font-size:10px;font-weight:750;letter-spacing:.12em}
+.stock-quant-course .stock-chart-heading strong{font-size:19px}
+.stock-quant-course .stock-workflow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:34px 0}
+.stock-quant-course .stock-workflow>div{display:flex;flex:1;min-width:0;flex-direction:column;gap:7px;padding:14px 10px;border:1px solid #e0ebe7;border-radius:10px;background:#f8fbfa}
+.stock-quant-course .stock-workflow b{color:#167b72;font-size:11px}
+.stock-quant-course .stock-workflow strong{font-size:15px}
+.stock-quant-course .stock-workflow small{color:#71817b;font-size:10px;white-space:nowrap}
+.stock-quant-course .stock-workflow>i{color:#9bb5ad;font-style:normal}
+.stock-quant-course .stock-chart-foot{display:flex;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid #edf1ef;color:#667671;font-size:11px}
+.stock-quant-course .stock-chart-note{color:#9aa7a2;font-size:9px;letter-spacing:.08em}
+.stock-quant-course .stock-course-intro>p{max-width:900px;color:#596b65;line-height:1.8}
+.stock-quant-course .stock-course-prerequisite{padding-top:14px;border-top:1px solid #edf1ef;font-size:13px}
+.stock-quant-course .chapters-section{margin:30px 0;padding:28px 30px;border:1px solid #e4ebe9;border-radius:16px;background:#fff}
+.stock-quant-course .chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stock-quant-course .stock-chapter-card{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-height:190px;padding:20px;border:1px solid #e5ece9;border-radius:12px;background:#fbfdfc;color:#1c2927;text-align:left;cursor:pointer}
+.stock-quant-course .stock-chapter-card:hover{border-color:#9fc9c1;background:#f7fbf9}
+.stock-quant-course .chapter-card-top{display:flex;justify-content:space-between;gap:10px}
+.stock-quant-course .stock-chapter-card>strong{font-size:18px}
+.stock-quant-course .chapter-description{color:#667671;font-size:13px;line-height:1.7}
+.stock-quant-course .chapter-meta{margin-top:auto;color:#167b72;font-size:12px}
+.stock-quant-course .lesson-view{max-width:1100px;margin:0 auto;padding:24px 30px 64px}
+.stock-quant-course .lesson-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.stock-quant-course .lesson-toolbar-label{color:#8a9993;font-size:10px;font-weight:750;letter-spacing:.12em}
+.stock-quant-course .lesson-content{min-height:360px}
+.stock-quant-course .lesson-actions{margin-top:28px}
+.stock-quant-course .stock-directory-sidebar{display:flex;flex-direction:column}
+.stock-quant-course .stock-directory-nav{flex:1;min-height:0;overflow:auto}
+.stock-quant-course .stock-directory-nav .ck-toc{gap:2px}
+.stock-quant-course .stock-directory-nav .ck-toc-chapter-btn{font-family:inherit}
+.stock-quant-course .stock-directory-nav .ck-toc-section{font-family:inherit}
+@media(max-width:900px){.stock-quant-course .stock-hero{grid-template-columns:1fr}.stock-quant-course .stock-hero-visual{max-width:620px}}
+@media(max-width:760px){.stock-quant-course .chapter-grid{grid-template-columns:1fr}.stock-quant-course .lesson-view{padding:18px 14px 48px}.stock-quant-course .lesson-toolbar{align-items:flex-start;flex-direction:column}.stock-quant-course .stock-workflow{gap:4px}.stock-quant-course .stock-workflow>div{padding:10px 6px}.stock-quant-course .stock-workflow small{white-space:normal}}

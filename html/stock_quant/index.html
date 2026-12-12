@@ -1,88 +1,40 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="股票量化分析学习体系：从股票基础、行情数据到技术分析、基本面、估值、量化策略、数据接口与 AI 研究。">
-<title>股票量化分析 · Tutorial Studio</title>
-<link rel="stylesheet" href="../../css/python_quick_start/python_quick_start.css">
-<link rel="stylesheet" href="../../css/stock_quant/stock_quant.css">
-<link rel="stylesheet" href="../../css/shared/reader.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="股票量化分析完整学习体系：股票基础、行情数据、技术分析、基本面、估值、量化研究、数据接口与 AI 股票研究。">
+  <title>股票量化分析 · 从基础到专业研究</title>
+  <link rel="stylesheet" href="../../css/python_quick_start/python_quick_start.css">
+  <link rel="stylesheet" href="../../css/shared/content_kit.css">
+  <link rel="stylesheet" href="../../css/shared/reader.css">
+  <link rel="stylesheet" href="../../css/shared/diagram.css">
+  <link rel="stylesheet" href="../../css/stock_quant/stock_quant.css">
 </head>
 <body class="stock-quant-course">
-<header class="topbar">
-  <div class="topbar-left"><a href="../../index.html" class="brand" aria-label="返回教程中心"><span class="stock-brand-mark">∑</span><span class="stock-brand-title">STOCK QUANT</span></a></div>
-  <div class="topbar-right"><a class="top-button" href="./source/index.html">完整学习目录</a><a class="top-button stock-lab-link" href="https://github.com/artinte/stock-lab" target="_blank" rel="noopener noreferrer">Stock Lab 项目</a></div>
-</header>
-<div class="app stock-directory-app">
-  <aside class="sidebar stock-directory-sidebar">
-    <div class="sidebar-header"><div class="sidebar-eyebrow">STOCK QUANTITATIVE RESEARCH</div><h2>学习目录</h2><p>从股票基础开始，逐步进入专业研究与量化分析。</p></div>
-    <nav id="stockCourseNavigation" class="stock-directory-nav" aria-label="股票量化分析学习目录"></nav>
-    <div class="sidebar-footer"><div class="sidebar-progress-title">课程结构</div><div class="sidebar-progress">08 个学习板块</div><div class="sidebar-progress-track"><div class="sidebar-progress-value" style="width:100%"></div></div><a href="./source/index.html">查看完整教材目录 →</a></div>
-  </aside>
-  <main class="main stock-directory-main">
-    <section class="hero stock-hero"><div class="hero-content">
-      <div class="hero-kicker">STOCK MARKET · DATA · RESEARCH · QUANT</div>
-      <h1>股票量化分析 <span>从基础到专业研究</span></h1>
-      <p class="hero-description">从认识股票和 A 股市场开始，逐步掌握行情数据、技术分析、企业基本面与估值方法，再进入因子研究、量化策略、数据工程和 AI 辅助研究，建立完整、可复核的投资研究体系。</p>
-      <div class="hero-actions"><a class="button button-primary" href="./source/index.html">浏览全部课程</a><a class="button button-secondary" href="./source/stock_basic/index.html">从股票基础开始</a></div>
-      <div class="hero-stats"><div class="hero-stat"><strong>08</strong><span>学习板块</span></div><div class="hero-stat"><strong>06</strong><span>学习阶段</span></div><div class="hero-stat"><strong>A股</strong><span>主要研究市场</span></div></div>
-
-    </div>
-    <div class="stock-hero-visual" aria-label="示意 K 线图，展示价格走势与成交量，不代表真实行情">
-      <div class="stock-chart-panel">
-        <div class="stock-chart-top">
-          <div class="stock-chart-heading"><span class="stock-chart-symbol">MARKET OVERVIEW</span><strong>价格走势</strong></div>
-          <span class="stock-chart-period">DAILY <i></i></span>
-        </div>
-        <div class="stock-chart-meta"><span>OPEN <b>开盘</b></span><span>HIGH <b>最高</b></span><span>LOW <b>最低</b></span><span>CLOSE <b>收盘</b></span></div>
-        <svg class="stock-candlestick-chart" viewBox="0 0 620 310" role="img" aria-label="红绿蜡烛图和成交量柱组成的示意行情图">
-          <defs>
-            <linearGradient id="stockChartWash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9eee8" stop-opacity=".58"/><stop offset="1" stop-color="#d9eee8" stop-opacity="0"/></linearGradient>
-            <linearGradient id="stockChartLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9abbb0"/><stop offset="1" stop-color="#167b72"/></linearGradient>
-          </defs>
-          <g class="stock-chart-grid"><path d="M42 34H594 M42 88H594 M42 142H594 M42 196H594 M42 250H594"/><path d="M42 24V250 M180 24V250 M318 24V250 M456 24V250 M594 24V250"/></g>
-          <g class="stock-chart-axis"><text x="6" y="38">3,600</text><text x="6" y="92">3,500</text><text x="6" y="146">3,400</text><text x="6" y="200">3,300</text><text x="6" y="254">3,200</text><text x="42" y="276">09:30</text><text x="180" y="276">10:30</text><text x="318" y="276">11:30</text><text x="456" y="276">13:30</text><text x="594" y="276" text-anchor="end">15:00</text></g>
-          <path class="stock-chart-area" d="M48 205 C76 190 83 171 108 178 S151 157 176 166 S217 128 244 142 S281 153 306 126 S350 112 374 123 S417 91 442 105 S482 81 508 91 S551 56 588 64 L588 250 L48 250Z"/>
-          <path class="stock-chart-average" d="M48 205 C76 190 83 171 108 178 S151 157 176 166 S217 128 244 142 S281 153 306 126 S350 112 374 123 S417 91 442 105 S482 81 508 91 S551 56 588 64"/>
-          <g class="stock-candles">
-            <path d="M62 156V210 M92 146V190 M122 151V202 M152 132V181 M182 124V174 M212 105V157 M242 111V166 M272 98V148 M302 88V143 M332 92V153 M362 79V130 M392 71V122 M422 77V134 M452 60V111 M482 54V104 M512 48V98 M542 42V91 M572 36V82"/>
-            <rect x="55" y="174" width="14" height="22" rx="2" class="candle-up"/><rect x="85" y="157" width="14" height="20" rx="2" class="candle-down"/><rect x="115" y="166" width="14" height="24" rx="2" class="candle-up"/><rect x="145" y="143" width="14" height="26" rx="2" class="candle-down"/><rect x="175" y="139" width="14" height="18" rx="2" class="candle-up"/><rect x="205" y="119" width="14" height="24" rx="2" class="candle-down"/><rect x="235" y="126" width="14" height="22" rx="2" class="candle-up"/><rect x="265" y="113" width="14" height="21" rx="2" class="candle-down"/><rect x="295" y="102" width="14" height="23" rx="2" class="candle-down"/><rect x="325" y="110" width="14" height="25" rx="2" class="candle-up"/><rect x="355" y="92" width="14" height="22" rx="2" class="candle-down"/><rect x="385" y="84" width="14" height="20" rx="2" class="candle-down"/><rect x="415" y="93" width="14" height="23" rx="2" class="candle-up"/><rect x="445" y="73" width="14" height="21" rx="2" class="candle-down"/><rect x="475" y="66" width="14" height="20" rx="2" class="candle-down"/><rect x="505" y="60" width="14" height="22" rx="2" class="candle-up"/><rect x="535" y="51" width="14" height="20" rx="2" class="candle-down"/><rect x="565" y="47" width="14" height="18" rx="2" class="candle-down"/>
-          </g>
-          <g class="stock-chart-volume"><rect x="55" y="292" width="14" height="12"/><rect x="85" y="286" width="14" height="18"/><rect x="115" y="289" width="14" height="15"/><rect x="145" y="280" width="14" height="24"/><rect x="175" y="287" width="14" height="17"/><rect x="205" y="276" width="14" height="28"/><rect x="235" y="284" width="14" height="20"/><rect x="265" y="279" width="14" height="25"/><rect x="295" y="270" width="14" height="34"/><rect x="325" y="282" width="14" height="22"/><rect x="355" y="274" width="14" height="30"/><rect x="385" y="278" width="14" height="26"/><rect x="415" y="284" width="14" height="20"/><rect x="445" y="268" width="14" height="36"/><rect x="475" y="274" width="14" height="30"/><rect x="505" y="278" width="14" height="26"/><rect x="535" y="264" width="14" height="40"/><rect x="565" y="270" width="14" height="34"/></g>
-        </svg>
-        <div class="stock-chart-foot"><span><i class="stock-legend-up"></i>上涨</span><span><i class="stock-legend-down"></i>下跌</span><span class="stock-chart-note">ILLUSTRATIVE DATA · 示意行情</span></div>
-      </div>
-      <div class="stock-chart-float stock-chart-float-top"><span>趋势研究</span><strong>PRICE ACTION</strong></div>
-      <div class="stock-chart-float stock-chart-float-bottom"><span class="stock-float-dot"></span><span>数据 · 策略 · 回测</span></div>
-    </div></section>
-    <section class="stock-course-intro"><div><span class="section-kicker">LEARNING OBJECTIVES</span><h2>从投资常识走向系统化研究</h2></div><ul><li>理解股票、A 股市场结构与交易制度</li><li>掌握实时行情、历史行情、K 线与数据质量</li><li>运用技术指标分析价格、成交与趋势</li><li>阅读财务报表，分析企业经营与盈利质量</li><li>使用 PE、PB、PEG 等方法理解估值</li><li>构建因子、选股策略并开展严谨回测</li><li>理解数据接口、数据标准化与研究工程</li><li>使用 AI 辅助财报、新闻和研究资料分析</li></ul></section>
-    <section class="source-library-section" id="learning-content">
-      <div class="section-heading"><div><div class="section-kicker">LEARNING CONTENT</div><h2>学习内容</h2></div><p>八大知识板块构成统一课程目录。点击左侧目录或下方卡片进入对应教材。</p></div>
-      <div class="source-library-grid">
-        <a class="source-library-card" href="./source/stock_basic/index.html"><span class="source-library-count">BEGINNER · 01</span><h3>股票基础</h3><p>从股票的起源、基本概念到 A 股市场与交易制度，系统建立股票投资所需的基础知识。</p><span class="source-library-link">开始学习 →</span></a>
-        <a class="source-library-card" href="./source/market_data/index.html"><span class="source-library-count">DATA · 02</span><h3>行情数据</h3><p>从实时行情、历史行情与 K 线开始，系统理解价格、成交、复权、数据源与行情数据体系。</p><span class="source-library-link">开始学习 →</span></a>
-        <a class="source-library-card" href="./source/technical_analysis/index.html"><span class="source-library-count">TECHNICAL · 03</span><h3>技术分析</h3><p>学习均线、MACD、KDJ、RSI 等常用技术分析指标，理解价格趋势与量价关系。</p><span class="source-library-link">开始学习 →</span></a>
-        <a class="source-library-card" href="./source/fundamental_analysis/index.html"><span class="source-library-count">FUNDAMENTAL · 04</span><h3>基本面分析</h3><p>从财务报表、盈利能力、现金流和企业经营情况分析公司基本面。</p><span class="source-library-link">开始学习 →</span></a>
-        <a class="source-library-card" href="./source/stock_valuation/index.html"><span class="source-library-count">VALUATION · 05</span><h3>股票估值</h3><p>学习 PE、PB、PEG 等估值指标以及企业价值分析方法，理解价格与价值。</p><span class="source-library-link">开始学习 →</span></a>
-        <a class="source-library-card" href="./source/quant_analysis/index.html"><span class="source-library-count">QUANT · 06</span><h3>量化分析</h3><p>从因子、策略、选股到回测，逐步构建完整的量化研究体系。</p><span class="source-library-link">开始学习 →</span></a>
-        <a class="source-library-card" href="./source/data_api/index.html"><span class="source-library-count">API · 07</span><h3>数据接口</h3><p>了解股票数据接口、数据源、字段规范以及统一数据访问方式。</p><span class="source-library-link">开始学习 →</span></a>
-        <a class="source-library-card" href="./source/ai_research/index.html"><span class="source-library-count">AI · 08</span><h3>AI 股票研究</h3><p>使用 AI、大模型和舆情分析提升财报阅读、信息整理与股票研究效率。</p><span class="source-library-link">开始学习 →</span></a>
-      </div>
-    </section>
-    <section class="stock-learning-path"><div class="section-heading"><div><div class="section-kicker">RECOMMENDED LEARNING PATH</div><h2>推荐学习路线</h2></div><p>按照知识依赖关系循序渐进，从基础认知逐步进入量化研究。</p></div>
-      <div class="stock-path-grid">
-        <a href="./source/stock_basic/index.html"><b>01</b><span><strong>股票基础</strong><small>了解股票和 A 股市场</small></span></a>
-        <a href="./source/market_data/index.html"><b>02</b><span><strong>行情与 K 线</strong><small>掌握市场数据和价格走势</small></span></a>
-        <a href="./source/technical_analysis/index.html"><b>03</b><span><strong>技术分析</strong><small>掌握常用技术指标</small></span></a>
-        <a href="./source/fundamental_analysis/index.html"><b>04</b><span><strong>基本面与估值</strong><small>从财务数据分析企业价值</small></span></a>
-        <a href="./source/quant_analysis/index.html"><b>05</b><span><strong>量化研究</strong><small>构建因子和选股策略</small></span></a>
-        <a href="./source/ai_research/index.html"><b>06</b><span><strong>AI 研究</strong><small>使用 AI 提升研究效率</small></span></a>
-      </div>
-    </section>
-    <section class="stock-course-note"><strong>学习说明</strong><p>本课程用于投资知识与量化研究方法学习，不构成投资建议。历史回测不代表未来收益；真实交易前应独立核查数据、交易制度、费用和风险约束。</p></section>
-  </main>
-</div>
-<script type="module" src="../../js/stock_quant/stock_quant.js"></script>
+  <header class="topbar"><div class="topbar-left"><a href="../../index.html" class="brand" aria-label="返回教程中心"><span class="stock-brand-mark">∑</span><span class="stock-brand-title">STOCK QUANT</span></a></div><div class="topbar-right"><button id="backOverviewButton" class="top-button" type="button">课程总览</button><a class="top-button stock-lab-link" href="https://github.com/artinte/stock-lab" target="_blank" rel="noopener noreferrer">Stock Lab 项目</a></div></header>
+  <div class="app stock-directory-app">
+    <aside class="sidebar stock-directory-sidebar"><div class="sidebar-header"><div class="sidebar-eyebrow">STOCK MARKET · DATA · RESEARCH</div><h2>学习目录</h2><p>从基础认知到量化研究，沿着统一课程路径循序渐进。</p></div><nav id="chapterNavigation" class="stock-directory-nav" aria-label="股票量化分析课程目录"></nav><div class="sidebar-footer"><div class="sidebar-progress-title">学习进度</div><div id="sidebarProgressText" class="sidebar-progress">0 / 0</div><div class="sidebar-progress-track"><div id="sidebarProgressBar" class="sidebar-progress-value"></div></div><a href="#source-library">完整专题教材 →</a></div></aside>
+    <main class="main stock-directory-main">
+      <section id="overviewView" class="overview-view">
+        <section class="hero stock-hero"><div class="hero-content"><div class="hero-kicker">STOCK MARKET · DATA · RESEARCH · QUANT</div><h1>股票量化分析 <span>从基础到专业研究</span></h1><p class="hero-description">从认识股票和 A 股市场开始，逐步掌握行情数据、技术分析、企业基本面与估值方法，再进入因子研究、量化策略、数据工程和 AI 辅助研究，建立完整、可复核的投资研究体系。</p><div class="hero-actions"><button id="startButton" class="button button-primary" type="button">开始系统学习</button><button id="continueButton" class="button button-secondary" type="button">继续上次学习</button></div><div class="hero-stats"><div class="hero-stat"><strong id="lessonCount">24</strong><span>量化课程小节</span></div><div class="hero-stat"><strong id="practiceCount">0</strong><span>练习与检查项</span></div><div class="hero-stat"><strong>08</strong><span>原始专题教材</span></div></div></div><div class="stock-hero-visual" aria-label="股票量化研究示意图"><div class="stock-chart-panel"><div class="stock-chart-top"><div class="stock-chart-heading"><span class="stock-chart-symbol">RESEARCH WORKFLOW</span><strong>量化研究闭环</strong></div><span class="stock-chart-period">DATA → MODEL → TEST</span></div><div class="stock-workflow"><div><b>01</b><strong>数据</strong><small>行情 · 财务</small></div><i>→</i><div><b>02</b><strong>因子</strong><small>构建 · 检验</small></div><i>→</i><div><b>03</b><strong>策略</strong><small>信号 · 组合</small></div><i>→</i><div><b>04</b><strong>验证</strong><small>回测 · 风控</small></div></div><div class="stock-chart-foot"><span>可复现研究流程</span><span class="stock-chart-note">EDUCATIONAL OVERVIEW · 非实时行情</span></div></div></div></section>
+        <section class="stock-course-intro"><div><span class="section-kicker">LEARNING OBJECTIVES</span><h2>建立完整的股票研究框架</h2></div><p>股票量化不是寻找一个神奇指标，也不是把历史收益曲线调到最好看。本课程从研究问题出发，系统学习数据获取与清洗、因子构建与检验、策略设计、组合管理、回测评估、偏差控制和交易系统工程。</p><ul><li>理解股票、A 股市场结构与交易制度</li><li>掌握实时行情、历史行情、K 线与数据质量</li><li>运用技术指标分析价格、成交与趋势</li><li>阅读财务报表，分析企业经营与盈利质量</li><li>使用 PE、PB、PEG、DCF 等方法理解估值</li><li>构建因子、选股策略并开展严谨回测</li><li>理解数据接口、标准化与研究工程</li><li>使用 AI 辅助财报、新闻和研究资料分析</li></ul><p class="stock-course-prerequisite">建议先具备基础 Python 语法和 pandas 数据处理能力；尚不熟悉 Python，可先学习教程中心的《Python 快速入门》。</p></section>
+        <section class="chapters-section"><div class="section-heading"><div><div class="section-kicker">QUANTITATIVE COURSE</div><h2>量化研究主课程</h2></div><p>24 个结构化小节，沿用 Python Quick Start 的共享阅读器，支持目录导航、学习进度、章节定位和前后节切换。</p></div><div id="chapterGrid" class="chapter-grid"></div></section>
+        <section id="source-library" class="source-library-section"><div class="section-heading"><div><div class="section-kicker">COMPLETE SOURCE MATERIALS</div><h2>完整专题教材</h2></div><p>原有教材正文、公式、代码示例与专题页面全部保留，按知识领域归档。专题页可独立阅读，不以课程摘要替代原文。</p></div><div class="source-library-grid">
+          <a class="source-library-card" href="./source/stock_basic/index.html"><span class="source-library-count">FOUNDATION · 01</span><h3>股票基础</h3><p>股票本质、公司与股东、A 股市场、指数、财务报表、投资框架与风险。</p><span class="source-library-link">阅读完整教材 →</span></a>
+          <a class="source-library-card" href="./source/market_data/index.html"><span class="source-library-count">MARKET DATA · 02</span><h3>行情数据</h3><p>实时与历史行情、K 线、Tick、买卖盘、涨跌、成交、复权与数据体系。</p><span class="source-library-link">阅读完整教材 →</span></a>
+          <a class="source-library-card" href="./source/technical_analysis/index.html"><span class="source-library-count">TECHNICAL · 03</span><h3>技术分析</h3><p>趋势、支撑阻力、均线、量价关系与技术分析实践。</p><span class="source-library-link">阅读完整教材 →</span></a>
+          <a class="source-library-card" href="./source/fundamental_analysis/index.html"><span class="source-library-count">FUNDAMENTAL · 04</span><h3>基本面分析</h3><p>财务报表、盈利能力、成长质量、现金流、偿债能力与竞争壁垒。</p><span class="source-library-link">阅读完整教材 →</span></a>
+          <a class="source-library-card" href="./source/stock_valuation/index.html"><span class="source-library-count">VALUATION · 05</span><h3>股票估值</h3><p>PE、PB、PEG、股息率、EV/EBITDA、DCF 与安全边际。</p><span class="source-library-link">阅读完整教材 →</span></a>
+          <a class="source-library-card" href="./source/quant_analysis/index.html"><span class="source-library-count">QUANT · 06</span><h3>量化分析</h3><p>量化研究设计、数据、因子、策略、回测、风险控制与实盘工程。</p><span class="source-library-link">阅读完整教材 →</span></a>
+          <a class="source-library-card" href="./source/data_api/index.html"><span class="source-library-count">DATA API · 07</span><h3>数据接口</h3><p>A 股数据源、接口鉴权、字段规范、数据校验、缓存与版本管理。</p><span class="source-library-link">阅读完整教材 →</span></a>
+          <a class="source-library-card" href="./source/ai_research/index.html"><span class="source-library-count">AI RESEARCH · 08</span><h3>AI 股票研究</h3><p>财报与公告分析、新闻事件、产业链研究、RAG、事实核查与合规边界。</p><span class="source-library-link">阅读完整教材 →</span></a>
+        </div></section>
+        <section class="stock-course-note"><strong>学习说明与风险提示</strong><p>本课程用于投资知识与量化研究方法学习，不构成个股买卖建议。历史回测不代表未来收益；真实交易前应独立核查数据口径、交易制度、费用、滑点和风险约束。</p></section>
+      </section>
+      <section id="lessonView" class="lesson-view hidden"><div class="lesson-toolbar"><button id="lessonBackButton" class="top-button" type="button">← 返回课程总览</button><span class="lesson-toolbar-label">STOCK QUANT · COURSE READER</span></div><article id="lessonContent" class="lesson-content"></article><nav id="lessonActions" class="lesson-actions" aria-label="课程前后导航"></nav></section>
+    </main>
+  </div>
+  <script type="module" src="../../js/stock_quant/stock_quant.js"></script>
 </body>
 </html>
