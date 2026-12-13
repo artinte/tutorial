@@ -1,11 +1,11 @@
-// 股票量化分析：按“章 → 节 → 小节”组织的书籍目录。
-// 原始专题正文仍保存在 migrated_articles_part*.js 中；这里只负责分类、编排与目录元数据。
+// 股票量化专题文章：一篇专题对应一节（1.1），专题内部标题对应小节（1.1.1、1.1.2……）。
+// 原始专题数据仍保存在 migrated_articles_part*.js 中，保留正文、公式、代码和案例。
 import { migratedArticlesPart1 } from "./migrated_articles_part1.js";
 import { migratedArticlesPart2 } from "./migrated_articles_part2.js";
 import { migratedArticlesPart3 } from "./migrated_articles_part3.js";
 import { migratedArticlesPart4 } from "./migrated_articles_part4.js";
 
-const articles = [...migratedArticlesPart1, ...migratedArticlesPart2, ...migratedArticlesPart3, ...migratedArticlesPart4];
+const sourceArticles = [...migratedArticlesPart1, ...migratedArticlesPart2, ...migratedArticlesPart3, ...migratedArticlesPart4];
 const chapterPlan = [
   {
     "id": "stock-foundation",
@@ -94,34 +94,46 @@ const chapterPlan = [
   }
 ];
 const titleOverrides = {
-  "backtest": "技术分析综合应用",
+  "backtest": "技术分析入门与常用指标",
   "index": "量化研究的基本流程"
 };
-const articleByFile = new Map(articles.map(article => [article.file.replace(".html", ""), article]));
+const articleByFile = new Map(sourceArticles.map(article => [article.file.replace(".html", ""), article]));
 
-export const migratedChapters = chapterPlan.map((plan, chapterIndex) => {
-  const sectionGroups = plan.files.map(file => {
-    const article = articleByFile.get(file);
-    if (!article) throw new Error(`Missing migrated article: ${file}.html`);
-    return { id: `sq-section-${file.replace(/[^a-z0-9-]/gi, "-")}`, title: titleOverrides[file] || article.title, lessonIds: article.sections.map(lesson => lesson.id) };
-  });
-  const sections = plan.files.flatMap(file => {
-    const article = articleByFile.get(file);
-    return article.sections.map(lesson => ({ ...lesson, outcomes: lesson.outcomes || [`能够解释“${lesson.title}”的核心概念，并说明其在股票研究中的应用。`] }));
-  });
+function cleanSubsectionTitle(title) {
+  return String(title || "").replace(/^\\s*\\d+(?:\\.\\d+)*[、.．]?\\s*/, "").trim();
+}
+
+function createArticleSection(file) {
+  const article = articleByFile.get(file);
+  if (!article) throw new Error(`Missing migrated article: ${file}.html`);
+  const content = article.sections.flatMap(lesson => [
+    { type: "heading", text: cleanSubsectionTitle(lesson.title) },
+    ...(lesson.content || []).map(block => block.type === "heading" ? { ...block, numbering: false } : block)
+  ]);
   return {
-    id: plan.id, number: String(chapterIndex + 1).padStart(2, "0"), title: plan.title,
-    englishTitle: plan.englishTitle, description: plan.description,
-    objectives: [`理解${plan.title}的核心概念与知识边界`, "能够把本章知识用于分析真实股票市场或上市公司问题", "能够结合数据、案例和练习独立复核关键结论"],
-    sectionGroups, sections
+    id: `migrated-article-${file}`,
+    title: titleOverrides[file] || article.title,
+    description: article.description || "",
+    objectives: [...new Set(article.sections.flatMap(lesson => lesson.outcomes || []))].slice(0, 4),
+    content
   };
-});
+}
+
+export const migratedChapters = chapterPlan.map((plan, chapterIndex) => ({
+  id: plan.id,
+  number: String(chapterIndex + 1).padStart(2, "0"),
+  title: plan.title,
+  englishTitle: plan.englishTitle,
+  description: plan.description,
+  objectives: [`理解${plan.title}的核心概念与知识边界`, "能够把本章知识用于分析真实股票市场或上市公司问题", "能够结合数据、案例和练习独立复核关键结论"],
+  sections: plan.files.map(createArticleSection)
+}));
 
 export const migratedArticleStats = {
-  articleCount: articles.length,
+  articleCount: sourceArticles.length,
   chapterCount: migratedChapters.length,
-  sectionCount: migratedChapters.reduce((n, chapter) => n + chapter.sectionGroups.length, 0),
-  lessonCount: migratedChapters.reduce((n, chapter) => n + chapter.sections.length, 0),
-  blockCount: migratedChapters.reduce((n, chapter) => n + chapter.sections.reduce((m, lesson) => m + lesson.content.length, 0), 0),
-  nativeTypes: [...new Set(migratedChapters.flatMap(chapter => chapter.sections.flatMap(lesson => lesson.content.map(block => block.type))))].sort()
+  sectionCount: migratedChapters.reduce((n, chapter) => n + chapter.sections.length, 0),
+  lessonCount: sourceArticles.reduce((n, article) => n + article.sections.length, 0),
+  blockCount: migratedChapters.reduce((n, chapter) => n + chapter.sections.reduce((m, article) => m + article.content.length, 0), 0),
+  nativeTypes: [...new Set(migratedChapters.flatMap(chapter => chapter.sections.flatMap(article => article.content.map(block => block.type))))].sort()
 };

@@ -293,29 +293,17 @@ export function inlineText(value) {
 ========================================================= */
 
 function renderHeading(block, ctx) {
-    ctx.headingIndex += 1;
+    const numbered = block.numbering !== false;
+    if (numbered) ctx.headingIndex += 1;
 
-    const number =
-        ctx.sectionNumber
-            ? `${ctx.sectionNumber}.${ctx.headingIndex}`
-            : String(ctx.headingIndex);
-
-    const id =
-        `ck-h-${ctx.chapterNumber}-${ctx.sectionNumber}-${ctx.headingIndex}`;
-
-    /*
-     * 小标题的编号是扁平的（1.1.1、1.1.2……），没有真正的层级，
-     * 因此统一用 h2，不让内容里的 level 字段影响字号——
-     * 否则同一节里会出现"前三个大、后三个小"的断层。
-     */
+    const number = numbered
+        ? (ctx.sectionNumber ? `${ctx.sectionNumber}.${ctx.headingIndex}` : String(ctx.headingIndex))
+        : "";
+    const id = `ck-h-${ctx.chapterNumber}-${ctx.sectionNumber}-${numbered ? ctx.headingIndex : "sub"}-${Math.abs(String(block.text || "").length)}`;
 
     return `
-        <h2
-            class="ck-heading"
-            id="${attr(id)}"
-            data-ck-heading-number="${attr(number)}"
-        >
-            <span class="ck-heading-number">${attr(number)}</span>
+        <h2 class="ck-heading" id="${attr(id)}" ${numbered ? `data-ck-heading-number="${attr(number)}"` : ""}>
+            ${numbered ? `<span class="ck-heading-number">${attr(number)}</span>` : ""}
             <span class="ck-heading-text">${attr(block.text)}</span>
         </h2>
     `;
