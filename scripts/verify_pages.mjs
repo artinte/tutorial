@@ -181,9 +181,11 @@ const migratedArticleModules = [
 
 check(
     migratedArticleFiles.every(file => migratedArticleModules.includes(file)) &&
+        migratedArticleModules.includes("export const migratedArticles") &&
+        !migratedArticleModules.includes("chapterPlan") &&
         !exists("html/stock_quant/content") &&
         !exists("js/stock_quant/legacy_articles.js"),
-    "29 篇原始正文已转换为原生课程数据块，旧 HTML 专题正文已移除"
+    "29 篇原始正文保留为文章素材，旧 7 章平行目录已移除"
 );
 
 check(
