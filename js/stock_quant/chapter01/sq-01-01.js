@@ -1155,11 +1155,6 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "股票与公司",
-            "numbering": false
-        },
-        {
-            "type": "heading",
             "text": "股票与公司到底是什么关系？"
         },
         {
