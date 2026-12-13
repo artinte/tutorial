@@ -155,3 +155,39 @@
 .stock-brand-wordmark{display:flex;align-items:center;line-height:1}
 .stock-brand-title{color:#e8f0fa;font-size:12px;font-weight:800;letter-spacing:.15em}
 @media(max-width:760px){.stock-quant-course .stock-brand-title{display:block}}
+
+/* 正文内部标题与课程小节标题拉开层级：小节标题是文章主标题，正文标题只负责组织段落。 */
+.stock-quant-course .ck-content .ck-heading{
+    gap:9px;
+    margin:32px 0 13px;
+    padding:0 0 0 14px;
+    border-left:3px solid #b8d8cf;
+    color:#30433d;
+    font-size:18px;
+    font-weight:650;
+    line-height:1.5;
+    letter-spacing:0;
+}
+.stock-quant-course .ck-content .ck-heading-number{
+    color:#64877d;
+    font-size:12px;
+    font-weight:700;
+    line-height:1.5;
+}
+.stock-quant-course .ck-content .ck-heading-text{
+    color:inherit;
+}
+.stock-quant-course .ck-content > .ck-heading + *{
+    margin-top:12px;
+}
+@media(max-width:720px){
+    .stock-quant-course .ck-content .ck-heading{
+        margin:27px 0 11px;
+        padding-left:11px;
+        font-size:16px;
+    }
+    .stock-quant-course .ck-content .ck-heading-number{
+        font-size:11px;
+    }
+}
+
