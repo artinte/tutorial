@@ -315,3 +315,49 @@
         width: 100%;
     }
 }
+
+
+/* 文章内部知识点：按需展开，避免 648 个知识点一次性撑满侧栏 */
+.ck-toc-section-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ck-toc-section.is-planned,
+.ck-toc-section:disabled {
+    color: var(--ck-muted);
+    cursor: not-allowed;
+    opacity: 0.72;
+}
+
+.ck-toc-section:disabled:hover {
+    background: transparent;
+    color: var(--ck-muted);
+}
+
+.ck-toc-topic-details {
+    margin: 0 8px 5px 43px;
+    color: var(--ck-muted);
+    font-size: 11px;
+}
+
+.ck-toc-topic-details summary {
+    padding: 3px 0;
+    cursor: pointer;
+    user-select: none;
+}
+
+.ck-toc-topic-details ol {
+    display: grid;
+    gap: 4px;
+    margin: 5px 0 7px;
+    padding-left: 18px;
+    line-height: 1.55;
+}
+
+.ck-toc-topic-details li span {
+    color: var(--ck-muted);
+    font-family: var(--ck-mono);
+    font-size: 10px;
+}

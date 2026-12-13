@@ -197,8 +197,13 @@ export function createCourseReader(options) {
             section => state.completed.has(section.id)
         ).length;
 
+        const planned = (chapter.sections || []).filter(
+            section => section.status === "planned"
+        ).length;
+
         return {
             total: sections.length,
+            planned,
             completed,
             percent: sections.length
                 ? Math.round(completed / sections.length * 100)
@@ -243,7 +248,7 @@ export function createCourseReader(options) {
                             <button type="button" class="ck-toc-chapter-btn" data-toc-toggle="${escapeHTML(chapter.id)}" aria-expanded="${expanded}">
                                 <span class="ck-toc-num">${chapterNumber}</span>
                                 <span class="ck-toc-label">${escapeHTML(chapter.title || "")}</span>
-                                <span class="ck-toc-count">${stats.completed}/${stats.total}</span>
+                                <span class="ck-toc-count">${stats.completed}/${stats.total} · ${stats.planned} 待编写</span>
                             </button>
                             <div class="ck-toc-sections">
                                 ${sections.map(({ section, sectionNumber }) => `

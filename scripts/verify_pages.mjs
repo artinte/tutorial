@@ -145,6 +145,19 @@ console.log("\n=== Stock Quant 教材与共享阅读器 ===");
 
 const stockQuantHtml = read("html/stock_quant/index.html");
 const stockQuantScript = read("js/stock_quant/stock_quant.js");
+const stockQuantChapters = read("js/stock_quant/chapters.js");
+const stockQuantCurriculum = read("js/stock_quant/curriculum.js");
+const curriculumChapterCount = [...stockQuantCurriculum.matchAll(/"number": \\d+,/g)].length;
+const curriculumSectionCount = [...stockQuantCurriculum.matchAll(/"number": "\\d+\\.\\d+",/g)].length;
+const curriculumTopicCount = [...stockQuantCurriculum.matchAll(/"number": "\\d+\\.\\d+\\.\\d+",/g)].length;
+
+check(
+    curriculumChapterCount === 35 &&
+        curriculumSectionCount === 157 &&
+        curriculumTopicCount === 648 &&
+        stockQuantChapters.includes('import { curriculum } from "./curriculum.js"'),
+    `完整课程目录：${curriculumChapterCount} 章、${curriculumSectionCount} 节、${curriculumTopicCount} 个知识点`
+);
 const migratedArticleFiles = [
     "stock_origin.html", "stock_company.html", "stock_types.html",
     "stock_market.html", "stock_index.html", "market_cycle.html",
@@ -191,8 +204,10 @@ check(
 check(
     stockQuantScript.includes("reader.getFlatSections()") &&
         stockQuantScript.includes("reader.isCompleted") &&
-        stockQuantScript.includes('window.addEventListener("popstate", restoreRoute)'),
-    "课程支持章节打开、学习进度和浏览器前进后退路由"
+        stockQuantScript.includes('window.addEventListener("popstate", restoreRoute)') &&
+        stockQuantChapters.includes('status: "planned"') &&
+        read("js/shared/course_reader.js").includes('section.status !== "planned"'),
+    "完整规划目录与已接入正文分离，待编写内容不计入学习进度"
 );
 
 
