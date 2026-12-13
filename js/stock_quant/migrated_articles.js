@@ -97,7 +97,7 @@ const titleOverrides = {
   "backtest": "技术分析综合应用",
   "index": "量化研究的基本流程"
 };
-const articleByFile = new Map(articles.map(article => [article.file.replace(/\\.html$/, ""), article]));
+const articleByFile = new Map(articles.map(article => [article.file.replace(".html", ""), article]));
 
 export const migratedChapters = chapterPlan.map((plan, chapterIndex) => {
   const sectionGroups = plan.files.map(file => {
