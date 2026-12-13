@@ -116,7 +116,7 @@ function buildSection(plan) {
     }
     const content = [];
     for (const article of matches) {
-        if (matches.length > 1) content.push({ type: "heading", text: article.title });
+        if (matches.length > 1) content.push({ type: "heading", text: article.title, numbering: false });
         content.push(...(article.content || []));
     }
     return {
