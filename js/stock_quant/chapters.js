@@ -2,6 +2,7 @@ import introduction from "./introduction.js";
 import { COURSE as courseMeta } from "./course.js";
 import { curriculum } from "./curriculum.js";
 import { migratedArticles } from "./migrated_articles.js";
+import { chapter01 as authoredChapter01 } from "./chapter01.js";
 
 export const COURSE_ID = "stock_quant";
 export const COURSE = { ...courseMeta, introduction };
@@ -96,6 +97,7 @@ for (const article of migratedArticles) {
 }
 
 function buildSection(plan) {
+    if (plan.number === "1.1") return authoredChapter01.sections[0];
     const matches = published.get(plan.number) || [];
     const topicNames = plan.topics.slice(0, 3).map(topic => topic.title).join("、");
     const outcomes = [
