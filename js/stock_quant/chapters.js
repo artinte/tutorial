@@ -36,7 +36,7 @@ const articleGroups = {
         "price_limits",
         "trading_status"
     ],
-    "5.5": [
+    "9.5": [
         "market_cycle"
     ],
     "7.1": [
