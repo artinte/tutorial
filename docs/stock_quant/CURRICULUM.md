@@ -958,22 +958,27 @@
 
 现有文章不再作为独立的“专题章节”整体追加到课程末尾，而是按知识主题进入上述唯一目录。第一轮归位建议如下：
 
-| 现有文章 / 内容 | 目标章节 | 处理方式 |
+| 现有文章 / 内容 | 当前归入的正式节 | 处理方式 |
 |---|---|---|
-| `stock_origin`、`stock_company`、`stock_types` | 第一章 | 拆入股票本质、公司股权、股票分类等对应小节 |
-| `stock_market` | 第二章、第三章 | 按资本市场运行和中国市场结构拆分归位 |
-| `stock_index` | 第五章 | 保留指数编制、成分与权重等内容 |
-| `stock_quote`、`price_change`、`price_limits`、`trading_status` | 第四章、第六章 | 区分交易规则与行情字段 |
-| `market_cycle` | 第五章、第九章 | 市场状态归市场结构，经济周期归宏观分析 |
-| `market_data_basics`、`realtime_quote`、`historical_data`、`quote_fields` | 第六章 | 统一行情数据基础、字段和数据质量 |
-| `tick_order_book`、`kline_basics`、`kline_periods`、`price_volume` | 第七章 | 统一 K 线、量价和盘口结构 |
-| `support_resistance`、`moving_average`、原 `backtest` 技术指标部分 | 第八章 | 归入技术分析；策略回测内容另归第二十九章 |
-| `company_analysis`、`company_growth` | 第十一章、第十四章 | 分别归入公司认知、竞争优势与成长预测 |
-| `financial_statements` | 第十二章 | 保留三大报表和报表勾稽关系 |
-| `financial_metrics` | 第十三章 | 按盈利、成长、偿债、现金流和风险指标拆分 |
-| `stock_valuation` | 第十五章至第十七章 | 按估值理论、相对估值和绝对估值拆分 |
-| `investment_risk`、`investment_framework` | 第十八章、第十九章、第二十章 | 按决策、风险和组合管理归位 |
-| 原生量化研究章节 01—08 | 第二十六章至第三十章、第三十三章 | 保留研究设计、数据工程、因子、策略、回测和实盘工程内容，按新体系重排 |
+| `stock_origin` | 1.1 股票是什么？ | 保留股票定义、历史、本质和投资属性等正文 |
+| `stock_company` | 1.4 股票持有人享有哪些权利？ | 作为股东与公司关系、权利义务的现有素材，后续补齐法定权利细节 |
+| `stock_types` | 1.3 股票的分类 | 保留普通股、市场类别和股票风格分类 |
+| `stock_market` | 2.1 企业为什么需要资本市场？ | 作为资本市场产生、融资与市场运行的现有素材 |
+| `stock_index` | 5.1 股票指数基础 | 保留指数编制、成分、权重与指数使用内容 |
+| `price_limits`、`trading_status` | 4.3 A 股交易制度、4.5 公司行为与除权除息 | 分别归入交易限制和交易状态/公司行为相关内容，后续继续细化 |
+| `market_cycle` | 5.5 市场广度与风格轮动 | 保留市场周期、风格与市场状态相关内容 |
+| `market_data_basics` | 6.1 股票代码与证券标识 | 作为证券数据基础和标识字段素材 |
+| `stock_quote`、`quote_fields`、`price_change` | 6.2 行情数据基础 | 合并行情字段、价格变化和指标口径，保留来源文章标题作为正文分段 |
+| `realtime_quote`、`historical_data` | 6.3 实时行情与历史行情 | 合并实时、历史行情和时间序列数据内容 |
+| `kline_basics`、`kline_periods`、`price_volume`、`tick_order_book`、`support_resistance` | 7.1—7.5 对应专题 | 分别归入 K 线、周期、量价、订单簿和价格行为 |
+| `moving_average`、原 `backtest` 技术指标部分 | 8.2 趋势分析工具、8.5 形态与综合研判 | 保留指标计算与信号解释；真正的策略回测专题归第二十九章后续扩写 |
+| `company_analysis`、`company_growth` | 11.1 如何认识一家上市公司、11.4 成长性与成长质量 | 保留公司业务、竞争优势和成长分析 |
+| `financial_statements`、`financial_metrics` | 12.1 会计基础、13.1 财务指标体系 | 保留三大报表、财务比率和盈利质量内容 |
+| `stock_valuation` | 16.1 市盈率 PE | 作为估值指标素材，后续拆分到估值理论、相对估值和绝对估值 |
+| `investment_framework`、`investment_risk` | 18.1 投资研究流程、19.1 风险类型与度量 | 保留研究框架与风险识别内容 |
+| 原量化研究专题 `index` | 26.4 量化研究流程 | 保留量化研究流程导论；其他数据、因子、策略与回测内容逐步补入第二十三至第三十三章 |
+
+当前 29 篇原始专题正文通过标准化文章数据接入正式目录，合并归入 26 个节位；其余 131 节仍保留在完整目录中，标记为待编写。
 
 迁移时必须逐篇检查正文，不能仅凭文件名机械搬运。遇到一篇文章横跨多个主题时，按知识边界拆分内容块，并保留来源记录；重复段落合并时保留信息更完整的版本。公式、代码、案例和图表不得因目录调整而丢失。
 
