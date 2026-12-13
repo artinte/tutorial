@@ -23,10 +23,10 @@ const articleGroups = {
         "stock_index"
     ],
     "6.1": [
-        "market_data_basics"
+        "stock_quote"
     ],
     "6.2": [
-        "stock_quote",
+        "market_data_basics",
         "quote_fields",
         "price_change"
     ],
@@ -35,9 +35,7 @@ const articleGroups = {
         "historical_data"
     ],
     "4.3": [
-        "price_limits"
-    ],
-    "4.5": [
+        "price_limits",
         "trading_status"
     ],
     "5.5": [
@@ -61,7 +59,7 @@ const articleGroups = {
     "8.2": [
         "moving_average"
     ],
-    "8.5": [
+    "8.1": [
         "backtest"
     ],
     "11.1": [
@@ -76,7 +74,7 @@ const articleGroups = {
     "13.1": [
         "financial_metrics"
     ],
-    "16.1": [
+    "15.3": [
         "stock_valuation"
     ],
     "19.1": [

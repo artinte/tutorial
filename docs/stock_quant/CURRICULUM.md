@@ -965,16 +965,16 @@
 | `stock_types` | 1.3 股票的分类 | 保留普通股、市场类别和股票风格分类 |
 | `stock_market` | 2.1 企业为什么需要资本市场？ | 作为资本市场产生、融资与市场运行的现有素材 |
 | `stock_index` | 5.1 股票指数基础 | 保留指数编制、成分、权重与指数使用内容 |
-| `price_limits`、`trading_status` | 4.3 A 股交易制度、4.5 公司行为与除权除息 | 分别归入交易限制和交易状态/公司行为相关内容，后续继续细化 |
+| `price_limits`、`trading_status` | 4.3 A 股交易制度 | 合并价格限制与交易状态内容，4.5 保留给公司行为与除权除息 |
 | `market_cycle` | 5.5 市场广度与风格轮动 | 保留市场周期、风格与市场状态相关内容 |
-| `market_data_basics` | 6.1 股票代码与证券标识 | 作为证券数据基础和标识字段素材 |
-| `stock_quote`、`quote_fields`、`price_change` | 6.2 行情数据基础 | 合并行情字段、价格变化和指标口径，保留来源文章标题作为正文分段 |
+| `stock_quote` | 6.1 股票代码与证券标识 | 保留股票代码、证券标识与行情入口内容 |
+| `market_data_basics`、`quote_fields`、`price_change` | 6.2 行情数据基础 | 合并行情数据定义、字段和价格变化内容，保留来源文章标题作为正文分段 |
 | `realtime_quote`、`historical_data` | 6.3 实时行情与历史行情 | 合并实时、历史行情和时间序列数据内容 |
 | `kline_basics`、`kline_periods`、`price_volume`、`tick_order_book`、`support_resistance` | 7.1—7.5 对应专题 | 分别归入 K 线、周期、量价、订单簿和价格行为 |
-| `moving_average`、原 `backtest` 技术指标部分 | 8.2 趋势分析工具、8.5 形态与综合研判 | 保留指标计算与信号解释；真正的策略回测专题归第二十九章后续扩写 |
+| `backtest` 技术分析专题、`moving_average` | 8.1 技术分析理论基础、8.2 趋势分析工具 | 保留技术分析、K 线、趋势、指标与信号解释；真正的策略回测专题归第二十九章后续扩写 |
 | `company_analysis`、`company_growth` | 11.1 如何认识一家上市公司、11.4 成长性与成长质量 | 保留公司业务、竞争优势和成长分析 |
 | `financial_statements`、`financial_metrics` | 12.1 会计基础、13.1 财务指标体系 | 保留三大报表、财务比率和盈利质量内容 |
-| `stock_valuation` | 16.1 市盈率 PE | 作为估值指标素材，后续拆分到估值理论、相对估值和绝对估值 |
+| `stock_valuation` | 15.3 估值方法总览 | 作为估值方法的总览素材，后续拆分到相对估值和绝对估值专题 |
 | `investment_framework`、`investment_risk` | 18.1 投资研究流程、19.1 风险类型与度量 | 保留研究框架与风险识别内容 |
 | 原量化研究专题 `index` | 26.4 量化研究流程 | 保留量化研究流程导论；其他数据、因子、策略与回测内容逐步补入第二十三至第三十三章 |
 
