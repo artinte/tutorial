@@ -229,6 +229,10 @@
    小标题（自动编号 1.1.1）
 ========================================================= */
 
+.ck-heading-major {
+    color: var(--ck-text);
+}
+
 .ck-heading {
     display: flex;
     align-items: baseline;
