@@ -1,19 +1,78 @@
-import { sq_6_1 } from "./chapter06/sq-6-1.js";
-import { sq_6_2 } from "./chapter06/sq-6-2.js";
-import { sq_6_3 } from "./chapter06/sq-6-3.js";
+/* STOCK QUANT · CHAPTER 06 · 行情数据与证券信息 */
+import { sq_06_01 } from "./chapter06/sq-06-01.js";
+import { sq_06_02 } from "./chapter06/sq-06-02.js";
+import { sq_06_03 } from "./chapter06/sq-06-03.js";
 
 export const chapter06 = {
     id: "chapter-06",
     number: "06",
-    title: "策略信号与组合管理",
-    englishTitle: "Signals and Portfolio Construction",
-    description: "把因子研究转化为交易规则，并通过组合约束控制风险。",
-    objectives: [
-    "理解策略信号与组合管理的核心概念",
-    "能够解释本章主要研究方法和数据边界",
-    "能够完成至少一个可复核的量化研究练习"
-],
-    sections: [sq_6_1, sq_6_2, sq_6_3]
+    title: "行情数据与证券信息",
+    englishTitle: "",
+    book: "第二编",
+    description: "行情数据与证券信息：系统掌握本章 5 个专题。",
+    objectives: ["理解行情数据与证券信息的核心概念、方法与适用边界","能够结合真实市场数据完成分析与验证","为后续研究和量化库模块建立可复用的知识基础"],
+    sections: [
+        sq_06_01,
+        sq_06_02,
+        sq_06_03,
+        {
+            "id": "planned-6-4",
+            "title": "行情软件与盘口阅读",
+            "status": "planned",
+            "topics": [
+                {
+                    "number": "6.4.1",
+                    "title": "行情终端、行情页面与数据展示结构"
+                },
+                {
+                    "number": "6.4.2",
+                    "title": "行情查询条件、时间范围与频率选择"
+                },
+                {
+                    "number": "6.4.3",
+                    "title": "快照、历史序列与数据导出"
+                },
+                {
+                    "number": "6.4.4",
+                    "title": "行情展示中的延迟、缺口与状态提示"
+                }
+            ],
+            "outcomes": [
+                "能够准确解释行情软件与盘口阅读涉及的核心概念，并说明其适用边界。",
+                "能够围绕行情终端、行情页面与数据展示结构、行情查询条件、时间范围与频率选择、快照、历史序列与数据导出开展基础分析，并说明判断所依据的信息。",
+                "能够将本节知识应用到股票研究或量化研究库的相关模块。"
+            ],
+            "content": []
+        },
+        {
+            "id": "planned-6-5",
+            "title": "数据口径与质量",
+            "status": "planned",
+            "topics": [
+                {
+                    "number": "6.5.1",
+                    "title": "行情字段定义、单位与精度口径"
+                },
+                {
+                    "number": "6.5.2",
+                    "title": "交易日历、时间戳与时区一致性"
+                },
+                {
+                    "number": "6.5.3",
+                    "title": "复权、股本与价格字段的逻辑校验"
+                },
+                {
+                    "number": "6.5.4",
+                    "title": "数据源差异、异常检测与交叉核验"
+                }
+            ],
+            "outcomes": [
+                "能够准确解释数据口径与质量涉及的核心概念，并说明其适用边界。",
+                "能够围绕行情字段定义、单位与精度口径、交易日历、时间戳与时区一致性、复权、股本与价格字段的逻辑校验开展基础分析，并说明判断所依据的信息。",
+                "能够将本节知识应用到股票研究或量化研究库的相关模块。"
+            ],
+            "content": []
+        }
+    ]
 };
-
 export default chapter06;

@@ -1,19 +1,24 @@
-import { sq_7_1 } from "./chapter07/sq-7-1.js";
-import { sq_7_2 } from "./chapter07/sq-7-2.js";
-import { sq_7_3 } from "./chapter07/sq-7-3.js";
+/* STOCK QUANT · CHAPTER 07 · K 线、成交量与市场微观结构 */
+import { sq_07_01 } from "./chapter07/sq-07-01.js";
+import { sq_07_02 } from "./chapter07/sq-07-02.js";
+import { sq_07_03 } from "./chapter07/sq-07-03.js";
+import { sq_07_04 } from "./chapter07/sq-07-04.js";
+import { sq_07_05 } from "./chapter07/sq-07-05.js";
 
 export const chapter07 = {
     id: "chapter-07",
     number: "07",
-    title: "回测系统与绩效评估",
-    englishTitle: "Backtesting and Performance",
-    description: "建立可信的历史模拟，正确计算收益、风险、成本和执行约束。",
-    objectives: [
-    "理解回测系统与绩效评估的核心概念",
-    "能够解释本章主要研究方法和数据边界",
-    "能够完成至少一个可复核的量化研究练习"
-],
-    sections: [sq_7_1, sq_7_2, sq_7_3]
+    title: "K 线、成交量与市场微观结构",
+    englishTitle: "",
+    book: "第二编",
+    description: "K 线、成交量与市场微观结构：系统掌握本章 5 个专题。",
+    objectives: ["理解K 线、成交量与市场微观结构的核心概念、方法与适用边界","能够结合真实市场数据完成分析与验证","为后续研究和量化库模块建立可复用的知识基础"],
+    sections: [
+        sq_07_01,
+        sq_07_02,
+        sq_07_03,
+        sq_07_04,
+        sq_07_05
+    ]
 };
-
 export default chapter07;
