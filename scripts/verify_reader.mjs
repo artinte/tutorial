@@ -332,7 +332,8 @@ const stockQuantReader = createCourseReader({
     tocMount: createMount("stock-quant-toc"),
     articleMount: createMount("stock-quant-article"),
     navMount: createMount("stock-quant-nav"),
-    runCode: false
+    runCode: false,
+    showPlannedInToc: true
 });
 
 let stockQuantOpened = 0;
