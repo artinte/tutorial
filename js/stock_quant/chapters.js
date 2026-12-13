@@ -101,12 +101,20 @@ for (const article of migratedArticles) {
 
 function buildSection(plan) {
     const matches = published.get(plan.number) || [];
+    const topicNames = plan.topics.slice(0, 3).map(topic => topic.title).join("、");
+    const outcomes = [
+        `能够准确解释${plan.title}涉及的核心概念，并说明其适用边界。`,
+        `能够围绕${topicNames}开展基础分析，并说明判断所依据的信息。`,
+        `能够将本节知识应用到股票研究或量化研究库的相关模块。`
+    ];
+
     if (!matches.length) {
         return {
             id: `planned-${plan.number.replaceAll(".", "-")}`,
             title: plan.title,
             status: "planned",
             topics: plan.topics,
+            outcomes,
             content: []
         };
     }
@@ -121,6 +129,7 @@ function buildSection(plan) {
         description: matches.map(article => article.description).filter(Boolean).join("；"),
         status: "published",
         topics: plan.topics,
+        outcomes,
         sourceArticles: matches.map(article => article.sourceFile),
         objectives: [...new Set(matches.flatMap(article => article.objectives || []))].slice(0, 6),
         content
