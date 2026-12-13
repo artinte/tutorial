@@ -53,11 +53,6 @@ export const sq_01_01 = {
     "content": [
         {
             "type": "heading",
-            "text": "股票是什么？",
-            "numbering": false
-        },
-        {
-            "type": "heading",
             "text": "股票到底是什么？"
         },
         {
