@@ -254,9 +254,11 @@ function numberingCheck() {
             description: "导语",
             content: [
                 { type: "paragraph", text: "正文" },
-                { type: "heading", text: "第一个小标题" },
+                { type: "heading", text: "第一个课程层级标题" },
                 { type: "paragraph", text: "正文" },
-                { type: "heading", text: "第二个小标题" }
+                { type: "heading", text: "正文内部小标题", numbering: false },
+                { type: "paragraph", text: "正文" },
+                { type: "heading", text: "第二个课程层级标题" }
             ]
         },
         chapterNumber: 2,
@@ -279,6 +281,15 @@ function numberingCheck() {
 
     if (!sample.includes("2.3")) {
         fail("小节编号没有出现在文章中");
+    }
+
+    if (
+        !sample.includes('<h2 class="ck-heading ck-heading-major"') ||
+        !sample.includes('<h3 class="ck-heading ck-heading-minor"')
+    ) {
+        fail("课程层级标题与正文内部小标题没有使用不同的语义和样式");
+    } else {
+        ok("标题层级：自动编号主标题使用 h2，未编号内部标题使用 h3");
     }
 }
 

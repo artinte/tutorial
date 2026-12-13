@@ -264,6 +264,19 @@
     min-width: 0;
 }
 
+/* 未编号标题属于正文内部的次级层次，使用 h3 语义和更轻的视觉权重。 */
+.ck-heading-minor {
+    margin: 25px 0 9px;
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.5;
+    letter-spacing: 0;
+}
+
+.ck-heading-minor .ck-heading-text {
+    color: var(--ck-text-soft);
+}
+
 .ck-content > .ck-heading + * {
     margin-top: 14px;
 }

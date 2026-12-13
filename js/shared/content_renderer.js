@@ -301,11 +301,14 @@ function renderHeading(block, ctx) {
         : "";
     const id = numbered ? `ck-h-${ctx.chapterNumber}-${ctx.sectionNumber}-${ctx.headingIndex}` : "";
 
+    const tag = numbered ? "h2" : "h3";
+    const hierarchyClass = numbered ? "ck-heading-major" : "ck-heading-minor";
+
     return `
-        <h2 class="ck-heading" ${id ? `id="${attr(id)}"` : ""} ${numbered ? `data-ck-heading-number="${attr(number)}"` : ""}>
+        <${tag} class="ck-heading ${hierarchyClass}" ${id ? `id="${attr(id)}"` : ""} ${numbered ? `data-ck-heading-number="${attr(number)}"` : ""}>
             ${numbered ? `<span class="ck-heading-number">${attr(number)}</span>` : ""}
             <span class="ck-heading-text">${attr(block.text)}</span>
-        </h2>
+        </${tag}>
     `;
 }
 
