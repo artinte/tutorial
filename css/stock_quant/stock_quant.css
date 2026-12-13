@@ -157,3 +157,12 @@
 .stock-quant-course .ck-toc-group-heading { display:flex; gap:8px; align-items:center; padding:7px 12px 5px 34px; color:var(--ck-muted, #687386); font-size:12px; font-weight:650; line-height:1.45; }
 .stock-quant-course .ck-toc-group-num { flex:0 0 auto; color:var(--ck-accent, #5275a5); font-variant-numeric:tabular-nums; }
 .stock-quant-course .ck-toc-group-lessons .ck-toc-section { padding-left:48px; }
+
+
+/* Stock Quant 顶栏品牌标识 */
+.stock-quant-course .brand{gap:11px}
+.stock-quant-course .stock-brand-mark{display:block;width:38px;height:38px;flex:0 0 38px;border-radius:11px;object-fit:contain;background:transparent;box-shadow:0 2px 7px rgba(16,73,62,.13)}
+.stock-brand-wordmark{display:flex;flex-direction:column;gap:3px;line-height:1}
+.stock-brand-title{color:#203b34;font-size:12px;font-weight:850;letter-spacing:.15em}
+.stock-brand-caption{color:#8a9b94;font-size:8px;font-weight:700;letter-spacing:.13em}
+@media(max-width:760px){.stock-quant-course .stock-brand-title{display:block}.stock-brand-caption{display:none}}
