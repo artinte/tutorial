@@ -294,6 +294,46 @@ function numberingCheck() {
 }
 
 
+function stockQuantLessonCheck(courses) {
+    const course = courses.find(item => item.id === "stock_quant");
+    const lesson = course?.chapters?.[0]?.sections?.find(section => section.id === "merged-1-1");
+
+    if (!lesson || lesson.status !== "published") {
+        fail("股票量化第一章 1.1 没有接入正式正文");
+        return;
+    }
+
+    const source = JSON.stringify(lesson.content);
+    const requiredTopics = [
+        "先区分股票、股份、股权和股东",
+        "荷兰东印度公司与可转让股份的形成",
+        "股票凭证、股东名册与所有权证明",
+        "股权比例、公司所有权与剩余索取权",
+        "股票投资与购买商品、债权投资的区别"
+    ];
+    const missing = requiredTopics.filter(topic => !source.includes(topic));
+
+    if (missing.length) {
+        fail("股票量化第一章 1.1 缺少核心内容：" + missing.join("、"));
+    } else {
+        ok("股票量化第一章 1.1：定义、历史、股份凭证、股权比例和工具边界均已覆盖");
+    }
+
+    const html = renderSectionArticle({
+        chapter: course.chapters[0],
+        section: lesson,
+        chapterNumber: 1,
+        sectionNumber: "1.1"
+    });
+
+    if (!html.includes("ck-heading-minor") || !html.includes("从贸易风险到股份制度")) {
+        fail("股票量化第一章 1.1：正文内部小标题没有使用次级标题样式");
+    } else {
+        ok("股票量化第一章 1.1：历史内部标题与课程编号标题层级区分正确");
+    }
+}
+
+
 /* =========================================================
    运行
 ========================================================= */
@@ -303,6 +343,8 @@ const courses = [
     await loadCourse("js/deep_learning_fundamentals/chapters.js", "深度学习基础"),
     await loadCourse("js/stock_quant/chapters.js", "股票量化分析")
 ];
+
+stockQuantLessonCheck(courses);
 
 for (const course of courses) {
 
