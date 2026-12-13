@@ -158,35 +158,31 @@ check(
         stockQuantChapters.includes('import { curriculum } from "./curriculum.js"'),
     `完整课程目录：${curriculumChapterCount} 章、${curriculumSectionCount} 节、${curriculumTopicCount} 个知识点`
 );
-const migratedArticleFiles = [
-    "stock_origin.html", "stock_company.html", "stock_types.html",
-    "stock_market.html", "stock_index.html", "market_cycle.html",
-    "stock_quote.html", "company_analysis.html", "financial_statements.html",
-    "financial_metrics.html", "company_growth.html", "investment_risk.html",
-    "stock_valuation.html", "investment_framework.html",
-    "market_data_basics.html", "realtime_quote.html", "historical_data.html",
-    "kline_basics.html", "kline_periods.html", "quote_fields.html",
-    "tick_order_book.html", "price_change.html", "price_limits.html",
-    "trading_status.html", "price_volume.html", "support_resistance.html",
-    "moving_average.html", "backtest.html", "index.html"
-];
-
-const migratedArticleModules = [
+const stockQuantChapterFiles = ["js/stock_quant/chapter01.js", "js/stock_quant/chapter04.js", "js/stock_quant/chapter05.js", "js/stock_quant/chapter06.js", "js/stock_quant/chapter07.js", "js/stock_quant/chapter08.js", "js/stock_quant/chapter09.js", "js/stock_quant/chapter11.js", "js/stock_quant/chapter12.js", "js/stock_quant/chapter13.js", "js/stock_quant/chapter15.js", "js/stock_quant/chapter18.js", "js/stock_quant/chapter19.js", "js/stock_quant/chapter26.js"];
+const stockQuantSectionDirectories = ["js/stock_quant/chapter01", "js/stock_quant/chapter04", "js/stock_quant/chapter05", "js/stock_quant/chapter06", "js/stock_quant/chapter07", "js/stock_quant/chapter08", "js/stock_quant/chapter09", "js/stock_quant/chapter11", "js/stock_quant/chapter12", "js/stock_quant/chapter13", "js/stock_quant/chapter15", "js/stock_quant/chapter18", "js/stock_quant/chapter19", "js/stock_quant/chapter26"];
+const stockQuantSectionModules = stockQuantSectionDirectories.flatMap(directory =>
+    fs.readdirSync(path.join(base, directory))
+        .filter(file => file.startsWith("sq-") && file.endsWith(".js"))
+        .map(file => path.posix.join(directory, file))
+);
+const legacyMigrationFiles = [
     "js/stock_quant/migrated_articles.js",
     "js/stock_quant/migrated_articles_part1.js",
     "js/stock_quant/migrated_articles_part2.js",
     "js/stock_quant/migrated_articles_part3.js",
     "js/stock_quant/migrated_articles_part4.js"
-].map(read).join("\\n");
-
+];
 check(
-    migratedArticleFiles.every(file => migratedArticleModules.includes(file)) &&
-        migratedArticleModules.includes("export const migratedArticles") &&
-        !migratedArticleModules.includes("chapterPlan") &&
+    stockQuantChapterFiles.every(exists) &&
+        stockQuantChapters.includes('import { curriculum } from "./curriculum.js"') &&
+        stockQuantSectionModules.length === 24 &&
+        stockQuantSectionModules.every(exists) &&
+        legacyMigrationFiles.every(file => !exists(file)) &&
         !exists("html/stock_quant/content") &&
         !exists("js/stock_quant/legacy_articles.js"),
-    "29 篇原始正文保留为文章素材，旧 7 章平行目录已移除"
+    `股票量化正文已拆分为 ${stockQuantChapterFiles.length} 个章节文件和 ${stockQuantSectionModules.length} 个独立小节文件；旧批次文件已清理`
 );
+
 
 check(
     stockQuantHtml.includes('id="chapterNavigation"') &&
