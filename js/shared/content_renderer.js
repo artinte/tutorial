@@ -299,10 +299,10 @@ function renderHeading(block, ctx) {
     const number = numbered
         ? (ctx.sectionNumber ? `${ctx.sectionNumber}.${ctx.headingIndex}` : String(ctx.headingIndex))
         : "";
-    const id = `ck-h-${ctx.chapterNumber}-${ctx.sectionNumber}-${numbered ? ctx.headingIndex : "sub"}-${Math.abs(String(block.text || "").length)}`;
+    const id = numbered ? `ck-h-${ctx.chapterNumber}-${ctx.sectionNumber}-${ctx.headingIndex}` : "";
 
     return `
-        <h2 class="ck-heading" id="${attr(id)}" ${numbered ? `data-ck-heading-number="${attr(number)}"` : ""}>
+        <h2 class="ck-heading" ${id ? `id="${attr(id)}"` : ""} ${numbered ? `data-ck-heading-number="${attr(number)}"` : ""}>
             ${numbered ? `<span class="ck-heading-number">${attr(number)}</span>` : ""}
             <span class="ck-heading-text">${attr(block.text)}</span>
         </h2>

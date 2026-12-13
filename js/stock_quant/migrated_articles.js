@@ -100,7 +100,7 @@ const titleOverrides = {
 const articleByFile = new Map(sourceArticles.map(article => [article.file.replace(".html", ""), article]));
 
 function cleanSubsectionTitle(title) {
-  return String(title || "").replace(/^\\s*\\d+(?:\\.\\d+)*[、.．]?\\s*/, "").trim();
+  return String(title || "").replace(/^\s*\d+(?:\.\d+)*[、.．]?\s*/, "").trim();
 }
 
 function createArticleSection(file) {
