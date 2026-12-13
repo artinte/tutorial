@@ -172,3 +172,41 @@
         margin-top:20px;
     }
 }
+
+
+/* =========================================================
+   Stock Quant · lesson heading hierarchy
+   Numbered headings follow the visible 1.2.1 hierarchy.
+========================================================= */
+
+.stock-quant-course .ck-heading-major {
+    margin: 44px 0 16px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--ck-border);
+    color: var(--ck-text);
+    font-size: 24px;
+    font-weight: 750;
+    line-height: 1.42;
+    letter-spacing: -0.015em;
+}
+
+.stock-quant-course .ck-heading-major .ck-heading-number {
+    color: var(--ck-accent);
+    font-size: 1em;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.stock-quant-course .ck-heading-major .ck-heading-text {
+    color: var(--ck-text);
+    font-weight: 750;
+}
+
+@media (max-width: 720px) {
+    .stock-quant-course .ck-heading-major {
+        margin: 34px 0 13px;
+        padding-bottom: 9px;
+        font-size: 20px;
+    }
+}
+
