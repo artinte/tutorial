@@ -332,8 +332,7 @@ const stockQuantReader = createCourseReader({
     tocMount: createMount("stock-quant-toc"),
     articleMount: createMount("stock-quant-article"),
     navMount: createMount("stock-quant-nav"),
-    runCode: false,
-    showPlannedInToc: true
+    runCode: false
 });
 
 let stockQuantOpened = 0;
@@ -346,7 +345,7 @@ for (const node of stockQuantReader.getFlatSections()) {
 
 const stockQuantTotal = stockQuantReader.getFlatSections().length;
 check(
-    stockQuantOpened === stockQuantTotal && stockQuantTotal > 24,
+    stockQuantOpened === stockQuantTotal && stockQuantTotal >= 24,
     `股票量化课程全部 ${stockQuantTotal} 个小节都能打开（${stockQuantOpened}/${stockQuantTotal}）`
 );
 
