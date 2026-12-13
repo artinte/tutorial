@@ -115,6 +115,10 @@ function createArticleSection(file) {
     title: titleOverrides[file] || article.title,
     description: article.description || "",
     objectives: [...new Set(article.sections.flatMap(lesson => lesson.outcomes || []))].slice(0, 4),
+    outcomes: [
+      `能够用自己的话解释“${titleOverrides[file] || article.title}”的核心概念，并准确区分相关术语。`,
+      "能够结合本节的公式、数据字段或案例，完成一次基本分析并说明判断依据。"
+    ],
     content
   };
 }
