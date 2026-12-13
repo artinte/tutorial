@@ -119,8 +119,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.1 股票到底是什么？",
-            "numbering": false
+            "text": "股票到底是什么？"
         },
         {
             "type": "paragraph",
@@ -141,8 +140,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.2 股票不是代码和价格：证券代表的权益",
-            "numbering": false
+            "text": "股票不是代码和价格：证券代表的权益"
         },
         {
             "type": "paragraph",
@@ -175,8 +173,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.3 先认识公司：股票背后的经营主体",
-            "numbering": false
+            "text": "先认识公司：股票背后的经营主体"
         },
         {
             "type": "paragraph",
@@ -197,8 +194,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.4 公司为什么需要资本？",
-            "numbering": false
+            "text": "公司为什么需要资本？"
         },
         {
             "type": "paragraph",
@@ -219,8 +215,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.5 股份是什么：把公司资本划分为份额",
-            "numbering": false
+            "text": "股份是什么：把公司资本划分为份额"
         },
         {
             "type": "paragraph",
@@ -241,8 +236,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.6 股票、股份、股权与股东有什么区别？",
-            "numbering": false
+            "text": "股票、股份、股权与股东有什么区别？"
         },
         {
             "type": "paragraph",
@@ -275,8 +269,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.7 持股比例如何计算？",
-            "numbering": false
+            "text": "持股比例如何计算？"
         },
         {
             "type": "paragraph",
@@ -297,8 +290,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.8 股东拥有什么：权益与公司资产的边界",
-            "numbering": false
+            "text": "股东拥有什么：权益与公司资产的边界"
         },
         {
             "type": "paragraph",
@@ -319,8 +311,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.9 股东的主要权利从哪里来？",
-            "numbering": false
+            "text": "股东的主要权利从哪里来？"
         },
         {
             "type": "paragraph",
@@ -340,8 +331,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.10 普通股股东与不同类别股份",
-            "numbering": false
+            "text": "普通股股东与不同类别股份"
         },
         {
             "type": "paragraph",
@@ -357,8 +347,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.11 控股股东、实际控制人与中小股东",
-            "numbering": false
+            "text": "控股股东、实际控制人与中小股东"
         },
         {
             "type": "paragraph",
@@ -379,8 +368,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.12 所有权与经营权为什么会分离？",
-            "numbering": false
+            "text": "所有权与经营权为什么会分离？"
         },
         {
             "type": "paragraph",
@@ -400,8 +388,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.13 公司如何经营：收入、成本、利润与现金流",
-            "numbering": false
+            "text": "公司如何经营：收入、成本、利润与现金流"
         },
         {
             "type": "paragraph",
@@ -438,8 +425,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.14 公司为什么发行股票：股权融资的基本逻辑",
-            "numbering": false
+            "text": "公司为什么发行股票：股权融资的基本逻辑"
         },
         {
             "type": "paragraph",
@@ -464,8 +450,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.15 股票与商品、债权有什么不同？",
-            "numbering": false
+            "text": "股票与商品、债权有什么不同？"
         },
         {
             "type": "paragraph",
@@ -503,8 +488,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.16 股票凭证、股东名册与持有记录",
-            "numbering": false
+            "text": "股票凭证、股东名册与持有记录"
         },
         {
             "type": "paragraph",
@@ -524,8 +508,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.17 有限责任、股份转让与股权稀释",
-            "numbering": false
+            "text": "有限责任、股份转让与股权稀释"
         },
         {
             "type": "paragraph",
@@ -550,8 +533,7 @@ export const sq_01_01 = {
         },
         {
             "type": "heading",
-            "text": "1.1.18 股票是怎么出现的？",
-            "numbering": false
+            "text": "股票是怎么出现的？"
         },
         {
             "type": "paragraph",
