@@ -147,9 +147,9 @@ const stockQuantHtml = read("html/stock_quant/index.html");
 const stockQuantScript = read("js/stock_quant/stock_quant.js");
 const stockQuantChapters = read("js/stock_quant/chapters.js");
 const stockQuantCurriculum = read("js/stock_quant/curriculum.js");
-const curriculumChapterCount = [...stockQuantCurriculum.matchAll(/"number": \\d+,/g)].length;
-const curriculumSectionCount = [...stockQuantCurriculum.matchAll(/"number": "\\d+\\.\\d+",/g)].length;
-const curriculumTopicCount = [...stockQuantCurriculum.matchAll(/"number": "\\d+\\.\\d+\\.\\d+",/g)].length;
+const curriculumChapterCount = [...stockQuantCurriculum.matchAll(/"number": \d+,/g)].length;
+const curriculumSectionCount = [...stockQuantCurriculum.matchAll(/"number": "\d+\.\d+",/g)].length;
+const curriculumTopicCount = [...stockQuantCurriculum.matchAll(/"number": "\d+\.\d+\.\d+",/g)].length;
 
 check(
     curriculumChapterCount === 35 &&
