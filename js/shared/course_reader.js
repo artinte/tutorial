@@ -134,6 +134,7 @@ export function createCourseReader(options) {
         runCode = true,
         autoCompleteOnNext = true,
         showTopicsInToc = true,
+        showPlannedInToc = true,
         labels = {},
         onOpen = null,
         onProgress = null
@@ -243,21 +244,22 @@ export function createCourseReader(options) {
             <nav class="ck-toc" aria-label="${escapeHTML(text.tocTitle)}">
                 ${index.chapters.map(({ chapter, chapterNumber, sections }) => {
                     const stats = getChapterStats(chapter);
+                    const visibleSections = showPlannedInToc ? sections : sections.filter(({ section }) => section.status !== "planned");
                     const expanded = state.expandedChapters.has(chapter.id);
                     return `
                         <section class="ck-toc-chapter${expanded ? " is-open" : ""}${state.currentChapterId === chapter.id ? " is-current" : ""}" data-toc-chapter="${escapeHTML(chapter.id)}">
                             <button type="button" class="ck-toc-chapter-btn" data-toc-toggle="${escapeHTML(chapter.id)}" aria-expanded="${expanded}">
                                 <span class="ck-toc-num">${chapterNumber}</span>
                                 <span class="ck-toc-label">${escapeHTML(chapter.title || "")}</span>
-                                <span class="ck-toc-count">${stats.completed}/${stats.total} · ${stats.planned} 待编写</span>
+                                <span class="ck-toc-count">${stats.completed}/${stats.total}</span>
                             </button>
                             <div class="ck-toc-sections">
-                                ${sections.map(({ section, sectionNumber }) => `
+                                ${visibleSections.map(({ section, sectionNumber }) => `
                                     <div class="ck-toc-section-group">
                                         <button type="button" class="ck-toc-section${section.id === state.currentSectionId ? " is-active" : ""}${isCompleted(section.id) ? " is-done" : ""}${section.status === "planned" ? " is-planned" : ""}" data-toc-open="${escapeHTML(section.id)}" data-toc-open-chapter="${escapeHTML(chapter.id)}" ${section.status === "planned" ? "disabled" : ""}>
                                             <span class="ck-toc-section-num">${escapeHTML(sectionNumber)}</span>
                                             <span class="ck-toc-section-label">${escapeHTML(section.title || "")}</span>
-                                            <span class="ck-toc-check" aria-hidden="true">${section.status === "planned" ? "待编写" : isCompleted(section.id) ? "✓" : ""}</span>
+                                            <span class="ck-toc-check" aria-hidden="true">${isCompleted(section.id) ? "✓" : ""}</span>
                                         </button>
                                         ${showTopicsInToc && section.topics?.length ? `
                                             <details class="ck-toc-topic-details">
