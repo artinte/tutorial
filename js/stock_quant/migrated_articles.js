@@ -1,5 +1,4 @@
-// 股票量化专题文章：一篇专题对应一节（1.1），专题内部标题对应小节（1.1.1、1.1.2……）。
-// 原始专题数据仍保存在 migrated_articles_part*.js 中，保留正文、公式、代码和案例。
+// 旧专题正文的标准化存档。正式课程章节归属由 curriculum.js 与 chapters.js 统一管理。
 import { migratedArticlesPart1 } from "./migrated_articles_part1.js";
 import { migratedArticlesPart2 } from "./migrated_articles_part2.js";
 import { migratedArticlesPart3 } from "./migrated_articles_part3.js";
@@ -18,7 +17,7 @@ const titleOverrides = {
 };
 
 function cleanSubsectionTitle(title) {
-    return String(title || "").replace(/^\\s*\\d+(?:\\.\\d+)*[、.．]?\\s*/, "").trim();
+    return String(title || "").replace(/^\s*\d+(?:\.\d+)*[、.．]?\s*/, "").trim();
 }
 
 // 这里只保留专题正文数据，不再定义旧的 7 章课程目录。
