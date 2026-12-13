@@ -317,7 +317,7 @@
 }
 
 
-/* 文章内部知识点：按需展开，避免 648 个知识点一次性撑满侧栏 */
+/* 文章内部知识点：按需展开，避免 680 个知识点一次性撑满侧栏 */
 .ck-toc-section-group {
     display: flex;
     flex-direction: column;

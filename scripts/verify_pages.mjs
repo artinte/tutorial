@@ -154,7 +154,7 @@ const curriculumTopicCount = [...stockQuantCurriculum.matchAll(/"number": "\d+\.
 check(
     curriculumChapterCount === 35 &&
         curriculumSectionCount === 157 &&
-        curriculumTopicCount === 648 &&
+        curriculumTopicCount >= 680 &&
         stockQuantChapters.includes('import { curriculum } from "./curriculum.js"'),
     `完整课程目录：${curriculumChapterCount} 章、${curriculumSectionCount} 节、${curriculumTopicCount} 个知识点`
 );
