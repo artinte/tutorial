@@ -34,44 +34,37 @@ import {
 ========================================================= */
 
 export function buildCourseIndex(course) {
-
     const flat = [];
-
-    const chapters = (course.chapters || []).map(
-        (chapter, chapterIndex) => {
-
-            const chapterNumber = chapterIndex + 1;
-
-            const sections = (chapter.sections || []).map(
-                (section, sectionIndex) => {
-
-                    const sectionNumber =
-                        `${chapterNumber}.${sectionIndex + 1}`;
-
-                    const node = {
-                        chapter,
-                        section,
-                        chapterNumber,
-                        chapterIndex,
-                        sectionIndex,
-                        sectionNumber
-                    };
-
-                    flat.push(node);
-
-                    return node;
-                }
-            );
-
-            return {
-                chapter,
-                chapterNumber,
-                chapterIndex,
-                sections
+    const chapters = (course.chapters || []).map((chapter, chapterIndex) => {
+        const chapterNumber = chapterIndex + 1;
+        const groupByLesson = new Map();
+        (chapter.sectionGroups || []).forEach((group, groupIndex) => {
+            (group.lessonIds || []).forEach((lessonId, lessonIndex) => {
+                groupByLesson.set(lessonId, { group, groupIndex, lessonIndex });
+            });
+        });
+        const sections = (chapter.sections || []).map((section, sectionIndex) => {
+            const grouping = groupByLesson.get(section.id);
+            const sectionNumber = grouping
+                ? `${chapterNumber}.${grouping.groupIndex + 1}.${grouping.lessonIndex + 1}`
+                : `${chapterNumber}.${sectionIndex + 1}`;
+            const node = {
+                chapter, section, chapterNumber, chapterIndex, sectionIndex, sectionNumber,
+                group: grouping?.group || null,
+                groupNumber: grouping ? `${chapterNumber}.${grouping.groupIndex + 1}` : null,
+                groupIndex: grouping?.groupIndex ?? null,
+                lessonIndex: grouping?.lessonIndex ?? null
             };
-        }
-    );
-
+            flat.push(node);
+            return node;
+        });
+        const groups = (chapter.sectionGroups || []).map((group, groupIndex) => ({
+            group,
+            groupNumber: `${chapterNumber}.${groupIndex + 1}`,
+            lessons: sections.filter(node => node.group?.id === group.id)
+        }));
+        return { chapter, chapterNumber, chapterIndex, sections, groups };
+    });
     return { chapters, flat };
 }
 
@@ -251,93 +244,49 @@ export function createCourseReader(options) {
     ===================================================== */
 
     function renderToc() {
-
-        if (!tocMount) {
-            return;
-        }
-
+        if (!tocMount) return;
         if (index.flat.length === 0) {
-            tocMount.innerHTML = `
-                <p class="ck-toc-empty">${escapeHTML(text.empty)}</p>
-            `;
+            tocMount.innerHTML = `<p class="ck-toc-empty">${escapeHTML(text.empty)}</p>`;
             return;
         }
-
         tocMount.innerHTML = `
             <nav class="ck-toc" aria-label="${escapeHTML(text.tocTitle)}">
-
-                ${index.chapters.map(({ chapter, chapterNumber, sections }) => {
-
-            const stats = getChapterStats(chapter);
-
-            /*
-             * 只由 expandedChapters 决定是否展开。
-             * 之前这里还 or 了 currentChapterId，导致当前章节被强制展开，
-             * 点第二次收不起来。当前位置由 open() 负责加入集合。
-             */
-
-            const expanded =
-                state.expandedChapters.has(chapter.id);
-
-            return `
-                        <section
-                            class="ck-toc-chapter${expanded ? " is-open" : ""}${state.currentChapterId === chapter.id ? " is-current" : ""
-                }"
-                            data-toc-chapter="${escapeHTML(chapter.id)}"
-                        >
-
-                            <button
-                                type="button"
-                                class="ck-toc-chapter-btn"
-                                data-toc-toggle="${escapeHTML(chapter.id)}"
-                                aria-expanded="${expanded}"
-                            >
-                                <span class="ck-toc-num">
-                                    ${chapterNumber}
-                                </span>
-
-                                <span class="ck-toc-label">
-                                    ${escapeHTML(chapter.title || "")}
-                                </span>
-
-                                <span class="ck-toc-count">
-                                    ${stats.completed}/${stats.total}
-                                </span>
+                ${index.chapters.map(({ chapter, chapterNumber, sections, groups }) => {
+                    const stats = getChapterStats(chapter);
+                    const expanded = state.expandedChapters.has(chapter.id);
+                    const renderLesson = ({ section, sectionNumber }) => `
+                        <button type="button"
+                            class="ck-toc-section${section.id === state.currentSectionId ? " is-active" : ""}${isCompleted(section.id) ? " is-done" : ""}"
+                            data-toc-open="${escapeHTML(section.id)}"
+                            data-toc-open-chapter="${escapeHTML(chapter.id)}">
+                            <span class="ck-toc-section-num">${escapeHTML(sectionNumber)}</span>
+                            <span class="ck-toc-section-label">${escapeHTML(section.title || "")}</span>
+                            <span class="ck-toc-check" aria-hidden="true">${isCompleted(section.id) ? "✓" : ""}</span>
+                        </button>`;
+                    const lessonMarkup = chapter.sectionGroups?.length
+                        ? groups.map(({ group, groupNumber, lessons }) => `
+                            <div class="ck-toc-section-group">
+                                <div class="ck-toc-group-heading">
+                                    <span class="ck-toc-group-num">${escapeHTML(groupNumber)}</span>
+                                    <span>${escapeHTML(group.title || "")}</span>
+                                </div>
+                                <div class="ck-toc-group-lessons">${lessons.map(renderLesson).join("")}</div>
+                            </div>`).join("")
+                        : sections.map(renderLesson).join("");
+                    return `
+                        <section class="ck-toc-chapter${expanded ? " is-open" : ""}${state.currentChapterId === chapter.id ? " is-current" : ""}"
+                            data-toc-chapter="${escapeHTML(chapter.id)}">
+                            <button type="button" class="ck-toc-chapter-btn"
+                                data-toc-toggle="${escapeHTML(chapter.id)}" aria-expanded="${expanded}">
+                                <span class="ck-toc-num">${chapterNumber}</span>
+                                <span class="ck-toc-label">${escapeHTML(chapter.title || "")}</span>
+                                <span class="ck-toc-count">${stats.completed}/${stats.total}</span>
                             </button>
-
-
-                            <div class="ck-toc-sections">
-                                ${sections.map(({ section, sectionNumber }) => `
-                                    <button
-                                        type="button"
-                                        class="ck-toc-section${section.id === state.currentSectionId ? " is-active" : ""}${isCompleted(section.id) ? " is-done" : ""
-                    }"
-                                        data-toc-open="${escapeHTML(section.id)}"
-                                        data-toc-open-chapter="${escapeHTML(chapter.id)}"
-                                    >
-                                        <span class="ck-toc-section-num">
-                                            ${escapeHTML(sectionNumber)}
-                                        </span>
-
-                                        <span class="ck-toc-section-label">
-                                            ${escapeHTML(section.title || "")}
-                                        </span>
-
-                                        <span class="ck-toc-check" aria-hidden="true">
-                                            ${isCompleted(section.id) ? "✓" : ""}
-                                        </span>
-                                    </button>
-                                `).join("")}
-                            </div>
-
-                        </section>
-                    `;
-        }).join("")}
-
-            </nav>
-        `;
+                            <div class="ck-toc-sections">${lessonMarkup}</div>
+                        </section>`;
+                }).join("")}
+            </nav>`;
     }
-
 
     /* =====================================================
        正文

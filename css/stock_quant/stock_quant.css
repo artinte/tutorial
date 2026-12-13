@@ -150,3 +150,10 @@
 @media(max-width:900px){.stock-quant-course .stock-hero{grid-template-columns:1fr}.stock-quant-course .stock-hero-visual{max-width:620px}}
 @media(max-width:760px){.stock-quant-course .chapter-grid{grid-template-columns:1fr}.stock-quant-course .lesson-view{padding:18px 14px 48px}.stock-quant-course .lesson-toolbar{align-items:flex-start;flex-direction:column}.stock-quant-course .stock-workflow{gap:4px}.stock-quant-course .stock-workflow>div{padding:10px 6px}.stock-quant-course .stock-workflow small{white-space:normal}}
 
+
+
+/* 书籍式三级目录：章 / 节 / 小节 */
+.stock-quant-course .ck-toc-section-group { margin: 2px 0 8px; }
+.stock-quant-course .ck-toc-group-heading { display:flex; gap:8px; align-items:center; padding:7px 12px 5px 34px; color:var(--ck-muted, #687386); font-size:12px; font-weight:650; line-height:1.45; }
+.stock-quant-course .ck-toc-group-num { flex:0 0 auto; color:var(--ck-accent, #5275a5); font-variant-numeric:tabular-nums; }
+.stock-quant-course .ck-toc-group-lessons .ck-toc-section { padding-left:48px; }
