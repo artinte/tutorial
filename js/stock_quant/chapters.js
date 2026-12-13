@@ -1,7 +1,7 @@
 import introduction from "./introduction.js";
 import { COURSE as courseMeta } from "./course.js";
 import { curriculum } from "./curriculum.js";
-import { migratedChapters } from "./migrated_articles.js";
+import { migratedArticles } from "./migrated_articles.js";
 
 export const COURSE_ID = "stock_quant";
 export const COURSE = { ...courseMeta, introduction };
@@ -90,16 +90,13 @@ const articleGroups = {
     ]
 };
 const published = new Map();
-for (const chapter of migratedChapters) {
-    for (const section of chapter.sections || []) {
-        const file = section.id.replace("migrated-article-", "");
-        const target = Object.entries(articleGroups).find(([, files]) => files.includes(file));
-        if (!target) continue;
-        const key = target[0];
-        const entries = published.get(key) || [];
-        entries.push({ ...section, sourceFile: file });
-        published.set(key, entries);
-    }
+for (const article of migratedArticles) {
+    const target = Object.entries(articleGroups).find(([, files]) => files.includes(article.file));
+    if (!target) continue;
+    const key = target[0];
+    const entries = published.get(key) || [];
+    entries.push({ ...article, sourceFile: article.file });
+    published.set(key, entries);
 }
 
 function buildSection(plan) {
