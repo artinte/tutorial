@@ -390,8 +390,8 @@ const stockQuantBlocks = stockQuantApi.chapters.flatMap(chapter =>
 );
 
 check(
-    stockQuantApi.chapters.length === 12,
-    "统一课程包含 4 个迁入专题和原有 8 章量化主课程"
+    stockQuantApi.chapters.length === 15,
+    "统一课程包含 7 个专题知识章节和原有 8 章量化研究主课程"
 );
 
 check(
