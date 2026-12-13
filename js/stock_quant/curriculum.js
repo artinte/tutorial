@@ -2526,7 +2526,7 @@ export const curriculum = [
     {
         "number": 23,
         "title": "投资研究的数据来源与信息处理",
-        "book": "第五编 投资数据、数学与编",
+        "book": "第五编：投资数据、编程与数学基础",
         "sections": [
             {
                 "number": "23.1",
@@ -2621,7 +2621,7 @@ export const curriculum = [
     {
         "number": 24,
         "title": "Python 股票研究编程",
-        "book": "第五编 投资数据、数学与编",
+        "book": "第五编：投资数据、编程与数学基础",
         "sections": [
             {
                 "number": "24.1",
@@ -2716,7 +2716,7 @@ export const curriculum = [
     {
         "number": 25,
         "title": "数学、概率与统计学基础",
-        "book": "第五编 投资数据、数学与编",
+        "book": "第五编：投资数据、编程与数学基础",
         "sections": [
             {
                 "number": "25.1",
