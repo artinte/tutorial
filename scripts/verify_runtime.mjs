@@ -401,9 +401,9 @@ check(
 );
 
 check(
-    stockQuantDom.elements.get("chapterNavigation").innerHTML.includes("知识点（6）") &&
-        stockQuantDom.elements.get("chapterNavigation").innerHTML.includes("待编写"),
-    "左侧目录展示可展开的文章内部知识点，并区分待编写内容"
+    !stockQuantDom.elements.get("chapterNavigation").innerHTML.includes("待编写") &&
+        !stockQuantDom.elements.get("chapterNavigation").innerHTML.includes("知识点（"),
+    "股票量化目录不显示待编写状态和三级知识点列表"
 );
 
 check(
