@@ -2,7 +2,7 @@
 .stock-quant-course{--accent:#167b72;--accent-dark:#11645d;--accent-soft:#e8f5f3;--surface:#fff;--surface-soft:#f7faf9;--border:#e4ebe9;--text:#1c2927;--text-secondary:#53635f;background:#f5f8f7}
 .stock-quant-course .topbar{border-bottom:1px solid #e4ebe9}
 .stock-quant-course .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#20312e}
-.stock-brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#e8f5f3;color:#167b72;font-size:23px;font-weight:700}
+.stock-brand-mark{display:block;width:34px;height:34px;object-fit:contain}
 .stock-brand-title{font-size:12px;letter-spacing:.14em;font-weight:800}
 .stock-quant-course .top-button{text-decoration:none}
 .stock-quant-course .main{max-width:none}
@@ -46,7 +46,6 @@
 @media(max-width:1000px){.stock-directory-sidebar{width:250px}.stock-path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.stock-directory-app{display:block}.stock-directory-sidebar{position:relative;top:auto;width:100%;height:auto;max-height:none}.stock-directory-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.stock-directory-sidebar .sidebar-footer{display:none}.stock-course-intro,.stock-course-note,.source-library-section,.stock-learning-path{padding:20px}.stock-course-intro ul,.source-library-grid,.stock-path-grid{grid-template-columns:1fr}.stock-brand-title{display:none}}
 
-
 /* 目录沿用 Python Quick Start 的共享 TOC 结构与排版。 */
 .stock-directory-sidebar{display:flex;flex-direction:column}
 .stock-directory-nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:6px 12px 20px}
@@ -70,11 +69,7 @@
 .stock-directory-nav .ck-toc-section.is-active .ck-toc-section-num{color:#167b72}
 .stock-directory-nav .ck-toc-section-label{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
 .stock-directory-sidebar .sidebar-footer{flex:0 0 auto}
-@media(max-width:760px){
- .stock-directory-nav{max-height:440px;overflow-y:auto;padding:6px 12px 16px}
- .stock-directory-sidebar .sidebar-footer{display:none}
-}
-
+@media(max-width:760px){.stock-directory-nav{max-height:440px;overflow-y:auto;padding:6px 12px 16px}.stock-directory-sidebar .sidebar-footer{display:none}}
 
 /* Hero: editorial introduction paired with a restrained candlestick illustration. */
 .stock-quant-course .stock-hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(360px,.98fr);align-items:center;gap:clamp(24px,4vw,58px);padding:clamp(34px,4vw,58px) clamp(28px,4vw,56px);overflow:hidden}
@@ -110,7 +105,6 @@
 @media(max-width:760px){.stock-quant-course .stock-hero{grid-template-columns:minmax(0,1fr);gap:24px;padding:30px 22px}.stock-hero-visual{width:min(100%,560px);margin:0 auto;padding:14px 0}.stock-chart-float-top{right:-4px}.stock-chart-float-bottom{left:-4px}}
 @media(prefers-reduced-motion:no-preference){.stock-chart-average{animation:stock-chart-draw 1.4s ease-out both}@keyframes stock-chart-draw{from{stroke-dashoffset:100;opacity:0}to{stroke-dashoffset:0;opacity:.8}}}
 
-
 /* Shared reader integration */
 .stock-quant-course .stock-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.85fr);gap:32px;align-items:center}
 .stock-quant-course .stock-hero-visual{min-width:0}
@@ -145,24 +139,19 @@
 .stock-quant-course .stock-directory-sidebar{display:flex;flex-direction:column}
 .stock-quant-course .stock-directory-nav{flex:1;min-height:0;overflow:auto}
 .stock-quant-course .stock-directory-nav .ck-toc{gap:2px}
-.stock-quant-course .stock-directory-nav .ck-toc-chapter-btn{font-family:inherit}
-.stock-quant-course .stock-directory-nav .ck-toc-section{font-family:inherit}
+.stock-quant-course .stock-directory-nav .ck-toc-chapter-btn,.stock-quant-course .stock-directory-nav .ck-toc-section{font-family:inherit}
 @media(max-width:900px){.stock-quant-course .stock-hero{grid-template-columns:1fr}.stock-quant-course .stock-hero-visual{max-width:620px}}
 @media(max-width:760px){.stock-quant-course .chapter-grid{grid-template-columns:1fr}.stock-quant-course .lesson-view{padding:18px 14px 48px}.stock-quant-course .lesson-toolbar{align-items:flex-start;flex-direction:column}.stock-quant-course .stock-workflow{gap:4px}.stock-quant-course .stock-workflow>div{padding:10px 6px}.stock-quant-course .stock-workflow small{white-space:normal}}
 
-
-
 /* 书籍式三级目录：章 / 节 / 小节 */
-.stock-quant-course .ck-toc-section-group { margin: 2px 0 8px; }
-.stock-quant-course .ck-toc-group-heading { display:flex; gap:8px; align-items:center; padding:7px 12px 5px 34px; color:var(--ck-muted, #687386); font-size:12px; font-weight:650; line-height:1.45; }
-.stock-quant-course .ck-toc-group-num { flex:0 0 auto; color:var(--ck-accent, #5275a5); font-variant-numeric:tabular-nums; }
-.stock-quant-course .ck-toc-group-lessons .ck-toc-section { padding-left:48px; }
+.stock-quant-course .ck-toc-section-group{margin:2px 0 8px}
+.stock-quant-course .ck-toc-group-heading{display:flex;gap:8px;align-items:center;padding:7px 12px 5px 34px;color:var(--ck-muted,#687386);font-size:12px;font-weight:650;line-height:1.45}
+.stock-quant-course .ck-toc-group-num{flex:0 0 auto;color:var(--ck-accent,#5275a5);font-variant-numeric:tabular-nums}
+.stock-quant-course .ck-toc-group-lessons .ck-toc-section{padding-left:48px}
 
-
-/* Stock Quant 顶栏品牌标识 */
-.stock-quant-course .brand{gap:11px}
-.stock-quant-course .stock-brand-mark{display:block;width:38px;height:38px;flex:0 0 38px;border-radius:11px;object-fit:contain;background:transparent;box-shadow:0 2px 7px rgba(16,73,62,.13)}
-.stock-brand-wordmark{display:flex;flex-direction:column;gap:3px;line-height:1}
-.stock-brand-title{color:#203b34;font-size:12px;font-weight:850;letter-spacing:.15em}
-.stock-brand-caption{color:#8a9b94;font-size:8px;font-weight:700;letter-spacing:.13em}
-@media(max-width:760px){.stock-quant-course .stock-brand-title{display:block}.stock-brand-caption{display:none}}
+/* 顶栏品牌：透明线性图标，直接融入深蓝色导航背景。 */
+.stock-quant-course .brand{gap:10px}
+.stock-quant-course .stock-brand-mark{display:block;width:34px;height:34px;flex:0 0 34px;object-fit:contain;background:transparent;border:0;border-radius:0;box-shadow:none}
+.stock-brand-wordmark{display:flex;align-items:center;line-height:1}
+.stock-brand-title{color:#e8f0fa;font-size:12px;font-weight:800;letter-spacing:.15em}
+@media(max-width:760px){.stock-quant-course .stock-brand-title{display:block}}

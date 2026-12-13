@@ -1,24 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="title">
   <title id="title">Stock Quant</title>
-  <defs>
-    <linearGradient id="bg" x1="5" y1="4" x2="43" y2="45" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#173F3A"/>
-      <stop offset="1" stop-color="#0C7568"/>
-    </linearGradient>
-    <linearGradient id="line" x1="11" y1="33" x2="37" y2="12" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#8BE0C0"/>
-      <stop offset="1" stop-color="#D6F5A7"/>
-    </linearGradient>
-  </defs>
-  <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#bg)"/>
-  <path d="M11 13.5H37M11 23.5H37M11 33.5H37" stroke="#DDF4EC" stroke-opacity=".13" stroke-width="1"/>
-  <path d="M15 29V35M15 25V31" stroke="#B9EAD9" stroke-width="2" stroke-linecap="round"/>
-  <rect x="12.5" y="27" width="5" height="6" rx="1.2" fill="#B9EAD9"/>
-  <path d="M24 19V32M24 15V21" stroke="#D6F5A7" stroke-width="2" stroke-linecap="round"/>
-  <rect x="21.5" y="18" width="5" height="10" rx="1.2" fill="#D6F5A7"/>
-  <path d="M33 12V24M33 9V15" stroke="#8BE0C0" stroke-width="2" stroke-linecap="round"/>
-  <rect x="30.5" y="13" width="5" height="8" rx="1.2" fill="#8BE0C0"/>
-  <path d="M10 30.5L19.5 24L26 26L37.5 13.5" stroke="url(#line)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M31.5 13.5H37.5V19.5" stroke="#D6F5A7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="19.5" cy="24" r="1.8" fill="#F1FFF8"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 39.5H41" stroke="#91A9C8" stroke-opacity=".42" stroke-width="1.4"/>
+    <path d="M13 28V37M13 23V28" stroke="#A9C5E7" stroke-width="2"/>
+    <rect x="10.5" y="26" width="5" height="8" rx="1" fill="#A9C5E7"/>
+    <path d="M24 17V34M24 12V17" stroke="#79CFC2" stroke-width="2"/>
+    <rect x="21.5" y="16" width="5" height="12" rx="1" fill="#79CFC2"/>
+    <path d="M35 10V25M35 6V10" stroke="#A9C5E7" stroke-width="2"/>
+    <rect x="32.5" y="9" width="5" height="11" rx="1" fill="#A9C5E7"/>
+    <path d="M7 31L18.5 24L25 26L40 10" stroke="#D5E6F8" stroke-width="2.4"/>
+    <path d="M33.5 10H40V16.5" stroke="#79CFC2" stroke-width="2.2"/>
+    <circle cx="18.5" cy="24" r="1.8" fill="#E8F2FC" stroke="none"/>
+  </g>
 </svg>
