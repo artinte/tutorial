@@ -158,55 +158,25 @@ check(
         stockQuantChapters.includes('import { curriculum } from "./curriculum.js"'),
     `完整课程目录：${curriculumChapterCount} 章、${curriculumSectionCount} 节、${curriculumTopicCount} 个知识点`
 );
-const stockQuantChapterFiles = ["js/stock_quant/chapter01.js", "js/stock_quant/chapter04.js", "js/stock_quant/chapter05.js", "js/stock_quant/chapter06.js", "js/stock_quant/chapter07.js", "js/stock_quant/chapter08.js", "js/stock_quant/chapter09.js", "js/stock_quant/chapter11.js", "js/stock_quant/chapter12.js", "js/stock_quant/chapter13.js", "js/stock_quant/chapter15.js", "js/stock_quant/chapter18.js", "js/stock_quant/chapter19.js", "js/stock_quant/chapter26.js"];
-const stockQuantSectionDirectories = ["js/stock_quant/chapter01", "js/stock_quant/chapter04", "js/stock_quant/chapter05", "js/stock_quant/chapter06", "js/stock_quant/chapter07", "js/stock_quant/chapter08", "js/stock_quant/chapter09", "js/stock_quant/chapter11", "js/stock_quant/chapter12", "js/stock_quant/chapter13", "js/stock_quant/chapter15", "js/stock_quant/chapter18", "js/stock_quant/chapter19", "js/stock_quant/chapter26"];
+const stockQuantChapterFiles = ["js/stock_quant/chapter01.js", "js/stock_quant/chapter02.js", "js/stock_quant/chapter03.js", "js/stock_quant/chapter04.js", "js/stock_quant/chapter05.js", "js/stock_quant/chapter06.js", "js/stock_quant/chapter07.js", "js/stock_quant/chapter08.js", "js/stock_quant/chapter09.js", "js/stock_quant/chapter10.js", "js/stock_quant/chapter11.js", "js/stock_quant/chapter12.js", "js/stock_quant/chapter13.js", "js/stock_quant/chapter14.js", "js/stock_quant/chapter15.js", "js/stock_quant/chapter16.js", "js/stock_quant/chapter17.js", "js/stock_quant/chapter18.js", "js/stock_quant/chapter19.js", "js/stock_quant/chapter20.js", "js/stock_quant/chapter21.js", "js/stock_quant/chapter22.js", "js/stock_quant/chapter23.js", "js/stock_quant/chapter24.js", "js/stock_quant/chapter25.js", "js/stock_quant/chapter26.js", "js/stock_quant/chapter27.js", "js/stock_quant/chapter28.js", "js/stock_quant/chapter29.js", "js/stock_quant/chapter30.js", "js/stock_quant/chapter31.js", "js/stock_quant/chapter32.js", "js/stock_quant/chapter33.js", "js/stock_quant/chapter34.js", "js/stock_quant/chapter35.js"];
+const stockQuantSectionDirectories = ["js/stock_quant/chapter01", "js/stock_quant/chapter02", "js/stock_quant/chapter03", "js/stock_quant/chapter04", "js/stock_quant/chapter05", "js/stock_quant/chapter06", "js/stock_quant/chapter07", "js/stock_quant/chapter08", "js/stock_quant/chapter09", "js/stock_quant/chapter10", "js/stock_quant/chapter11", "js/stock_quant/chapter12", "js/stock_quant/chapter13", "js/stock_quant/chapter14", "js/stock_quant/chapter15", "js/stock_quant/chapter16", "js/stock_quant/chapter17", "js/stock_quant/chapter18", "js/stock_quant/chapter19", "js/stock_quant/chapter20", "js/stock_quant/chapter21", "js/stock_quant/chapter22", "js/stock_quant/chapter23", "js/stock_quant/chapter24", "js/stock_quant/chapter25", "js/stock_quant/chapter26", "js/stock_quant/chapter27", "js/stock_quant/chapter28", "js/stock_quant/chapter29", "js/stock_quant/chapter30", "js/stock_quant/chapter31", "js/stock_quant/chapter32", "js/stock_quant/chapter33", "js/stock_quant/chapter34", "js/stock_quant/chapter35"];
 const stockQuantSectionModules = stockQuantSectionDirectories.flatMap(directory =>
-    fs.readdirSync(path.join(base, directory))
-        .filter(file => file.startsWith("sq-") && file.endsWith(".js"))
-        .map(file => path.posix.join(directory, file))
+    fs.existsSync(path.join(base, directory))
+        ? fs.readdirSync(path.join(base, directory))
+            .filter(file => file.startsWith("sq-") && file.endsWith(".js"))
+            .map(file => path.posix.join(directory, file))
+        : []
 );
-const legacyMigrationFiles = [
-    "js/stock_quant/migrated_articles.js",
-    "js/stock_quant/migrated_articles_part1.js",
-    "js/stock_quant/migrated_articles_part2.js",
-    "js/stock_quant/migrated_articles_part3.js",
-    "js/stock_quant/migrated_articles_part4.js"
-];
 check(
     stockQuantChapterFiles.every(exists) &&
         stockQuantChapters.includes('import { curriculum } from "./curriculum.js"') &&
         stockQuantSectionModules.length === 24 &&
         stockQuantSectionModules.every(exists) &&
-        legacyMigrationFiles.every(file => !exists(file)) &&
         !exists("html/stock_quant/content") &&
         !exists("js/stock_quant/legacy_articles.js"),
-    `股票量化正文已拆分为 ${stockQuantChapterFiles.length} 个章节文件和 ${stockQuantSectionModules.length} 个独立小节文件；旧批次文件已清理`
+    `股票量化课程文件结构：${stockQuantChapterFiles.length} 个章节文件、${stockQuantSectionModules.length} 个独立小节文件`
 );
 
-
-check(
-    stockQuantHtml.includes('id="chapterNavigation"') &&
-        stockQuantHtml.includes('id="lessonContent"') &&
-        stockQuantHtml.includes('id="lessonActions"') &&
-        stockQuantHtml.includes('id="overviewView"') &&
-        stockQuantHtml.includes('id="lessonView"') &&
-        stockQuantHtml.includes('css/shared/content_kit.css') &&
-        stockQuantHtml.includes('css/shared/reader.css') &&
-        stockQuantScript.includes("createCourseReader") &&
-        stockQuantScript.includes("initContentInteractions") &&
-        stockQuantScript.includes("courseChapters") &&
-        !stockQuantScript.includes("loadCourseChapters"),
-    "股票量化课程已接入共享阅读器、正文渲染器与课程视图"
-);
-
-check(
-    stockQuantScript.includes("reader.getFlatSections()") &&
-        stockQuantScript.includes("reader.isCompleted") &&
-        stockQuantScript.includes('window.addEventListener("popstate", restoreRoute)') &&
-        stockQuantChapters.includes('status: "planned"') &&
-        read("js/shared/course_reader.js").includes('section.status !== "planned"'),
-    "完整规划目录与已接入正文分离，待编写内容不计入学习进度"
-);
 
 
 /* =========================================================

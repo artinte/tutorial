@@ -2,72 +2,80 @@ import introduction from "./introduction.js";
 import { COURSE as courseMeta } from "./course.js";
 import { curriculum } from "./curriculum.js";
 import { chapter01 } from "./chapter01.js";
+import { chapter02 } from "./chapter02.js";
+import { chapter03 } from "./chapter03.js";
 import { chapter04 } from "./chapter04.js";
 import { chapter05 } from "./chapter05.js";
 import { chapter06 } from "./chapter06.js";
 import { chapter07 } from "./chapter07.js";
 import { chapter08 } from "./chapter08.js";
 import { chapter09 } from "./chapter09.js";
+import { chapter10 } from "./chapter10.js";
 import { chapter11 } from "./chapter11.js";
 import { chapter12 } from "./chapter12.js";
 import { chapter13 } from "./chapter13.js";
+import { chapter14 } from "./chapter14.js";
 import { chapter15 } from "./chapter15.js";
+import { chapter16 } from "./chapter16.js";
+import { chapter17 } from "./chapter17.js";
 import { chapter18 } from "./chapter18.js";
 import { chapter19 } from "./chapter19.js";
+import { chapter20 } from "./chapter20.js";
+import { chapter21 } from "./chapter21.js";
+import { chapter22 } from "./chapter22.js";
+import { chapter23 } from "./chapter23.js";
+import { chapter24 } from "./chapter24.js";
+import { chapter25 } from "./chapter25.js";
 import { chapter26 } from "./chapter26.js";
+import { chapter27 } from "./chapter27.js";
+import { chapter28 } from "./chapter28.js";
+import { chapter29 } from "./chapter29.js";
+import { chapter30 } from "./chapter30.js";
+import { chapter31 } from "./chapter31.js";
+import { chapter32 } from "./chapter32.js";
+import { chapter33 } from "./chapter33.js";
+import { chapter34 } from "./chapter34.js";
+import { chapter35 } from "./chapter35.js";
 
 export const COURSE_ID = "stock_quant";
 export const COURSE = { ...courseMeta, introduction };
-
-const authoredChapters = new Map([
-    [1, chapter01],
-    [4, chapter04],
-    [5, chapter05],
-    [6, chapter06],
-    [7, chapter07],
-    [8, chapter08],
-    [9, chapter09],
-    [11, chapter11],
-    [12, chapter12],
-    [13, chapter13],
-    [15, chapter15],
-    [18, chapter18],
-    [19, chapter19],
-    [26, chapter26]
-]);
-
-function buildPlannedChapter(plan) {
-    const number = String(plan.number).padStart(2, "0");
-    return {
-        id: `chapter-${number}`,
-        number,
-        title: plan.title,
-        englishTitle: "",
-        book: plan.book,
-        description: `${plan.title}：系统掌握本章 ${plan.sections.length} 个专题。`,
-        objectives: [
-            `理解${plan.title}的核心概念、方法与适用边界`,
-            "能够结合真实市场数据完成分析与验证",
-            "为后续研究和量化库模块建立可复用的知识基础"
-        ],
-        sections: plan.sections.map(section => ({
-            id: `planned-${section.number.replaceAll(".", "-")}`,
-            title: section.title,
-            status: "planned",
-            topics: section.topics,
-            outcomes: [
-                `能够准确解释${section.title}涉及的核心概念，并说明其适用边界。`,
-                `能够围绕${section.topics.slice(0, 3).map(topic => topic.title).join("、")}开展基础分析，并说明判断所依据的信息。`,
-                "能够将本节知识应用到股票研究或量化研究库的相关模块。"
-            ],
-            content: []
-        }))
-    };
-}
-
-export const chapters = curriculum.map(plan =>
-    authoredChapters.get(plan.number) || buildPlannedChapter(plan)
-);
+export const chapters = [
+    chapter01,
+    chapter02,
+    chapter03,
+    chapter04,
+    chapter05,
+    chapter06,
+    chapter07,
+    chapter08,
+    chapter09,
+    chapter10,
+    chapter11,
+    chapter12,
+    chapter13,
+    chapter14,
+    chapter15,
+    chapter16,
+    chapter17,
+    chapter18,
+    chapter19,
+    chapter20,
+    chapter21,
+    chapter22,
+    chapter23,
+    chapter24,
+    chapter25,
+    chapter26,
+    chapter27,
+    chapter28,
+    chapter29,
+    chapter30,
+    chapter31,
+    chapter32,
+    chapter33,
+    chapter34,
+    chapter35
+];
 
 export const curriculumStats = {
     chapterCount: chapters.length,
@@ -76,5 +84,4 @@ export const curriculumStats = {
     publishedCount: chapters.reduce((n, chapter) => n + chapter.sections.filter(section => section.status === "published").length, 0),
     plannedCount: chapters.reduce((n, chapter) => n + chapter.sections.filter(section => section.status === "planned").length, 0)
 };
-
 export default chapters;
