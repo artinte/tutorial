@@ -133,6 +133,7 @@ export function createCourseReader(options) {
         progressMount = null,
         runCode = true,
         autoCompleteOnNext = true,
+        showTopicsInToc = true,
         labels = {},
         onOpen = null,
         onProgress = null
@@ -258,7 +259,7 @@ export function createCourseReader(options) {
                                             <span class="ck-toc-section-label">${escapeHTML(section.title || "")}</span>
                                             <span class="ck-toc-check" aria-hidden="true">${section.status === "planned" ? "待编写" : isCompleted(section.id) ? "✓" : ""}</span>
                                         </button>
-                                        ${section.topics?.length ? `
+                                        ${showTopicsInToc && section.topics?.length ? `
                                             <details class="ck-toc-topic-details">
                                                 <summary>知识点（${section.topics.length}）</summary>
                                                 <ol>
