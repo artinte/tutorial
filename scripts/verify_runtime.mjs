@@ -390,8 +390,20 @@ const stockQuantBlocks = stockQuantApi.chapters.flatMap(chapter =>
 );
 
 check(
-    stockQuantApi.chapters.length === 15,
-    "统一课程包含 7 个专题知识章节和原有 8 章量化研究主课程"
+    stockQuantApi.chapters.length === 35,
+    "股票量化课程统一使用 35 章正式目录"
+);
+
+check(
+    stockQuantApi.chapters.reduce((total, chapter) => total + (chapter.sections || []).length, 0) === 157 &&
+        stockQuantSections.length === 25,
+    "课程目录包含 157 节，其中 25 节已接入正文"
+);
+
+check(
+    stockQuantDom.elements.get("chapterNavigation").innerHTML.includes("知识点（6）") &&
+        stockQuantDom.elements.get("chapterNavigation").innerHTML.includes("待编写"),
+    "左侧目录展示可展开的文章内部知识点，并区分待编写内容"
 );
 
 check(
