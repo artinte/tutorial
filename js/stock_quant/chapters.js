@@ -8,16 +8,14 @@ export const COURSE = { ...courseMeta, introduction };
 
 const articleGroups = {
     "1.1": [
-        "stock_origin"
-    ],
-    "1.4": [
+        "stock_origin",
         "stock_company"
+    ],
+    "1.2": [
+        "stock_market"
     ],
     "1.3": [
         "stock_types"
-    ],
-    "2.1": [
-        "stock_market"
     ],
     "5.1": [
         "stock_index"
