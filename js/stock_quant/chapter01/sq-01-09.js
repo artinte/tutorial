@@ -171,7 +171,7 @@ export const sq_01_09 = {
         },
         {
             type: "formula",
-            latex: String.raw`w_i = \\frac{M_i}{\\sum_{j=1}^{n} M_j}`,
+            latex: String.raw`w_i = \frac{M_i}{\sum_{j=1}^{n} M_j}`,
             explanation: "w_i 表示第 i 只样本证券的权重，M_i 表示该证券按指数规则计算的市值。不同指数对 M_i 的股本口径和权重调整可能不同。"
         },
         {
@@ -180,7 +180,7 @@ export const sq_01_09 = {
         },
         {
             type: "formula",
-            latex: String.raw`R_{index} \\approx \\sum_{i=1}^{n} w_i R_i`,
+            latex: String.raw`R_{index} \approx \sum_{i=1}^{n} w_i R_i`,
             explanation: "这是权重在观察期间固定时的简化收益贡献关系。实际指数计算还要处理价格、股本变化、公司行为、除数修正和权重调整等事项。"
         },
         {
@@ -197,7 +197,7 @@ export const sq_01_09 = {
         },
         {
             type: "formula",
-            latex: String.raw`M_i^{float} = P_i \\times Q_i^{float}`,
+            latex: String.raw`M_i^{float} = P_i \times Q_i^{float}`,
             explanation: "P_i 为证券价格，Q_i^{float} 为按照该指数规则确定的自由流通或调整股本数量。实际指数可能采用分级靠档、权重因子或其他调整方式，并不一定直接使用未经处理的自由流通股数。"
         },
         {
@@ -214,7 +214,7 @@ export const sq_01_09 = {
         },
         {
             type: "formula",
-            latex: String.raw`w_i = \\frac{1}{n}`,
+            latex: String.raw`w_i = \frac{1}{n}`,
             explanation: "n 为样本证券数量。等权重指数在两次再平衡之间，随着样本价格变化，各证券的实际权重仍会发生漂移。"
         },
         {
@@ -353,7 +353,7 @@ export const sq_01_09 = {
         },
         {
             type: "formula",
-            latex: String.raw`R_t = \\frac{I_t-I_{t-1}}{I_{t-1}}`,
+            latex: String.raw`R_t = \frac{I_t-I_{t-1}}{I_{t-1}}`,
             explanation: "I_t 为当前时点指数点位，I_{t-1} 为上一观察时点指数点位。该计算得到的收益含义仍取决于所使用指数本身是价格指数、全收益指数还是其他口径。"
         },
         {
@@ -485,7 +485,7 @@ export const sq_01_09 = {
         },
         {
             type: "formula",
-            latex: String.raw`I_t = \\frac{\\text{样本调整市值}_t}{D_t} \\times B`,
+            latex: String.raw`I_t = \frac{\text{样本调整市值}_t}{D_t} \times B`,
             explanation: "I_t 为指数点位，D_t 为按照指数规则维护的除数，B 为基点或比例系数。实际公式、股本调整和除数修正方法应以具体指数编制方案为准。"
         },
         {
