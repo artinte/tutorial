@@ -4,6 +4,7 @@ import { sq_01_02 } from "./chapter01/sq-01-02.js";
 import { sq_01_03 } from "./chapter01/sq-01-03.js";
 import { sq_01_04 } from "./chapter01/sq-01-04.js";
 import { sq_01_05 } from "./chapter01/sq-01-05.js";
+import { sq_01_06 } from "./chapter01/sq-01-06.js";
 
 export const chapter01 = {
     id: "chapter-01",
@@ -19,43 +20,7 @@ export const chapter01 = {
         sq_01_03,
         sq_01_04,
         sq_01_05,
-        {
-            "id": "planned-1-6",
-            "title": "持有股票如何获得回报？——收益的来源",
-            "status": "planned",
-            "topics": [
-                {
-                    "number": "1.6.1",
-                    "title": "股票投资的总回报由哪些部分构成"
-                },
-                {
-                    "number": "1.6.2",
-                    "title": "买卖价差与资本利得"
-                },
-                {
-                    "number": "1.6.3",
-                    "title": "现金分红、股息与股息率"
-                },
-                {
-                    "number": "1.6.4",
-                    "title": "除权除息对持有收益的影响概念"
-                },
-                {
-                    "number": "1.6.5",
-                    "title": "复利、长期持有与再投资"
-                },
-                {
-                    "number": "1.6.6",
-                    "title": "含分红再投资的总回报率"
-                }
-            ],
-            "outcomes": [
-                "能够准确解释持有股票如何获得回报？——收益的来源涉及的核心概念，并说明其适用边界。",
-                "能够围绕股票投资的总回报由哪些部分构成、买卖价差与资本利得、现金分红、股息与股息率开展基础分析，并说明判断所依据的信息。",
-                "能够将本节知识应用到股票研究或量化研究库的相关模块。"
-            ],
-            "content": []
-        },
+        sq_01_06,
         {
             "id": "planned-1-7",
             "title": "持有股票可能面临什么风险？——投资风险入门",
