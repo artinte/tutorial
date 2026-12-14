@@ -6,6 +6,7 @@ import { sq_01_04 } from "./chapter01/sq-01-04.js";
 import { sq_01_05 } from "./chapter01/sq-01-05.js";
 import { sq_01_06 } from "./chapter01/sq-01-06.js";
 import { sq_01_07 } from "./chapter01/sq-01-07.js";
+import { sq_01_08 } from "./chapter01/sq-01-08.js";
 
 export const chapter01 = {
     id: "chapter-01",
@@ -23,43 +24,7 @@ export const chapter01 = {
         sq_01_05,
         sq_01_06,
         sq_01_07,
-        {
-            "id": "planned-1-8",
-            "title": "股票市场中有哪些参与者？——市场角色总览",
-            "status": "planned",
-            "topics": [
-                {
-                    "number": "1.8.1",
-                    "title": "上市公司、控股股东与实际控制人"
-                },
-                {
-                    "number": "1.8.2",
-                    "title": "个人投资者与专业投资者"
-                },
-                {
-                    "number": "1.8.3",
-                    "title": "公募基金、私募基金、保险与养老金"
-                },
-                {
-                    "number": "1.8.4",
-                    "title": "证券公司、投资银行与证券服务机构"
-                },
-                {
-                    "number": "1.8.5",
-                    "title": "证券交易所、登记结算机构与托管体系"
-                },
-                {
-                    "number": "1.8.6",
-                    "title": "监管机构、自律组织与市场参与者之间的关系"
-                }
-            ],
-            "outcomes": [
-                "能够准确解释股票市场中有哪些参与者？——市场角色总览涉及的核心概念，并说明其适用边界。",
-                "能够围绕上市公司、控股股东与实际控制人、个人投资者与专业投资者、公募基金、私募基金、保险与养老金开展基础分析，并说明判断所依据的信息。",
-                "能够将本节知识应用到股票研究或量化研究库的相关模块。"
-            ],
-            "content": []
-        },
+        sq_01_08,
         {
             "id": "planned-1-9",
             "title": "股票指数是什么？——认识市场的整体表现",
