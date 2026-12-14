@@ -3,6 +3,7 @@ import { sq_01_01 } from "./chapter01/sq-01-01.js";
 import { sq_01_02 } from "./chapter01/sq-01-02.js";
 import { sq_01_03 } from "./chapter01/sq-01-03.js";
 import { sq_01_04 } from "./chapter01/sq-01-04.js";
+import { sq_01_05 } from "./chapter01/sq-01-05.js";
 
 export const chapter01 = {
     id: "chapter-01",
@@ -17,43 +18,7 @@ export const chapter01 = {
         sq_01_02,
         sq_01_03,
         sq_01_04,
-        {
-            "id": "planned-1-5",
-            "title": "股票价格是什么？——认识市场价格",
-            "status": "planned",
-            "topics": [
-                {
-                    "number": "1.5.1",
-                    "title": "发行价格与二级市场交易价格的区别"
-                },
-                {
-                    "number": "1.5.2",
-                    "title": "买卖双方报价与成交价格的直观含义"
-                },
-                {
-                    "number": "1.5.3",
-                    "title": "供求变化如何影响股票价格"
-                },
-                {
-                    "number": "1.5.4",
-                    "title": "市场预期、信息变化与价格波动"
-                },
-                {
-                    "number": "1.5.5",
-                    "title": "价格、公司经营表现与企业价值的关系"
-                },
-                {
-                    "number": "1.5.6",
-                    "title": "股票价格形成的边界：价格不等于价值"
-                }
-            ],
-            "outcomes": [
-                "能够准确解释股票价格是什么？——认识市场价格涉及的核心概念，并说明其适用边界。",
-                "能够围绕发行价格与二级市场交易价格的区别、买卖双方报价与成交价格的直观含义、供求变化如何影响股票价格开展基础分析，并说明判断所依据的信息。",
-                "能够将本节知识应用到股票研究或量化研究库的相关模块。"
-            ],
-            "content": []
-        },
+        sq_01_05,
         {
             "id": "planned-1-6",
             "title": "持有股票如何获得回报？——收益的来源",
