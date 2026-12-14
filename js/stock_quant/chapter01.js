@@ -8,6 +8,7 @@ import { sq_01_06 } from "./chapter01/sq-01-06.js";
 import { sq_01_07 } from "./chapter01/sq-01-07.js";
 import { sq_01_08 } from "./chapter01/sq-01-08.js";
 import { sq_01_09 } from "./chapter01/sq-01-09.js";
+import { sq_01_10 } from "./chapter01/sq-01-10.js";
 
 export const chapter01 = {
     id: "chapter-01",
@@ -27,43 +28,7 @@ export const chapter01 = {
         sq_01_07,
         sq_01_08,
         sq_01_09,
-        {
-            "id": "planned-1-10",
-            "title": "股票投资有哪些基本思路？——建立方法地图",
-            "status": "planned",
-            "topics": [
-                {
-                    "number": "1.10.1",
-                    "title": "长期投资、波段交易与短线交易"
-                },
-                {
-                    "number": "1.10.2",
-                    "title": "价值投资的基本出发点"
-                },
-                {
-                    "number": "1.10.3",
-                    "title": "成长投资与企业成长预期"
-                },
-                {
-                    "number": "1.10.4",
-                    "title": "趋势投资与价格行为"
-                },
-                {
-                    "number": "1.10.5",
-                    "title": "指数投资与主动选股的区别"
-                },
-                {
-                    "number": "1.10.6",
-                    "title": "量化投资：将研究观点转化为规则"
-                }
-            ],
-            "outcomes": [
-                "能够准确解释股票投资有哪些基本思路？——建立方法地图涉及的核心概念，并说明其适用边界。",
-                "能够围绕长期投资、波段交易与短线交易、价值投资的基本出发点、成长投资与企业成长预期开展基础分析，并说明判断所依据的信息。",
-                "能够将本节知识应用到股票研究或量化研究库的相关模块。"
-            ],
-            "content": []
-        }
+        sq_01_10
     ]
 };
 export default chapter01;
