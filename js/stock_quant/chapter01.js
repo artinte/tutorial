@@ -5,6 +5,7 @@ import { sq_01_03 } from "./chapter01/sq-01-03.js";
 import { sq_01_04 } from "./chapter01/sq-01-04.js";
 import { sq_01_05 } from "./chapter01/sq-01-05.js";
 import { sq_01_06 } from "./chapter01/sq-01-06.js";
+import { sq_01_07 } from "./chapter01/sq-01-07.js";
 
 export const chapter01 = {
     id: "chapter-01",
@@ -21,43 +22,7 @@ export const chapter01 = {
         sq_01_04,
         sq_01_05,
         sq_01_06,
-        {
-            "id": "planned-1-7",
-            "title": "持有股票可能面临什么风险？——投资风险入门",
-            "status": "planned",
-            "topics": [
-                {
-                    "number": "1.7.1",
-                    "title": "市场整体下跌带来的系统性风险"
-                },
-                {
-                    "number": "1.7.2",
-                    "title": "企业经营恶化与个股特有风险"
-                },
-                {
-                    "number": "1.7.3",
-                    "title": "流动性不足与无法按预期价格成交"
-                },
-                {
-                    "number": "1.7.4",
-                    "title": "估值过高、预期落差与永久性损失"
-                },
-                {
-                    "number": "1.7.5",
-                    "title": "财务造假、重大违法与退市风险"
-                },
-                {
-                    "number": "1.7.6",
-                    "title": "风险、波动与本金损失之间的区别"
-                }
-            ],
-            "outcomes": [
-                "能够准确解释持有股票可能面临什么风险？——投资风险入门涉及的核心概念，并说明其适用边界。",
-                "能够围绕市场整体下跌带来的系统性风险、企业经营恶化与个股特有风险、流动性不足与无法按预期价格成交开展基础分析，并说明判断所依据的信息。",
-                "能够将本节知识应用到股票研究或量化研究库的相关模块。"
-            ],
-            "content": []
-        },
+        sq_01_07,
         {
             "id": "planned-1-8",
             "title": "股票市场中有哪些参与者？——市场角色总览",
