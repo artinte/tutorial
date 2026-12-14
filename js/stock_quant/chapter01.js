@@ -7,6 +7,7 @@ import { sq_01_05 } from "./chapter01/sq-01-05.js";
 import { sq_01_06 } from "./chapter01/sq-01-06.js";
 import { sq_01_07 } from "./chapter01/sq-01-07.js";
 import { sq_01_08 } from "./chapter01/sq-01-08.js";
+import { sq_01_09 } from "./chapter01/sq-01-09.js";
 
 export const chapter01 = {
     id: "chapter-01",
@@ -25,43 +26,7 @@ export const chapter01 = {
         sq_01_06,
         sq_01_07,
         sq_01_08,
-        {
-            "id": "planned-1-9",
-            "title": "股票指数是什么？——认识市场的整体表现",
-            "status": "planned",
-            "topics": [
-                {
-                    "number": "1.9.1",
-                    "title": "股票指数的定义与市场代表性"
-                },
-                {
-                    "number": "1.9.2",
-                    "title": "综合指数、成份指数与行业指数"
-                },
-                {
-                    "number": "1.9.3",
-                    "title": "宽基指数、行业指数与主题指数的区别"
-                },
-                {
-                    "number": "1.9.4",
-                    "title": "指数点位、涨跌幅与收益率的区别"
-                },
-                {
-                    "number": "1.9.5",
-                    "title": "价格指数、全收益指数与净收益指数"
-                },
-                {
-                    "number": "1.9.6",
-                    "title": "指数作为市场观察工具的用途与局限"
-                }
-            ],
-            "outcomes": [
-                "能够准确解释股票指数是什么？——认识市场的整体表现涉及的核心概念，并说明其适用边界。",
-                "能够围绕股票指数的定义与市场代表性、综合指数、成份指数与行业指数、宽基指数、行业指数与主题指数的区别开展基础分析，并说明判断所依据的信息。",
-                "能够将本节知识应用到股票研究或量化研究库的相关模块。"
-            ],
-            "content": []
-        },
+        sq_01_09,
         {
             "id": "planned-1-10",
             "title": "股票投资有哪些基本思路？——建立方法地图",
