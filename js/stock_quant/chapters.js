@@ -39,7 +39,8 @@ import { chapter35 } from "./chapter35.js";
 
 export const COURSE_ID = "stock_quant";
 export const COURSE = { ...courseMeta, introduction };
-export const chapters = [
+
+const chapterModules = [
     chapter01,
     chapter02,
     chapter03,
@@ -76,6 +77,32 @@ export const chapters = [
     chapter34,
     chapter35
 ];
+
+// curriculum.js 是章节标题、节标题和知识点的统一元数据来源；
+// chapterXX.js 负责正文内容、发布状态、文章 ID 和学习成果。
+// 按章节及节次顺序合并，避免目录文案在两处长期漂移。
+export const chapters = chapterModules.map((chapter, chapterIndex) => {
+    const chapterDefinition = curriculum[chapterIndex];
+    if (!chapterDefinition) return chapter;
+
+    return {
+        ...chapter,
+        number: String(chapterDefinition.number).padStart(2, "0"),
+        title: chapterDefinition.title,
+        book: chapterDefinition.book || chapter.book,
+        sections: chapter.sections.map((section, sectionIndex) => {
+            const sectionDefinition = chapterDefinition.sections[sectionIndex];
+            if (!sectionDefinition) return section;
+
+            return {
+                ...section,
+                number: sectionDefinition.number,
+                title: sectionDefinition.title,
+                topics: sectionDefinition.topics || section.topics || []
+            };
+        })
+    };
+});
 
 export const curriculumStats = {
     chapterCount: chapters.length,
