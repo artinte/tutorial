@@ -24,7 +24,7 @@ export const curriculum = [
                     },
                     {
                         "number": "1.1.4",
-                        "title": "股票凭证、股东名册与所有权证明"
+                        "title": "股票登记、股东名册与持股权益证明"
                     },
                     {
                         "number": "1.1.5",
@@ -32,6 +32,10 @@ export const curriculum = [
                     },
                     {
                         "number": "1.1.6",
+                        "title": "有限责任与股东出资责任的基本关系"
+                    },
+                    {
+                        "number": "1.1.7",
                         "title": "股票投资与购买商品、债权投资的区别"
                     }
                 ]
@@ -80,19 +84,11 @@ export const curriculum = [
                     },
                     {
                         "number": "1.3.3",
-                        "title": "主板、创业板、科创板与北交所股票概览"
-                    },
-                    {
-                        "number": "1.3.4",
                         "title": "蓝筹股、成长股、价值股与周期股"
                     },
                     {
-                        "number": "1.3.5",
+                        "number": "1.3.4",
                         "title": "大盘股、中盘股、小盘股与市值分类"
-                    },
-                    {
-                        "number": "1.3.6",
-                        "title": "ST、退市整理及其他特殊风险类别"
                     }
                 ]
             },
@@ -136,7 +132,7 @@ export const curriculum = [
                     },
                     {
                         "number": "1.5.2",
-                        "title": "买卖双方报价与成交价格的直观含义"
+                        "title": "买卖报价与成交价格的基本区别"
                     },
                     {
                         "number": "1.5.3",
@@ -162,7 +158,7 @@ export const curriculum = [
                 "topics": [
                     {
                         "number": "1.6.1",
-                        "title": "股票投资的总回报由哪些部分构成"
+                        "title": "股票投资总回报的构成与计算思路"
                     },
                     {
                         "number": "1.6.2",
@@ -178,11 +174,7 @@ export const curriculum = [
                     },
                     {
                         "number": "1.6.5",
-                        "title": "复利、长期持有与再投资"
-                    },
-                    {
-                        "number": "1.6.6",
-                        "title": "含分红再投资的总回报率"
+                        "title": "复利、分红再投资与长期总回报"
                     }
                 ]
             },
@@ -256,23 +248,11 @@ export const curriculum = [
                     },
                     {
                         "number": "1.9.2",
-                        "title": "综合指数、成份指数与行业指数"
+                        "title": "宽基、行业、主题与风格指数的基本分类"
                     },
                     {
                         "number": "1.9.3",
-                        "title": "宽基指数、行业指数与主题指数的区别"
-                    },
-                    {
-                        "number": "1.9.4",
-                        "title": "指数点位、涨跌幅与收益率的区别"
-                    },
-                    {
-                        "number": "1.9.5",
-                        "title": "价格指数、全收益指数与净收益指数"
-                    },
-                    {
-                        "number": "1.9.6",
-                        "title": "指数作为市场观察工具的用途与局限"
+                        "title": "指数点位、涨跌幅与市场观察用途"
                     }
                 ]
             },
@@ -282,27 +262,19 @@ export const curriculum = [
                 "topics": [
                     {
                         "number": "1.10.1",
-                        "title": "长期投资、波段交易与短线交易"
+                        "title": "投资期限与长期投资、波段交易、短线交易"
                     },
                     {
                         "number": "1.10.2",
-                        "title": "价值投资的基本出发点"
+                        "title": "基本面投资：价值与成长的基本出发点"
                     },
                     {
                         "number": "1.10.3",
-                        "title": "成长投资与企业成长预期"
+                        "title": "技术分析与趋势研究的基本思路"
                     },
                     {
                         "number": "1.10.4",
-                        "title": "趋势投资与价格行为"
-                    },
-                    {
-                        "number": "1.10.5",
-                        "title": "指数投资与主动选股的区别"
-                    },
-                    {
-                        "number": "1.10.6",
-                        "title": "量化投资：将研究观点转化为规则"
+                        "title": "指数投资、主动选股与量化投资的区别"
                     }
                 ]
             }
@@ -332,6 +304,10 @@ export const curriculum = [
                     {
                         "number": "2.1.4",
                         "title": "资本市场连接储蓄、投资与实体经济"
+                    },
+                    {
+                        "number": "2.1.5",
+                        "title": "融资成本、资本成本与融资方式选择"
                     }
                 ]
             },
@@ -341,7 +317,7 @@ export const curriculum = [
                 "topics": [
                     {
                         "number": "2.2.1",
-                        "title": "首次公开发行（IPO）"
+                        "title": "首次公开发行（IPO）与发行流程"
                     },
                     {
                         "number": "2.2.2",
@@ -349,11 +325,7 @@ export const curriculum = [
                     },
                     {
                         "number": "2.2.3",
-                        "title": "上市条件与审核注册制度"
-                    },
-                    {
-                        "number": "2.2.4",
-                        "title": "上市公司的持续信息披露"
+                        "title": "上市条件、审核与注册制度"
                     }
                 ]
             },
@@ -407,18 +379,22 @@ export const curriculum = [
                 "topics": [
                     {
                         "number": "2.5.1",
-                        "title": "增发、配股与可转债融资"
+                        "title": "增发、定向增发与配股融资"
                     },
                     {
                         "number": "2.5.2",
-                        "title": "股份回购、注销与股权激励"
+                        "title": "可转债融资的股权与债权属性"
                     },
                     {
                         "number": "2.5.3",
-                        "title": "并购重组、资产注入与业务整合"
+                        "title": "股份回购、注销与股权激励"
                     },
                     {
                         "number": "2.5.4",
+                        "title": "并购重组、资产注入与业务整合"
+                    },
+                    {
+                        "number": "2.5.5",
                         "title": "控制权变更、分拆上市与重大资本运作"
                     }
                 ]
@@ -471,6 +447,10 @@ export const curriculum = [
                     {
                         "number": "3.2.4",
                         "title": "北交所与专精特新企业"
+                    },
+                    {
+                        "number": "3.2.5",
+                        "title": "不同板块的投资者准入与适当性要求"
                     }
                 ]
             },
@@ -480,19 +460,19 @@ export const curriculum = [
                 "topics": [
                     {
                         "number": "3.3.1",
-                        "title": "A 股、港股与美股的基本差异"
+                        "title": "A 股、港股与美股的基本市场差异"
                     },
                     {
                         "number": "3.3.2",
-                        "title": "A+H 股与跨市场估值差异"
+                        "title": "A+H 股与跨市场交易结构"
                     },
                     {
                         "number": "3.3.3",
-                        "title": "沪港通、深港通与互联互通"
+                        "title": "沪港通、深港通与互联互通机制"
                     },
                     {
                         "number": "3.3.4",
-                        "title": "汇率、时差与跨境投资风险"
+                        "title": "跨境交易中的时区、结算与汇率因素（概览）"
                     }
                 ]
             },
@@ -514,7 +494,7 @@ export const curriculum = [
                     },
                     {
                         "number": "3.4.4",
-                        "title": "投资者适当性、投诉处理与权利救济"
+                        "title": "投资者投诉处理、权利救济与保护机制"
                     }
                 ]
             }
@@ -583,11 +563,15 @@ export const curriculum = [
                     },
                     {
                         "number": "4.3.3",
-                        "title": "最小报价单位、申报数量与交易单位"
+                        "title": "交易时段、交易日历、最小报价单位与申报数量"
                     },
                     {
                         "number": "4.3.4",
                         "title": "停牌、复牌、临时停牌与异常波动"
+                    },
+                    {
+                        "number": "4.3.5",
+                        "title": "风险警示股票、退市整理期与特殊交易安排"
                     }
                 ]
             },
@@ -605,7 +589,7 @@ export const curriculum = [
                     },
                     {
                         "number": "4.4.3",
-                        "title": "买卖价差与市场冲击成本"
+                        "title": "交易费用的计算与单笔成本示例"
                     },
                     {
                         "number": "4.4.4",
@@ -631,7 +615,7 @@ export const curriculum = [
                     },
                     {
                         "number": "4.5.4",
-                        "title": "复权价格与投资收益计算"
+                        "title": "公司行为对持股数量、持股成本与股东权益的影响"
                     }
                 ]
             }
@@ -661,6 +645,10 @@ export const curriculum = [
                     {
                         "number": "5.1.4",
                         "title": "样本空间、选样条件与指数代表性"
+                    },
+                    {
+                        "number": "5.1.5",
+                        "title": "指数除数修正与指数连续性维护"
                     }
                 ]
             },
@@ -726,7 +714,7 @@ export const curriculum = [
                     },
                     {
                         "number": "5.4.4",
-                        "title": "调样效应、跟踪误差与指数可投资性"
+                        "title": "样本调整对指数权重、行业结构与表现的影响"
                     }
                 ]
             },
@@ -740,15 +728,15 @@ export const curriculum = [
                     },
                     {
                         "number": "5.5.2",
-                        "title": "成交额、换手率与市场活跃程度"
+                        "title": "市场广度指标与涨跌扩散程度"
                     },
                     {
                         "number": "5.5.3",
-                        "title": "大小盘、成长与价值风格的相对表现"
+                        "title": "行业上涨扩散与市场内部结构"
                     },
                     {
                         "number": "5.5.4",
-                        "title": "市场广度、行业扩散与风格轮动"
+                        "title": "大小盘、成长与价值风格的相对表现"
                     }
                 ]
             }
@@ -777,7 +765,7 @@ export const curriculum = [
                     },
                     {
                         "number": "6.1.4",
-                        "title": "统一证券标识、历史代码与跨数据源映射"
+                        "title": "证券标识变化与历史代码的基本识别"
                     }
                 ]
             },
@@ -809,7 +797,7 @@ export const curriculum = [
                 "topics": [
                     {
                         "number": "6.3.1",
-                        "title": "实时行情的来源与更新机制"
+                        "title": "实时行情、延迟行情与收盘行情的区别"
                     },
                     {
                         "number": "6.3.2",
@@ -821,13 +809,17 @@ export const curriculum = [
                     },
                     {
                         "number": "6.3.4",
-                        "title": "停牌、缺失值与异常行情处理"
+                        "title": "停牌、涨跌停、无成交等行情状态"
+                    },
+                    {
+                        "number": "6.3.5",
+                        "title": "缺失值与异常行情的基础识别"
                     }
                 ]
             },
             {
                 "number": "6.4",
-                "title": "行情软件与盘口阅读",
+                "title": "行情终端与数据查询",
                 "topics": [
                     {
                         "number": "6.4.1",
@@ -839,17 +831,17 @@ export const curriculum = [
                     },
                     {
                         "number": "6.4.3",
-                        "title": "快照、历史序列与数据导出"
+                        "title": "行情快照、历史序列与数据导出"
                     },
                     {
                         "number": "6.4.4",
-                        "title": "行情展示中的延迟、缺口与状态提示"
+                        "title": "行情延迟、缺口与状态提示"
                     }
                 ]
             },
             {
                 "number": "6.5",
-                "title": "数据口径与质量",
+                "title": "行情口径与基础质量检查",
                 "topics": [
                     {
                         "number": "6.5.1",
@@ -865,7 +857,7 @@ export const curriculum = [
                     },
                     {
                         "number": "6.5.4",
-                        "title": "数据源差异、异常检测与交叉核验"
+                        "title": "常见异常数据与基础交叉检查"
                     }
                 ]
             }
@@ -890,7 +882,7 @@ export const curriculum = [
                     },
                     {
                         "number": "7.1.3",
-                        "title": "单根 K 线与组合形态"
+                        "title": "单根 K 线的基本形态"
                     },
                     {
                         "number": "7.1.4",
@@ -926,7 +918,7 @@ export const curriculum = [
                 "topics": [
                     {
                         "number": "7.3.1",
-                        "title": "成交量的定义与统计口径"
+                        "title": "成交量、成交额与不同数据源的统计口径"
                     },
                     {
                         "number": "7.3.2",
@@ -960,7 +952,11 @@ export const curriculum = [
                     },
                     {
                         "number": "7.4.4",
-                        "title": "冲击成本、滑点与市场冲击"
+                        "title": "集合竞价与连续竞价下的盘口差异"
+                    },
+                    {
+                        "number": "7.4.5",
+                        "title": "订单簿变化与流动性状态观察"
                     }
                 ]
             },
@@ -1011,7 +1007,7 @@ export const curriculum = [
                     },
                     {
                         "number": "8.1.4",
-                        "title": "技术信号的规则化、统计检验与局限"
+                        "title": "技术分析的局限、适用条件与常见误区"
                     }
                 ]
             },
@@ -1073,11 +1069,11 @@ export const curriculum = [
                     },
                     {
                         "number": "8.4.3",
-                        "title": "历史波动率与波动率变化"
+                        "title": "历史波动率与波动状态的直观观察"
                     },
                     {
                         "number": "8.4.4",
-                        "title": "波动率指标的使用边界"
+                        "title": "波动率指标的使用边界与局限"
                     }
                 ]
             },
@@ -1091,7 +1087,7 @@ export const curriculum = [
                     },
                     {
                         "number": "8.5.2",
-                        "title": "量价确认与背离"
+                        "title": "量价确认与背离信号的解释"
                     },
                     {
                         "number": "8.5.3",
@@ -1099,7 +1095,11 @@ export const curriculum = [
                     },
                     {
                         "number": "8.5.4",
-                        "title": "技术策略的规则化与验证"
+                        "title": "技术指标参数选择与敏感性"
+                    },
+                    {
+                        "number": "8.5.5",
+                        "title": "技术信号的滞后性、失效条件与适用边界"
                     }
                 ]
             }
