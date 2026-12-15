@@ -39,30 +39,6 @@ export const sq_11_5 = {
     "content": [
         {
             "type": "heading",
-            "text": "管理层为什么重要？"
-        },
-        {
-            "type": "paragraph",
-            "text": "公司最终是由人经营的。"
-        },
-        {
-            "type": "paragraph",
-            "text": "同一个行业、类似的资源和相似的市场环境， 不同公司的经营结果可能完全不同。"
-        },
-        {
-            "type": "paragraph",
-            "text": "因此研究公司时， 还需要关注管理层。"
-        },
-        {
-            "type": "paragraph",
-            "text": "可以观察："
-        },
-        {
-            "type": "paragraph",
-            "text": "管理层不是短期股价涨跌的直接决定因素， 但对于长期企业价值具有重要影响。"
-        },
-        {
-            "type": "heading",
             "text": "管理层和执行能力为什么重要？"
         },
         {
