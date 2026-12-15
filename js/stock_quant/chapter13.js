@@ -1,9 +1,9 @@
 /* STOCK QUANT · CHAPTER 13 · 财务指标与盈利质量分析 */
-import { sq_13_01 } from "./chapter13/sq-13-1.js";
-import { sq_13_02 } from "./chapter13/sq-13-2.js";
-import { sq_13_03 } from "./chapter13/sq-13-3.js";
-import { sq_13_04 } from "./chapter13/sq-13-4.js";
-import { sq_13_05 } from "./chapter13/sq-13-5.js";
+import { sq_13_01 } from "./chapter13/sq-13-01.js";
+import { sq_13_02 } from "./chapter13/sq-13-02.js";
+import { sq_13_03 } from "./chapter13/sq-13-03.js";
+import { sq_13_04 } from "./chapter13/sq-13-04.js";
+import { sq_13_05 } from "./chapter13/sq-13-05.js";
 
 export const chapter13 = {
     id: "chapter-13", number: "13", title: "财务指标与盈利质量分析", englishTitle: "", book: "第三编",
