@@ -1,9 +1,9 @@
 /* STOCK QUANT · CHAPTER 11 · 企业商业模式与竞争优势 */
-import { sq_11_1 } from "./chapter11/sq-11-1.js";
-import { sq_11_2 } from "./chapter11/sq-11-2.js";
-import { sq_11_3 } from "./chapter11/sq-11-3.js";
-import { sq_11_4 } from "./chapter11/sq-11-4.js";
-import { sq_11_5 } from "./chapter11/sq-11-5.js";
+import { sq_11_1 } from "./chapter11/sq-11-01.js";
+import { sq_11_2 } from "./chapter11/sq-11-02.js";
+import { sq_11_3 } from "./chapter11/sq-11-03.js";
+import { sq_11_4 } from "./chapter11/sq-11-04.js";
+import { sq_11_5 } from "./chapter11/sq-11-05.js";
 
 export const chapter11 = {
  id:"chapter-11",number:"11",title:"企业商业模式与竞争优势",englishTitle:"",book:"第三编",
