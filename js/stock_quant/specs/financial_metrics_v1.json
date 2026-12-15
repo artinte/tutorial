@@ -144,6 +144,51 @@
       "statement": "income_and_notes",
       "account": "利息费用",
       "period": "flow"
+    },
+    "prepayments": {
+      "statement": "balance",
+      "account": "预付款项",
+      "period": "instant"
+    },
+    "short_term_borrowings": {
+      "statement": "balance",
+      "account": "短期借款",
+      "period": "instant"
+    },
+    "current_maturity_interest_debt": {
+      "statement": "balance_and_notes",
+      "account": "一年内到期的非流动负债中的有息债务",
+      "period": "instant"
+    },
+    "long_term_borrowings": {
+      "statement": "balance",
+      "account": "长期借款",
+      "period": "instant"
+    },
+    "bonds_payable": {
+      "statement": "balance",
+      "account": "应付债券",
+      "period": "instant"
+    },
+    "lease_debt_in_scope": {
+      "statement": "balance_and_notes",
+      "account": "租赁负债及一年内到期租赁负债（按公式范围决定）",
+      "period": "instant"
+    },
+    "ebit": {
+      "statement": "derived",
+      "account": "利润总额+利息费用并按口径调整",
+      "period": "flow"
+    },
+    "invested_capital": {
+      "statement": "derived",
+      "account": "有息负债+股东权益-非经营性现金及其他调整项",
+      "period": "instant"
+    },
+    "normalized_tax_rate": {
+      "statement": "derived",
+      "account": "NOPAT估算所用标准化税率",
+      "period": "assumption"
     }
   },
   "metrics": [
@@ -338,6 +383,135 @@
       ],
       "period": "same_period_flow",
       "definition_note": "Simplified free cash flow; not strict FCFF or FCFE"
+    },
+    {
+      "id": "roic_basic",
+      "category": "profitability",
+      "formula": "NOPAT / average(invested_capital)",
+      "inputs": [
+        "ebit",
+        "normalized_tax_rate",
+        "invested_capital"
+      ],
+      "period": "flow_over_average_balance",
+      "status_on_estimate": "LOW_CONFIDENCE_PROXY",
+      "note": "NOPAT and invested capital definitions must be recorded; no default if required debt/cash components are missing."
+    },
+    {
+      "id": "dso_days",
+      "category": "efficiency",
+      "formula": "period_days / receivable_turnover",
+      "inputs": [
+        "revenue",
+        "accounts_receivable"
+      ],
+      "period": "period_days_over_turnover",
+      "invalid_turnover": "ZERO_DENOMINATOR"
+    },
+    {
+      "id": "dio_days",
+      "category": "efficiency",
+      "formula": "period_days / inventory_turnover",
+      "inputs": [
+        "operating_cost",
+        "inventory"
+      ],
+      "period": "period_days_over_turnover",
+      "invalid_turnover": "ZERO_DENOMINATOR"
+    },
+    {
+      "id": "dpo_days",
+      "category": "efficiency",
+      "formula": "period_days / payable_turnover",
+      "inputs": [
+        "operating_cost",
+        "accounts_payable"
+      ],
+      "period": "period_days_over_turnover",
+      "proxy": true,
+      "note": "Cost of sales is only a proxy for credit purchases; mark LOW_CONFIDENCE_PROXY."
+    },
+    {
+      "id": "cash_conversion_cycle",
+      "category": "efficiency",
+      "formula": "dio_days + dso_days - dpo_days",
+      "inputs": [
+        "dio_days",
+        "dso_days",
+        "dpo_days"
+      ],
+      "period": "same_period_days",
+      "missing_component": "MISSING_INPUT"
+    },
+    {
+      "id": "quick_ratio_basic",
+      "category": "solvency",
+      "formula": "(current_assets - inventory - prepayments) / current_liabilities",
+      "inputs": [
+        "current_assets",
+        "inventory",
+        "prepayments",
+        "current_liabilities"
+      ],
+      "period": "instant",
+      "missing_prepayments": "MISSING_INPUT"
+    },
+    {
+      "id": "cash_ratio",
+      "category": "solvency",
+      "formula": "cash_available / current_liabilities",
+      "inputs": [
+        "cash_available",
+        "current_liabilities"
+      ],
+      "period": "instant",
+      "restricted_cash": "must_be_excluded"
+    },
+    {
+      "id": "interest_bearing_debt",
+      "category": "solvency",
+      "formula": "short_term_borrowings + current_maturity_interest_debt + long_term_borrowings + bonds_payable + lease_debt_in_scope",
+      "inputs": [
+        "short_term_borrowings",
+        "current_maturity_interest_debt",
+        "long_term_borrowings",
+        "bonds_payable",
+        "lease_debt_in_scope"
+      ],
+      "period": "instant",
+      "missing_component": "MISSING_INPUT",
+      "scope_required": true
+    },
+    {
+      "id": "interest_coverage_basic",
+      "category": "solvency",
+      "formula": "EBIT / interest_expense",
+      "inputs": [
+        "ebit",
+        "interest_expense"
+      ],
+      "period": "same_period_flow",
+      "zero_interest": "not_rankable"
+    },
+    {
+      "id": "accrual_gap",
+      "category": "cash_quality",
+      "formula": "net_profit - cfo",
+      "inputs": [
+        "net_profit",
+        "cfo"
+      ],
+      "period": "same_period_flow"
+    },
+    {
+      "id": "cash_capex_to_revenue",
+      "category": "cash_quality",
+      "formula": "cash_capex / revenue",
+      "inputs": [
+        "cash_capex",
+        "revenue"
+      ],
+      "period": "same_period_flow"
     }
   ],
   "output_contract": {
