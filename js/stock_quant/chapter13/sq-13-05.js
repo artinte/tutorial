@@ -1,5 +1,5 @@
 /* STOCK QUANT · 13.5 · 财务风险识别 */
-export const sq_13_5 = {
+export const sq_13_05 = {
     "id": "stock-quant-13-5",
     "title": "财务风险识别",
     "description": "通过资产减值、关联交易、审计意见、收入确认和费用资本化等线索识别财务风险，并建立交叉核查证据链。",
@@ -118,4 +118,4 @@ export const sq_13_5 = {
         }
     ]
 };
-export default sq_13_5;
+export default sq_13_05;

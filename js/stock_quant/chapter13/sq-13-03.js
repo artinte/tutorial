@@ -1,5 +1,5 @@
 /* STOCK QUANT · 13.3 · 偿债能力与资本结构 */
-export const sq_13_3 = {
+export const sq_13_03 = {
     "id": "stock-quant-13-3",
     "title": "偿债能力与资本结构",
     "description": "从总体杠杆、短期流动性、有息负债、利息覆盖和债务期限结构评估企业偿债能力。",
@@ -162,4 +162,4 @@ export const sq_13_3 = {
         }
     ]
 };
-export default sq_13_3;
+export default sq_13_03;

@@ -1,5 +1,5 @@
 /* STOCK QUANT · 13.2 · 成长能力与经营效率 */
-export const sq_13_2 = {
+export const sq_13_02 = {
     "id": "stock-quant-13-2",
     "title": "成长能力与经营效率",
     "description": "分析收入与利润增长、资产周转、应收账款、存货及现金转换周期，判断增长质量和经营效率。",
@@ -227,4 +227,4 @@ export const sq_13_2 = {
         }
     ]
 };
-export default sq_13_2;
+export default sq_13_02;

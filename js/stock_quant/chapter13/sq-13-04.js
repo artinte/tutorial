@@ -1,5 +1,5 @@
 /* STOCK QUANT · 13.4 · 现金流与盈利质量 */
-export const sq_13_4 = {
+export const sq_13_04 = {
     "id": "stock-quant-13-4",
     "title": "现金流与盈利质量",
     "description": "连接利润表与现金流量表，分析现金转化、自由现金流、营运资本和盈利持续性。",
@@ -132,4 +132,4 @@ export const sq_13_4 = {
         }
     ]
 };
-export default sq_13_4;
+export default sq_13_04;
