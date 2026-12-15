@@ -1,0 +1,376 @@
+{
+  "spec_id": "FIN-METRICS",
+  "version": "1.0.0",
+  "status": "baseline",
+  "scope": {
+    "markets": [
+      "SSE",
+      "SZSE",
+      "BSE"
+    ],
+    "universe": "A-share non-financial companies",
+    "default_statement_scope": "consolidated",
+    "currency": "CNY",
+    "ratio_storage": "decimal"
+  },
+  "conventions": {
+    "flow_periods": "ytd",
+    "balance_periods": "instant",
+    "quarterly_reconstruction": {
+      "Q1": "Q1_YTD",
+      "Q2": "H1_YTD - Q1_YTD",
+      "Q3": "Q3_YTD - H1_YTD",
+      "Q4": "FY_ANNUAL - Q3_YTD",
+      "requirements": [
+        "same_security",
+        "same_account",
+        "same_consolidation",
+        "same_currency",
+        "same_unit",
+        "same_fiscal_year",
+        "compatible_report_version"
+      ]
+    },
+    "average_balance": "(opening_balance + closing_balance) / 2",
+    "ttm": "sum(latest_4_consecutive_single_quarters)",
+    "point_in_time": "available_at <= as_of_date",
+    "missing_value_policy": "never_impute_zero",
+    "negative_growth_base_policy": "do_not_emit_standard_percentage_growth"
+  },
+  "statuses": [
+    "OK",
+    "MISSING_INPUT",
+    "ZERO_DENOMINATOR",
+    "NEAR_ZERO_DENOMINATOR",
+    "NEGATIVE_DENOMINATOR",
+    "NEGATIVE_VALUE_VALID",
+    "PERIOD_INCOMPATIBLE",
+    "SCOPE_MISMATCH",
+    "UNIT_MISMATCH",
+    "RESTATEMENT_MISMATCH",
+    "LOW_CONFIDENCE_PROXY",
+    "OUTLIER_REVIEW",
+    "CROSSCHECK_FAILED",
+    "NOT_APPLICABLE",
+    "INSUFFICIENT_HISTORY"
+  ],
+  "source_fields": {
+    "revenue": {
+      "statement": "income",
+      "account": "营业收入",
+      "period": "flow"
+    },
+    "operating_cost": {
+      "statement": "income",
+      "account": "营业成本",
+      "period": "flow"
+    },
+    "operating_profit": {
+      "statement": "income",
+      "account": "营业利润",
+      "period": "flow"
+    },
+    "net_profit": {
+      "statement": "income",
+      "account": "净利润",
+      "period": "flow"
+    },
+    "net_profit_parent": {
+      "statement": "income",
+      "account": "归属于母公司股东的净利润",
+      "period": "flow"
+    },
+    "net_profit_parent_adj": {
+      "statement": "annual_report_nonrecurring",
+      "account": "扣除非经常性损益后的归属于母公司股东的净利润",
+      "period": "flow"
+    },
+    "total_assets": {
+      "statement": "balance",
+      "account": "资产总计",
+      "period": "instant"
+    },
+    "total_liabilities": {
+      "statement": "balance",
+      "account": "负债合计",
+      "period": "instant"
+    },
+    "equity_parent": {
+      "statement": "balance",
+      "account": "归属于母公司所有者权益合计",
+      "period": "instant"
+    },
+    "current_assets": {
+      "statement": "balance",
+      "account": "流动资产合计",
+      "period": "instant"
+    },
+    "current_liabilities": {
+      "statement": "balance",
+      "account": "流动负债合计",
+      "period": "instant"
+    },
+    "inventory": {
+      "statement": "balance",
+      "account": "存货",
+      "period": "instant"
+    },
+    "accounts_receivable": {
+      "statement": "balance",
+      "account": "应收账款",
+      "period": "instant"
+    },
+    "accounts_payable": {
+      "statement": "balance",
+      "account": "应付账款",
+      "period": "instant"
+    },
+    "cash_available": {
+      "statement": "balance_and_notes",
+      "account": "现金及现金等价物/货币资金扣除受限资金",
+      "period": "instant"
+    },
+    "cfo": {
+      "statement": "cash_flow",
+      "account": "经营活动产生的现金流量净额",
+      "period": "flow"
+    },
+    "cash_capex": {
+      "statement": "cash_flow",
+      "account": "购建固定资产、无形资产和其他长期资产支付的现金",
+      "period": "flow"
+    },
+    "interest_expense": {
+      "statement": "income_and_notes",
+      "account": "利息费用",
+      "period": "flow"
+    }
+  },
+  "metrics": [
+    {
+      "id": "gross_margin",
+      "category": "profitability",
+      "formula": "(revenue - operating_cost) / revenue",
+      "inputs": [
+        "revenue",
+        "operating_cost"
+      ],
+      "period": "same_period_flow",
+      "denominator": "revenue",
+      "negative_result": "valid_with_review",
+      "industry_scope": "non_financial"
+    },
+    {
+      "id": "operating_margin",
+      "category": "profitability",
+      "formula": "operating_profit / revenue",
+      "inputs": [
+        "operating_profit",
+        "revenue"
+      ],
+      "period": "same_period_flow",
+      "denominator": "revenue",
+      "negative_result": "valid",
+      "industry_scope": "non_financial"
+    },
+    {
+      "id": "net_margin_parent",
+      "category": "profitability",
+      "formula": "net_profit_parent / revenue",
+      "inputs": [
+        "net_profit_parent",
+        "revenue"
+      ],
+      "period": "same_period_flow",
+      "denominator": "revenue",
+      "negative_result": "valid",
+      "industry_scope": "non_financial"
+    },
+    {
+      "id": "net_margin_consolidated",
+      "category": "profitability",
+      "formula": "net_profit / revenue",
+      "inputs": [
+        "net_profit",
+        "revenue"
+      ],
+      "period": "same_period_flow",
+      "denominator": "revenue",
+      "negative_result": "valid",
+      "industry_scope": "non_financial"
+    },
+    {
+      "id": "roe_parent_avg",
+      "category": "profitability",
+      "formula": "net_profit_parent / average(equity_parent)",
+      "inputs": [
+        "net_profit_parent",
+        "equity_parent"
+      ],
+      "period": "flow_over_average_balance",
+      "average_method": "begin_end_mean",
+      "negative_equity": "not_rankable",
+      "industry_scope": "non_financial"
+    },
+    {
+      "id": "roa_consolidated",
+      "category": "profitability",
+      "formula": "net_profit / average(total_assets)",
+      "inputs": [
+        "net_profit",
+        "total_assets"
+      ],
+      "period": "flow_over_average_balance",
+      "average_method": "begin_end_mean",
+      "industry_scope": "non_financial"
+    },
+    {
+      "id": "revenue_yoy",
+      "category": "growth",
+      "formula": "current_period_revenue / prior_same_period_revenue - 1",
+      "inputs": [
+        "revenue"
+      ],
+      "period": "same_period_comparison",
+      "negative_base": "suppress_percentage_growth"
+    },
+    {
+      "id": "net_profit_parent_yoy",
+      "category": "growth",
+      "formula": "current_period_net_profit_parent / prior_same_period_net_profit_parent - 1",
+      "inputs": [
+        "net_profit_parent"
+      ],
+      "period": "same_period_comparison",
+      "negative_base": "suppress_percentage_growth"
+    },
+    {
+      "id": "net_profit_parent_adj_yoy",
+      "category": "growth",
+      "formula": "current_period_net_profit_parent_adj / prior_same_period_net_profit_parent_adj - 1",
+      "inputs": [
+        "net_profit_parent_adj"
+      ],
+      "period": "same_period_comparison",
+      "negative_base": "suppress_percentage_growth"
+    },
+    {
+      "id": "asset_turnover",
+      "category": "efficiency",
+      "formula": "revenue / average(total_assets)",
+      "inputs": [
+        "revenue",
+        "total_assets"
+      ],
+      "period": "flow_over_average_balance",
+      "average_method": "begin_end_mean"
+    },
+    {
+      "id": "receivable_turnover",
+      "category": "efficiency",
+      "formula": "revenue / average(accounts_receivable)",
+      "inputs": [
+        "revenue",
+        "accounts_receivable"
+      ],
+      "period": "flow_over_average_balance",
+      "scope_note": "Receivables notes/bills are excluded unless formula version explicitly includes them"
+    },
+    {
+      "id": "inventory_turnover",
+      "category": "efficiency",
+      "formula": "operating_cost / average(inventory)",
+      "inputs": [
+        "operating_cost",
+        "inventory"
+      ],
+      "period": "flow_over_average_balance"
+    },
+    {
+      "id": "current_ratio",
+      "category": "solvency",
+      "formula": "current_assets / current_liabilities",
+      "inputs": [
+        "current_assets",
+        "current_liabilities"
+      ],
+      "period": "instant"
+    },
+    {
+      "id": "debt_to_assets",
+      "category": "solvency",
+      "formula": "total_liabilities / total_assets",
+      "inputs": [
+        "total_liabilities",
+        "total_assets"
+      ],
+      "period": "instant"
+    },
+    {
+      "id": "net_debt",
+      "category": "solvency",
+      "formula": "interest_bearing_debt - cash_available",
+      "inputs": [
+        "interest_bearing_debt",
+        "cash_available"
+      ],
+      "period": "instant",
+      "negative_result": "valid_net_cash"
+    },
+    {
+      "id": "cfo_to_net_profit_parent",
+      "category": "cash_quality",
+      "formula": "cfo / net_profit_parent",
+      "inputs": [
+        "cfo",
+        "net_profit_parent"
+      ],
+      "period": "same_period_flow",
+      "near_zero_denominator": "not_rankable"
+    },
+    {
+      "id": "simple_fcf",
+      "category": "cash_quality",
+      "formula": "cfo - cash_capex",
+      "inputs": [
+        "cfo",
+        "cash_capex"
+      ],
+      "period": "same_period_flow",
+      "definition_note": "Simplified free cash flow; not strict FCFF or FCFE"
+    }
+  ],
+  "output_contract": {
+    "required_fields": [
+      "security_id",
+      "metric_id",
+      "report_period",
+      "period_type",
+      "value",
+      "unit",
+      "status",
+      "formula_version",
+      "mapping_version",
+      "available_at",
+      "source_refs",
+      "computed_at"
+    ],
+    "status_behavior": "A failed calculation returns null value plus an explicit status; valid negative economic values remain numeric.",
+    "point_in_time_required": true
+  },
+  "cross_checks": [
+    "annual_report_revenue",
+    "annual_report_net_profit_parent",
+    "annual_report_adjusted_net_profit_parent",
+    "annual_report_weighted_average_roe_definition_aware",
+    "annual_report_cfo",
+    "annual_report_debt_to_assets",
+    "cash_flow_indirect_reconciliation"
+  ],
+  "exclusions": {
+    "financial_industry": "requires separate sector-specific metric set",
+    "new_listing": "mark INSUFFICIENT_HISTORY when lookback is inadequate",
+    "st_status": "universe policy; retain historical status for point-in-time backtests",
+    "restatements": "append new source version; never overwrite historical point-in-time facts"
+  }
+}
