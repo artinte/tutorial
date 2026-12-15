@@ -1,9 +1,9 @@
 /* STOCK QUANT · CHAPTER 12 · 会计基础与财务报表 */
-import { sq_12_1 } from "./chapter12/sq-12-1.js";
-import { sq_12_2 } from "./chapter12/sq-12-2.js";
-import { sq_12_3 } from "./chapter12/sq-12-3.js";
-import { sq_12_4 } from "./chapter12/sq-12-4.js";
-import { sq_12_5 } from "./chapter12/sq-12-5.js";
+import { sq_12_1 } from "./chapter12/sq-12-01.js";
+import { sq_12_2 } from "./chapter12/sq-12-02.js";
+import { sq_12_3 } from "./chapter12/sq-12-03.js";
+import { sq_12_4 } from "./chapter12/sq-12-04.js";
+import { sq_12_5 } from "./chapter12/sq-12-05.js";
 
 export const chapter12 = {
  id:"chapter-12",number:"12",title:"会计基础与财务报表",englishTitle:"",book:"第三编",
