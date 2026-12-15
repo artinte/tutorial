@@ -199,10 +199,6 @@ export const sq_11_3 = {
             "text": "竞争越激烈， 企业维持高利润率通常越困难。"
         },
         {
-            "type": "heading",
-            "text": "什么是竞争优势？"
-        },
-        {
             "type": "paragraph",
             "text": "竞争优势，就是一家公司相比竞争对手， 能够更有效地获得客户、创造利润， 或者降低成本的能力。"
         },
@@ -227,10 +223,6 @@ export const sq_11_3 = {
         {
             "type": "paragraph",
             "text": "竞争优势的关键并不是 “公司现在比别人好”， 而是： “这种优势能否持续？”"
-        },
-        {
-            "type": "heading",
-            "text": "什么是企业护城河？"
         },
         {
             "type": "paragraph",
