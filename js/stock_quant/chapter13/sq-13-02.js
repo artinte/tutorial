@@ -330,6 +330,135 @@ export const sq_13_02 = {
             "title": "量化筛选的建议",
             "content": "不要仅以“营收同比大于30%”筛选成长股。至少同时观察扣非利润增速、毛利率/净利率变化、应收和存货增速、经营现金流及股本变化，并对低基数、并购和季度季节性打标。"
         }
+        {
+            "type": "heading",
+            "text": "八、计算契约：先定义期间，再计算增长率"
+        },
+        {
+            "type": "paragraph",
+            "text": "本节所有流量指标（营业收入、营业成本、净利润、扣非归母净利润）必须标记期间类型。A股定期报告常见字段同时包含本报告期单季数和年初至报告期末累计数；数据层应分别保存 reported_period_value 与 reported_ytd_value，不要只保存一个含义不明的 profit 或 revenue。季度单季值由同一报告版本、同一合并范围的累计值差分得到：Q1=Q1累计，Q2=H1累计−Q1累计，Q3=前三季度累计−H1累计，Q4=全年累计−前三季度累计。"
+        },
+        {
+            "type": "formula",
+            "latex": "X_{Q2}=X_{H1,YTD}-X_{Q1,YTD},\\quad X_{Q3}=X_{9M,YTD}-X_{H1,YTD},\\quad X_{Q4}=X_{FY,YTD}-X_{9M,YTD}",
+            "explanation": "X 可以是收入、成本、利润或现金流量。差分前必须确认币种、单位、合并范围、会计政策和修订版本一致。若中报或年报更正，应按版本重建整条季度序列，不能把新版本累计值减去旧版本累计值。"
+        },
+        {
+            "type": "paragraph",
+            "text": "例如某公司2025年收入累计值分别为：一季度100亿元、半年230亿元、前三季度390亿元、全年560亿元。还原后四个单季收入分别为100、130、160、170亿元，四季之和应等于年度累计560亿元。该例为教学假设数据，不代表任何上市公司。"
+        },
+        {
+            "type": "heading",
+            "text": "九、同比、环比与TTM的分母规则"
+        },
+        {
+            "type": "formula",
+            "latex": "Growth_{YoY}=\\frac{X_t}{X_{t-4}}-1,\\qquad Growth_{QoQ}=\\frac{X_t}{X_{t-1}}-1",
+            "explanation": "季度同比应比较同一季度的单季值；累计同比则比较相同累计期间，二者必须使用不同字段标识。季度环比受季节性影响较大，应与历史同季度、季节性规律结合解读。"
+        },
+        {
+            "type": "formula",
+            "latex": "TTM_t=\\sum_{k=0}^{3}X_{t-k}",
+            "explanation": "TTM 是最近四个已完成单季度流量值之和，不是最近四份报告的累计值之和。计算时要求四个季度连续、口径一致、无重复季度；若期间存在会计差错更正，应使用同一可追溯版本规则重算。资产负债表余额是时点数，不应简单求和得到 TTM。"
+        },
+        {
+            "type": "paragraph",
+            "text": "若同比基期为零或负数，常规百分比增速不具有稳定经济含义；亏损转盈、盈转亏、低基数和大额一次性损益应单独打标。此时至少同时输出本期值、基期值、绝对变化额和状态码，不要把无定义的增速填成0，也不要把亏损转盈统一显示为几百个百分点的“增长”。"
+        },
+        {
+            "type": "heading",
+            "text": "十、周转指标的字段口径与期间匹配"
+        },
+        {
+            "type": "table",
+            "headers": [
+                "指标/字段",
+                "推荐计算口径",
+                "必须保留的口径说明"
+            ],
+            "rows": [
+                [
+                    "revenue",
+                    "利润表：营业收入",
+                    "合并报表；单季或累计；币种与单位"
+                ],
+                [
+                    "cost_of_revenue",
+                    "利润表：营业成本",
+                    "与收入采用同一报告期间"
+                ],
+                [
+                    "accounts_receivable",
+                    "应收账款及研究定义纳入的应收票据/合同资产",
+                    "明确采用账面余额还是账面价值；不得跨版本混用"
+                ],
+                [
+                    "inventory",
+                    "资产负债表：存货",
+                    "明确是否使用账面价值及减值准备口径"
+                ],
+                [
+                    "accounts_payable",
+                    "应付账款及研究定义纳入的应付票据",
+                    "若使用采购额替代营业成本，必须标记采购额估算方法"
+                ],
+                [
+                    "average_balance",
+                    "(期初余额+期末余额)/2",
+                    "季节性、并购或快速扩张时优先月均/季均余额"
+                ],
+                [
+                    "period_days",
+                    "实际报告期间自然日数",
+                    "分子流量期间与周转天数期间一致"
+                ]
+            ]
+        },
+        {
+            "type": "formula",
+            "latex": "Turnover=\\frac{Flow_{period}}{AverageBalance_{period}},\\qquad Days=\\frac{PeriodDays}{Turnover}",
+            "explanation": "应收周转率常以营业收入除以平均应收项目；存货周转率常以营业成本除以平均存货；应付周转率常以营业成本或采购额除以平均应付项目。不同研究供应商可能采用不同应收/应付范围，字段名必须带有口径版本，不能只存 ar_turnover 这样的无定义字段。"
+        },
+        {
+            "type": "paragraph",
+            "text": "季度周转率若直接使用单季流量除以季度平均余额，得到的是该季度周转次数；若要年化，可按365/本季度自然日数进行年化，但必须另存 annualized 标记。计算 DIO、DSO、DPO 时，应使用同一期间天数和相同期间的周转率。现金转换周期 CCC=DIO+DSO−DPO。金融企业、平台型企业以及合同结算结构特殊的行业，需要调整指标定义或标记为不适用。"
+        },
+        {
+            "type": "heading",
+            "text": "十一、异常值与缺失值处理：不让数据清洗掩盖经营事实"
+        },
+        {
+            "type": "list",
+            "ordered": false,
+            "items": [
+                "分母为0：返回空值并标记 ZERO_DENOMINATOR；不能写成0倍或无穷大参与排序。",
+                "分母为负：同比百分比或周转率通常标记 NEGATIVE_BASE / NOT_MEANINGFUL，保留原始金额和绝对变化额。",
+                "分子缺失：标记 MISSING_SOURCE，不得用0代替未披露数据。",
+                "期初/期末余额缺失：不能悄悄改用期末余额；如确需近似，另建 estimated_average_balance 并记录估算方法。",
+                "累计值倒退或单季差分异常：先检查更正公告、合并范围变化、会计重分类和数据供应商映射，不要直接截断为0。",
+                "跨期口径变化：保留 restatement_flag、accounting_policy_change_flag 和 source_version，必要时重述历史序列。"
+            ]
+        },
+        {
+            "type": "heading",
+            "text": "十二、Python参考实现与单元测试"
+        },
+        {
+            "type": "paragraph",
+            "text": "下面的实现把累计还原、同比、TTM和周转率拆成独立函数。它刻意返回状态信息，而不是用0填补无效结果；生产量化库还应把证券代码、报告期、公告时间、数据版本、币种、单位和来源写入计算结果的血缘记录。"
+        },
+        {
+            "type": "code",
+            "language": "python",
+            "title": "累计值还原、TTM、增长率与周转指标",
+            "content": "from math import isclose\\n\\n\\ndef derive_single_quarters(ytd_values, annual_value=None):\\n    \\\"\\\"\\\"输入 Q1/H1/9M 累计值，可选输入 FY 全年累计值。\\\"\\\"\\\"\\n    if len(ytd_values) != 3:\\n        raise ValueError(\\\"必须按顺序提供 Q1、H1、9M 累计值\\\")\\n    values = [float(x) for x in ytd_values]\\n    if any(x is None for x in values):\\n        raise ValueError(\\\"累计值缺失，不能还原单季\\\")\\n    q1, h1, m9 = values\\n    quarters = [q1, h1 - q1, m9 - h1]\\n    if annual_value is not None:\\n        quarters.append(float(annual_value) - m9)\\n    return quarters\\n\\n\\ndef growth_rate(current, base):\\n    if current is None or base is None:\\n        return None, \\\"MISSING_SOURCE\\\"\\n    if base == 0:\\n        return None, \\\"ZERO_BASE\\\"\\n    if base < 0:\\n        return None, \\\"NEGATIVE_BASE\\\"\\n    return current / base - 1.0, \\\"OK\\\"\\n\\n\\ndef ttm(last_four_single_quarters):\\n    if len(last_four_single_quarters) != 4:\\n        raise ValueError(\\\"TTM 必须由连续四个单季值组成\\\")\\n    if any(x is None for x in last_four_single_quarters):\\n        raise ValueError(\\\"TTM 存在缺失季度\\\")\\n    return sum(float(x) for x in last_four_single_quarters)\\n\\n\\ndef turnover(flow, opening_balance, closing_balance):\\n    if flow is None or opening_balance is None or closing_balance is None:\\n        return None, \\\"MISSING_SOURCE\\\"\\n    average = (float(opening_balance) + float(closing_balance)) / 2.0\\n    if average <= 0:\\n        return None, \\\"NON_POSITIVE_AVERAGE_BALANCE\\\"\\n    return float(flow) / average, \\\"OK\\\"\\n\\n\\ndef turnover_days(period_days, turnover_value):\\n    if turnover_value is None or turnover_value <= 0:\\n        return None, \\\"NON_POSITIVE_TURNOVER\\\"\\n    return period_days / turnover_value, \\\"OK\\\"\\n\\n\\n# 教学示例：全年收入 560 亿元，按累计报告还原四个单季。\\nquarters = derive_single_quarters([100, 230, 390], annual_value=560)\\nassert quarters == [100.0, 130.0, 160.0, 170.0]\\nassert isclose(sum(quarters), 560.0)\\nassert ttm(quarters) == 560.0\\nassert growth_rate(120, 100) == (0.2, \\\"OK\\\")\\nassert growth_rate(10, 0) == (None, \\\"ZERO_BASE\\\")\\nassert growth_rate(10, -5) == (None, \\\"NEGATIVE_BASE\\\")\\nrate, status = turnover(120, 40, 60)\\nassert status == \\\"OK\\\" and isclose(rate, 2.4)\\nassert isclose(turnover_days(180, 2.0)[0], 90.0)\\n"
+        },
+        {
+            "type": "practice",
+            "title": "练习：还原单季并判断增长率是否有效",
+            "description": "某公司2025年营业收入累计值为Q1 100亿元、H1 230亿元、9M 390亿元、FY 560亿元；2024年对应单季收入为90、110、140、150亿元。请还原2025年四个单季收入，计算各季度同比，并说明若某季度上年同期为0或负数时应如何输出。再用营业成本和平均存货计算存货周转率与周转天数。",
+            "starterCode": "ytd_2025 = [100, 230, 390]\\nfy_2025 = 560\\nprior_year_quarters = [90, 110, 140, 150]\\n\\n# TODO: 还原单季值、逐季计算同比，并处理无效基期。\\n"
+        },
     ]
 };
 export default sq_13_02;
