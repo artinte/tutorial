@@ -137,7 +137,23 @@ export const sq_10_05 = {
         {
             "type": "paragraph",
             "text": "资料来源：广合科技《2025年年度报告摘要》（2026-04披露）、《2026年第三季度报告》（2026-10-28披露）及2026年可转债预案修订稿。三季报：https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12667541&stockid=001389；2025年报数据：https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12033032&stockid=001389；港交所三季报：https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1027/2026102701405_c.pdf。"
+        },        {
+            "type": "heading",
+            "text": "十、跟踪信息更新：订单递延不等于需求消失"
         },
+        {
+            "type": "paragraph",
+            "text": "2026年10月公司投资者交流中提到，部分算力下游客户受CPU和存储芯片阶段性短缺影响，出现原材料不齐套和投料延迟，对PCB出货形成影响；公司当时表示这并非产业需求变化。公司在2026年12月7日的互动平台回复中再次表示，部分料号拉货延迟，但不影响公司原定经营目标。上述内容属于公司向投资者作出的经营情况说明，不是审计确认的订单或收入，也没有披露可直接换算为金额的递延订单规模。"
+        },
+        {
+            "type": "paragraph",
+            "text": "研究者应把这一信息转化为待验证假设：若只是客户短期缺料，后续可能补提货；若客户资本开支或服务器需求转弱，递延可能转为取消或长期推迟。需要观察后续季度出货、存货结构、发出商品、应收账款、合同负债、经营现金流和客户订单变化。不能仅凭公司“全年目标不变”的表述，把全部递延出货都计入当季收入。"
+        },
+        {
+            "type": "paragraph",
+            "text": "资料来源：广合科技2026年10月投资者关系活动记录及2026年12月7日互动平台回复。https://static.cninfo.com.cn/finalpage/2026-10-14/1225604406.PDF；https://irm.cninfo.com.cn/ircs/question/questionDetail?questionId=2412424317473521664。"
+        },
+
 
                 {
                         "type": "practice",
