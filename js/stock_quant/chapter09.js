@@ -15,11 +15,11 @@ export const chapter09 = {
     description: "宏观经济与股票市场：系统掌握本章 5 个专题。",
     objectives: ["理解宏观经济与股票市场的核心概念、方法与适用边界","能够结合真实市场数据完成分析与验证","为后续研究和量化库模块建立可复用的知识基础"],
     sections: [
-        sq_09_01,
-        sq_09_02,
-        sq_09_03,
-        sq_09_04,
-        sq_09_05
+        { number: "9.1", ...sq_09_01 },
+        { number: "9.2", ...sq_09_02 },
+        { number: "9.3", ...sq_09_03 },
+        { number: "9.4", ...sq_09_04 },
+        { number: "9.5", ...sq_09_05 }
     ]
 };
 export default chapter09;

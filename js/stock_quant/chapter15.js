@@ -13,9 +13,9 @@ export const chapter15 = {
     description: "股票估值理论基础：系统掌握本章 3 个专题。",
     objectives: ["理解股票估值理论基础的核心概念、方法与适用边界","能够结合真实市场数据完成分析与验证","为后续研究和量化库模块建立可复用的知识基础"],
     sections: [
-        sq_15_01,
-        sq_15_02,
-        sq_15_03
+        { number: "15.1", ...sq_15_01 },
+        { number: "15.2", ...sq_15_02 },
+        { number: "15.3", ...sq_15_03 }
     ]
 };
 export default chapter15;

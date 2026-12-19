@@ -16,11 +16,11 @@ export const chapter08 = {
     description: "技术分析方法与指标：系统掌握本章 5 个专题。",
     objectives: ["理解技术分析方法与指标的核心概念、方法与适用边界","能够结合真实市场数据完成分析与验证","为后续研究和量化库模块建立可复用的知识基础"],
     sections: [
-        sq_08_01,
-        sq_08_02,
-        sq_08_03,
-        sq_08_04,
-        sq_08_05
+        { number: "8.1", ...sq_08_01 },
+        { number: "8.2", ...sq_08_02 },
+        { number: "8.3", ...sq_08_03 },
+        { number: "8.4", ...sq_08_04 },
+        { number: "8.5", ...sq_08_05 }
     ]
 };
 export default chapter08;

@@ -15,9 +15,9 @@ export const chapter22 = {
         "为后续研究和量化库模块建立可复用的知识基础"
     ],
     sections: [
-    sq_22_01,
-    sq_22_02,
-    sq_22_03
+    { number: "22.1", ...sq_22_01 },
+    { number: "22.2", ...sq_22_02 },
+    { number: "22.3", ...sq_22_03 }
 ]
 };
 export default chapter22;

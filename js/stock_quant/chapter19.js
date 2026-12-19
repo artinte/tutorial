@@ -14,10 +14,10 @@ export const chapter19 = {
     description: "投资风险与行为金融：系统掌握本章 4 个专题。",
     objectives: ["理解投资风险与行为金融的核心概念、方法与适用边界","能够结合真实市场数据完成分析与验证","为后续研究和量化库模块建立可复用的知识基础"],
     sections: [
-        sq_19_01,
-        sq_19_02,
-        sq_19_03,
-        sq_19_04
+        { number: "19.1", ...sq_19_01 },
+        { number: "19.2", ...sq_19_02 },
+        { number: "19.3", ...sq_19_03 },
+        { number: "19.4", ...sq_19_04 }
     ]
 };
 export default chapter19;

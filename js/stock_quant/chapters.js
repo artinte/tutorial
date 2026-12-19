@@ -41,68 +41,95 @@ export const COURSE_ID = "stock_quant";
 export const COURSE = { ...courseMeta, introduction };
 
 const chapterModules = [
-    chapter01,
-    chapter02,
-    chapter03,
-    chapter04,
-    chapter05,
-    chapter06,
-    chapter07,
-    chapter08,
-    chapter09,
-    chapter10,
-    chapter11,
-    chapter12,
-    chapter13,
-    chapter14,
-    chapter15,
-    chapter16,
-    chapter17,
-    chapter18,
-    chapter19,
-    chapter20,
-    chapter21,
-    chapter22,
-    chapter23,
-    chapter24,
-    chapter25,
-    chapter26,
-    chapter27,
-    chapter28,
-    chapter29,
-    chapter30,
-    chapter31,
-    chapter32,
-    chapter33,
-    chapter34,
-    chapter35
+    chapter01, chapter02, chapter03, chapter04, chapter05,
+    chapter06, chapter07, chapter08, chapter09, chapter10,
+    chapter11, chapter12, chapter13, chapter14, chapter15,
+    chapter16, chapter17, chapter18, chapter19, chapter20,
+    chapter21, chapter22, chapter23, chapter24, chapter25,
+    chapter26, chapter27, chapter28, chapter29, chapter30,
+    chapter31, chapter32, chapter33, chapter34, chapter35
 ];
 
-// curriculum.js 是章节标题、节标题和知识点的统一元数据来源；
-// chapterXX.js 负责正文内容、发布状态、文章 ID 和学习成果。
-// 按章节及节次顺序合并，避免目录文案在两处长期漂移。
-export const chapters = chapterModules.map((chapter, chapterIndex) => {
-    const chapterDefinition = curriculum[chapterIndex];
-    if (!chapterDefinition) return chapter;
+// 目录是唯一标题与知识点来源；章节和小节正文通过显式编号匹配。
+// 不允许使用数组下标回退，否则目录重排可能把正文静默挂到错误小节。
+function indexByNumber(items, getNumber, label) {
+    const indexed = new Map();
+    for (const item of items) {
+        const number = String(getNumber(item) ?? "").trim();
+        if (!number) throw new Error(`Stock Quant：${label}缺少显式编号`);
+        if (indexed.has(number)) throw new Error(`Stock Quant：${label}编号重复：${number}`);
+        indexed.set(number, item);
+    }
+    return indexed;
+}
+
+const chapterModulesByNumber = indexByNumber(
+    chapterModules,
+    chapter => String(chapter.number ?? "").padStart(2, "0"),
+    "章节模块"
+);
+
+const curriculumChapterNumbers = new Set(
+    curriculum.map(chapter => String(chapter.number).padStart(2, "0"))
+);
+for (const number of chapterModulesByNumber.keys()) {
+    if (!curriculumChapterNumbers.has(number)) {
+        throw new Error(`Stock Quant：存在目录之外的章节模块：${number}`);
+    }
+}
+
+export const chapters = curriculum.map(chapterDefinition => {
+    const chapterNumber = String(chapterDefinition.number).padStart(2, "0");
+    const chapterModule = chapterModulesByNumber.get(chapterNumber);
+    if (!chapterModule) {
+        throw new Error(`Stock Quant：目录章节 ${chapterNumber} 缺少章节模块`);
+    }
+
+    const sectionModulesByNumber = indexByNumber(
+        chapterModule.sections || [],
+        section => section.number,
+        `第 ${chapterNumber} 章小节模块`
+    );
+    const curriculumSectionNumbers = new Set(
+        chapterDefinition.sections.map(section => String(section.number))
+    );
+
+    for (const number of sectionModulesByNumber.keys()) {
+        if (!curriculumSectionNumbers.has(number)) {
+            throw new Error(`Stock Quant：第 ${chapterNumber} 章存在目录之外的小节模块：${number}`);
+        }
+    }
+
+    const sections = chapterDefinition.sections.map(sectionDefinition => {
+        const sectionNumber = String(sectionDefinition.number);
+        const sectionModule = sectionModulesByNumber.get(sectionNumber);
+        if (!sectionModule) {
+            throw new Error(`Stock Quant：目录小节 ${sectionNumber} 缺少正文模块`);
+        }
+        return {
+            ...sectionModule,
+            number: sectionNumber,
+            title: sectionDefinition.title,
+            topics: sectionDefinition.topics || sectionModule.topics || []
+        };
+    });
+
+    if (sections.length !== sectionModulesByNumber.size) {
+        throw new Error(`Stock Quant：第 ${chapterNumber} 章目录与小节模块数量不一致`);
+    }
 
     return {
-        ...chapter,
-        number: String(chapterDefinition.number).padStart(2, "0"),
+        ...chapterModule,
+        number: chapterNumber,
         title: chapterDefinition.title,
-        book: chapterDefinition.book || chapter.book,
-        sections: chapter.sections.map((section, sectionIndex) => {
-            const sectionDefinition = chapterDefinition.sections[sectionIndex];
-            if (!sectionDefinition) return section;
-
-            return {
-                ...section,
-                number: sectionDefinition.number,
-                title: sectionDefinition.title,
-                topics: sectionDefinition.topics || section.topics || []
-            };
-        })
+        book: chapterDefinition.book || chapterModule.book,
+        sections
     };
 });
+
+if (chapters.length !== chapterModulesByNumber.size) {
+    throw new Error("Stock Quant：目录与章节模块数量不一致");
+}
 
 export const curriculumStats = {
     chapterCount: chapters.length,

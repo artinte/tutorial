@@ -16,11 +16,11 @@ export const chapter04 = {
     description: "股票交易规则与制度：系统掌握本章 5 个专题。",
     objectives: ["理解股票交易规则与制度的核心概念、方法与适用边界","能够结合真实市场数据完成分析与验证","为后续研究和量化库模块建立可复用的知识基础"],
     sections: [
-        sq_04_01,
-        sq_04_02,
-        sq_04_03,
-        sq_04_04,
-        sq_04_05
+        { number: "4.1", ...sq_04_01 },
+        { number: "4.2", ...sq_04_02 },
+        { number: "4.3", ...sq_04_03 },
+        { number: "4.4", ...sq_04_04 },
+        { number: "4.5", ...sq_04_05 }
     ]
 };
 export default chapter04;
