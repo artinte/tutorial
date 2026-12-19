@@ -170,7 +170,7 @@ const stockQuantSectionModules = stockQuantSectionDirectories.flatMap(directory 
 check(
     stockQuantChapterFiles.every(exists) &&
         stockQuantChapters.includes('import { curriculum } from "./curriculum.js"') &&
-        stockQuantSectionModules.length === 24 &&
+        stockQuantSectionModules.length === 25 &&
         stockQuantSectionModules.every(exists) &&
         !exists("html/stock_quant/content") &&
         !exists("js/stock_quant/legacy_articles.js"),
