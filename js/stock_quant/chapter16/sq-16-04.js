@@ -161,7 +161,7 @@ export const sq_16_04 = {
 },
 {
         "type": "formula",
-        "latex": "EquityValue=BookEquity_{2026Q3}\\\\times PB_{target}",
+        "latex": "EquityValue=BookEquity_{2027E}\\\\times PB_{target}",
         "explanation": "PB用归母净资产匹配股权市值。若使用未来净资产，应同步预测利润留存、分红和增发；本例先用最近已披露归母净资产作时点估值。"
 },
 {
@@ -203,9 +203,9 @@ export const sq_16_04 = {
                 ],
                 [
                         "PB",
-                        "2026Q3归母净资产81.20亿元；4.5—5.5倍",
-                        "365—447",
-                        "77.3—94.5"
+                        "2027E归母净资产106.80亿元；4.5—5.5倍",
+                        "481—587",
+                        "101.7—124.2"
                 ],
                 [
                         "EV/EBITDA",
