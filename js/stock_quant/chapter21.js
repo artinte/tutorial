@@ -1,4 +1,5 @@
 /* STOCK QUANT · CHAPTER 21 · 基金、ETF 与指数投资 */
+import { sq_21_03 } from "./chapter21/sq-21-03.js";
 export const chapter21 = {
     id: "chapter-21",
     number: "21",
@@ -70,39 +71,7 @@ export const chapter21 = {
         ],
         "content": []
     },
-    {
-        "id": "planned-21-3",
-        "title": "指数基金与行业 ETF",
-        "status": "planned",
-        "topics": [
-            {
-                "number": "21.3.1",
-                "title": "宽基 ETF 与行业 ETF"
-            },
-            {
-                "number": "21.3.2",
-                "title": "主题 ETF 与策略 ETF"
-            },
-            {
-                "number": "21.3.3",
-                "title": "红利、低波、质量与成长 ETF"
-            },
-            {
-                "number": "21.3.4",
-                "title": "跨境 ETF 与商品 ETF"
-            },
-            {
-                "number": "21.3.5",
-                "title": "指数选样、加权方式与 ETF 成分股权重"
-            }
-        ],
-        "outcomes": [
-            "能够准确解释指数基金与行业 ETF涉及的核心概念，并说明其适用边界。",
-            "能够围绕宽基 ETF 与行业 ETF、主题 ETF 与策略 ETF、红利、低波、质量与成长 ETF、跨境 ETF 与商品 ETF，以及指数选样和成分股权重开展基础分析，并说明判断所依据的信息。",
-            "能够将本节知识应用到股票研究或量化研究库的相关模块。"
-        ],
-        "content": []
-    },
+        sq_21_03,
     {
         "id": "planned-21-4",
         "title": "主动 ETF 与基金评价",
