@@ -1,4 +1,4 @@
-// 正式课程规划：35 章 / 157 节 / 680 个知识点。
+// 正式课程规划：35 章 / 157 节 / 681 个知识点。
 // 一节是一篇完整文章；topics 是文章内部知识点。
 export const curriculum = [
     {
@@ -2433,6 +2433,10 @@ export const curriculum = [
                     {
                         "number": "21.3.4",
                         "title": "跨境 ETF 与商品 ETF"
+                    },
+                    {
+                        "number": "21.3.5",
+                        "title": "指数选样、加权方式与 ETF 成分股权重"
                     }
                 ]
             },
