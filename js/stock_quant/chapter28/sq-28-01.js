@@ -137,7 +137,32 @@ export const sq_28_01 = {
             "language": "python",
             "title": "可解释的选股流水线",
             "content": "import pandas as pd\n\n\ndef select_top_n(frame: pd.DataFrame, n: int) -> pd.DataFrame:\n    required = {\"security_id\", \"eligible\", \"score\"}\n    if required - set(frame.columns):\n        raise ValueError(\"missing required selection fields\")\n    if n <= 0:\n        raise ValueError(\"n must be positive\")\n    candidates = frame.loc[frame[\"eligible\"] & frame[\"score\"].notna()].copy()\n    # security_id作为稳定的并列排序键，确保相同输入可重复得到相同结果。\n    candidates = candidates.sort_values([\"score\", \"security_id\"], ascending=[False, True])\n    return candidates.head(n).reset_index(drop=True)\n\nsample = pd.DataFrame({\"security_id\": [\"S3\", \"S1\", \"S2\"],\n                       \"eligible\": [True, True, False], \"score\": [0.8, 0.8, 1.0]})\nselected = select_top_n(sample, 1)\nassert selected.iloc[0][\"security_id\"] == \"S1\""
+        },        {
+            "type": "heading",
+            "text": "五、从因子分数到组合权重：一个可复算示例"
         },
+        {
+            "type": "paragraph",
+            "text": "假设策略选出A、B、C三只股票，综合分数分别为0.9、0.7、0.4。若采用等权，初始目标权重分别为33.33%；若采用分数归一化，权重为0.9/2.0=45%、35%和20%。分数加权会进一步集中于高分股票，但因子分数不是预期收益率，不能未经风险约束就直接当作最优权重。"
+        },
+        {
+            "type": "paragraph",
+            "text": "若设定单股上限40%，分数归一化后的A权重45%超过上限，需要将5个百分点重新分配给B和C；若按剩余权重比例分配，B增加约3.18个百分点，C增加约1.82个百分点，最终权重约为40%、38.18%和21.82%。还应加入行业偏离、流动性、成交额参与率、单日涨跌停和组合换手约束。"
+        },
+        {
+            "type": "heading",
+            "text": "六、调仓缓冲区与换手控制"
+        },
+        {
+            "type": "paragraph",
+            "text": "若每期机械地买入排名前N名、卖出跌出前N名的股票，排名在边界附近轻微波动就可能导致频繁交易。可以设置买入排名阈值和更宽松的持有阈值，例如新股票需进入前20名才买入，已有持仓跌出前30名才卖出。缓冲区降低换手，但可能延迟卖出基本面恶化的股票；阈值应在训练期确定，并在样本外保持固定。"
+        },
+        {
+            "type": "callout",
+            "title": "选股策略的边界",
+            "content": "选股分数只负责表达信号排序；组合权重还要处理风险、行业集中、流动性和交易约束。不能把回测中理想化的目标权重当成实际能够成交的持仓。"
+        },
+
         {
             "type": "practice",
             "title": "本节实践",

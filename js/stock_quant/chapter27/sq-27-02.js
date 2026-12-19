@@ -170,7 +170,32 @@ export const sq_27_02 = {
             "language": "python",
             "title": "财务因子边界处理",
             "content": "import math\n\n\ndef safe_ratio(numerator, denominator):\n    if numerator is None or denominator is None:\n        return None\n    if not math.isfinite(numerator) or not math.isfinite(denominator):\n        return None\n    if denominator <= 0:\n        return None\n    return numerator / denominator\n\n\ndef composite_score(values, weights, min_coverage=0.75):\n    if set(values) != set(weights):\n        raise ValueError(\"values and weights must have identical factor keys\")\n    total_weight = sum(weights.values())\n    if total_weight <= 0 or any(w < 0 for w in weights.values()):\n        raise ValueError(\"weights must be non-negative with positive sum\")\n    available = [(values[k], weights[k]) for k in values if values[k] is not None]\n    coverage = sum(w for _, w in available) / total_weight\n    if coverage < min_coverage:\n        return None\n    return sum(v * w for v, w in available) / sum(w for _, w in available)\n\nassert safe_ratio(120.0, 600.0) == 0.2\nassert safe_ratio(120.0, -20.0) is None\nassert composite_score({\"value\": 1.0, \"quality\": 0.5}, {\"value\": 1.0, \"quality\": 1.0}) == 0.75"
+        },        {
+            "type": "heading",
+            "text": "六、完整计算：从原始财务数据到标准化因子"
         },
+        {
+            "type": "paragraph",
+            "text": "假设同一行业三家公司当期数据如下：A公司归母净利润10亿元、总市值100亿元、归母净资产50亿元；B公司净利润8亿元、市值80亿元、净资产40亿元；C公司净利润为负2亿元、市值30亿元、净资产20亿元。A、B的E/P分别为10%和10%，B/P分别为50%和50%；C公司E/P为负值，不应把负盈利收益率误判成“更便宜”。"
+        },
+        {
+            "type": "paragraph",
+            "text": "再假设质量因子采用ROE：A公司ROE=10÷50=20%，B公司ROE=8÷40=20%，C公司ROE为负10%。若先按行业截面做方向统一和标准化，A、B在价值和质量维度相近，C在盈利质量维度较弱。只有三家公司时标准分数不稳定，真实研究必须使用足够大的同一时点股票截面，并明确异常值处理、行业中性化和缺失值规则。"
+        },
+        {
+            "type": "heading",
+            "text": "七、IC与Rank IC的计算含义"
+        },
+        {
+            "type": "paragraph",
+            "text": "假设某期五只股票因子排名从高到低为A、B、C、D、E，下一期收益排名也完全相同，则Rank IC为+1；若收益排名完全相反，则为−1。若排序关系弱，Rank IC接近0。实际IC通常计算因子值与未来收益的截面相关系数，Rank IC计算两者秩相关；应逐期计算并观察均值、标准差、正IC占比和不同市场状态下的稳定性，不能只展示累计收益曲线。"
+        },
+        {
+            "type": "callout",
+            "title": "因子检验失败的常见原因",
+            "content": "因子可能只是行业或市值暴露；财务字段可能混入未来公告；极端值可能支配相关系数；样本过小导致结果偶然；因子有效但换手和冲击成本过高。统计相关性不是可交易超额收益的充分条件。"
+        },
+
         {
             "type": "practice",
             "title": "本节实践",
