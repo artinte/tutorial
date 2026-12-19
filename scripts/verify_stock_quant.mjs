@@ -35,11 +35,40 @@ for (const definition of curriculum) {
 
     check(new Set(actualNumbers).size === actualNumbers.length, `第 ${chapterNumber} 章节次编号唯一`);
     check(
-        expectedNumbers.length === actualNumbers.length &&
-        expectedNumbers.every(number => actualNumbers.includes(number)) &&
-        actualNumbers.every(number => expectedNumbers.includes(number)),
-        `第 ${chapterNumber} 章小节按显式节次编号一一匹配`
+        JSON.stringify(actualNumbers) === JSON.stringify(expectedNumbers),
+        `第 ${chapterNumber} 章小节按显式节次编号及目录顺序一一匹配`
     );
+
+    const chapterFile = path.join("js", "stock_quant", `chapter${chapterNumber}.js`);
+    const chapterSource = fs.readFileSync(chapterFile, "utf8");
+    const sectionArray = chapterSource.match(/sections\s*:\s*\[([\s\S]*?)\]/);
+    check(Boolean(sectionArray), `第 ${chapterNumber} 章存在独立小节注册数组`);
+    if (sectionArray) {
+        const registrationBody = sectionArray[1];
+        const registrationPattern = /\{\s*number:\s*"([0-9]+\.[0-9]+)"\s*,\s*\.\.\.(sq_\d{2}_\d{1,2})\s*\}/g;
+        const registrations = [...registrationBody.matchAll(registrationPattern)];
+        const residue = registrationBody.replace(registrationPattern, "").replace(/[\s,]/g, "");
+        const imports = new Map(
+            [...chapterSource.matchAll(/import\s+\{\s*(sq_\d{2}_\d{1,2})\s*\}\s+from\s+"(\.\/chapter\d{2}\/sq-\d{2}-\d{2}\.js)"/g)]
+                .map(match => [match[1], match[2]])
+        );
+        check(registrations.length === expectedNumbers.length, `第 ${chapterNumber} 章注册数量与目录一致`);
+        check(residue.length === 0 && !/\b(status|content)\s*:/.test(registrationBody), `第 ${chapterNumber} 章只注册模块引用、不内联小节正文`);
+        for (const registration of registrations) {
+            const registeredNumber = registration[1];
+            const alias = registration[2];
+            const aliasParts = alias.match(/^sq_(\d{2})_(\d{1,2})$/);
+            const expectedImport = aliasParts
+                ? `./chapter${chapterNumber}/sq-${chapterNumber}-${aliasParts[2].padStart(2, "0")}.js`
+                : null;
+            check(
+                Boolean(aliasParts) &&
+                registeredNumber === `${Number(aliasParts[1])}.${Number(aliasParts[2])}` &&
+                imports.get(alias) === expectedImport,
+                `第 ${chapterNumber} 章注册编号、导出符号与文件路径一致：${registeredNumber}`
+            );
+        }
+    }
 
     for (const sectionDefinition of definition.sections) {
         const number = String(sectionDefinition.number);
