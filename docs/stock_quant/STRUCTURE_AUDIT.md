@@ -1,7 +1,7 @@
 # Stock Quant 全书结构审计与模块迁移验收
 
 > 审计分支：`develop`  
-> 最新代码提交：`92c567a1768e9a929b9adb6d8bf15d24f3db307d`  
+> 最新代码提交：`355b41539971ee19ea1eb440a950f4c93a5b5133`  
 > 审计日期：2026-12-19  
 > 范围：`js/stock_quant/curriculum.js`、35个章节注册文件、157个独立小节模块，以及章节目录和文件路径的对应关系。
 
@@ -133,7 +133,7 @@ js/stock_quant/chapter35/sq-35-04.js
 - 新增 `scripts/verify_stock_quant.mjs`，并接入 `npm run verify` 与 `npm run verify:stock-quant`。
 - `verify_pages.mjs` 的独立小节模块数量检查同步更新为157。
 
-注意：校验脚本已加入仓库，但本次没有在本地 Node 环境执行，也没有对应的 GitHub Actions push 运行记录。
+验证结果：GitHub Actions 的 `Verify tutorial project` 工作流已在提交 `355b41539971ee19ea1eb440a950f4c93a5b5133` 上成功执行 `npm run verify`，运行记录：[50454229578](https://github.com/artinte/tutorial/actions/runs/50454229578)。显式编号、157节路径、模块注册、正文状态、课程渲染、页面接线、语法和项目完整性检查均通过。未单独进行人工浏览器视觉验收。
 
 ### P1：模块导出符号历史格式不统一
 
@@ -151,6 +151,7 @@ js/stock_quant/chapter35/sq-35-04.js
 
 - 第5.4节《指数编制与样本调整》已补全为可复算的指数权重规范，包含总市值/自由流通市值/分级调整股本口径、分级靠档误差、权重上限迭代再分配、除数维护、字段契约、异常处理、Python实现和测试清单。提交：`322cea4d885f243f84a646d01d4eaa91b5762e46`。
 - 第21.3节《指数基金与行业ETF》补充 ETF 净资产权重、股票资产权重、衍生品风险敞口、持仓披露 PIT、主动份额、Python计算和测试规范。提交：`92c567a1768e9a929b9adb6d8bf15d24f3db307d`。
+- 共享内容渲染器新增 `table` 内容块支持及响应式表格样式；同步修正第1.1节验收测试中过时的正文关键词。提交：`355b41539971ee19ea1eb440a950f4c93a5b5133`。
 - 这两节的补强不代表全书内容验收完成；其他 planned 小节仍保持空正文和 planned 状态。
 
 ## 八、拆分提交记录
@@ -193,6 +194,6 @@ js/stock_quant/chapter35/sq-35-04.js
 
 ## 九、验收范围与未执行事项
 
-此前已完成 Git tree 路径比较、35章注册文件静态检查、目录计数与编号检查；本轮完成显式编号合并实现和验证脚本接入，并回读检查了关键文件与两节正文结构。**本轮没有实际执行 `npm run verify:stock-quant`、完整课程构建、浏览器渲染、CI或全量自动化测试。**
+**GitHub Actions 已在 `355b41539971ee19ea1eb440a950f4c93a5b5133` 上成功运行 `npm run verify`。** 其中包括新增的 `verify_stock_quant.mjs`、课程渲染、页面接线、运行时、语法和项目引用检查。未单独执行人工浏览器视觉验收。
 
-下一步进入逐节正文补全和运行环境验证；优先完成财务指标计算契约、PIT财务数据、因子、选股和回测。
+下一步继续逐节补全正文；优先完成第13章财务指标计算契约，再推进 PIT 财务数据、因子、选股和回测。
