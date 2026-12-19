@@ -229,6 +229,84 @@ export const sq_13_04 = {
             "title": "研究库的输出不只是一个分数",
             "content": "应保留每个期间的净利润、CFO、资本开支、应收、存货、应付、合同资产及现金流调节项，允许研究者追溯“现金流为什么高/低”，而不是只得到一个现金转化率排名。"
         }
+        {
+            "type": "heading",
+            "text": "八、现金流质量指标的字段映射与期间规则"
+        },
+        {
+            "type": "table",
+            "headers": [
+                "指标字段",
+                "原始科目/字段",
+                "计算与注意事项"
+            ],
+            "rows": [
+                [
+                    "cfo",
+                    "现金流量表：经营活动产生的现金流量净额",
+                    "流量指标；区分合并与母公司口径"
+                ],
+                [
+                    "net_profit_parent",
+                    "利润表：归属于母公司股东的净利润",
+                    "与CFO合并范围不一致时不得直接计算转化率"
+                ],
+                [
+                    "cash_conversion_parent",
+                    "CFO / net_profit_parent",
+                    "净利润≤0时保留金额，转化率标记不可解释"
+                ],
+                [
+                    "cash_capex",
+                    "购建固定资产、无形资产和其他长期资产支付的现金",
+                    "定义资本开支范围；购并、股权投资是否计入需另设字段"
+                ],
+                [
+                    "fcf_simple",
+                    "CFO - cash_capex",
+                    "简化自由现金流，不等同于严格FCFF或FCFE"
+                ],
+                [
+                    "working_capital_change",
+                    "存货、经营性应收、经营性应付等变动",
+                    "统一现金流量表间接法符号，避免资产负债表差额符号反转"
+                ],
+                [
+                    "accrual_gap",
+                    "net_profit - CFO",
+                    "正值代表利润高于经营现金流；需分析营运资本和非现金项目"
+                ]
+            ]
+        },
+        {
+            "type": "formula",
+            "latex": "CashConversion=\\frac{CFO}{NetProfit_{Parent}},\\qquad FCF_{simple}=CFO-CashCapex",
+            "explanation": "现金转化率仅在分母为正且口径匹配时适合用百分比解释。若归母净利润为负、接近零或合并范围不同，应展示原始金额并给出状态码。简化自由现金流是研究指标，不可直接当作估值中的FCFF或股东可分配现金。"
+        },
+        {
+            "type": "formula",
+            "latex": "FCFF=EBIT(1-T)+D\\&A-CapEx-\\Delta NWC",
+            "explanation": "这是常见的企业自由现金流框架。税率、折旧摊销、资本开支和营运资本变动必须采用一致的预测期间与口径；现金流量表简化FCF与该口径存在差异，不能直接互换。"
+        },
+        {
+            "type": "paragraph",
+            "text": "示例：当期CFO为180亿元、归母净利润为120亿元、现金资本开支为70亿元，则现金转化率为150%，简化自由现金流为110亿元。若CFO较高主要来自应付账款大幅增加，应进一步检查供应商账期、采购结算节奏和后续付款压力。"
+        },
+        {
+            "type": "heading",
+            "text": "九、Python实现与测试：现金转化率、FCF和营运资本影响"
+        },
+        {
+            "type": "code",
+            "language": "python",
+            "title": "现金流质量指标计算",
+            "content": "from math import isclose\\n\\n\\ndef cash_conversion(cfo, net_profit_parent):\\n    if cfo is None or net_profit_parent is None:\\n        return None, \\\"MISSING_SOURCE\\\"\\n    if net_profit_parent <= 0:\\n        return None, \\\"NON_POSITIVE_PROFIT_BASE\\\"\\n    return cfo / net_profit_parent, \\\"OK\\\"\\n\\n\\ndef simple_fcf(cfo, cash_capex):\\n    if cfo is None or cash_capex is None:\\n        return None, \\\"MISSING_SOURCE\\\"\\n    if cash_capex < 0:\\n        return None, \\\"INVALID_NEGATIVE_CAPEX\\\"\\n    return cfo - cash_capex, \\\"OK\\\"\\n\\n\\ndef working_capital_cash_impact(inventory_increase, receivables_increase, payables_increase):\\n    values = (inventory_increase, receivables_increase, payables_increase)\\n    if any(x is None for x in values):\\n        return None, \\\"MISSING_SOURCE\\\"\\n    # 增加存货和经营性应收占用现金；增加经营性应付释放现金。\\n    return -inventory_increase - receivables_increase + payables_increase, \\\"OK\\\"\\n\\n\\nassert cash_conversion(180, 120) == (1.5, \\\"OK\\\")\\nassert cash_conversion(10, 0)[1] == \\\"NON_POSITIVE_PROFIT_BASE\\\"\\nassert simple_fcf(180, 70) == (110, \\\"OK\\\")\\nassert working_capital_cash_impact(20, 30, 40) == (-10, \\\"OK\\\")\\nassert simple_fcf(100, None)[1] == \\\"MISSING_SOURCE\\\"\\n"
+        },
+        {
+            "type": "practice",
+            "title": "练习：解释现金流高于净利润的原因",
+            "description": "某企业当年归母净利润120亿元、经营现金流180亿元、现金资本开支70亿元；存货增加20亿元、经营性应收增加30亿元、经营性应付增加40亿元。计算现金转化率、简化自由现金流和营运资本现金影响，并说明为什么不能只凭150%的现金转化率断言利润质量优秀。"
+        },
     ]
 };
 export default sq_13_04;
