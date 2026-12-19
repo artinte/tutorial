@@ -395,6 +395,54 @@
 }
 
 /* =========================================================
+   数据表格
+========================================================= */
+
+.ck-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--ck-border);
+    border-radius: var(--ck-radius-lg);
+    background: var(--ck-surface);
+}
+
+.ck-table-title {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--ck-border);
+    color: var(--ck-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ck-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    color: var(--ck-text-soft);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.ck-table th,
+.ck-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--ck-border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.ck-table th {
+    background: var(--ck-surface-soft);
+    color: var(--ck-text);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ck-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* =========================================================
    代码块
 ========================================================= */
 

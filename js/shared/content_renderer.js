@@ -789,6 +789,47 @@ function renderListBlock(block) {
 }
 
 
+function renderTableBlock(block) {
+    const headers = Array.isArray(block.headers) ? block.headers : [];
+    const rows = Array.isArray(block.rows) ? block.rows : [];
+    const columnCount = Math.max(
+        headers.length,
+        ...rows.map(row => Array.isArray(row) ? row.length : 0),
+        0
+    );
+
+    if (columnCount === 0) {
+        return "";
+    }
+
+    const headerCells = Array.from({ length: columnCount }, (_, index) =>
+        `<th scope="col">${inlineText(headers[index] ?? "")}</th>`
+    ).join("");
+
+    const bodyRows = rows.map(row => {
+        const cells = Array.from({ length: columnCount }, (_, index) =>
+            `<td>${inlineText(Array.isArray(row) ? row[index] ?? "" : "")}</td>`
+        ).join("");
+        return `<tr>${cells}</tr>`;
+    }).join("");
+
+    return `
+        <div
+            class="ck-block ck-table-wrap"
+            role="region"
+            aria-label="${attr(block.title || "数据表格")}"
+            tabindex="0"
+        >
+            ${block.title ? `<div class="ck-table-title">${inlineText(block.title)}</div>` : ""}
+            <table class="ck-table">
+                <thead><tr>${headerCells}</tr></thead>
+                <tbody>${bodyRows}</tbody>
+            </table>
+        </div>
+    `;
+}
+
+
 /* =========================================================
    Figure（图片 / 图形）
    ---------------------------------------------------------
@@ -949,6 +990,9 @@ export function renderBlock(rawBlock, ctx) {
 
         case "list":
             return renderListBlock(block);
+
+        case "table":
+            return renderTableBlock(block);
 
         case "image":
         case "figure":

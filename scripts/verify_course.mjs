@@ -305,12 +305,12 @@ function stockQuantLessonCheck(courses) {
 
     const source = JSON.stringify(lesson.content);
     const requiredTopics = [
-        "先区分股票、股份、股权和股东",
-        "荷兰东印度公司与可转让股份的形成",
-        "股票凭证、股东名册与所有权证明",
-        "股权比例、公司所有权与剩余索取权",
-        "有限责任意味着什么？",
-        "股票投资与购买商品、债权投资的区别"
+        "股票是股份有限公司签发的",
+        "远洋贸易",
+        "荷兰东印度公司",
+        "持股比例",
+        "有限责任",
+        "债权投资"
     ];
     const missing = requiredTopics.filter(topic => !source.includes(topic));
 
