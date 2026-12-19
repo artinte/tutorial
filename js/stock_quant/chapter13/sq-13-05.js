@@ -218,6 +218,84 @@ export const sq_13_05 = {
             "title": "风险评分不是自动定罪",
             "content": "量化系统可以筛出需要进一步核查的公司和报告期，但不能仅凭异常比率给公司贴上舞弊标签。预警输出应包括触发原因、原始数据、公式版本、证据链接、置信程度和人工复核结论。"
         }
+        {
+            "type": "heading",
+            "text": "八、财务风险指标的数据结构与可复核规则"
+        },
+        {
+            "type": "table",
+            "headers": [
+                "字段",
+                "类型/示例",
+                "用途与约束"
+            ],
+            "rows": [
+                [
+                    "risk_event_id",
+                    "唯一事件ID",
+                    "同一公司同一公告多风险事项可拆分记录"
+                ],
+                [
+                    "security_id / report_period",
+                    "证券标识 / 报告期",
+                    "不能用报告期替代事件日期"
+                ],
+                [
+                    "announcement_datetime",
+                    "公告可得时间",
+                    "PIT回测使用该时间，不用报告期末"
+                ],
+                [
+                    "risk_category",
+                    "impairment / audit / related_party / revenue_quality",
+                    "使用受控枚举并保留规则版本"
+                ],
+                [
+                    "trigger_metric / raw_value / threshold",
+                    "指标名、原始值、阈值",
+                    "保留触发计算的原始数值及单位"
+                ],
+                [
+                    "source_url / source_version",
+                    "公告链接、文件版本",
+                    "支持审计追溯和更正重算"
+                ],
+                [
+                    "evidence_level",
+                    "fact / inference / unverified",
+                    "明确事实、推断和待核查线索"
+                ],
+                [
+                    "review_status / reviewer_note",
+                    "pending / confirmed / rejected",
+                    "自动预警不能直接形成舞弊结论"
+                ]
+            ]
+        },
+        {
+            "type": "formula",
+            "latex": "RiskPriority=\\sum_k w_k\\cdot I(Trigger_k)",
+            "explanation": "这是用于排序调查优先级的简单规则框架，不是舞弊概率，也不是会计结论。权重必须经历史样本验证，触发项应保留解释文本和证据链接。对公告文本类信号，应按实际披露时间进入回测。"
+        },
+        {
+            "type": "paragraph",
+            "text": "同一异常可能由正常扩产、季节性、并购或会计政策变化引起。系统应允许研究人员记录反证，例如期后回款改善、客户验收文件、资产组经营恢复等；风险标签应有观察期和失效/解除条件，不能一经触发永久标记。"
+        },
+        {
+            "type": "heading",
+            "text": "九、Python实现：异常规则与事件记录"
+        },
+        {
+            "type": "code",
+            "language": "python",
+            "title": "风险预警规则与PIT事件过滤",
+            "content": "from datetime import datetime\\n\\n\\ndef receivables_growth_warning(revenue_growth, receivables_growth, spread=0.30):\\n    if revenue_growth is None or receivables_growth is None:\\n        return False, \\\"MISSING_SOURCE\\\"\\n    return (receivables_growth - revenue_growth) >= spread, \\\"OK\\\"\\n\\n\\ndef classify_evidence(is_disclosed_fact, independently_verified):\\n    if is_disclosed_fact and independently_verified:\\n        return \\\"fact\\\"\\n    if is_disclosed_fact:\\n        return \\\"inference\\\"\\n    return \\\"unverified\\\"\\n\\n\\ndef events_available_asof(events, decision_datetime):\\n    cutoff = datetime.fromisoformat(decision_datetime)\\n    return [event for event in events\\n            if datetime.fromisoformat(event[\\\"announcement_datetime\\\"]) <= cutoff]\\n\\n\\nwarning, status = receivables_growth_warning(0.20, 0.55)\\nassert warning is True and status == \\\"OK\\\"\\nassert classify_evidence(True, True) == \\\"fact\\\"\\nassert classify_evidence(True, False) == \\\"inference\\\"\\nassert classify_evidence(False, False) == \\\"unverified\\\"\\nevents = [\\n    {\\\"announcement_datetime\\\": \\\"2025-04-20T18:00:00+08:00\\\", \\\"event\\\": \\\"audit_opinion\\\"},\\n    {\\\"announcement_datetime\\\": \\\"2025-04-25T18:00:00+08:00\\\", \\\"event\\\": \\\"restatement\\\"},\\n]\\nassert len(events_available_asof(events, \\\"2025-04-24T15:00:00+08:00\\\")) == 1\\n"
+        },
+        {
+            "type": "practice",
+            "title": "练习：建立一条可回测的风险事件",
+            "description": "某公司收入同比增长20%，应收项目增长55%，年报于4月20日18:00披露，4月25日发布更正公告。设计风险事件记录，区分观察事实与推断，并判断4月24日和4月26日的策略信号分别能使用哪个版本的信息。"
+        },
     ]
 };
 export default sq_13_05;
