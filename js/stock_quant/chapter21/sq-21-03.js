@@ -5,7 +5,7 @@
 export const sq_21_03 = {
     id: "sq-21-03",
     title: "指数基金与行业 ETF",
-    description: "从 ETF 产品类型出发，理解指数选样、权重计算、指数成份权重与 ETF 实际持仓之间的关系，并建立可用于基金比较和量化研究的数据框架。",
+    description: "从指数规则、ETF 实际持仓、净资产权重、风险敞口和披露时点出发，建立可复算的基金组合与跟踪分析框架。",
     status: "published",
     topics: [
         { number: "21.3.1", title: "宽基 ETF 与行业 ETF" },
@@ -20,6 +20,8 @@ export const sq_21_03 = {
         "能够区分指数理论权重、ETF 披露持仓权重和交易时点的实际组合权重。",
         "能够计算成份股权重、权重偏离、集中度和跟踪差异，并识别数据时点与口径问题。",
         "能够为 ETF 研究建立指数、成份、权重、基金持仓和历史版本等数据结构。"
+        "能够按基金净资产、股票资产和衍生品风险敞口分别计算权重，并解释不同分母的适用场景。",
+        "能够按披露日期执行 PIT 持仓筛选，计算主动权重偏离和主动份额，并编写边界测试。"
     ],
     objectives: [
         "理解 ETF 是基金产品，指数是计算规则，两者不能混为一谈。",
@@ -241,6 +243,141 @@ export const sq_21_03 = {
                 "统一收益口径和交易日历，计算跟踪差异、跟踪误差、费用与流动性成本。",
                 "保留原始来源、规则版本、数据快照和计算参数，确保结论可复现。"
             ]
+        },
+        {
+            "type": "heading",
+            "text": "八、ETF 实际持仓权重：先统一分母和资产类别"
+        },
+        {
+            "type": "paragraph",
+            "text": "ETF 持仓权重至少有三种常见口径。第一种是净资产权重：单项资产市值除以基金净资产，适合描述该资产对基金净资产的占比；第二种是股票资产内部权重：股票市值除以股票资产合计，适合比较基金股票篮子与指数成份权重；第三种是风险敞口权重：在现货市值基础上，另行计入衍生品的方向性或 Delta 调整后名义敞口，适合分析经济风险暴露。三者不能混成一个字段。"
+        },
+        {
+            "type": "formula",
+            "latex": "w_{i,t}^{NAV}=\\\\frac{MV_{i,t}}{NAV_t}",
+            "explanation": "MVᵢ,ₜ 为该项资产在时点 t 的估值市值，NAVₜ 为同一估值时点基金净资产。该指标可以包含股票、债券、现金等资产类别，但持仓披露不完整时不能假设各项已覆盖全部净资产。"
+        },
+        {
+            "type": "formula",
+            "latex": "w_{i,t}^{equity}=\\\\frac{MV_{i,t}}{\\\\sum_{j\\\\in Equity}MV_{j,t}}",
+            "explanation": "分母只包含股票资产，适合比较股票篮子内部权重。若 ETF 还持有现金、债券或其他资产，该权重与净资产权重不会相同。"
+        },
+        {
+            "type": "formula",
+            "latex": "E_{i,t}=MV_{i,t}+N_{i,t}\\\\Delta_{i,t}",
+            "explanation": "这是用于风险敞口分析的简化表达。Nᵢ,ₜ 是衍生品名义金额，Δᵢ,ₜ 是对应风险敏感度；期货、期权、互换的敞口计算需按合约乘数、方向、标的和风险参数分别处理。衍生品公允价值与名义金额不是同一个概念，不能把两者重复计入资产市值。"
+        },
+        {
+            "type": "paragraph",
+            "text": "现金、结算备付金、应收股利、应收申购款、其他资产和负债会影响净资产口径。用基金净资产作分母时，应先核对基金报告中的资产负债表和净资产数据；若只拿到股票持仓明细，股票权重合计低于 100% 并不自动代表数据错误，也可能是现金及其他项目未展示。反过来，若使用总资产作为分母，也不能把结果称为净资产权重。"
+        },
+        {
+            "type": "paragraph",
+            "text": "比较 ETF 与指数时，必须明确比较的是 NAV 权重、股票篮子归一化权重还是风险敞口权重。若基金持有 1% 现金而指数没有现金，按净资产口径比较时应将 CASH 作为 ETF 组合的一项、在基准组合中赋予 0 权重；若要比较纯股票复制质量，则先把 ETF 股票持仓重新归一化，再与指数股票权重比较，并单独报告现金比例。"
+        },
+        {
+            "type": "heading",
+            "text": "九、持仓披露与 PIT：报告日不等于可用日"
+        },
+        {
+            "type": "paragraph",
+            "text": "基金定期报告中的 report_date 表示持仓所对应的资产时点；disclosure_date 表示该信息对市场公开的日期。二者通常不同。回测在某个决策日只能使用当时已经公开的信息，即 disclosure_date 不晚于决策日的数据。把 9 月末持仓当成 9 月末当天就已知，会产生前视偏差。"
+        },
+        {
+            "type": "table",
+            "headers": [
+                "字段",
+                "定义",
+                "时间与质量要求"
+            ],
+            "rows": [
+                [
+                    "report_date",
+                    "持仓快照对应的资产日期",
+                    "不能代替信息公开日期"
+                ],
+                [
+                    "disclosure_date",
+                    "公告或报告实际公开日期",
+                    "PIT 筛选的核心时间字段"
+                ],
+                [
+                    "valuation_date",
+                    "市值和基金净资产采用的估值日期",
+                    "应与价格、数量和 NAV 对齐"
+                ],
+                [
+                    "security_id / asset_type",
+                    "证券标识和资产类别",
+                    "股票、现金、债券、期货等分类清楚"
+                ],
+                [
+                    "quantity / price / market_value",
+                    "持有数量、估值价格和市值",
+                    "单位、币种、估值规则一致"
+                ],
+                [
+                    "net_assets / total_assets / liabilities",
+                    "基金净资产、总资产和负债",
+                    "保留原始报表口径，核对勾稽关系"
+                ],
+                [
+                    "source / source_version",
+                    "公告来源、文件版本和抓取时间",
+                    "支持追溯、修订和历史重算"
+                ]
+            ]
+        },
+        {
+            "type": "paragraph",
+            "text": "若基金报告后来更正，研究库不应简单覆盖旧值。应保留原始披露版本、修订披露时间和更正原因，使研究人员能够回答“当时市场实际能看到什么”。对每日估算持仓、盘中申赎清单和季度定期报告持仓，也要分别标记数据类型；估算值不能冒充正式披露的实际持仓。"
+        },
+        {
+            "type": "heading",
+            "text": "十、从持仓快照计算偏离：字段、公式和程序"
+        },
+        {
+            "type": "paragraph",
+            "text": "建议先以基金净资产为分母计算每项资产的 NAV 权重，再明确是否把现金、其他资产纳入组合；随后与同一时点有效的指数权重进行比较。主动偏离可写为 dᵢ = wᵢᴱᵀᶠ − wᵢᴵⁿᵈᵉˣ；若两个权重向量均覆盖完整组合且合计为 1，可用主动份额衡量组合与基准的整体差异。主动份额不是跟踪误差，不能替代收益序列分析。"
+        },
+        {
+            "type": "formula",
+            "latex": "d_{i,t}=w_{i,t}^{ETF}-w_{i,t}^{Index},\\\\qquad AS_t=\\\\frac{1}{2}\\\\sum_i|d_{i,t}|",
+            "explanation": "dᵢ,ₜ 是单项资产主动权重偏离，ASₜ 是主动份额。计算时 ETF 和指数必须采用一致的证券范围、权重分母与日期；若 ETF 组合包含现金，应在基准权重向量中显式加入权重为 0 的现金项，或先归一化股票篮子并单独报告现金。"
+        },
+        {
+            "type": "code",
+            "language": "python",
+            "title": "ETF 净资产权重、主动份额与 PIT 数据筛选",
+            "content": "from math import isclose, sqrt\nfrom statistics import stdev\n\ndef nav_weights(rows, net_assets):\n    if net_assets <= 0:\n        raise ValueError(\"基金净资产必须大于零\")\n    result = {}\n    for row in rows:\n        asset_id = row[\"asset_id\"]\n        market_value = float(row[\"market_value\"])\n        if not asset_id or asset_id in result:\n            raise ValueError(\"资产标识缺失或重复\")\n        if market_value < 0:\n            raise ValueError(f\"{asset_id}: 资产市值不能为负\")\n        result[asset_id] = market_value / net_assets\n    if not isclose(sum(result.values()), 1.0, abs_tol=1e-8):\n        raise ValueError(\"示例要求完整资产项目与净资产口径勾稽\")\n    return result\n\ndef active_share(etf_weights, index_weights):\n    if not isclose(sum(etf_weights.values()), 1.0, abs_tol=1e-8):\n        raise ValueError(\"ETF 权重必须覆盖完整组合并合计为 1\")\n    if not isclose(sum(index_weights.values()), 1.0, abs_tol=1e-8):\n        raise ValueError(\"基准权重必须合计为 1\")\n    securities = set(etf_weights) | set(index_weights)\n    return 0.5 * sum(\n        abs(etf_weights.get(code, 0.0) - index_weights.get(code, 0.0))\n        for code in securities\n    )\n\ndef disclosed_asof(rows, decision_date):\n    # 日期统一为 YYYY-MM-DD；只返回决策时点已经公开的数据。\n    return [row for row in rows if row[\"disclosure_date\"] <= decision_date]\n\ndef annualized_tracking_error(etf_returns, index_returns, periods_per_year=252):\n    if len(etf_returns) != len(index_returns) or len(etf_returns) < 2:\n        raise ValueError(\"两组收益必须等长且至少包含两个观察值\")\n    active = [a - b for a, b in zip(etf_returns, index_returns)]\n    return stdev(active) * sqrt(periods_per_year)\n\nif __name__ == \"__main__\":\n    rows = [\n        {\"asset_id\": \"AAA\", \"market_value\": 490.0},\n        {\"asset_id\": \"BBB\", \"market_value\": 300.0},\n        {\"asset_id\": \"CCC\", \"market_value\": 200.0},\n        {\"asset_id\": \"CASH\", \"market_value\": 10.0},\n    ]\n    etf = nav_weights(rows, net_assets=1000.0)\n    benchmark = {\"AAA\": 0.50, \"BBB\": 0.30, \"CCC\": 0.20, \"CASH\": 0.0}\n    assert isclose(etf[\"AAA\"], 0.49, abs_tol=1e-10)\n    assert isclose(active_share(etf, benchmark), 0.01, abs_tol=1e-10)\n    published = [{\"report_date\": \"2026-09-30\", \"disclosure_date\": \"2026-10-25\"}]\n    assert disclosed_asof(published, \"2026-10-24\") == []\n    assert len(disclosed_asof(published, \"2026-10-25\")) == 1\n    te = annualized_tracking_error([0.01, -0.01, 0.02], [0.009, -0.012, 0.018])\n    assert te >= 0\n    print(etf, active_share(etf, benchmark), te)"
+        },
+        {
+            "type": "paragraph",
+            "text": "示例代码假设输入持仓覆盖了完整净资产项目，且资产市值合计与净资产勾稽；真实基金报告可能存在负债、应收项目和其他资产，需要先按原始报表重建 NAV，再决定哪些项目进入组合权重。对于股指期货等衍生品，应另建名义敞口表，不要把名义金额当成会计市值填入 market_value。"
+        },
+        {
+            "type": "heading",
+            "text": "十一、ETF 持仓与跟踪分析的测试规范"
+        },
+        {
+            "type": "list",
+            "items": [
+                "分母测试：相同持仓数据分别按 NAV 和股票资产合计计算，结果应不同且字段名称必须明确。",
+                "净资产勾稽：总资产减负债应与基金净资产在容差范围内一致；不一致时禁止发布权重结果。",
+                "现金测试：加入现金项目后，NAV 权重应正确反映现金占比；股票篮子权重则应按股票资产合计重新归一化。",
+                "重复证券测试：同一基金、估值日、资产类别下出现重复记录时，必须按明确规则聚合或报错，不能无声覆盖。",
+                "PIT 测试：披露日之后才能使用该持仓；决策日早于披露日时，查询结果必须排除该快照。",
+                "衍生品测试：公允价值和名义金额必须分开存储；风险敞口计算应记录方向、乘数和 Delta 等参数。",
+                "主动份额测试：ETF 与基准权重均完整且合计为 1 时，主动份额应位于 0 至 1；完全相同组合的主动份额应为 0。",
+                "跟踪误差测试：两组收益必须使用同一交易日历、同一频率和一致的分红/全收益口径；缺失交易日不能直接按 0 收益填充。",
+                "版本测试：同一报告的原始版本和更正版本均应可追溯，历史决策只能使用当时已公开版本。"
+            ]
+        },
+        {
+            "type": "practice",
+            "title": "练习：核对一只 ETF 的实际持仓",
+            "description": "某 ETF 净资产为 1,000 亿元，持有三只股票市值分别为 490、300、200 亿元，现金为 10 亿元。基准权重为 50%、30%、20%。计算 NAV 权重、现金比例、主动偏离和主动份额；再假设持仓报告日为 9 月 30 日、披露日为 10 月 25 日，判断 10 月 24 日的回测是否可以使用这份持仓。",
+            "starterCode": "from math import isclose, sqrt\nfrom statistics import stdev\n\ndef nav_weights(rows, net_assets):\n    if net_assets <= 0:\n        raise ValueError(\"基金净资产必须大于零\")\n    result = {}\n    for row in rows:\n        asset_id = row[\"asset_id\"]\n        market_value = float(row[\"market_value\"])\n        if not asset_id or asset_id in result:\n            raise ValueError(\"资产标识缺失或重复\")\n        if market_value < 0:\n            raise ValueError(f\"{asset_id}: 资产市值不能为负\")\n        result[asset_id] = market_value / net_assets\n    if not isclose(sum(result.values()), 1.0, abs_tol=1e-8):\n        raise ValueError(\"示例要求完整资产项目与净资产口径勾稽\")\n    return result\n\ndef active_share(etf_weights, index_weights):\n    if not isclose(sum(etf_weights.values()), 1.0, abs_tol=1e-8):\n        raise ValueError(\"ETF 权重必须覆盖完整组合并合计为 1\")\n    if not isclose(sum(index_weights.values()), 1.0, abs_tol=1e-8):\n        raise ValueError(\"基准权重必须合计为 1\")\n    securities = set(etf_weights) | set(index_weights)\n    return 0.5 * sum(\n        abs(etf_weights.get(code, 0.0) - index_weights.get(code, 0.0))\n        for code in securities\n    )\n\ndef disclosed_asof(rows, decision_date):\n    # 日期统一为 YYYY-MM-DD；只返回决策时点已经公开的数据。\n    return [row for row in rows if row[\"disclosure_date\"] <= decision_date]\n\ndef annualized_tracking_error(etf_returns, index_returns, periods_per_year=252):\n    if len(etf_returns) != len(index_returns) or len(etf_returns) < 2:\n        raise ValueError(\"两组收益必须等长且至少包含两个观察值\")\n    active = [a - b for a, b in zip(etf_returns, index_returns)]\n    return stdev(active) * sqrt(periods_per_year)\n\nif __name__ == \"__main__\":\n    rows = [\n        {\"asset_id\": \"AAA\", \"market_value\": 490.0},\n        {\"asset_id\": \"BBB\", \"market_value\": 300.0},\n        {\"asset_id\": \"CCC\", \"market_value\": 200.0},\n        {\"asset_id\": \"CASH\", \"market_value\": 10.0},\n    ]\n    etf = nav_weights(rows, net_assets=1000.0)\n    benchmark = {\"AAA\": 0.50, \"BBB\": 0.30, \"CCC\": 0.20, \"CASH\": 0.0}\n    assert isclose(etf[\"AAA\"], 0.49, abs_tol=1e-10)\n    assert isclose(active_share(etf, benchmark), 0.01, abs_tol=1e-10)\n    published = [{\"report_date\": \"2026-09-30\", \"disclosure_date\": \"2026-10-25\"}]\n    assert disclosed_asof(published, \"2026-10-24\") == []\n    assert len(disclosed_asof(published, \"2026-10-25\")) == 1\n    te = annualized_tracking_error([0.01, -0.01, 0.02], [0.009, -0.012, 0.018])\n    assert te >= 0\n    print(etf, active_share(etf, benchmark), te)"
         },
         {
             type: "callout",
