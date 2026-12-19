@@ -148,7 +148,7 @@ export const sq_16_04 = {
 },
 {
         "type": "formula",
-        "latex": "EquityValue=NetProfit_{2027E}\\\\times PE_{target}",
+        "latex": "EquityValue=NetProfit_{2027E}\\times PE_{target}",
         "explanation": "归母净利润对应普通股股权价值；分母必须使用归母口径，不能拿EBITDA或合并净利润替代。"
 },
 {
@@ -161,8 +161,8 @@ export const sq_16_04 = {
 },
 {
         "type": "formula",
-        "latex": "EquityValue=BookEquity_{2027E}\\\\times PB_{target}",
-        "explanation": "PB用归母净资产匹配股权市值。若使用未来净资产，应同步预测利润留存、分红和增发；本例先用最近已披露归母净资产作时点估值。"
+        "latex": "EquityValue=BookEquity_{2027E}\\times PB_{target}",
+        "explanation": "PB用归母净资产匹配股权市值。本例使用2027E预测期末归母权益，已滚动计入2026Q4和2027E利润、2027E分红假设；若改用估值日净资产，必须同步标明为静态PB。"
 },
 {
         "type": "paragraph",
@@ -174,7 +174,7 @@ export const sq_16_04 = {
 },
 {
         "type": "formula",
-        "latex": "EquityValue=EBITDA_{2027E}\\\\times (EV/EBITDA)_{target}-NetDebt",
+        "latex": "EquityValue=EBITDA_{2027E}\\times (EV/EBITDA)_{target}-NetDebt",
         "explanation": "这里NetDebt为有息债务减可扣除现金；若存在少数股东权益、优先股或其他非经营性资产，还需单独调整。"
 },
 {
