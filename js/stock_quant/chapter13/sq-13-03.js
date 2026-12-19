@@ -253,6 +253,89 @@ export const sq_13_03 = {
             "title": "特别提醒",
             "content": "银行、保险、券商、融资租赁和房地产等行业需要专门的监管或行业指标体系。本节一般工商企业指标只能作为基础框架，不能替代行业专用偿债分析。"
         }
+        {
+            "type": "heading",
+            "text": "八、指标计算契约：分母、合并范围与现金可用性"
+        },
+        {
+            "type": "table",
+            "headers": [
+                "指标字段",
+                "推荐公式",
+                "口径与异常处理"
+            ],
+            "rows": [
+                [
+                    "debt_to_assets",
+                    "total_liabilities / total_assets",
+                    "合并资产负债表；总资产≤0时返回NULL并标记异常"
+                ],
+                [
+                    "equity_multiplier",
+                    "total_assets / total_equity",
+                    "权益≤0或接近0时不参与常规横向排序"
+                ],
+                [
+                    "current_ratio",
+                    "current_assets / current_liabilities",
+                    "流动负债≤0时不输出无穷值；结合负债结构解释"
+                ],
+                [
+                    "quick_ratio",
+                    "(current_assets - inventory - prepayments) / current_liabilities",
+                    "这是较严格的研究口径；须保留供应商原始口径作对照"
+                ],
+                [
+                    "cash_ratio",
+                    "available_cash / current_liabilities",
+                    "available_cash应扣除受限资金及不可自由调拨资金"
+                ],
+                [
+                    "gross_interest_debt",
+                    "short_borrowings + current_debt_due + long_borrowings + bonds + lease_liabilities",
+                    "按研究定义逐项映射；票据、保理、供应链融资单独标记"
+                ],
+                [
+                    "net_debt",
+                    "gross_interest_debt - available_cash",
+                    "净现金公司可为负数；不应截断为0"
+                ],
+                [
+                    "interest_coverage",
+                    "EBIT / interest_expense",
+                    "利息费用≤0或EBIT为负时输出状态码并展示原始值"
+                ]
+            ]
+        },
+        {
+            "type": "formula",
+            "latex": "NetDebt=InterestBearingDebt-\\max(0,\\ CashAndEquivalents-RestrictedCash-MinimumOperatingCash)",
+            "explanation": "这是研究型净债务口径。最低经营现金是估算参数，必须单独存储其来源、估算方法和版本；若缺乏可靠数据，应同时提供不扣最低现金的基础口径。"
+        },
+        {
+            "type": "formula",
+            "latex": "InterestCoverage=\\frac{EBIT}{InterestExpense},\\qquad CashInterestCoverage=\\frac{CFO}{CashInterestPaid}",
+            "explanation": "EBIT、利息费用、经营现金流和实际支付利息必须采用同一报告期间、同一合并范围。现金流量表中利息支付可能归类在不同现金流项目，需按附注映射并记录来源。"
+        },
+        {
+            "type": "paragraph",
+            "text": "示例：总有息负债120亿元、货币资金50亿元、受限资金10亿元、研究估算最低经营现金15亿元，则可自由用于偿债的超额现金为25亿元，研究型净债务为95亿元。若不扣最低经营现金，基础净债务为80亿元。两个结果都可用，但不能混称为同一个字段。"
+        },
+        {
+            "type": "heading",
+            "text": "九、Python计算与测试：保留状态码而非制造极端比率"
+        },
+        {
+            "type": "code",
+            "language": "python",
+            "title": "偿债指标计算函数",
+            "content": "from math import isclose\\n\\n\\ndef safe_ratio(numerator, denominator):\\n    if numerator is None or denominator is None:\\n        return None, \\\"MISSING_SOURCE\\\"\\n    if denominator == 0:\\n        return None, \\\"ZERO_DENOMINATOR\\\"\\n    return numerator / denominator, \\\"OK\\\"\\n\\n\\ndef interest_bearing_debt(items):\\n    required = (\\\"short_borrowings\\\", \\\"current_portion_long_debt\\\",\\n                \\\"long_borrowings\\\", \\\"bonds_payable\\\", \\\"lease_liabilities\\\")\\n    missing = [key for key in required if key not in items or items[key] is None]\\n    if missing:\\n        return None, \\\"MISSING_COMPONENTS:\\\" + \\\",\\\".join(missing)\\n    return sum(float(items[key]) for key in required), \\\"OK\\\"\\n\\n\\ndef net_debt(gross_debt, cash, restricted_cash=0.0, minimum_cash=0.0):\\n    if any(x is None for x in (gross_debt, cash, restricted_cash, minimum_cash)):\\n        return None, \\\"MISSING_SOURCE\\\"\\n    available_cash = max(0.0, float(cash) - float(restricted_cash) - float(minimum_cash))\\n    return float(gross_debt) - available_cash, \\\"OK\\\"\\n\\n\\ndef quick_ratio(current_assets, inventory, prepayments, current_liabilities):\\n    if any(x is None for x in (current_assets, inventory, prepayments, current_liabilities)):\\n        return None, \\\"MISSING_SOURCE\\\"\\n    if current_liabilities == 0:\\n        return None, \\\"ZERO_DENOMINATOR\\\"\\n    return (current_assets - inventory - prepayments) / current_liabilities, \\\"OK\\\"\\n\\n\\nassert safe_ratio(40, 100) == (0.4, \\\"OK\\\")\\nassert safe_ratio(1, 0) == (None, \\\"ZERO_DENOMINATOR\\\")\\nassert net_debt(120, 50, 10, 15) == (95.0, \\\"OK\\\")\\nassert net_debt(80, 100, 0, 0) == (-20.0, \\\"OK\\\")\\nassert quick_ratio(100, 30, 10, 40) == (1.5, \\\"OK\\\")\\nassert quick_ratio(100, 30, 10, 0)[1] == \\\"ZERO_DENOMINATOR\\\"\\n"
+        },
+        {
+            "type": "practice",
+            "title": "练习：拆分有息负债与可用现金",
+            "description": "某制造企业短期借款20亿元、一年内到期长期借款10亿元、长期借款50亿元、债券20亿元、租赁负债5亿元；货币资金40亿元，其中受限资金8亿元，最低经营现金估计12亿元。计算有息负债、基础净债务和研究型净债务，并解释两种净债务为何不同。"
+        },
     ]
 };
 export default sq_13_03;
