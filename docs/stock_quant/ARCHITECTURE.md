@@ -311,7 +311,7 @@ Stock Quant 的教学内容应当能够为未来量化研究库提供清晰定�
 - 章节文件：`chapter01.js` 至 `chapter35.js`。
 - 章节目录：`chapter01/` 至 `chapter35/`。
 - 小节文件：`sq-XX-YY.js`，两位章节号和两位节序号。
-- 小节导出名：`sq_XX_YY)（例如 `sq_13_01`）。
+- 小节导出名：`sq_XX_YY（例如 `sq_13_01`）。
 - 章节导出名：`chapterXX`。
 - 章节 ID：保持 `chapter-XX` 的稳定形式。
 - 文章 ID：已有值一律保留；新文章创建时使用可预测、唯一、稳定的 ID。
