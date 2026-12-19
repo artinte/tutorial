@@ -120,6 +120,16 @@ export const sq_28_05 = {
             ]
         },
         {
+            "type": "heading",
+            "text": "五、Python参考实现：统一策略评分与风险过滤"
+        },
+        {
+            "type": "code",
+            "language": "python",
+            "title": "策略专题的可配置评分模板",
+            "content": "import pandas as pd\n\n\ndef build_strategy_score(frame, factor_weights, min_coverage=0.75):\n    cols = list(factor_weights)\n    if not cols or any(w < 0 for w in factor_weights.values()) or sum(factor_weights.values()) <= 0:\n        raise ValueError(\\"invalid factor weights\\")\n    data = frame[cols].apply(pd.to_numeric, errors=\\"coerce\\")\n    weights = pd.Series(factor_weights, dtype=float)\n    valid = data.notna()\n    coverage = valid.mul(weights, axis=1).sum(axis=1) / weights.sum()\n    score = data.fillna(0).mul(weights, axis=1).sum(axis=1) / valid.mul(weights, axis=1).sum(axis=1).replace(0, float(\\"nan\\"))\n    return score.where(coverage >= min_coverage)\n\n\ndef apply_risk_filters(score, eligible, min_score=None):\n    result = score.where(eligible.reindex(score.index).fillna(False))\n    if min_score is not None:\n        result = result.where(result >= min_score)\n    return result\n\n\nsample = pd.DataFrame({\\"value\\": [1.0, 0.2], \\"quality\\": [0.8, 0.9]})\nscore = build_strategy_score(sample, {\\"value\\": 0.5, \\"quality\\": 0.5})\nselected = apply_risk_filters(score, pd.Series([True, False]))\nassert round(score.iloc[0], 6) == 0.9\nassert pd.isna(selected.iloc[1])"
+        },
+        {
             "type": "practice",
             "title": "本节实践",
             "content": "从价值质量、成长加速度、动量、红利和低波中选两类策略，制定完整策略卡并在相同股票池、调仓频率和交易成本下比较。解释它们在不同市场环境下可能失效的原因。"
