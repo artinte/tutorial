@@ -632,10 +632,6 @@ export const sq_04_03 = {
             "text": "当这些字段能够保持一致时， 行情页面、K 线图和量化程序才能建立在可靠的数据基础上。"
         },
         {
-            "type": "heading",
-            "text": "本篇总结"
-        },
-        {
             "type": "paragraph",
             "text": "涨停和跌停本质上都是 价格限制规则在市场中的表现。"
         },
@@ -1318,10 +1314,6 @@ export const sq_04_03 = {
             "type": "callout",
             "title": "行情数据 = 数值 + 时间 + 状态 + 数据来源",
             "content": "这也是从“看行情”走向“理解行情数据系统”的重要一步。"
-        },
-        {
-            "type": "heading",
-            "text": "本篇总结"
         },
         {
             "type": "paragraph",
