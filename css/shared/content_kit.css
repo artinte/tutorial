@@ -965,6 +965,11 @@
    公式
 ========================================================= */
 
+.ck-formula-block {
+    max-width: 100%;
+    margin: 16px 0;
+}
+
 .ck-formula {
     padding: 14px 18px;
 

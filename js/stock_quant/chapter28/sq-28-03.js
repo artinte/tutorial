@@ -1,4 +1,4 @@
-/* STOCK QUANT · CHAPTER 28 · SECTION 3 */
+/* STOCK QUANT · sq.28.03 */
 export const sq_28_03 = {
     "id": "planned-28-3",
     "title": "交易信号与规则",
@@ -19,6 +19,10 @@ export const sq_28_03 = {
         {
             "number": "28.3.4",
             "title": "信号冲突与状态过滤"
+        },
+        {
+            "number": "28.3.5",
+            "title": "策略接口、信号输出与执行边界"
         }
     ],
     "outcomes": [
@@ -109,6 +113,24 @@ export const sq_28_03 = {
             "type": "practice",
             "title": "本节实践",
             "content": "定义一个月度选股策略的买入阈值、持有缓冲区、卖出条件、最短持有期和停牌/退市风险优先级。画出从信号生成到下一交易日订单的时间线。"
+        },
+        {
+            "type": "heading",
+            "text": "五、策略接口与信号输出契约"
+        },
+        {
+            "type": "paragraph",
+            "text": "策略模块负责把特征或因子转换成可解释的信号，不应在策略内部直接调用券商API，也不应把信号数量误当成下单数量。统一输出至少应包含决策时点、证券标识、信号方向或评分、规则版本和原因说明；组合模块再根据资金、风险和约束生成目标权重。"
+        },
+        {
+            "type": "code",
+            "language": "python",
+            "title": "策略接口只生成信号，不直接下单",
+            "content": "from typing import Protocol\n\nimport pandas as pd\n\n\nclass Strategy(Protocol):\n    name: str\n    version: str\n\n    def generate_signals(self, features: pd.DataFrame) -> pd.DataFrame:\n        \"\"\"Return decision_time, security_id, score and signal columns.\"\"\"\n        ...\n\n\ndef validate_signals(signals: pd.DataFrame) -> None:\n    required = {\"decision_time\", \"security_id\", \"score\", \"signal\"}\n    missing = required - set(signals.columns)\n    if missing:\n        raise ValueError(f\"missing signal columns: {sorted(missing)}\")\n    if signals.duplicated([\"decision_time\", \"security_id\"]).any():\n        raise ValueError(\"duplicate signal for a security at one decision time\")\n"
+        },
+        {
+            "type": "paragraph",
+            "text": "策略输出与后续模块的边界是：第28.4节根据评分和约束计算目标权重；第29章将目标权重转换为回测订单并模拟成交；第33章负责真实交易中的风控、券商接口、订单状态和账户对账。"
         }
     ]
 };
