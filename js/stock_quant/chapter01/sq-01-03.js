@@ -797,7 +797,8 @@ export const sq_01_03 = {
         },
         {
             "type": "paragraph",
-            "text": "本篇需要掌握的核心内容包括：",
+            "text": "本篇需要掌握的核心内容包括："
+        },
         {
             "type": "list",
             "ordered": false,
