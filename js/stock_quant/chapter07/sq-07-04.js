@@ -814,10 +814,6 @@ export const sq_07_04 = {
             "text": "数据粒度越细， 系统面对的数据量和实时性要求通常也越高。"
         },
         {
-            "type": "heading",
-            "text": "本篇总结"
-        },
-        {
             "type": "paragraph",
             "text": "Tick、逐笔成交和盘口， 让我们从 K 线进一步进入市场内部的交易数据。"
         },
