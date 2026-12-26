@@ -304,10 +304,15 @@ function renderHeading(block, ctx) {
     const tag = numbered ? "h2" : "h3";
     const hierarchyClass = numbered ? "ck-heading-major" : "ck-heading-minor";
 
+    // 正文标题由阅读器统一自动编号；清理内容中遗留的中文手工序号，避免出现“1.5.2.2 二、……”。
+    const headingText = numbered
+        ? String(block.text ?? "").replace(/^(?:[一二三四五六七八九十百]+、|（[一二三四五六七八九十百]+）)\\s*/, "")
+        : String(block.text ?? "");
+
     return `
-        <${tag} class="ck-heading ${hierarchyClass}" ${id ? `id="${attr(id)}"` : ""} ${numbered ? `data-ck-heading-number="${attr(number)}"` : ""}>
+        <${tag} class="ck-heading ${hierarchyClass}" ${id ? `id="${attr(id)}` : ""} ${numbered ? `data-ck-heading-number="${attr(number)}"` : ""}>
             ${numbered ? `<span class="ck-heading-number">${attr(number)}</span>` : ""}
-            <span class="ck-heading-text">${attr(block.text)}</span>
+            <span class="ck-heading-text">${attr(headingText)}</span>
         </${tag}>
     `;
 }
