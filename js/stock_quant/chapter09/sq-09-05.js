@@ -627,10 +627,6 @@ export const sq_09_05 = {
             "content": "市场周期不是买卖信号， 而是理解市场环境的一种框架。"
         },
         {
-            "type": "heading",
-            "text": "本篇总结"
-        },
-        {
             "type": "paragraph",
             "text": "股票市场不会永远上涨， 也不会永远下跌。"
         },
