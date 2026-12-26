@@ -253,10 +253,6 @@ export const sq_12_5 = {
             "content": "所以真正理解财务指标之前， 必须先理解三张财务报表。"
         },
         {
-            "type": "heading",
-            "text": "本篇总结"
-        },
-        {
             "type": "paragraph",
             "text": "三大财务报表分别从不同角度描述一家公司的经营情况。"
         },
