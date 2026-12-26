@@ -1,7 +1,7 @@
-/* STOCK QUANT · 01 · 1.3 · 股票有哪些类型？——股票分类的不同维度 */
+/* STOCK QUANT · 01 · 1.3 · 股票有哪些类型 */
 export const sq_01_03 = {
     "id": "migrated-article-stock_types",
-    "title": "股票有哪些类型？——市场、权利、行业与投资特征",
+    "title": "股票有哪些类型",
     "description": "从交易市场、股东权利、所属行业、投资特征和市值等维度，建立清晰的股票分类框架。",
     "status": "published",
     "topics": [
@@ -24,7 +24,7 @@ export const sq_01_03 = {
     "content": [
         {
             "type": "heading",
-            "text": "一、股票分类的基本逻辑"
+            "text": "股票分类的基本逻辑"
         },
         {
             "type": "paragraph",
@@ -53,7 +53,7 @@ export const sq_01_03 = {
         },
         {
             "type": "heading",
-            "text": "二、按交易市场与股东权利分类"
+            "text": "按交易市场与股东权利分类"
         },
         {
             "type": "paragraph",
@@ -65,7 +65,7 @@ export const sq_01_03 = {
         },
         {
             "type": "heading",
-            "text": "（一）A 股",
+            "text": "A 股",
             "numbering": false
         },
         {
@@ -82,7 +82,7 @@ export const sq_01_03 = {
         },
         {
             "type": "heading",
-            "text": "（二）港股",
+            "text": "港股",
             "numbering": false
         },
         {
@@ -103,7 +103,7 @@ export const sq_01_03 = {
         },
         {
             "type": "heading",
-            "text": "（三）美股",
+            "text": "美股",
             "numbering": false
         },
         {
@@ -123,7 +123,7 @@ export const sq_01_03 = {
             "title": "注意：",
             "content": "A 股、港股、美股并不是在描述公司的行业， 而是在描述股票的交易市场。 同一家公司甚至可能在不同市场同时上市。"
         },
-        { "type": "paragraph", "text": "三、A 股、港股和美股有什么不同？" },
+        { "type": "paragraph", "text": "A 股、港股和美股有什么不同？" },
         {
             "type": "paragraph",
             "text": "初学者很容易认为： “股票就是股票，在哪里交易应该都差不多。”"
@@ -176,7 +176,7 @@ export const sq_01_03 = {
             "type": "paragraph",
             "text": "还需要明确： 这家公司在哪个市场上市？"
         },
-        { "type": "paragraph", "text": "四、什么是普通股？" },
+        { "type": "paragraph", "text": "什么是普通股？" },
         {
             "type": "paragraph",
             "text": "从股东权利的角度来看， 最常见的一类股票是普通股。"
@@ -206,7 +206,7 @@ export const sq_01_03 = {
             "title": "第一部分：股价上涨带来的资本利得。",
             "content": "第一部分：股价上涨带来的资本利得。 第二部分：公司分红带来的股息收益。"
         },
-        { "type": "paragraph", "text": "五、什么是优先股？" },
+        { "type": "paragraph", "text": "什么是优先股？" },
         {
             "type": "paragraph",
             "text": "与普通股相比， 优先股是一种具有特殊权利安排的股票。"
@@ -234,7 +234,7 @@ export const sq_01_03 = {
         },
         {
             "type": "heading",
-            "text": "三、按行业分类：银行、科技、消费与医药"
+            "text": "按行业分类：银行、科技、消费与医药"
         },
         {
             "type": "paragraph",
@@ -292,7 +292,7 @@ export const sq_01_03 = {
         },
         {
             "type": "heading",
-            "text": "四、按投资特征分类：蓝筹、成长、价值、周期与防御"
+            "text": "按投资特征分类：蓝筹、成长、价值、周期与防御"
         },
         {
             "type": "paragraph",
@@ -354,7 +354,7 @@ export const sq_01_03 = {
             "type": "paragraph",
             "text": "一家优秀的大公司， 如果买入价格过高， 仍然可能成为一笔不理想的投资。"
         },
-        { "type": "paragraph", "text": "七、什么是成长股？" },
+        { "type": "paragraph", "text": "什么是成长股？" },
         {
             "type": "paragraph",
             "text": "成长股通常指那些未来仍然具有较大发展空间， 收入、利润、用户或者市场份额可能保持较快增长的公司。"
@@ -384,7 +384,7 @@ export const sq_01_03 = {
             "title": "这是理解成长股非常重要的一点：",
             "content": "股票价格反映的不是今天的成绩单， 而是市场对未来的定价。"
         },
-        { "type": "paragraph", "text": "八、什么是价值股？" },
+        { "type": "paragraph", "text": "什么是价值股？" },
         {
             "type": "paragraph",
             "text": "价值股通常指市场价格相对于公司基本面价值 看起来比较便宜的股票。"
@@ -406,7 +406,7 @@ export const sq_01_03 = {
             "title": "但是：",
             "content": "“便宜”不等于“有价值”。 一家公司 PE 很低， 可能是因为市场认为它未来的利润会下降。 所以判断价值股， 不能只看一个估值指标。"
         },
-        { "type": "paragraph", "text": "九、什么是周期股？" },
+        { "type": "paragraph", "text": "什么是周期股？" },
         {
             "type": "paragraph",
             "text": "周期股通常指公司盈利能力与经济周期、 商品价格或者行业供需关系高度相关的股票。"
@@ -471,7 +471,7 @@ export const sq_01_03 = {
                 }
             ]
         },
-        { "type": "paragraph", "text": "十、什么是防御股？" },
+        { "type": "paragraph", "text": "什么是防御股？" },
         {
             "type": "paragraph",
             "text": "防御股通常指业绩受经济周期影响相对较小、 需求比较稳定的公司。"
@@ -498,7 +498,7 @@ export const sq_01_03 = {
         },
         {
             "type": "heading",
-            "text": "五、按市值与风险特征分类"
+            "text": "按市值与风险特征分类"
         },
         {
             "type": "paragraph",
@@ -506,7 +506,7 @@ export const sq_01_03 = {
         },
         {
             "type": "heading",
-            "text": "（一）大盘股",
+            "text": "大盘股",
             "numbering": false
         },
         {
@@ -515,7 +515,7 @@ export const sq_01_03 = {
         },
         {
             "type": "heading",
-            "text": "（二）中盘股",
+            "text": "中盘股",
             "numbering": false
         },
         {
@@ -524,7 +524,7 @@ export const sq_01_03 = {
         },
         {
             "type": "heading",
-            "text": "（三）小盘股",
+            "text": "小盘股",
             "numbering": false
         },
         {
@@ -536,7 +536,7 @@ export const sq_01_03 = {
             "title": "不要把市值大小直接等同于投资价值。",
             "content": "大盘股不一定比小盘股更值得投资， 小盘股也不一定成长更快。 市值只是帮助我们认识公司的一个维度。"
         },
-        { "type": "paragraph", "text": "十二、不同类型的股票可以同时存在" },
+        { "type": "paragraph", "text": "不同类型的股票可以同时存在" },
         {
             "type": "paragraph",
             "text": "到这里，可能会出现一个问题："
@@ -615,7 +615,7 @@ export const sq_01_03 = {
             "type": "paragraph",
             "text": "这些标签并不是公司的正式“身份证”， 而是投资者为了更方便地理解公司而形成的分类方式。"
         },
-        { "type": "paragraph", "text": "十三、股票分类对投资有什么用？" },
+        { "type": "paragraph", "text": "股票分类对投资有什么用？" },
         {
             "type": "paragraph",
             "text": "学习股票分类，并不是为了记住很多名词。"
@@ -672,7 +672,7 @@ export const sq_01_03 = {
                 }
             ]
         },
-        { "type": "paragraph", "text": "十四、不要只根据“标签”买股票" },
+        { "type": "paragraph", "text": "不要只根据“标签”买股票" },
         {
             "type": "paragraph",
             "text": "股票分类非常有用， 但也很容易被误用。"
@@ -706,7 +706,7 @@ export const sq_01_03 = {
             "title": "股票分类只是起点，不是投资结论。",
             "content": "分类帮助我们知道“它是什么样的公司”， 但真正的投资分析还需要继续研究： 公司业务、财务状况、竞争优势、 盈利能力、现金流和估值。"
         },
-        { "type": "paragraph", "text": "十五、从股票分类进入真正的公司分析" },
+        { "type": "paragraph", "text": "从股票分类进入真正的公司分析" },
         {
             "type": "paragraph",
             "text": "到目前为止， 我们已经完成了股票认知的三个基础步骤。"
@@ -765,7 +765,7 @@ export const sq_01_03 = {
         },
         {
             "type": "heading",
-            "text": "六、本节总结"
+            "text": "本节总结"
         },
         {
             "type": "paragraph",

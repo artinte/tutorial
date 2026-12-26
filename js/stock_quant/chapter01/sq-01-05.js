@@ -1,10 +1,10 @@
 /* STOCK QUANT · CHAPTER 01 · SECTION 05
- * 1.5 股票价格是什么？——认识市场价格
+ * 1.5 股票价格是什么
  * 本文件保存本节完整正文；章节组织见 ../chapter01.js。
  */
 export const sq_01_05 = {
     id: "merged-1-5",
-    title: "股票价格是什么？——认识市场价格",
+    title: "股票价格是什么",
     description: "从股东权益转向市场交易，理解股票报价、委托、成交、竞价机制、供求变化与价格和价值的区别。",
     status: "published",
     topics: [

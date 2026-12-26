@@ -1,7 +1,7 @@
-/* STOCK QUANT · 01 · 1.2 · 股票市场为什么形成？——从股份转让到现代证券市场 */
+/* STOCK QUANT · 01 · 1.2 · 股票市场为什么形成 */
 export const sq_01_02 = {
     id: "migrated-article-stock_market",
-    title: "股票市场为什么形成？——从股份转让到现代证券市场",
+    title: "股票市场为什么形成",
     description: "从早期股份转让的现实需求出发，沿着阿姆斯特丹、伦敦、纽约和中国证券市场的发展脉络，理解股票市场如何形成，以及交易所为什么成为现代资本市场的重要基础设施。",
     status: "published",
     topics: [

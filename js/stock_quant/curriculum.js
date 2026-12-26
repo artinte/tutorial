@@ -8,7 +8,7 @@ export const curriculum = [
         "sections": [
             {
                 "number": "1.1",
-                "title": "股票是什么？——股份与所有权的起点",
+                "title": "股票是什么？",
                 "topics": [
                     {
                         "number": "1.1.1",
@@ -42,7 +42,7 @@ export const curriculum = [
             },
             {
                 "number": "1.2",
-                "title": "股票市场为什么形成？——从股份转让到证券交易所",
+                "title": "股票市场为什么形成",
                 "topics": [
                     {
                         "number": "1.2.1",
@@ -72,7 +72,7 @@ export const curriculum = [
             },
             {
                 "number": "1.3",
-                "title": "股票有哪些类型？——股票分类的不同维度",
+                "title": "股票有哪些类型",
                 "topics": [
                     {
                         "number": "1.3.1",
@@ -94,7 +94,7 @@ export const curriculum = [
             },
             {
                 "number": "1.4",
-                "title": "成为股东意味着什么？——股东权利与义务",
+                "title": "成为股东意味着什么",
                 "topics": [
                     {
                         "number": "1.4.1",
@@ -124,7 +124,7 @@ export const curriculum = [
             },
             {
                 "number": "1.5",
-                "title": "股票价格是什么？——认识市场价格",
+                "title": "股票价格是什么",
                 "topics": [
                     {
                         "number": "1.5.1",
@@ -154,7 +154,7 @@ export const curriculum = [
             },
             {
                 "number": "1.6",
-                "title": "持有股票如何获得回报？——收益的来源",
+                "title": "持有股票如何获得回报",
                 "topics": [
                     {
                         "number": "1.6.1",
@@ -180,7 +180,7 @@ export const curriculum = [
             },
             {
                 "number": "1.7",
-                "title": "持有股票可能面临什么风险？——投资风险入门",
+                "title": "持有股票可能面临什么风险",
                 "topics": [
                     {
                         "number": "1.7.1",
@@ -210,7 +210,7 @@ export const curriculum = [
             },
             {
                 "number": "1.8",
-                "title": "股票市场中有哪些参与者？——市场角色总览",
+                "title": "股票市场中有哪些参与者",
                 "topics": [
                     {
                         "number": "1.8.1",
@@ -240,7 +240,7 @@ export const curriculum = [
             },
             {
                 "number": "1.9",
-                "title": "股票指数是什么？——认识市场的整体表现",
+                "title": "股票指数是什么",
                 "topics": [
                     {
                         "number": "1.9.1",
@@ -262,7 +262,7 @@ export const curriculum = [
             },
             {
                 "number": "1.10",
-                "title": "股票投资有哪些基本思路？——建立方法地图",
+                "title": "股票投资有哪些基本思路",
                 "topics": [
                     {
                         "number": "1.10.1",

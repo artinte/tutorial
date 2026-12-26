@@ -1,10 +1,10 @@
 /* STOCK QUANT · CHAPTER 01 · SECTION 09
- * 1.9 股票指数是什么？——认识市场的整体表现
+ * 1.9 股票指数是什么
  * 本文件保存本节完整正文；章节组织见 ../chapter01.js。
  */
 export const sq_01_09 = {
     id: "merged-1-9",
-    title: "股票指数是什么？——认识市场的整体表现",
+    title: "股票指数是什么",
     description: "从指数的定义、样本空间和编制规则出发，理解指数点位、加权方法、指数类型、收益口径和样本调整，并认识指数在市场观察、ETF投资与量化研究中的作用。",
     status: "published",
     topics: [

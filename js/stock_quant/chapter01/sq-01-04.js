@@ -1,10 +1,10 @@
 /* STOCK QUANT · CHAPTER 01 · SECTION 04
- * 1.4 成为股东意味着什么？——股东权利与义务
+ * 1.4 成为股东意味着什么
  * 本文件保存本节完整正文；章节组织见 ../chapter01.js。
  */
 export const sq_01_04 = {
     id: "merged-1-4",
-    title: "成为股东意味着什么？——股东权利与义务",
+    title: "成为股东意味着什么",
     description: "从股东身份出发，理解分红、表决、知情、剩余财产分配等权利，以及股东责任和中小股东保护。",
     status: "published",
     topics: [

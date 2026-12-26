@@ -1,10 +1,10 @@
 /* STOCK QUANT · CHAPTER 01 · SECTION 08
- * 1.8 股票市场中有哪些参与者？——市场角色总览
+ * 1.8 股票市场中有哪些参与者
  * 本文件保存本节完整正文；章节组织见 ../chapter01.js。
  */
 export const sq_01_08 = {
     id: "merged-1-8",
-    title: "股票市场中有哪些参与者？——市场角色总览",
+    title: "股票市场中有哪些参与者",
     description: "从上市公司、个人与机构投资者，到证券公司、交易所、登记结算机构和监管组织，理解股票市场各类参与者的职责、关系与运行流程。",
     status: "published",
     topics: [

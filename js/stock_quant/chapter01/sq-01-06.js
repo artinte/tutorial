@@ -1,10 +1,10 @@
 /* STOCK QUANT · CHAPTER 01 · SECTION 06
- * 1.6 持有股票如何获得回报？——收益的来源
+ * 1.6 持有股票如何获得回报
  * 本文件保存本节完整正文；章节组织见 ../chapter01.js。
  */
 export const sq_01_06 = {
     id: "merged-1-6",
-    title: "持有股票如何获得回报？——收益的来源",
+    title: "持有股票如何获得回报",
     description: "从股票价格与股东权益出发，系统理解资本利得、现金分红、除权除息、持有期收益率、复利和总回报。",
     status: "published",
     topics: [

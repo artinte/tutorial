@@ -1,10 +1,10 @@
 /* STOCK QUANT · CHAPTER 01 · SECTION 07
- * 1.7 持有股票可能面临什么风险？——投资风险入门
+ * 1.7 持有股票可能面临什么风险
  * 本文件保存本节完整正文；章节组织见 ../chapter01.js。
  */
 export const sq_01_07 = {
     id: "merged-1-7",
-    title: "持有股票可能面临什么风险？——投资风险入门",
+    title: "持有股票可能面临什么风险",
     description: "从市场、企业、财务、估值、流动性和治理等角度认识股票投资风险，理解波动、回撤与永久性本金损失，并建立初步的风险分析框架。",
     status: "published",
     topics: [
