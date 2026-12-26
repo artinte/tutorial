@@ -121,8 +121,13 @@ function normalizeBlock(block) {
 
         case "paragraph":
         case "heading":
-        case "formula":
             normalized.text = block.text ?? block.content ?? "";
+            break;
+
+        case "formula":
+            // 新版公式块使用 latex；兼容旧内容中的 text / content 字段。
+            normalized.text = block.latex ?? block.text ?? block.content ?? "";
+            normalized.explanation = block.explanation ?? "";
             break;
 
         case "thinking":
@@ -770,13 +775,21 @@ function renderFormula(block) {
     const formula = String(block.text ?? "").trim();
     const latex = `\\[ ${formula} \\]`;
 
+    if (!formula) {
+        return "";
+    }
+
     return `
-        <div
-            class="ck-block ck-formula highlight-math"
-            style="text-align: center; overflow-x: auto;"
-            role="math"
-        >
-            ${attr(latex)}
+        <div class="ck-block ck-formula-block">
+            <div
+                class="ck-formula highlight-math"
+                style="text-align: center; overflow-x: auto;"
+                role="math"
+                aria-label="数学公式"
+            >
+                ${attr(latex)}
+            </div>
+            ${block.explanation ? `<p class="ck-formula-explanation">${inlineText(block.explanation)}</p>` : ""}
         </div>
     `;
 }
