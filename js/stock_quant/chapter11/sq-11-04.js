@@ -420,10 +420,6 @@ export const sq_11_4 = {
             "content": "公司质量和股票价格必须放在一起分析。"
         },
         {
-            "type": "heading",
-            "text": "本篇总结"
-        },
-        {
             "type": "paragraph",
             "text": "企业成长不是简单地看收入增长率， 而是要理解增长背后的原因。"
         },
