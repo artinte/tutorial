@@ -1229,3 +1229,12 @@
         font-size: 12px;
     }
 }
+
+
+/* 公式块说明文字 */
+.ck-formula-explanation {
+    margin: 8px 4px 0;
+    color: var(--ck-text-muted);
+    font-size: 0.92em;
+    line-height: 1.7;
+}
