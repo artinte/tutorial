@@ -1165,10 +1165,6 @@ export const sq_18_01 = {
             ]
         },
         {
-            "type": "heading",
-            "text": "本篇总结"
-        },
-        {
             "type": "paragraph",
             "text": "建立投资框架， 并不是找到一个可以预测股价的公式。"
         },
