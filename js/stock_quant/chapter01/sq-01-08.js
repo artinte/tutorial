@@ -374,7 +374,23 @@ export const sq_01_08 = {
         },
         {
             type: "heading",
-            text: "（四）银行与资金结算：证券资金如何流转"
+            text: "（四）香港中央结算有限公司（HKSCC）：香港市场的登记结算基础设施"
+        },
+        {
+            type: "paragraph",
+            text: "香港中央结算有限公司（Hong Kong Securities Clearing Company Limited，简称 HKSCC）是香港交易及结算所有限公司（香港交易所集团，HKEX）旗下的全资附属公司，也是香港认可的结算机构。HKSCC 运营中央结算及交收系统（Central Clearing and Settlement System，CCASS），为参与者提供证券存管、清算、交收及代理人服务。它与内地的中国证券登记结算有限责任公司（中国结算）承担相似的市场基础设施职能，但两者服务的市场、账户体系和业务规则并不相同。"
+        },
+        {
+            type: "paragraph",
+            text: "需要特别区分 HKSCC 与 HKSCC Nominees Limited（香港中央结算（代理人）有限公司）。对于存放在 CCASS 的香港上市证券，通常由 HKSCC Nominees Limited 作为登记股东出现在发行人的股东名册上，CCASS 参与者及其客户则通过账户记录持有相应实益权益。HKSCC 提供的代理人服务还包括按参与者指示处理投票、股息和其他公司行动。因此，股东名册上出现 HKSCC Nominees Limited，并不意味着它就是这些股份最终的经济受益人。"
+        },
+        {
+            type: "paragraph",
+            text: "沪深港通的北向交易还存在另一种登记安排：香港及海外投资者买入符合条件的沪深市场证券后，HKSCC 作为名义持有人，其名义持有的证券记录在中国结算的相关账户体系中；底层投资者依法享有相应证券权益。这里的名义持有人不是最终受益所有人，也不能把 HKSCC、HKSCC Nominees Limited 和中国结算当作同一家机构。"
+        },
+        {
+            type: "heading",
+            text: "（五）银行与资金结算：证券资金如何流转"
         },
         {
             type: "paragraph",
