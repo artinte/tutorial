@@ -1021,10 +1021,6 @@ export const sq_19_01 = {
             ]
         },
         {
-            "type": "heading",
-            "text": "本篇总结"
-        },
-        {
             "type": "paragraph",
             "text": "投资风险并不是一个单独的指标， 而是一整套需要持续观察的问题。"
         },
