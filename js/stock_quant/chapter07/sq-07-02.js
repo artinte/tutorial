@@ -768,10 +768,6 @@ export const sq_07_02 = {
             "text": "这也是行情基础设施设计中非常重要的一层抽象。"
         },
         {
-            "type": "heading",
-            "text": "本篇总结"
-        },
-        {
             "type": "paragraph",
             "text": "K 线周期决定了一根 K 线代表多长时间。"
         },
