@@ -139,10 +139,6 @@ export const sq_11_1 = {
             "text": "最后， 才考虑当前股票价格是否已经反映了这些预期。"
         },
         {
-            "type": "heading",
-            "text": "本篇总结"
-        },
-        {
             "type": "paragraph",
             "text": "认识一家上市公司， 是股票基本面研究的起点。"
         },
