@@ -97,7 +97,7 @@ export const sq_30_04 = {
         },
         {
             "type": "formula",
-            "latex": "ExperimentID=Hash(DataSnapshot\\\\Vert CodeCommit\\\\Vert ConfigHash\\\\Vert EnvironmentLock)",
+            "latex": "ExperimentID=Hash(DataSnapshot\\Vert CodeCommit\\Vert ConfigHash\\Vert EnvironmentLock)",
             "explanation": "实验ID可由关键输入摘要生成，也可由实验登记服务分配UUID；无论采用何种方案，都要保证唯一性并保存完整元数据。"
         },
         {
