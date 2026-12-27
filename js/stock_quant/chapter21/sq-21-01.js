@@ -1,5 +1,5 @@
 /* STOCK QUANT · CHAPTER 21 · SECTION 21.01 */
-export const undefined = {
+export const sq_21_01 = {
     "id": "planned-21-1",
     "title": "基金基础",
     "status": "published",
@@ -142,4 +142,4 @@ export const undefined = {
         }
     ]
 };
-export default undefined;
+export default sq_21_01;
