@@ -1,5 +1,5 @@
 /* STOCK QUANT · CHAPTER 17 · SECTION 17.04 */
-export const undefined = {
+export const sq_17_04 = {
     "id": "planned-17-4",
     "title": "估值陷阱与不确定性",
     "status": "published",
@@ -147,4 +147,4 @@ export const undefined = {
         }
     ]
 };
-export default undefined;
+export default sq_17_04;
