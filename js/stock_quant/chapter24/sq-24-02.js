@@ -29,7 +29,7 @@ export const sq_24_02 = {
     "content": [
         {
             "type": "heading",
-            "text": "一、NumPy数组与向量化计算"
+            "text": "一、金融数据处理的核心对象与时间操作"
         },
         {
             "type": "paragraph",
@@ -41,24 +41,12 @@ export const sq_24_02 = {
             "explanation": "简单收益率可对价格数组按时间轴计算。应先处理停牌、复权和缺失价格，再计算收益。"
         },
         {
-            "type": "heading",
-            "text": "二、pandas Series与DataFrame"
-        },
-        {
             "type": "paragraph",
             "text": "Series是一维带索引数据结构，DataFrame是二维带行列标签的表格。金融数据通常以日期和证券代码作为索引或字段。pandas运算可能按标签对齐而不是按位置对齐，合并前必须确认索引唯一性、证券标识和时间频率。"
         },
         {
-            "type": "heading",
-            "text": "三、时间序列索引与重采样"
-        },
-        {
             "type": "paragraph",
             "text": "时间序列索引应使用明确时区和交易日历。重采样可把分钟数据聚合成日频或把日频聚合为周频，但OHLC、成交量和成交额需要不同聚合规则：开盘取首值、最高取最大值、最低取最小值、收盘取末值，成交量和成交额通常求和。"
-        },
-        {
-            "type": "heading",
-            "text": "四、缺失值、异常值与数据合并"
         },
         {
             "type": "paragraph",
@@ -76,15 +64,6 @@ export const sq_24_02 = {
             ]
         },
         {
-            "type": "practice",
-            "title": "本节实践",
-            "content": "构建一份包含证券代码、日期、OHLC、成交量和行业字段的DataFrame，检查重复键、缺失值和时间索引，并说明不同字段的重采样规则。"
-        },
-        {
-            "type": "heading",
-            "text": "五、金融数据中的分组计算与时间对齐"
-        },
-        {
             "type": "paragraph",
             "text": "多证券数据通常是长表结构，每行对应一个证券在一个交易日的记录。计算收益率、滚动波动率或移动平均时，应先按security_id分组并按trade_date排序，避免把上一只股票的收盘价误当成下一只股票的前一期价格。"
         },
@@ -96,7 +75,7 @@ export const sq_24_02 = {
         },
         {
             "type": "heading",
-            "text": "六、分钟数据聚合为日线"
+            "text": "二、分钟数据聚合为日线"
         },
         {
             "type": "code",
@@ -110,7 +89,7 @@ export const sq_24_02 = {
         },
         {
             "type": "heading",
-            "text": "七、合并数据时验证主键和行数"
+            "text": "三、合并数据时验证主键和行数"
         },
         {
             "type": "code",
