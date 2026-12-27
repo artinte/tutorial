@@ -1,5 +1,5 @@
 /* STOCK QUANT · CHAPTER 21 · SECTION 21.02 */
-export const undefined = {
+export const sq_21_02 = {
     "id": "planned-21-2",
     "title": "ETF 运作机制",
     "status": "published",
@@ -114,4 +114,4 @@ export const undefined = {
         }
     ]
 };
-export default undefined;
+export default sq_21_02;
