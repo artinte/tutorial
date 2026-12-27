@@ -61,7 +61,7 @@ export const sq_04_01 = {
         },
         {
             "type": "heading",
-            "text": "七、交易前的账户检查清单"
+            "text": "五、交易前的账户检查清单"
         },
         {
             "type": "list",
