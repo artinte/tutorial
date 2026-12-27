@@ -34,7 +34,11 @@ export const sq_18_01 = {
     "content": [
         {
             "type": "heading",
-            "text": "什么是投资框架？"
+            "text": "一、投资框架与完整研究流程"
+        },
+        {
+            "type": "paragraph",
+            "text": "知识边界：本节是投资研究的总流程和决策组织方法。公司商业模式、行业、财务和估值的详细分析分别由第11—17章主讲；单项风险与组合风险由第19—20章主讲。本节只说明各环节如何衔接、形成证据链和决策记录，不重复推导财务指标或估值模型。"
         },
         {
             "type": "paragraph",
@@ -71,10 +75,6 @@ export const sq_18_01 = {
             "type": "callout",
             "title": "投资框架的目的不是让你预测得更准， 而是让你的思考更加完整。",
             "content": "投资框架的目的不是让你预测得更准， 而是让你的思考更加完整。"
-        },
-        {
-            "type": "heading",
-            "text": "一套完整的投资流程"
         },
         {
             "type": "paragraph",
@@ -154,7 +154,7 @@ export const sq_18_01 = {
         },
         {
             "type": "heading",
-            "text": "第一步：发现值得研究的公司"
+            "text": "二、发现公司与初步筛选"
         },
         {
             "type": "paragraph",
@@ -180,10 +180,6 @@ export const sq_18_01 = {
         {
             "type": "paragraph",
             "text": "这个阶段的目标不是马上买入， 而是建立一个 股票研究池 。"
-        },
-        {
-            "type": "heading",
-            "text": "第二步：进行初步筛选"
         },
         {
             "type": "paragraph",
@@ -216,7 +212,7 @@ export const sq_18_01 = {
         },
         {
             "type": "heading",
-            "text": "第三步：理解公司到底怎么赚钱"
+            "text": "三、公司、行业、成长与竞争优势研究"
         },
         {
             "type": "paragraph",
@@ -242,10 +238,6 @@ export const sq_18_01 = {
         {
             "type": "paragraph",
             "text": "如果连公司如何赚钱都解释不清楚， 后面的估值和预测往往没有太大意义。"
-        },
-        {
-            "type": "heading",
-            "text": "第四步：研究行业"
         },
         {
             "type": "paragraph",
@@ -274,10 +266,6 @@ export const sq_18_01 = {
             "text": "一个优秀企业如果处于长期衰退行业， 未来成长空间也可能受到限制。"
         },
         {
-            "type": "heading",
-            "text": "第五步：分析企业成长"
-        },
-        {
             "type": "paragraph",
             "text": "公司过去增长并不意味着未来一定增长。"
         },
@@ -300,10 +288,6 @@ export const sq_18_01 = {
         {
             "type": "paragraph",
             "text": "真正值得关注的不是 “过去增长了多少”， 而是： “未来增长还能从哪里来？”"
-        },
-        {
-            "type": "heading",
-            "text": "第六步：分析竞争优势"
         },
         {
             "type": "paragraph",
@@ -337,7 +321,7 @@ export const sq_18_01 = {
         },
         {
             "type": "heading",
-            "text": "第七步：检查财务质量"
+            "text": "四、财务质量与估值"
         },
         {
             "type": "paragraph",
@@ -371,10 +355,6 @@ export const sq_18_01 = {
             "text": "如果公司说自己拥有强大的竞争优势， 但长期利润率和现金流完全无法体现， 就需要进一步研究原因。"
         },
         {
-            "type": "heading",
-            "text": "第八步：进行估值"
-        },
-        {
             "type": "paragraph",
             "text": "当你理解了公司以后， 才开始回答： “这家公司值多少钱？”"
         },
@@ -402,7 +382,7 @@ export const sq_18_01 = {
         },
         {
             "type": "heading",
-            "text": "第九步：研究市场预期"
+            "text": "五、市场预期与风险识别"
         },
         {
             "type": "paragraph",
@@ -425,10 +405,6 @@ export const sq_18_01 = {
         {
             "type": "paragraph",
             "text": "很多股票并不是因为公司变差而下跌， 而是因为未来没有达到市场原来的期待。"
-        },
-        {
-            "type": "heading",
-            "text": "第十步：主动寻找风险"
         },
         {
             "type": "paragraph",
@@ -458,7 +434,7 @@ export const sq_18_01 = {
         },
         {
             "type": "heading",
-            "text": "建立自己的投资逻辑"
+            "text": "六、形成可证伪的投资逻辑"
         },
         {
             "type": "paragraph",
@@ -485,10 +461,6 @@ export const sq_18_01 = {
             "type": "callout",
             "title": "如果不能用几句话解释自己的投资逻辑， 通常说明研究还不够深入。",
             "content": "如果不能用几句话解释自己的投资逻辑， 通常说明研究还不够深入。"
-        },
-        {
-            "type": "heading",
-            "text": "不要只给公司一个目标价"
         },
         {
             "type": "paragraph",
@@ -525,7 +497,7 @@ export const sq_18_01 = {
         },
         {
             "type": "heading",
-            "text": "从研究走向投资决策"
+            "text": "七、从研究结论到买入计划与仓位"
         },
         {
             "type": "paragraph",
@@ -572,10 +544,6 @@ export const sq_18_01 = {
             ]
         },
         {
-            "type": "heading",
-            "text": "买多少同样是一种投资决策"
-        },
-        {
             "type": "paragraph",
             "text": "判断一家公司值得投资， 并不等于应该把全部资金投入这家公司。"
         },
@@ -598,10 +566,6 @@ export const sq_18_01 = {
         {
             "type": "paragraph",
             "text": "一个重要原则是： 越不确定的投资，越不能仅仅因为看好就无限提高仓位。"
-        },
-        {
-            "type": "heading",
-            "text": "建立买入计划"
         },
         {
             "type": "paragraph",
@@ -628,7 +592,7 @@ export const sq_18_01 = {
         },
         {
             "type": "heading",
-            "text": "买入之后如何跟踪？"
+            "text": "八、持有期间的跟踪、复核与退出"
         },
         {
             "type": "paragraph",
@@ -656,10 +620,6 @@ export const sq_18_01 = {
                 "管理层变化",
                 "估值变化"
             ]
-        },
-        {
-            "type": "heading",
-            "text": "什么情况下应该重新判断？"
         },
         {
             "type": "paragraph",
@@ -691,10 +651,6 @@ export const sq_18_01 = {
             "text": "如果核心逻辑已经改变， 就不能仅仅因为“已经亏了很多” 而继续持有。"
         },
         {
-            "type": "heading",
-            "text": "什么情况下应该卖出？"
-        },
-        {
             "type": "paragraph",
             "text": "卖出同样需要投资逻辑。"
         },
@@ -721,7 +677,7 @@ export const sq_18_01 = {
         },
         {
             "type": "heading",
-            "text": "为什么应该记录自己的研究？"
+            "text": "九、研究记录、流程整合与案例复盘"
         },
         {
             "type": "paragraph",
@@ -754,10 +710,6 @@ export const sq_18_01 = {
             "text": "这也是建立投资能力的重要方法。"
         },
         {
-            "type": "heading",
-            "text": "建立自己的投资记录系统"
-        },
-        {
             "type": "paragraph",
             "text": "随着研究股票越来越多， 单纯依靠记忆会变得越来越困难。"
         },
@@ -782,10 +734,6 @@ export const sq_18_01 = {
         {
             "type": "paragraph",
             "text": "这样每次更新财报之后， 就可以快速判断企业是否发生了变化。"
-        },
-        {
-            "type": "heading",
-            "text": "从选股到投资决策的完整流程"
         },
         {
             "type": "paragraph",
@@ -855,10 +803,6 @@ export const sq_18_01 = {
             ]
         },
         {
-            "type": "heading",
-            "text": "一页纸投资框架"
-        },
-        {
             "type": "paragraph",
             "text": "如果把整个课程压缩成一张纸， 可以形成下面这套框架。"
         },
@@ -877,10 +821,6 @@ export const sq_18_01 = {
                 "决策： 现在应该买入、等待还是放弃？",
                 "跟踪： 未来哪些数据能够验证我的判断？"
             ]
-        },
-        {
-            "type": "heading",
-            "text": "什么才是一个好的投资机会？"
         },
         {
             "type": "paragraph",
@@ -910,10 +850,6 @@ export const sq_18_01 = {
             "text": "这些条件不一定全部完美， 但至少应该理解哪些条件优秀， 哪些条件存在明显不足。"
         },
         {
-            "type": "heading",
-            "text": "投资框架不是一套固定公式"
-        },
-        {
             "type": "paragraph",
             "text": "不同行业、不同企业， 需要使用不同的分析方法。"
         },
@@ -928,10 +864,6 @@ export const sq_18_01 = {
         {
             "type": "paragraph",
             "text": "框架帮助你避免遗漏重要问题， 而不是强迫所有公司使用同一套公式。"
-        },
-        {
-            "type": "heading",
-            "text": "如何不断改进自己的投资框架？"
         },
         {
             "type": "paragraph",
@@ -956,10 +888,6 @@ export const sq_18_01 = {
         {
             "type": "paragraph",
             "text": "长期来看， 投资能力的提高， 很大程度来自这种不断重复的研究和复盘。"
-        },
-        {
-            "type": "heading",
-            "text": "用一家公司走完整个流程"
         },
         {
             "type": "paragraph",
@@ -990,10 +918,6 @@ export const sq_18_01 = {
             "text": "当你能够独立完成这个过程， 才算真正开始把知识转化成投资能力。"
         },
         {
-            "type": "heading",
-            "text": "最终的投资决策应该回答什么？"
-        },
-        {
             "type": "paragraph",
             "text": "最终并不需要写出一份复杂的研究报告。"
         },
@@ -1013,10 +937,6 @@ export const sq_18_01 = {
                 "最大的风险是什么？",
                 "什么情况发生时，我应该承认判断错误？"
             ]
-        },
-        {
-            "type": "heading",
-            "text": "投资前最终检查清单"
         },
         {
             "type": "paragraph",
@@ -1041,10 +961,6 @@ export const sq_18_01 = {
             ]
         },
         {
-            "type": "heading",
-            "text": "从学习股票到真正研究股票"
-        },
-        {
             "type": "paragraph",
             "text": "到这里， 前面的股票基础知识实际上已经连接成了一条完整路径。"
         },
@@ -1059,10 +975,6 @@ export const sq_18_01 = {
         {
             "type": "paragraph",
             "text": "这也是从 “学习股票” 走向 “研究股票” 的关键一步。"
-        },
-        {
-            "type": "heading",
-            "text": "完整投资框架"
         },
         {
             "type": "paragraph",
@@ -1141,10 +1053,6 @@ export const sq_18_01 = {
             ]
         },
         {
-            "type": "heading",
-            "text": "最重要的几个投资原则"
-        },
-        {
             "type": "paragraph",
             "text": "如果整个系列只能记住几个原则， 可以记住下面这些。"
         },
@@ -1192,19 +1100,14 @@ export const sq_18_01 = {
         {
             "type": "paragraph",
             "text": "下一步真正重要的事情， 就不是继续记忆更多概念， 而是选择一家真实公司， 按照这套框架， 从头到尾完成一次完整的投资研究。"
-        }
-,
+        },
         {
             "type": "heading",
-            "text": "投资决策的证据链：从事实到可证伪结论"
+            "text": "十、证据链与预测误差复盘"
         },
         {
             "type": "paragraph",
             "text": "完整投资结论应区分四层：第一层是可核实事实，例如年报披露的收入、利润、现金流、产能和客户集中度；第二层是研究推断，例如行业需求可能增长、公司份额可能提升；第三层是模型假设，例如未来销量、平均售价、毛利率和资本开支；第四层是估值与决策，例如合理价值区间、预期回报和仓位约束。事实、推断和假设混在一起，会让研究结论看起来确定却无法复核。"
-        },
-        {
-            "type": "heading",
-            "text": "把预测误差变成下一轮研究输入"
         },
         {
             "type": "paragraph",
@@ -1215,6 +1118,11 @@ export const sq_18_01 = {
             "title": "决策不是一次性结论",
             "content": "买入、持有、等待或放弃都应对应明确的证据和触发条件。价格下跌本身既不能证明逻辑失效，也不能证明出现便宜机会；需要回到业务、财务、预测和估值假设重新检查。"
         },
+        {
+            "type": "practice",
+            "title": "本节实践：完成一页纸投资研究流程",
+            "content": "选择一家上市公司，按发现与筛选、商业模式、行业、成长、竞争优势、财务质量、估值、市场预期、风险、仓位和跟踪退出依次填写研究结论。每个关键判断至少附一项可核验事实、一项反方证据和一个可能推翻结论的条件；最后写出买入计划、仓位上限和下一次复核时间。"
+        }
     ]
 };
 export default sq_18_01;
