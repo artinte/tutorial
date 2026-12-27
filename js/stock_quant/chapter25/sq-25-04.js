@@ -29,15 +29,11 @@ export const sq_25_04 = {
     "content": [
         {
             "type": "heading",
-            "text": "一、平稳性、自相关与白噪声"
+            "text": "一、时间序列的结构与动态建模"
         },
         {
             "type": "paragraph",
             "text": "弱平稳序列的均值、方差和自协方差不随时间变化。价格水平常具有趋势或单位根，收益率相对更接近平稳，但仍可能存在波动聚集和结构变化。自相关衡量序列与自身滞后值的关系；白噪声则要求序列没有系统性线性相关结构。"
-        },
-        {
-            "type": "heading",
-            "text": "二、趋势、季节性与差分"
         },
         {
             "type": "paragraph",
@@ -49,10 +45,6 @@ export const sq_25_04 = {
             "explanation": "一阶差分。对价格水平差分与对数价格差分含义不同，后者近似收益率。"
         },
         {
-            "type": "heading",
-            "text": "三、AR、MA与ARIMA"
-        },
-        {
             "type": "paragraph",
             "text": "AR模型用自身滞后值解释当前值；MA模型用过去随机冲击解释当前值；ARIMA组合自回归、差分和移动平均结构。模型阶数应结合序列特征和样本外表现选择，不能只凭训练拟合优度确定。股票收益的可预测信号通常较弱，复杂模型容易过拟合。"
         },
@@ -60,10 +52,6 @@ export const sq_25_04 = {
             "type": "formula",
             "latex": "AR(p):\\quad y_t=c+\\sum_{i=1}^{p}\\phi_i y_{t-i}+\\epsilon_t",
             "explanation": "p阶自回归模型。误差项假设和参数稳定性需要检查。"
-        },
-        {
-            "type": "heading",
-            "text": "四、波动聚集与ARCH/GARCH"
         },
         {
             "type": "paragraph",
@@ -75,13 +63,8 @@ export const sq_25_04 = {
             "explanation": "GARCH(1,1)条件方差表达。参数需满足适当约束，且模型假设应通过残差诊断和样本外预测检验。"
         },
         {
-            "type": "practice",
-            "title": "本节实践",
-            "content": "对一只股票的日收益序列绘制收益、滚动波动率和自相关图，判断是否存在波动聚集，并说明ARIMA与GARCH分别解决什么问题。"
-        },
-        {
             "type": "heading",
-            "text": "五、单位根、差分与平稳性检验"
+            "text": "二、单位根、差分与平稳性检验"
         },
         {
             "type": "paragraph",
@@ -89,7 +72,7 @@ export const sq_25_04 = {
         },
         {
             "type": "heading",
-            "text": "六、AR、MA与ARIMA模型的基本形式"
+            "text": "三、AR、MA与ARIMA模型的基本形式"
         },
         {
             "type": "formula",
@@ -107,12 +90,7 @@ export const sq_25_04 = {
         },
         {
             "type": "heading",
-            "text": "七、ARCH/GARCH与波动聚集"
-        },
-        {
-            "type": "formula",
-            "latex": "\\\\sigma_t^2=\\\\omega+\\\\alpha\\\\epsilon_{t-1}^2+\\\\beta\\\\sigma_{t-1}^2",
-            "explanation": "GARCH(1,1)条件方差方程。通常要求ω>0、α≥0、β≥0；α+β接近1意味着波动冲击持续性较强。模型不直接预测收益方向。"
+            "text": "四、ARCH/GARCH与波动聚集"
         },
         {
             "type": "paragraph",
@@ -120,7 +98,7 @@ export const sq_25_04 = {
         },
         {
             "type": "heading",
-            "text": "八、时间序列研究的验证流程"
+            "text": "五、时间序列研究的验证流程"
         },
         {
             "type": "list",
