@@ -33,7 +33,7 @@ export const sq_19_03 = {
         },
         {
             "type": "paragraph",
-            "text": "数值案例：组合净值50万元，单笔风险预算0.5%，每股入场价80元、风险退出参考价72元，每股费用与滑点估计0.10元，则理论数量约为2500/(8+0.10)=308股。实际下单需按交易单位取整，并检查单股权重、行业集中度和流动性上限；风险预算只是计划损失尺度，不保证跳空或跌停时能按参考价退出。"
+            "text": "数值案例：组合净值50万元，单笔风险预算0.5%，可承受风险金额为2,500元。每股入场价80元、风险退出参考价72元，每股费用与滑点估计0.10元，则理论数量为2,500÷(8+0.10)≈308股；若按每手100股取整，初始下单数量为300股。实际还需检查单股权重、行业集中度和流动性上限；风险预算只是计划损失尺度，不保证跳空或跌停时能按参考价退出。"
         },
         {
             "type": "paragraph",
@@ -41,12 +41,8 @@ export const sq_19_03 = {
         },
         {
             "type": "formula",
-            "latex": "Q=\\\\frac{NAV\\\\times r}{|P_{entry}-P_{stop}|+c}",
+            "latex": "Q=\\frac{NAV\\times r}{|P_{entry}-P_{stop}|+c}",
             "explanation": "NAV为组合净值，r为单笔风险预算比例，P_entry为计划入场价，P_stop为风险退出参考价，c为每股预估交易费用和滑点。结果还需按交易单位取整，并受单股上限、行业上限和流动性约束。"
-        },
-        {
-            "type": "paragraph",
-            "text": "例如组合净值100万元，单笔风险预算0.5%，计划入场价20元、风险退出参考价18元，暂不计费用，则风险金额为5000元，初始数量约2500股。若考虑费用、滑点、跳空和无法成交，实际数量应更低；价格跌停或停牌时，风险退出价并不保证可以成交。"
         },
         {
             "type": "heading",
@@ -140,7 +136,7 @@ export const sq_19_03 = {
         },
         {
             "type": "formula",
-            "latex": "DaysToLiquidate=\\\\frac{PositionShares}{ADV\\\\times ParticipationRate}",
+            "latex": "DaysToLiquidate=\\frac{PositionShares}{ADV\\times ParticipationRate}",
             "explanation": "ADV为日均成交股数，ParticipationRate为计划参与市场成交量的比例。该估算忽略价格冲击和成交量变化，压力情景下应降低参与率并增加缓冲天数。"
         },
         {
