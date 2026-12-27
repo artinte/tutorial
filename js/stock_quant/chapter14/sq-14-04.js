@@ -27,7 +27,7 @@ export const sq_14_04 = {
         },
         {
             "type": "heading",
-            "text": "十三、现金流质量与融资依赖：把历史现金流接入预测"
+            "text": "一、现金流质量与融资依赖：把历史现金流接入预测"
         },
         {
             "type": "paragraph",
@@ -90,7 +90,7 @@ export const sq_14_04 = {
         },
         {
             "type": "heading",
-            "text": "十四、现金与CapEx预测的三条硬规则"
+            "text": "二、现金与CapEx预测的三条硬规则"
         },
         {
             "type": "list",
@@ -107,7 +107,7 @@ export const sq_14_04 = {
         },
         {
             "type": "heading",
-            "text": "十五、2026年前三季度现金流量表逐项勾稽"
+            "text": "三、2026年前三季度现金流量表逐项勾稽"
         },
         {
             "type": "paragraph",
@@ -265,7 +265,7 @@ export const sq_14_04 = {
         },
         {
             "type": "heading",
-            "text": "十六、现金可用性与净债务桥接：不能把账面现金全部扣除"
+            "text": "四、现金可用性与净债务桥接：不能把账面现金全部扣除"
         },
         {
             "type": "table",
@@ -322,7 +322,7 @@ export const sq_14_04 = {
         },
         {
             "type": "heading",
-            "text": "十七、把拟发行可转债纳入融资情景，而不是提前当作现金"
+            "text": "五、把拟发行可转债纳入融资情景，而不是提前当作现金"
         },
         {
             "type": "paragraph",
@@ -393,7 +393,7 @@ export const sq_14_04 = {
         },
         {
             "type": "heading",
-            "text": "十八、修订版：以审核回复原始明细重建2026Q4—2028现金需求"
+            "text": "六、修订版：以审核回复原始明细重建2026Q4—2028现金需求"
         },
         {
             "type": "callout",
@@ -783,7 +783,7 @@ export const sq_14_04 = {
         },
         {
             "type": "heading",
-            "text": "十九、可转债票息与到期赎回：使用审核回复的六年压力曲线"
+            "text": "七、可转债票息与到期赎回：使用审核回复的六年压力曲线"
         },
         {
             "type": "paragraph",
@@ -851,7 +851,7 @@ export const sq_14_04 = {
         },
         {
             "type": "heading",
-            "text": "二十、把两个募投项目的资本支出压到T+12建设窗口"
+            "text": "八、把两个募投项目的资本支出压到T+12建设窗口"
         },
         {
             "type": "paragraph",
