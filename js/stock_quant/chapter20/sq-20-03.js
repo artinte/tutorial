@@ -58,7 +58,7 @@ export const sq_20_03 = {
         },
         {
             "type": "formula",
-            "latex": "Q_i=LotSize_i\\\\times\\\\left\\\\lfloor\\\\frac{NAV\\\\times w_i}{P_i\\\\times LotSize_i}\\\\right\\\\rfloor",
+            "latex": "Q_i=LotSize_i\\times\\left\\lfloor\\frac{NAV\\times w_i}{P_i\\times LotSize_i}\\right\\rfloor",
             "explanation": "LotSize为该证券适用的交易单位，P为参考价格。实际执行还要扣除费用、考虑涨跌停和可成交数量；不同证券交易规则应按品种核实。"
         },
         {
