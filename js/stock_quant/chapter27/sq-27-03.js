@@ -72,7 +72,7 @@ export const sq_27_03 = {
         },
         {
             "type": "formula",
-            "latex": "RealizedVol_{n}=\\\\sqrt{252}\\\\cdot Std(r_{t-n+1:t})",
+            "latex": "RealizedVol_{n}=\\sqrt{252}\\cdot Std(r_{t-n+1:t})",
             "explanation": "日收益率标准差年化示例。收益率应使用一致的总回报或价格收益定义；样本不足、停牌缺失和异常跳变需按规则处理。"
         },
         {
