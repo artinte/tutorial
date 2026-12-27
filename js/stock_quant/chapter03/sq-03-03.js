@@ -28,28 +28,17 @@ export const sq_03_03 = {
     ],
     "content": [
         {
-            "type": "heading",
-            "text": "一、不同市场的制度差异"
-        },
-        {
-            "type": "paragraph",
-            "text": "A股、港股和美股在交易币种、时段、投资者结构、上市规则、披露、结算、卖空和税费方面存在差异。跨市场比较必须统一证券权益、财务和时间口径。"
+            "type": "formula",
+            "latex": "R_base≈(1+R_local)(1+R_FX)−1",
+            "explanation": "本币资产回报换算为基准货币回报的关系。必须明确FX报价方向。"
         },
         {
             "type": "heading",
-            "text": "二、A+H股结构"
+            "text": "一、互联互通的登记结算链条"
         },
         {
             "type": "paragraph",
-            "text": "A+H公司在境内和香港市场发行不同上市地的股份。两地价格会受投资者结构、流动性、资金流动、汇率和预期影响，不能把价差简单视为无风险套利。"
-        },
-        {
-            "type": "heading",
-            "text": "三、沪港通与深港通"
-        },
-        {
-            "type": "paragraph",
-            "text": "互联互通机制为符合条件的证券提供跨境交易渠道。标的范围、交易日历、额度、结算和公司行为有专门规则，交易前应核实证券资格和适用费用。"
+            "text": "知识边界：本节聚焦跨市场股份登记、互联互通、A/H价格差异及跨境交易风险；第21章讨论基金和ETF产品，第23章负责跨市场数据的时间戳与PIT管理。名义持有人、最终投资者和交易渠道必须区分。"
         },
         {
             "type": "paragraph",
@@ -61,25 +50,7 @@ export const sq_03_03 = {
         },
         {
             "type": "heading",
-            "text": "四、时区、结算与汇率"
-        },
-        {
-            "type": "paragraph",
-            "text": "跨市场数据应保留本地时间和时区，再转换到统一时间轴。不同市场节假日和收盘时间不同，不能把同一自然日收盘价视为同时可观察。汇率变化会影响投资者本币回报。"
-        },
-        {
-            "type": "formula",
-            "latex": "R_base≈(1+R_local)(1+R_FX)−1",
-            "explanation": "本币资产回报换算为基准货币回报的关系。必须明确FX报价方向。"
-        },
-        {
-            "type": "practice",
-            "title": "本节实践",
-            "content": "比较一家A+H公司两地价格、成交额、币种和交易时段，说明计算A/H溢价需统一的口径。"
-        },
-        {
-            "type": "heading",
-            "text": "五、A股、港股和美股的比较维度"
+            "text": "二、A股、港股和美股的比较维度"
         },
         {
             "type": "table",
@@ -128,7 +99,7 @@ export const sq_03_03 = {
         },
         {
             "type": "heading",
-            "text": "六、A+H股与跨市场价格差异"
+            "text": "三、A+H股与跨市场价格差异"
         },
         {
             "type": "paragraph",
@@ -136,12 +107,12 @@ export const sq_03_03 = {
         },
         {
             "type": "formula",
-            "latex": "A/H\\ Premium=\\\\frac{P_A}{P_H\\\\times FX}-1",
+            "latex": "A/H\\ Premium=\\frac{P_A}{P_H\\times FX}-1",
             "explanation": "FX表示将港币价格转换为人民币的汇率口径。还应确认A股和H股每股代表的权益是否一致，以及汇率报价方向。"
         },
         {
             "type": "heading",
-            "text": "七、沪深港通的机制与约束"
+            "text": "四、沪深港通的机制与约束"
         },
         {
             "type": "paragraph",
@@ -149,7 +120,7 @@ export const sq_03_03 = {
         },
         {
             "type": "heading",
-            "text": "八、跨境投资的时区、结算和汇率风险"
+            "text": "五、跨境投资的时区、结算和汇率风险"
         },
         {
             "type": "list",
