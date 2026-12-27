@@ -1,5 +1,5 @@
 /* STOCK QUANT · CHAPTER 21 · SECTION 21.01 */
-export const sq_21_01 = {
+export const undefined = {
     "id": "planned-21-1",
     "title": "基金基础",
     "status": "published",
@@ -73,6 +73,11 @@ export const sq_21_01 = {
             "text": "四、数值案例：申购、持有与赎回"
         },
         {
+            "type": "formula",
+            "latex": "InvestorReturn=\\frac{RedemptionValue+Distributions-SubscriptionCost}{SubscriptionCost}",
+            "explanation": "投资者持有期收益应以实际申购成本为分母，计入赎回到账金额和持有期间分红，并按需要考虑税费。基金净值收益与投资者账户收益不一定相同。"
+        },
+        {
             "type": "paragraph",
             "text": "假设投资者投入10万元，申购费率按1%简化计算，基金申购净额为99000元；申购时单位净值1.25元，可取得79200份。若赎回时单位净值升至1.40元，赎回总额为110880元；若赎回费率为0.5%，赎回后到账约110325.60元。该收益还应结合持有期间分红方式和基金净值已计提的持续性费用理解。"
         },
@@ -127,4 +132,4 @@ export const sq_21_01 = {
         }
     ]
 };
-export default sq_21_01;
+export default undefined;
