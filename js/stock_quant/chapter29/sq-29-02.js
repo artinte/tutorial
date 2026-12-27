@@ -83,6 +83,10 @@ export const sq_29_02 = {
             "text": "二、交易成本分解"
         },
         {
+            "type": "paragraph",
+            "text": "知识边界：第29.1节负责回测引擎、订单状态、账户账本与收益核算；本节负责成交规则、费用参数、参与率和滑点/冲击模型。费用模型输出给回测账本使用，不重复定义净值或收益指标。"
+        },
+        {
             "type": "formula",
             "latex": "TotalCost=Commission+StampDuty+TransferFee+Slippage+Impact",
             "explanation": "费用项目应按市场、证券类别、买卖方向和费率生效日期计算。印花税、佣金最低收费、过户费等规则可能变化，历史回测应加载历史费率版本。"
