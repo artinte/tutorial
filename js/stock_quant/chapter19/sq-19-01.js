@@ -97,22 +97,18 @@ export const sq_19_01 = {
             "text": "数值案例：组合净值从100降至90，随后反弹至96。相对历史峰值100的当前回撤为−4%，样本最大回撤仍为−10%；若只看反弹后的涨幅，会忽略此前的损失路径。波动率描述收益分散程度，回撤描述峰值到谷值的路径损失，VaR/ES则关注给定持有期的尾部损失，三者不能互相替代。"
         },
         {
-            "type": "paragraph",
-            "text": "年化波动率描述收益率围绕均值波动的程度，适合比较同频率、同口径的收益序列；最大回撤描述净值从历史峰值到随后谷值的最大跌幅；VaR描述给定置信水平下的损失分位数，预期损失（ES）则衡量超过该分位点后的平均损失。它们回答的问题不同，不能互相替代。"
-        },
-        {
             "type": "formula",
-            "latex": "\\\\sigma_{ann}=SD(r_t)\\\\sqrt{A}",
+            "latex": "\\sigma_{ann}=SD(r_t)\\sqrt{A}",
             "explanation": "r_t为按固定频率计算的收益率，A为每年观测期数；日频常用约252。年化假设应与交易日历和收益频率一致。"
         },
         {
             "type": "formula",
-            "latex": "DD_t=\\\\frac{NAV_t}{\\\\max_{s\\\\le t}NAV_s}-1,\\\\qquad MDD=\\\\min_t DD_t",
+            "latex": "DD_t=\\frac{NAV_t}{\\max_{s\\le t}NAV_s}-1,\\qquad MDD=\\min_t DD_t",
             "explanation": "NAV为包含现金流处理规则的组合净值。回撤为负数，最大回撤取样本期间最小值；必须说明净值是否扣除费用及分红如何处理。"
         },
         {
             "type": "formula",
-            "latex": "VaR_{\\\\alpha}=-Q_{1-\\\\alpha}(R),\\\\qquad ES_{\\\\alpha}=-E[R\\\\mid R\\\\le Q_{1-\\\\alpha}(R)]",
+            "latex": "VaR_{\\alpha}=-Q_{1-\\alpha}(R),\\qquad ES_{\\alpha}=-E[R\\mid R\\le Q_{1-\\alpha}(R)]",
             "explanation": "R为持有期收益率，α为置信水平（如95%），Q为收益分布分位数。不同资料可能用损失变量定义VaR，使用时必须写清符号约定、持有期和估计方法。"
         },
         {
