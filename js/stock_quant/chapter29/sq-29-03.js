@@ -54,6 +54,10 @@ export const sq_29_03 = {
             "text": "二、波动率、回撤和风险调整收益"
         },
         {
+            "type": "paragraph",
+            "text": "知识边界：第19章建立风险概念、VaR/ES和风险控制方法；本节是回测评价层，统一从策略净值和收益序列计算年化收益、波动率、回撤、Sharpe、Sortino与Calmar，不重复一般风险分类或仓位管理。"
+        },
+        {
             "type": "formula",
             "latex": "Vol_{ann}=Std(r_t)\\sqrt{A}",
             "explanation": "收益频率为日时A常用252；月频A常用12。若收益序列自相关明显，简单平方根时间法可能低估或高估长期风险。"
