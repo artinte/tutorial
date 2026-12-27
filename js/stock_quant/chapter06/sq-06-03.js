@@ -464,13 +464,8 @@ export const sq_06_03 = {
             "text": "它们的核心目的，是回答一个问题： 当前价格相对于上一交易日收盘价格发生了多大变化？"
         },
         {
-            "type": "heading",
-            "text": "涨跌",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
-            "text": "涨跌表示当前价格与昨收之间的价格差。"
+            "text": "涨跌：表示当前价格与昨收之间的价格差。"
         },
         {
             "type": "callout",
@@ -478,13 +473,8 @@ export const sq_06_03 = {
             "content": "昨收：100.00 元 最新：103.00 元 涨跌："
         },
         {
-            "type": "heading",
-            "text": "涨跌幅",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
-            "text": "涨跌幅则进一步把价格变化转换成相对于昨收的比例。"
+            "text": "涨跌幅：进一步把价格变化转换成相对于昨收的比例。"
         },
         {
             "type": "callout",
@@ -507,7 +497,7 @@ export const sq_06_03 = {
         },
         {
             "type": "paragraph",
-            "text": "涨跌和涨跌幅的具体计算方式， 在后面的价格变化课程中会进一步展开。"
+            "text": "涨跌和涨跌幅的精确计算公式、舍入规则及异常值处理，见第6.4节价格变化专题。"
         },
         {
             "type": "heading",
