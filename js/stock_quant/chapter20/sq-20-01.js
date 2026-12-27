@@ -63,15 +63,11 @@ export const sq_20_01 = {
         },
         {
             "type": "paragraph",
-            "text": "数值案例：资产A和B的年化波动率分别为20%和10%，权重各50%，相关系数为0.2。组合方差为0.25×0.04+0.25×0.01+2×0.25×0.2×0.2×0.1=0.0155，组合波动率约12.45%。低于两资产简单加权波动率15%，体现分散化效果；但估计窗口内的相关性不代表压力时期稳定不变。"
-        },
-        {
-            "type": "paragraph",
             "text": "假设组合由资产A和资产B构成，权重分别为60%和40%；年化波动率分别为20%和15%，收益相关系数为0.2。组合波动率不仅是两项波动率的加权平均，还取决于协方差。"
         },
         {
             "type": "formula",
-            "latex": "\\\\sigma_p^2=w_A^2\\\\sigma_A^2+w_B^2\\\\sigma_B^2+2w_Aw_B\\\\rho_{AB}\\\\sigma_A\\\\sigma_B",
+            "latex": "\\sigma_p^2=w_A^2\\sigma_A^2+w_B^2\\sigma_B^2+2w_Aw_B\\rho_{AB}\\sigma_A\\sigma_B",
             "explanation": "两资产组合方差公式。ρ为收益相关系数；当相关性小于1时，分散化可能降低组合波动，但不保证在所有市场状态下都有效。"
         },
         {
@@ -84,12 +80,12 @@ export const sq_20_01 = {
         },
         {
             "type": "formula",
-            "latex": "\\\\sigma_p=\\\\sqrt{w^\\\\top\\\\Sigma w}",
+            "latex": "\\sigma_p=\\sqrt{w^\\top\\Sigma w}",
             "explanation": "w为资产权重向量，Σ为收益协方差矩阵。协方差矩阵应使用一致的收益频率和估计窗口，并检查样本不足、极端值和结构变化。"
         },
         {
             "type": "formula",
-            "latex": "MRC_i=\\\\frac{(\\\\Sigma w)_i}{\\\\sigma_p},\\\\qquad RC_i=w_i\\\\times MRC_i",
+            "latex": "MRC_i=\\frac{(\\Sigma w)_i}{\\sigma_p},\\qquad RC_i=w_i\\times MRC_i",
             "explanation": "MRC_i为第i项资产对组合波动率的边际贡献，RC_i为其总风险贡献；各资产风险贡献之和等于组合波动率。"
         },
         {
