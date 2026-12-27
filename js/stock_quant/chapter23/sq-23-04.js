@@ -92,7 +92,7 @@ export const sq_23_04 = {
         },
         {
             "type": "formula",
-            "latex": "Delay_k=min(Delay_{max},Delay_0\\\\times 2^k)+Jitter",
+            "latex": "Delay_k=min(Delay_{max},Delay_0\\times 2^k)+Jitter",
             "explanation": "指数退避用于暂时性失败。Jitter用于打散多个任务的重试时间；生产实现还应设置最大尝试次数、总耗时上限和可重试错误白名单。"
         },
         {
