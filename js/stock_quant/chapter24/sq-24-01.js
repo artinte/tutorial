@@ -57,6 +57,10 @@ export const sq_24_01 = {
         },
         {
             "type": "paragraph",
+            "text": "知识边界：本节讲环境、依赖和项目结构；第24.4节讲数据持久化、事务、测试和性能。本节不展开数据库工程实现，重点确保研究脚本能在干净环境中复现。"
+        },
+        {
+            "type": "paragraph",
             "text": "环境配置应当从项目目录开始，并记录Python版本、依赖版本和操作系统信息。Windows PowerShell与macOS/Linux的激活命令不同，团队应在README中提供对应命令。"
         },
         {
