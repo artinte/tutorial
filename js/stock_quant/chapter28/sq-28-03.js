@@ -110,11 +110,6 @@ export const sq_28_03 = {
             "content": "def rebalance_members(scores, current_holdings, buy_n, keep_n):\n    if buy_n <= 0 or keep_n < buy_n:\n        raise ValueError(\"require keep_n >= buy_n > 0\")\n    ranked = scores.dropna().sort_values(ascending=False, kind=\"mergesort\")\n    buy_set = set(ranked.head(buy_n).index)\n    keep_set = set(ranked.head(keep_n).index)\n    retained = set(current_holdings) & keep_set\n    return retained | buy_set\n\nimport pandas as pd\nscore = pd.Series({\"A\": 0.9, \"B\": 0.8, \"C\": 0.7, \"D\": 0.6})\nassert rebalance_members(score, {\"C\", \"D\"}, buy_n=2, keep_n=3) == {\"A\", \"B\", \"C\"}"
         },
         {
-            "type": "practice",
-            "title": "本节实践",
-            "content": "定义一个月度选股策略的买入阈值、持有缓冲区、卖出条件、最短持有期和停牌/退市风险优先级。画出从信号生成到下一交易日订单的时间线。"
-        },
-        {
             "type": "heading",
             "text": "五、策略接口与信号输出契约"
         },
@@ -131,6 +126,11 @@ export const sq_28_03 = {
         {
             "type": "paragraph",
             "text": "策略输出与后续模块的边界是：第28.4节根据评分和约束计算目标权重；第29章将目标权重转换为回测订单并模拟成交；第33章负责真实交易中的风控、券商接口、订单状态和账户对账。"
+        },
+        {
+            "type": "practice",
+            "title": "本节实践",
+            "content": "定义一个月度选股策略的买入阈值、持有缓冲区、卖出条件、最短持有期和停牌/退市风险优先级。画出从信号生成到下一交易日订单的时间线。"
         }
     ]
 };
