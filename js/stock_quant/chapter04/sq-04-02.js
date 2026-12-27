@@ -104,7 +104,7 @@ export const sq_04_02 = {
         },
         {
             "type": "heading",
-            "text": "七、委托价格不等于成交价格"
+            "text": "六、委托价格不等于成交价格"
         },
         {
             "type": "paragraph",
