@@ -33,12 +33,12 @@ export const sq_08_04 = {
         },
         {
             "type": "formula",
-            "latex": "Middle_t=SMA_n(P_t),\\\\quad Upper_t=Middle_t+k\\\\sigma_n,\\\\quad Lower_t=Middle_t-k\\\\sigma_n",
+            "latex": "Middle_t=SMA_n(P_t),\\quad Upper_t=Middle_t+k\\sigma_n,\\quad Lower_t=Middle_t-k\\sigma_n",
             "explanation": "常见设置为n=20、k=2，但参数不是固定真理。标准差计算使用样本或总体口径、价格是否复权和窗口定义，都会影响上下轨。"
         },
         {
             "type": "formula",
-            "latex": "Bandwidth=\\\\frac{Upper-Lower}{Middle},\\\\qquad PercentB=\\\\frac{P-Lower}{Upper-Lower}",
+            "latex": "Bandwidth=\\frac{Upper-Lower}{Middle},\\qquad PercentB=\\frac{P-Lower}{Upper-Lower}",
             "explanation": "带宽描述通道宽度，PercentB描述价格在上下轨之间的位置。若上下轨重合，PercentB需定义异常处理。"
         },
         {
@@ -51,7 +51,7 @@ export const sq_08_04 = {
         },
         {
             "type": "formula",
-            "latex": "TR_t=\\\\max(H_t-L_t,|H_t-C_{t-1}|,|L_t-C_{t-1}|)",
+            "latex": "TR_t=\\max(H_t-L_t,|H_t-C_{t-1}|,|L_t-C_{t-1}|)",
             "explanation": "真实波幅TR同时考虑当日区间和相对前收盘价的跳空。ATR通常使用Wilder平滑或滚动平均，必须说明实现口径。"
         },
         {
@@ -64,7 +64,7 @@ export const sq_08_04 = {
         },
         {
             "type": "formula",
-            "latex": "HV_n=SD(r_t,r_{t-1},...,r_{t-n+1})\\\\times\\\\sqrt{252}",
+            "latex": "HV_n=SD(r_t,r_{t-1},...,r_{t-n+1})\\times\\sqrt{252}",
             "explanation": "以日收益标准差估计的年化历史波动率示例。若使用周收益、月收益或不同市场交易日历，年化因子应相应调整。"
         },
         {
