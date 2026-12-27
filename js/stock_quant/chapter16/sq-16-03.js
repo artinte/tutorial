@@ -58,6 +58,14 @@ export const sq_16_03 = {
             "explanation": "EV/EBITDA以企业价值除以息税折旧摊销前利润，适合比较资本结构不同的经营企业，但不反映资本开支和营运资本的全部现金消耗。"
         },
         {
+            "type": "heading",
+            "text": "六、从企业价值倍数到股权价值"
+        },
+        {
+            "type": "paragraph",
+            "text": "EV/EBITDA等企业价值倍数与PE的分子、分母不同。企业价值通常从股权市值出发，加上有息债务、少数股东权益等，再扣除现金及非经营性金融资产；EBITDA是息税折旧摊销前利润。比较时必须统一租赁负债、少数股东权益、现金范围和会计准则口径。不能将EV/EBITDA倍数直接乘以归母净利润。"
+        },
+        {
             "type": "formula",
             "latex": "EV/Sales=EnterpriseValue/Revenue_{TTM}",
             "explanation": "EV/Sales用企业价值与营业收入比较，适合利润暂低的企业，但必须结合未来利润率、资本开支、净债务和现金消耗判断。"
