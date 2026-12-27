@@ -90,12 +90,12 @@ export const sq_27_01 = {
         },
         {
             "type": "formula",
-            "latex": "X_{i,t}^{(k)}=f_k(Data_{i,\\\\le t}^{PIT})",
+            "latex": "X_{i,t}^{(k)}=f_k(Data_{i,\\le t}^{PIT})",
             "explanation": "证券i在决策时点t的第k个因子，只能由t时点已可得的数据计算。对于财务字段，使用公告可得时间和版本过滤；对于收盘价信号，若收盘后计算，则最早只能用于下一可交易时点。"
         },
         {
             "type": "formula",
-            "latex": "Y_{i,t,h}=\\\\frac{TRI_{i,t+h}}{TRI_{i,t}}-1",
+            "latex": "Y_{i,t,h}=\\frac{TRI_{i,t+h}}{TRI_{i,t}}-1",
             "explanation": "未来h期总回报标签。TRI应考虑分红等公司行为，且标签区间必须严格位于决策时点之后。若使用开盘成交策略，标签起点应与真实可成交价格定义一致。"
         },
         {
