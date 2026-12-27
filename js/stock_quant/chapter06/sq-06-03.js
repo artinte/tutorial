@@ -1389,7 +1389,7 @@ export const sq_06_03 = {
         },
         {
             "type": "heading",
-            "text": "五、行情终端与数据查询"
+            "text": "四、行情口径与基础质量检查：字段、时间、复权与异常值"
         },
         {
             "type": "paragraph",
