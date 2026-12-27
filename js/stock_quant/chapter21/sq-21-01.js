@@ -57,7 +57,7 @@ export const sq_21_01 = {
         },
         {
             "type": "formula",
-            "latex": "NAV_{unit}=\\\\frac{\\\\text{Total Net Assets}}{\\\\text{Fund Shares}}",
+            "latex": "NAV_{unit}=\\frac{\\text{Total Net Assets}}{\\text{Fund Shares}}",
             "explanation": "单位净值为基金资产净值除以基金份额。净值通常已反映基金资产价格变化和按会计规则计提的费用，但投资者实际收益还受到申购赎回费、分红方式和交易价格影响。"
         },
         {
@@ -76,16 +76,6 @@ export const sq_21_01 = {
             "type": "formula",
             "latex": "InvestorReturn=\\frac{RedemptionValue+Distributions-SubscriptionCost}{SubscriptionCost}",
             "explanation": "投资者持有期收益以实际申购成本为分母，计入赎回到账金额和持有期间分红，并按需要考虑税费。基金净值收益与投资者账户收益不一定相同。"
-        },
-        {
-            "type": "formula",
-            "latex": "InvestorReturn=\\frac{RedemptionValue+Distributions-SubscriptionCost}{SubscriptionCost}",
-            "explanation": "投资者持有期收益以实际申购成本为分母，计入赎回到账金额和持有期间分红，并按需要考虑税费。基金净值收益与投资者账户收益不一定相同。"
-        },
-        {
-            "type": "formula",
-            "latex": "InvestorReturn=\\frac{RedemptionValue+Distributions-SubscriptionCost}{SubscriptionCost}",
-            "explanation": "投资者持有期收益应以实际申购成本为分母，计入赎回到账金额和持有期间分红，并按需要考虑税费。基金净值收益与投资者账户收益不一定相同。"
         },
         {
             "type": "paragraph",
