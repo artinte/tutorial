@@ -38,6 +38,10 @@ export const sq_08_02 = {
         },
         {
             "type": "paragraph",
+            "text": "知识边界：本节负责均线的计算、参数、排列、交叉、滞后性和实务阅读；第8.1节只建立技术分析框架，MACD、KDJ、RSI、布林带等其他指标分别在后续模块展开。均线是历史价格的平滑结果，不是独立预测模型。"
+        },
+        {
+            "type": "paragraph",
             "text": "移动平均线是股票技术分析中最基础、 也最常见的指标之一。 本篇从最简单的 MA 开始， 理解移动平均线的计算方法， 认识 MA5、MA10、MA20、MA60 分别代表什么， 并进一步学习均线的方向、 排列、交叉以及与股票价格之间的关系。"
         },
         {
@@ -81,6 +85,22 @@ export const sq_08_02 = {
         {
             "type": "paragraph",
             "text": "最常见的移动平均线是 简单移动平均线， 英文是 SMA。"
+        },
+        {
+            "type": "formula",
+            "text": "SMA_N(t)=\\frac{1}{N}\\sum_{i=0}^{N-1}P_{t-i}"
+        },
+        {
+            "type": "paragraph",
+            "text": "P为各交易日收盘价，N为窗口长度。SMA对窗口内每个价格赋予相同权重；新交易日进入窗口时，最早的价格退出窗口。"
+        },
+        {
+            "type": "formula",
+            "text": "EMA_t=\\alpha P_t+(1-\\alpha)EMA_{t-1},\\qquad \\alpha=\\frac{2}{N+1}"
+        },
+        {
+            "type": "paragraph",
+            "text": "EMA对近期价格赋予更高权重，初始值需要按约定初始化。不同软件对复权价格、停牌日和初始化窗口的处理可能不同，比较指标时必须统一计算口径。"
         },
         {
             "type": "paragraph",
@@ -155,10 +175,6 @@ export const sq_08_02 = {
             "content": "周期越短 → 对价格越敏感。 周期越长 → 越平滑、反应越慢。"
         },
         {
-            "type": "heading",
-            "text": "四、什么是 MA5？"
-        },
-        {
             "type": "paragraph",
             "text": "MA5 是最近 5 个交易日收盘价的平均值。"
         },
@@ -192,10 +208,6 @@ export const sq_08_02 = {
             "text": "如果股票价格只是短暂上涨几天， MA5 也可能迅速改变方向。"
         },
         {
-            "type": "heading",
-            "text": "五、什么是 MA10？"
-        },
-        {
             "type": "paragraph",
             "text": "MA10 是最近 10 个交易日收盘价的平均值。"
         },
@@ -225,10 +237,6 @@ export const sq_08_02 = {
             "text": "均线本质上是对已经发生的价格数据进行计算， 它属于一种 滞后型指标。"
         },
         {
-            "type": "heading",
-            "text": "六、什么是 MA20？"
-        },
-        {
             "type": "paragraph",
             "text": "MA20 是最近 20 个交易日收盘价的平均值。"
         },
@@ -256,10 +264,6 @@ export const sq_08_02 = {
         {
             "type": "paragraph",
             "text": "这里需要注意： 这只是对历史价格状态的描述， 并不是对未来价格的预测。"
-        },
-        {
-            "type": "heading",
-            "text": "七、什么是 MA60？"
         },
         {
             "type": "paragraph",
@@ -296,7 +300,7 @@ export const sq_08_02 = {
         },
         {
             "type": "heading",
-            "text": "八、MA5、MA10、MA20、MA60 有什么区别？"
+            "text": "四、四条常用均线的观察周期与适用范围"
         },
         {
             "type": "paragraph",
@@ -360,27 +364,12 @@ export const sq_08_02 = {
             "text": "学习均线时， 第一个需要观察的并不是 “价格有没有碰到均线”， 而是： 均线本身正在往哪里走。"
         },
         {
-            "type": "heading",
-            "text": "1. 均线向上",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "如果一条均线从左向右逐渐向上， 说明这段时间的平均价格正在提高。"
         },
         {
-            "type": "heading",
-            "text": "2. 均线向下",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "如果均线从左向右逐渐向下， 说明这段时间的平均价格正在下降。"
-        },
-        {
-            "type": "heading",
-            "text": "3. 均线走平",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -573,27 +562,12 @@ export const sq_08_02 = {
             "text": "除了观察均线之间的关系， 我们还可以观察： 当前股票价格位于均线的什么位置。"
         },
         {
-            "type": "heading",
-            "text": "1. 股价在均线上方",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "如果当前价格高于 MA20， 说明当前价格高于最近 20 个交易日的平均收盘价格。"
         },
         {
-            "type": "heading",
-            "text": "2. 股价在均线下方",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "如果当前价格低于 MA20， 说明当前价格低于最近 20 个交易日的平均收盘价格。"
-        },
-        {
-            "type": "heading",
-            "text": "3. 股价与均线交叉",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -776,36 +750,16 @@ export const sq_08_02 = {
             "text": "二十、学习均线时最容易出现哪些误区？"
         },
         {
-            "type": "heading",
-            "text": "1. 认为金叉一定上涨",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "金叉只是两条均线发生相对位置变化， 并不能保证未来价格一定上涨。"
-        },
-        {
-            "type": "heading",
-            "text": "2. 认为死叉一定下跌",
-            "numbering": false
         },
         {
             "type": "paragraph",
             "text": "死叉同样只是历史价格形成的一种结构， 并不是未来价格变化的确定结果。"
         },
         {
-            "type": "heading",
-            "text": "3. 认为 MA20 就一定代表一个月",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "MA20 是 20 个交易日的平均价格， 不能简单等同于自然月。"
-        },
-        {
-            "type": "heading",
-            "text": "4. 认为均线越长越准确",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -814,11 +768,6 @@ export const sq_08_02 = {
         {
             "type": "paragraph",
             "text": "长周期均线更加平滑， 但同时反应也更加缓慢。"
-        },
-        {
-            "type": "heading",
-            "text": "5. 只看均线，不看价格",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -1040,6 +989,11 @@ export const sq_08_02 = {
             "type": "callout",
             "title": "技术分析 · 均线基础",
             "content": "MA5、MA10、MA20、MA60 是认识股票趋势和价格结构的基础工具。 下一步可以继续学习： K 线形态、成交量、 MACD、RSI、布林带等技术指标。"
+        },
+        {
+            "type": "practice",
+            "title": "本节实践：手工计算并解释四条均线",
+            "content": "给定一只股票至少60个交易日的收盘价，手工复算MA5、MA10、MA20和MA60，并任选一个交易日计算MA5。比较SMA与EMA对最新价格变化的反应，识别金叉/死叉出现时的滞后性，说明这些状态不能保证未来涨跌。"
         }
     ]
 };
