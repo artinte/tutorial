@@ -53,7 +53,7 @@ export const sq_21_04 = {
         },
         {
             "type": "formula",
-            "latex": "ActiveReturn=R_{Fund}-R_{Benchmark},\\\\qquad IR=\\\\frac{Annualized(ActiveReturn)}{TrackingError}",
+            "latex": "ActiveReturn=R_{Fund}-R_{Benchmark},\\qquad IR=\\frac{Annualized(ActiveReturn)}{TrackingError}",
             "explanation": "主动收益和信息比率需要使用一致的频率、基准、费用口径和经理任职区间。IR不能脱离最大回撤、流动性和策略容量单独解释。"
         },
         {
