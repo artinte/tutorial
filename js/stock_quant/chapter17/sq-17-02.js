@@ -211,7 +211,6 @@ export const sq_17_02 = {
                     "",
                     "66.79"
                 ]
-            }
         },
         {
             "type": "paragraph",
