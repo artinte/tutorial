@@ -96,7 +96,7 @@ export const sq_05_03 = {
         },
         {
             "type": "heading",
-            "text": "八、行业与主题指数的使用边界"
+            "text": "五、行业与主题指数的使用边界"
         },
         {
             "type": "paragraph",
