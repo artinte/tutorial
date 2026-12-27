@@ -70,7 +70,7 @@ export const sq_22_03 = {
         },
         {
             "type": "formula",
-            "latex": "N=\\\\frac{h\\\\times\\\\beta_p\\\\times V_p}{F\\\\times M}",
+            "latex": "N=\\frac{h\\times\\beta_p\\times V_p}{F\\times M}",
             "explanation": "N为期货合约数量，h为目标对冲比例，βp为组合Beta，Vp为组合市值，F为期货价格，M为合约乘数。计算结果需取整，并考虑合约最小单位和实际风险目标。"
         },
         {
