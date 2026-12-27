@@ -1,5 +1,5 @@
 /* STOCK QUANT · CHAPTER 18 · SECTION 18.5 */
-export const sq_18_05 = {
+export const undefined = {
     "id": "planned-18-5",
     "title": "投资研究案例",
     "status": "published",
@@ -213,4 +213,4 @@ export const sq_18_05 = {
         }
     ]
 };
-export default sq_18_05;
+export default undefined;
