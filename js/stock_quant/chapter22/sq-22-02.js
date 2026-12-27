@@ -29,7 +29,7 @@ export const sq_22_02 = {
     "content": [
         {
             "type": "heading",
-            "text": "一、股指期货合约与基差"
+            "text": "一、股指期货与期权的基础框架"
         },
         {
             "type": "paragraph",
@@ -41,42 +41,20 @@ export const sq_22_02 = {
             "explanation": "基差的一种常见定义。也有市场采用现货减期货的相反符号，使用时必须声明方向。"
         },
         {
-            "type": "heading",
-            "text": "二、看涨期权与看跌期权"
-        },
-        {
             "type": "paragraph",
             "text": "看涨期权赋予买方在约定期限内按执行价买入标的的权利；看跌期权赋予买方按执行价卖出标的的权利。期权买方支付权利金，最大损失通常为权利金；卖方收取权利金但承担相应履约义务，风险可能显著更大。"
-        },
-        {
-            "type": "formula",
-            "latex": "CallPayoff=\\max(S_T-K,0),\\quad PutPayoff=\\max(K-S_T,0)",
-            "explanation": "到期时看涨和看跌期权买方的内在价值，不包含已支付权利金和交易成本。"
-        },
-        {
-            "type": "heading",
-            "text": "三、Delta、Gamma、Theta与Vega"
         },
         {
             "type": "paragraph",
             "text": "Delta衡量期权价格对标的价格变化的敏感度；Gamma衡量Delta对标的价格的变化率；Theta近似表示时间流逝对期权价格的影响；Vega衡量期权价格对隐含波动率变化的敏感度。希腊字母是局部敏感度，不是固定不变的风险数值。"
         },
         {
-            "type": "heading",
-            "text": "四、波动率与期权定价"
-        },
-        {
             "type": "paragraph",
             "text": "期权价值由标的价格、执行价、剩余期限、利率、股息和波动率等因素共同决定。隐含波动率是将市场期权价格代入定价模型反推出的波动率，不等于未来真实波动率。流动性不足、买卖价差大和事件风险会影响隐含波动率解释。"
         },
         {
-            "type": "practice",
-            "title": "本节实践",
-            "content": "构造一个保护性看跌期权示例，计算不同到期指数水平下的组合损益，并说明权利金、执行价和到期时间如何影响保护成本。"
-        },
-        {
             "type": "heading",
-            "text": "五、股指期货基差与理论价格"
+            "text": "二、股指期货基差与理论价格"
         },
         {
             "type": "formula",
@@ -89,7 +67,7 @@ export const sq_22_02 = {
         },
         {
             "type": "heading",
-            "text": "六、期权到期损益与盈亏平衡点"
+            "text": "三、期权到期损益与盈亏平衡点"
         },
         {
             "type": "formula",
@@ -102,7 +80,7 @@ export const sq_22_02 = {
         },
         {
             "type": "heading",
-            "text": "七、希腊字母是局部敏感度"
+            "text": "四、希腊字母是局部敏感度"
         },
         {
             "type": "formula",
@@ -115,7 +93,7 @@ export const sq_22_02 = {
         },
         {
             "type": "heading",
-            "text": "八、历史波动率与隐含波动率"
+            "text": "五、历史波动率与隐含波动率"
         },
         {
             "type": "paragraph",
