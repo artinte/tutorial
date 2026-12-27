@@ -97,7 +97,7 @@ export const sq_15_03 = {
         },
         {
             "type": "formula",
-            "latex": "EV = \\\\text{Equity Value} + \\\\text{Net Debt} + \\\\text{Other Claims}",
+            "latex": "EV = \\text{Equity Value} + \\text{Net Debt} + \\text{Other Claims}",
             "explanation": "这是估值桥接的概念表达。净债务通常由有息负债减去可用于偿债的超额现金构成；具体项目需按估值口径核实，不能把全部账面现金都视为可扣除现金。"
         },
         {
