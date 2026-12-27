@@ -29,49 +29,7 @@ export const sq_10_01 = {
     "content": [
         {
             "type": "heading",
-            "text": "一、行业分类体系与口径"
-        },
-        {
-            "type": "paragraph",
-            "text": "行业分类用于把公司归入可比较的经济活动类别。不同体系可能按主营业务、收入来源、产业链位置或投资主题分类，结果不一定一致。多元化公司可能横跨多个行业，研究时应同时保留官方分类和按业务拆分的研究分类。"
-        },
-        {
-            "type": "heading",
-            "text": "二、行业生命周期"
-        },
-        {
-            "type": "paragraph",
-            "text": "行业可经历导入、成长、成熟和衰退等阶段，但阶段并非严格线性。技术突破、政策变化、替代品和供给退出可能改变行业发展路径。判断生命周期要观察需求增速、渗透率、竞争者数量、利润率和资本开支。"
-        },
-        {
-            "type": "heading",
-            "text": "三、市场空间与渗透率"
-        },
-        {
-            "type": "formula",
-            "latex": "MarketSize=PotentialCustomers×Penetration×AnnualSpendPerCustomer",
-            "explanation": "市场规模估算的简化框架。必须明确潜在客户边界、渗透率定义、单客支出和可服务市场范围。"
-        },
-        {
-            "type": "paragraph",
-            "text": "TAM、SAM和SOM分别描述理论总市场、企业能够服务的市场和现实可获取的市场。宏大市场空间不代表单家公司可以获得相应收入，必须进一步估计客户、份额、产能和商业化路径。"
-        },
-        {
-            "type": "heading",
-            "text": "四、数据来源与交叉验证"
-        },
-        {
-            "type": "paragraph",
-            "text": "行业研究可使用统计部门、行业协会、交易所公告、公司年报、海关数据、招投标、价格数据库和产业调研。不同来源的统计范围、样本和单位可能不同，应交叉验证并保留原始口径。"
-        },
-        {
-            "type": "practice",
-            "title": "本节实践",
-            "content": "选择一个细分行业，建立分类口径、生命周期判断、市场空间测算和数据来源清单，并标记哪些数字是事实、估算或假设。"
-        },
-        {
-            "type": "heading",
-            "text": "五、行业市场空间：TAM、SAM与SOM"
+            "text": "一、行业市场空间：TAM、SAM与SOM"
         },
         {
             "type": "paragraph",
@@ -88,7 +46,7 @@ export const sq_10_01 = {
         },
         {
             "type": "heading",
-            "text": "六、行业生命周期与研究重点"
+            "text": "二、行业生命周期与研究重点"
         },
         {
             "type": "table",
@@ -127,7 +85,7 @@ export const sq_10_01 = {
         },
         {
             "type": "heading",
-            "text": "七、行业分类口径与数据可比性"
+            "text": "三、行业分类口径与数据可比性"
         },
         {
             "type": "paragraph",
@@ -135,7 +93,7 @@ export const sq_10_01 = {
         },
         {
             "type": "heading",
-            "text": "八、行业研究的信息来源与交叉验证"
+            "text": "四、行业研究的信息来源与交叉验证"
         },
         {
             "type": "list",
