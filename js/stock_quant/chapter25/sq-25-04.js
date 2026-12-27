@@ -76,12 +76,12 @@ export const sq_25_04 = {
         },
         {
             "type": "formula",
-            "latex": "AR(1):\\\\quad X_t=c+\\\\phi X_{t-1}+\\\\epsilon_t",
+            "latex": "AR(1):\\quad X_t=c+\\phi X_{t-1}+\\epsilon_t",
             "explanation": "一阶自回归模型。若|φ|小于1且其他条件成立，序列具有稳定的均值回归特征；参数估计和模型诊断仍需检验残差。"
         },
         {
             "type": "formula",
-            "latex": "ARIMA(p,d,q):\\\\quad \\\\phi(L)(1-L)^dX_t=c+\\\\theta(L)\\\\epsilon_t",
+            "latex": "ARIMA(p,d,q):\\quad \\phi(L)(1-L)^dX_t=c+\\theta(L)\\epsilon_t",
             "explanation": "ARIMA通过差分处理非平稳性，再用AR和MA结构描述动态关系。模型阶数应通过训练区间、残差诊断和样本外预测共同选择。"
         },
         {
