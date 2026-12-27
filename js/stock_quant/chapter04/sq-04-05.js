@@ -75,7 +75,7 @@ export const sq_04_05 = {
         },
         {
             "type": "heading",
-            "text": "七、除权除息与投资收益口径"
+            "text": "四、除权除息与投资收益口径"
         },
         {
             "type": "paragraph",
