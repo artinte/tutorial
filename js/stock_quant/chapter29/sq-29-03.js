@@ -100,7 +100,7 @@ export const sq_29_03 = {
         },
         {
             "type": "formula",
-            "latex": "Expectancy=p_w\\\\bar G-(1-p_w)\\\\bar L-C",
+            "latex": "Expectancy=p_w\\bar G-(1-p_w)\\bar L-C",
             "explanation": "p_w为盈利交易概率，G为平均盈利金额，L为平均亏损金额的绝对值，C为每笔交易的平均成本。该期望值应按同一交易单位和费用口径计算，且不替代对尾部损失和资金占用的分析。"
         },
         {
