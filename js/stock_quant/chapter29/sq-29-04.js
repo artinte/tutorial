@@ -62,6 +62,10 @@ export const sq_29_04 = {
             "text": "三、毛收益到净收益"
         },
         {
+            "type": "paragraph",
+            "text": "知识边界：本节将策略收益与基准比较，并把毛收益转成净收益；第20.4节负责组合的行业配置、选股和因子归因。本节强调策略级基准匹配和成本后结果，不重复Brinson归因公式。"
+        },
+        {
             "type": "formula",
             "latex": "NetReturn=GrossReturn-Commission-StampDuty-TransferFee-Slippage-Impact",
             "explanation": "这是便于分析的近似拆分。费用和滑点应按成交逐笔计量，再汇总到组合收益；复利账户中不能简单将全年成本金额直接减到年收益率上，需按资金和时点折算。"
