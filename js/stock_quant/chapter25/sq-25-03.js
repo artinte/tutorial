@@ -63,7 +63,7 @@ export const sq_25_03 = {
         },
         {
             "type": "formula",
-            "latex": "SE(\\\\bar X)=\\\\frac{s}{\\\\sqrt n}",
+            "latex": "SE(\\bar X)=\\frac{s}{\\sqrt n}",
             "explanation": "在独立同分布近似下，样本均值标准误等于样本标准差除以样本量平方根。金融时间序列存在自相关时，需使用适当的稳健标准误或区块自助法。"
         },
         {
@@ -76,7 +76,7 @@ export const sq_25_03 = {
         },
         {
             "type": "formula",
-            "latex": "t=\\\\frac{\\\\hat\\\\theta-\\\\theta_0}{SE(\\\\hat\\\\theta)}",
+            "latex": "t=\\frac{\\hat\\theta-\\theta_0}{SE(\\hat\\theta)}",
             "explanation": "检验统计量的简化表达。具体临界值取决于分布、自由度、单双侧检验和标准误估计方式。"
         },
         {
