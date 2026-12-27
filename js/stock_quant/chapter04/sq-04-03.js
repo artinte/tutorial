@@ -38,15 +38,6 @@ export const sq_04_03 = {
     "objectives": [],
     "content": [
         {
-            "type": "formula",
-            "latex": "P_{up}=RoundToTick(P_{ref}(1+L)),\\\\qquad P_{down}=RoundToTick(P_{ref}(1-L))",
-            "explanation": "P_ref为交易所规则指定的参考价格，L为该证券当日适用的涨跌幅比例，RoundToTick表示按最小报价单位和交易所规定的价格取整规则处理。该式是通用示意，实际边界必须按证券类别、交易状态和交易所当日规则确定。"
-        },
-        {
-            "type": "paragraph",
-            "text": "数值示例：若参考价格为20.00元、适用涨跌幅比例为10%、最小报价单位为0.01元，则简化计算得到涨停价22.00元、跌停价18.00元。若参考价格、比例或取整规则不同，结果也会变化；新股上市、风险警示证券、退市整理及特殊交易安排不能直接套用这一示例。"
-        },
-        {
             "type": "heading",
             "text": "一、价格限制的含义与边界",
             "numbering": false
@@ -189,6 +180,19 @@ export const sq_04_03 = {
         {
             "type": "paragraph",
             "text": "股票可能上涨 2%、上涨 5%， 也可能下跌 3%， 甚至可能完全没有涨跌。"
+        },
+        {
+            "type": "heading",
+            "text": "二、涨跌停价格的计算与适用规则"
+        },
+        {
+            "type": "formula",
+            "latex": "P_{up}=RoundToTick(P_{ref}(1+L)),\\\\qquad P_{down}=RoundToTick(P_{ref}(1-L))",
+            "explanation": "P_ref为交易所规则指定的参考价格，L为该证券当日适用的涨跌幅比例，RoundToTick表示按最小报价单位和交易所规定的价格取整规则处理。该式是通用示意，实际边界必须按证券类别、交易状态和交易所当日规则确定。"
+        },
+        {
+            "type": "paragraph",
+            "text": "数值示例：若参考价格为20.00元、适用涨跌幅比例为10%、最小报价单位为0.01元，则简化计算得到涨停价22.00元、跌停价18.00元。若参考价格、比例或取整规则不同，结果也会变化；新股上市、风险警示证券、退市整理及特殊交易安排不能直接套用这一示例。"
         },
         {
             "type": "heading",
