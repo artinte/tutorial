@@ -42,7 +42,7 @@ export const sq_05_02 = {
         },
         {
             "type": "heading",
-            "text": "五、宽基指数的覆盖范围与规模分层"
+            "text": "二、宽基指数的覆盖范围与规模分层"
         },
         {
             "type": "table",
@@ -86,7 +86,7 @@ export const sq_05_02 = {
         },
         {
             "type": "heading",
-            "text": "六、指数名称相近不代表样本和权重相同"
+            "text": "三、指数名称相近不代表样本和权重相同"
         },
         {
             "type": "paragraph",
@@ -94,7 +94,7 @@ export const sq_05_02 = {
         },
         {
             "type": "heading",
-            "text": "七、用指数比较市场表现的正确方法"
+            "text": "四、用指数比较市场表现的正确方法"
         },
         {
             "type": "list",
