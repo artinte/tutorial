@@ -73,7 +73,7 @@ export const sq_13_01 = {
         },
         {
             "type": "heading",
-            "text": "三、先统一财务指标的计算口径"
+            "text": "二、先统一财务指标的计算口径"
         },
         {
             "type": "paragraph",
@@ -90,7 +90,7 @@ export const sq_13_01 = {
         },
         {
             "type": "heading",
-            "text": "四、利润率：从产品盈利空间到股东最终收益"
+            "text": "三、利润率：从产品盈利空间到股东最终收益"
         },
         {
             "type": "formula",
@@ -107,7 +107,7 @@ export const sq_13_01 = {
         },
         {
             "type": "heading",
-            "text": "五、ROE、ROA 与 ROIC：分清股东回报和经营回报"
+            "text": "四、ROE、ROA 与 ROIC：分清股东回报和经营回报"
         },
         {
             "type": "formula",
@@ -129,7 +129,7 @@ export const sq_13_01 = {
         },
         {
             "type": "heading",
-            "text": "六、杜邦分析：用分解定位 ROE 的来源"
+            "text": "五、杜邦分析：用分解定位 ROE 的来源"
         },
         {
             "type": "formula",
@@ -150,7 +150,7 @@ export const sq_13_01 = {
         },
         {
             "type": "heading",
-            "text": "七、真实案例：美的集团 2024 年盈利指标怎么读"
+            "text": "六、真实案例：美的集团 2024 年盈利指标怎么读"
         },
         {
             "type": "paragraph",
@@ -166,7 +166,7 @@ export const sq_13_01 = {
         },
         {
             "type": "heading",
-            "text": "八、行业比较与常见失真"
+            "text": "七、行业比较与常见失真"
         },
         {
             "type": "list",
@@ -181,7 +181,7 @@ export const sq_13_01 = {
         },
         {
             "type": "heading",
-            "text": "九、转化为量化研究库：指标定义与计算流水线"
+            "text": "八、转化为量化研究库：指标定义与计算流水线"
         },
         {
             "type": "paragraph",
