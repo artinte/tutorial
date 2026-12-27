@@ -357,7 +357,7 @@ export const sq_08_02 = {
         },
         {
             "type": "heading",
-            "text": "九、怎么看均线的方向？"
+            "text": "五、怎么看均线的方向？"
         },
         {
             "type": "paragraph",
@@ -382,7 +382,7 @@ export const sq_08_02 = {
         },
         {
             "type": "heading",
-            "text": "十、什么是均线排列？"
+            "text": "六、什么是均线排列？"
         },
         {
             "type": "paragraph",
@@ -429,7 +429,7 @@ export const sq_08_02 = {
         },
         {
             "type": "heading",
-            "text": "十一、什么是多头排列？"
+            "text": "七、什么是多头排列？"
         },
         {
             "type": "paragraph",
@@ -458,7 +458,7 @@ export const sq_08_02 = {
         },
         {
             "type": "heading",
-            "text": "十二、什么是空头排列？"
+            "text": "八、什么是空头排列？"
         },
         {
             "type": "paragraph",
@@ -487,7 +487,7 @@ export const sq_08_02 = {
         },
         {
             "type": "heading",
-            "text": "十三、什么是金叉？"
+            "text": "九、什么是金叉？"
         },
         {
             "type": "paragraph",
@@ -521,7 +521,7 @@ export const sq_08_02 = {
         },
         {
             "type": "heading",
-            "text": "十四、什么是死叉？"
+            "text": "十、什么是死叉？"
         },
         {
             "type": "paragraph",
@@ -555,7 +555,7 @@ export const sq_08_02 = {
         },
         {
             "type": "heading",
-            "text": "十五、股票价格和均线是什么关系？"
+            "text": "十一、股票价格和均线是什么关系？"
         },
         {
             "type": "paragraph",
@@ -580,7 +580,7 @@ export const sq_08_02 = {
         },
         {
             "type": "heading",
-            "text": "十六、均线为什么经常被用来观察支撑和压力？"
+            "text": "十二、均线为什么经常被用来观察支撑和压力？"
         },
         {
             "type": "paragraph",
@@ -609,7 +609,7 @@ export const sq_08_02 = {
         },
         {
             "type": "heading",
-            "text": "十七、为什么说均线是滞后指标？"
+            "text": "十三、为什么说均线是滞后指标？"
         },
         {
             "type": "paragraph",
@@ -642,7 +642,7 @@ export const sq_08_02 = {
         },
         {
             "type": "heading",
-            "text": "十八、用一组数据理解 MA5"
+            "text": "十四、用一组数据理解 MA5"
         },
         {
             "type": "paragraph",
@@ -685,7 +685,7 @@ export const sq_08_02 = {
         },
         {
             "type": "heading",
-            "text": "十九、如何完整阅读 MA5、MA10、MA20、MA60？"
+            "text": "十五、如何完整阅读 MA5、MA10、MA20、MA60？"
         },
         {
             "type": "paragraph",
@@ -747,7 +747,7 @@ export const sq_08_02 = {
         },
         {
             "type": "heading",
-            "text": "二十、学习均线时最容易出现哪些误区？"
+            "text": "十六、学习均线时最容易出现哪些误区？"
         },
         {
             "type": "paragraph",
@@ -784,7 +784,7 @@ export const sq_08_02 = {
         },
         {
             "type": "heading",
-            "text": "二十一、为什么要同时观察多条均线？"
+            "text": "十七、为什么要同时观察多条均线？"
         },
         {
             "type": "paragraph",
@@ -817,7 +817,7 @@ export const sq_08_02 = {
         },
         {
             "type": "heading",
-            "text": "二十二、均线为什么还需要结合成交量？"
+            "text": "十八、均线为什么还需要结合成交量？"
         },
         {
             "type": "paragraph",
@@ -850,7 +850,7 @@ export const sq_08_02 = {
         },
         {
             "type": "heading",
-            "text": "二十三、在 STOCK LAB 中如何使用移动平均线？"
+            "text": "十九、在 STOCK LAB 中如何使用移动平均线？"
         },
         {
             "type": "paragraph",
@@ -879,7 +879,7 @@ export const sq_08_02 = {
         },
         {
             "type": "heading",
-            "text": "二十四、用一个完整例子理解四条均线"
+            "text": "二十、用一个完整例子理解四条均线"
         },
         {
             "type": "paragraph",
