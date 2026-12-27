@@ -38,6 +38,10 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
+            "text": "知识边界：本节分析历史价格形成的支撑、阻力、突破和结构失效区域；第4.3节讲交易所涨跌幅限制，第8章讲技术指标的计算和信号。支撑阻力是分析区域，不是交易所设定的价格边界，也不是保证反弹或突破的预测点位。"
+        },
+        {
+            "type": "paragraph",
             "text": "支撑与阻力是技术分析中理解价格结构的重要概念。 当价格在某些区域反复出现止跌、反弹、受阻或回落时， 这些区域就值得重点观察。 本课程将从支撑位和阻力位开始， 学习如何观察历史高低点、价格密集区域和整数关口， 并进一步理解突破、假突破以及支撑阻力转换。"
         },
         {
@@ -59,15 +63,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "CONCEPT 01"
-        },
-        {
-            "type": "paragraph",
             "text": "理解价格下方的重要区域。"
-        },
-        {
-            "type": "paragraph",
-            "text": "01"
         },
         {
             "type": "paragraph",
@@ -75,15 +71,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "CONCEPT 02"
-        },
-        {
-            "type": "paragraph",
             "text": "理解价格上方的重要区域。"
-        },
-        {
-            "type": "paragraph",
-            "text": "02"
         },
         {
             "type": "paragraph",
@@ -91,15 +79,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "CONCEPT 03"
-        },
-        {
-            "type": "paragraph",
             "text": "不要把重要价格理解成一条精确的线。"
-        },
-        {
-            "type": "paragraph",
-            "text": "03"
         },
         {
             "type": "paragraph",
@@ -115,15 +95,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 01"
-        },
-        {
-            "type": "paragraph",
             "text": "从历史价格极值寻找重要区域。"
-        },
-        {
-            "type": "paragraph",
-            "text": "04"
         },
         {
             "type": "paragraph",
@@ -131,15 +103,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 02"
-        },
-        {
-            "type": "paragraph",
             "text": "观察价格反复交易的区域。"
-        },
-        {
-            "type": "paragraph",
-            "text": "05"
         },
         {
             "type": "paragraph",
@@ -147,15 +111,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 03"
-        },
-        {
-            "type": "paragraph",
             "text": "观察具有明显价格记忆的整数区域。"
-        },
-        {
-            "type": "paragraph",
-            "text": "06"
         },
         {
             "type": "paragraph",
@@ -171,15 +127,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 04"
-        },
-        {
-            "type": "paragraph",
             "text": "观察价格对重要区域的反复测试。"
-        },
-        {
-            "type": "paragraph",
-            "text": "07"
         },
         {
             "type": "paragraph",
@@ -187,15 +135,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 05"
-        },
-        {
-            "type": "paragraph",
             "text": "不同周期对应不同级别的价格结构。"
-        },
-        {
-            "type": "paragraph",
-            "text": "08"
         },
         {
             "type": "paragraph",
@@ -203,15 +143,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 06"
-        },
-        {
-            "type": "paragraph",
             "text": "从多个角度观察同一个价格区域。"
-        },
-        {
-            "type": "paragraph",
-            "text": "09"
         },
         {
             "type": "paragraph",
@@ -231,15 +163,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "BREAKOUT 01"
-        },
-        {
-            "type": "paragraph",
             "text": "理解价格离开原有交易区域。"
-        },
-        {
-            "type": "paragraph",
-            "text": "10"
         },
         {
             "type": "paragraph",
@@ -247,15 +171,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "BREAKOUT 02"
-        },
-        {
-            "type": "paragraph",
             "text": "理解突破后价格重新回到原区域。"
-        },
-        {
-            "type": "paragraph",
-            "text": "11"
         },
         {
             "type": "paragraph",
@@ -263,15 +179,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "BREAKOUT 03"
-        },
-        {
-            "type": "paragraph",
             "text": "观察突破是否得到后续价格行为确认。"
-        },
-        {
-            "type": "paragraph",
-            "text": "12"
         },
         {
             "type": "paragraph",
@@ -287,15 +195,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 07"
-        },
-        {
-            "type": "paragraph",
             "text": "理解突破后的价格角色变化。"
-        },
-        {
-            "type": "paragraph",
-            "text": "13"
         },
         {
             "type": "paragraph",
@@ -303,15 +203,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 08"
-        },
-        {
-            "type": "paragraph",
             "text": "理解跌破后的价格角色变化。"
-        },
-        {
-            "type": "paragraph",
-            "text": "14"
         },
         {
             "type": "paragraph",
@@ -319,15 +211,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 09"
-        },
-        {
-            "type": "paragraph",
             "text": "从多个时间尺度观察价格区域。"
-        },
-        {
-            "type": "paragraph",
-            "text": "15"
         },
         {
             "type": "paragraph",
