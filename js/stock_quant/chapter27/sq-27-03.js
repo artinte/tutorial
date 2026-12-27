@@ -58,6 +58,10 @@ export const sq_27_03 = {
             "text": "三、反转因子：短期微观结构与长期基本面反转"
         },
         {
+            "type": "paragraph",
+            "text": "知识边界：第8章讲技术指标的计算与图表解释；本节把动量、反转、成长和流动性变量定义为横截面可检验因子，强调形成时点、收益标签和成本约束，不把技术图形信号直接等同于因子收益。"
+        },
+        {
             "type": "formula",
             "latex": "ShortReversal_{1m}=-(TRI_t/TRI_{t-21}-1)",
             "explanation": "短期反转常用最近约一个月收益取反，但会受到买卖价差、涨跌停、停牌复牌和流动性冲击影响。应使用可成交价格并测试交易成本。"
@@ -72,7 +76,7 @@ export const sq_27_03 = {
         },
         {
             "type": "formula",
-            "latex": "RealizedVol_{n}=\\\\sqrt{252}\\\\cdot Std(r_{t-n+1:t})",
+            "latex": "RealizedVol_{n}=\\sqrt{252}\\cdot Std(r_{t-n+1:t})",
             "explanation": "日收益率标准差年化示例。收益率应使用一致的总回报或价格收益定义；样本不足、停牌缺失和异常跳变需按规则处理。"
         },
         {

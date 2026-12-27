@@ -43,6 +43,10 @@ export const sq_11_2 = {
         },
         {
             "type": "paragraph",
+            "text": "知识边界：本节分析企业如何创造价值、定价、获取收入并承担成本；第11.3节进一步判断这种商业模式是否形成可持续竞争优势，第13章用利润率、周转率和现金流验证经营结果。商业模式描述赚钱机制，不等于护城河已经成立。"
+        },
+        {
+            "type": "paragraph",
             "text": "知道公司卖什么还不够。 下一步需要理解： 公司是怎么赚钱的？"
         },
         {
@@ -125,11 +129,26 @@ export const sq_11_2 = {
             "type": "callout",
             "title": "商业模式研究的关键问题",
             "content": "客户为什么购买？公司凭什么收费？收入和利润由哪些环节产生？每增加一单位收入需要增加多少成本和资本？规模扩大后优势会增强还是被复杂度抵消？"
-        }
-,
+        },
         {
             "type": "heading",
             "text": "五、单位经济模型：把商业模式转成每件产品的利润"
+        },
+        {
+            "type": "formula",
+            "latex": "UnitContribution=Price-VariableCost,\\qquad ContributionMargin=\\frac{UnitContribution}{Price}"
+        },
+        {
+            "type": "formula",
+            "latex": "CAC=\\frac{Sales\\ and\\ Marketing\\ Spend}{NewCustomers},\\qquad LTV\\approx ARPU\\times GrossMargin\\times CustomerLife"
+        },
+        {
+            "type": "formula",
+            "latex": "PaybackMonths=\\frac{CAC}{MonthlyARPU\\times GrossMargin}"
+        },
+        {
+            "type": "paragraph",
+            "text": "数值案例：假设单客月均收入ARPU为50元、毛利率40%、平均客户生命周期24个月，则简化LTV约为480元；若获客费用20万元、获得新客户1,000名，CAC为200元，LTV/CAC约2.4倍。单客每月毛利贡献约20元，获客回收期约10个月。该模型是简化口径，实际还应考虑续费率、流失、服务成本、折现和客户分层，不能直接把收入乘生命周期当作现金价值。"
         },
         {
             "type": "paragraph",
@@ -152,6 +171,11 @@ export const sq_11_2 = {
             "title": "本节与财务章节的边界",
             "content": "本节用单位经济解释企业如何赚钱、扩张为何可能失败；第13章负责从历史财报计算实际利润率、周转率和资本回报；第14章再把经验证的经营驱动因素用于未来预测。"
         },
+        {
+            "type": "practice",
+            "title": "本节实践：拆解一家公司的单位经济模型",
+            "content": "选择一家上市公司，明确其产品或服务的计价单位、单价、单位变动成本、获客成本和客户生命周期。若数据无法从公开资料获得，应标注估算或未知，不要编造。计算单位贡献、贡献毛利率、LTV/CAC和获客回收期，并说明模型对价格、成本、留存率的敏感性。"
+        }
     ]
 };
 export default sq_11_2;

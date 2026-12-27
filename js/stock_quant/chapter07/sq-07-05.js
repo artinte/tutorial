@@ -34,7 +34,11 @@ export const sq_07_05 = {
     "content": [
         {
             "type": "heading",
-            "text": "这篇文章学什么？"
+            "text": "一、支撑与阻力：价格区域而非点位"
+        },
+        {
+            "type": "paragraph",
+            "text": "知识边界：本节分析历史价格形成的支撑、阻力、突破和结构失效区域；第4.3节讲交易所涨跌幅限制，第8章讲技术指标的计算和信号。支撑阻力是分析区域，不是交易所设定的价格边界，也不是保证反弹或突破的预测点位。"
         },
         {
             "type": "paragraph",
@@ -54,21 +58,8 @@ export const sq_07_05 = {
             "content": "支撑与阻力首先是 价格结构的观察工具 ， 而不是自动产生买卖信号的指标。 价格到达某个支撑或阻力区域后， 仍然需要观察后续的价格行为。"
         },
         {
-            "type": "heading",
-            "text": "第一阶段：认识支撑与阻力"
-        },
-        {
             "type": "paragraph",
             "text": "支撑和阻力描述的是价格在历史走势中表现出的重要区域。 理解这两个概念， 是后续学习趋势线、价格形态和突破分析的基础。"
-        },
-        {
-            "type": "paragraph",
-            "text": "CONCEPT 01"
-        },
-        {
-            "type": "heading",
-            "text": "什么是支撑位？",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -76,25 +67,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "01"
-        },
-        {
-            "type": "heading",
-            "text": "支撑区域的含义",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
             "text": "当价格下跌到某个区域后， 历史上曾经出现止跌或反弹， 这个区域就可以作为当前分析中的支撑区域。 支撑并不意味着价格一定不会继续下跌。"
-        },
-        {
-            "type": "paragraph",
-            "text": "CONCEPT 02"
-        },
-        {
-            "type": "heading",
-            "text": "什么是阻力位？",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -102,25 +75,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "02"
-        },
-        {
-            "type": "heading",
-            "text": "阻力区域的含义",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
             "text": "当价格上涨到某个区域后， 历史上曾经多次出现受阻或回落， 这个区域就可以作为当前分析中的阻力区域。 阻力同样不是绝对无法突破的价格。"
-        },
-        {
-            "type": "paragraph",
-            "text": "CONCEPT 03"
-        },
-        {
-            "type": "heading",
-            "text": "支撑与阻力是区域",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -128,20 +83,11 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "03"
-        },
-        {
-            "type": "heading",
-            "text": "价格区间而不是精确数字",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
             "text": "实际市场价格经常会在重要区域附近上下波动。 因此支撑和阻力更适合看作一个价格区间， 而不是精确到某一个价位的水平线。"
         },
         {
             "type": "heading",
-            "text": "第二阶段：如何寻找支撑与阻力"
+            "text": "二、支撑阻力区域的识别方法"
         },
         {
             "type": "paragraph",
@@ -149,25 +95,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 01"
-        },
-        {
-            "type": "heading",
-            "text": "前期高点与低点",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
             "text": "从历史价格极值寻找重要区域。"
-        },
-        {
-            "type": "paragraph",
-            "text": "04"
-        },
-        {
-            "type": "heading",
-            "text": "前高与前低",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -175,25 +103,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 02"
-        },
-        {
-            "type": "heading",
-            "text": "价格密集区域",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
             "text": "观察价格反复交易的区域。"
-        },
-        {
-            "type": "paragraph",
-            "text": "05"
-        },
-        {
-            "type": "heading",
-            "text": "横盘与交易密集区",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -201,25 +111,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 03"
-        },
-        {
-            "type": "heading",
-            "text": "整数关口",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
             "text": "观察具有明显价格记忆的整数区域。"
-        },
-        {
-            "type": "paragraph",
-            "text": "06"
-        },
-        {
-            "type": "heading",
-            "text": "10 元、50 元、100 元等整数价格",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -227,7 +119,7 @@ export const sq_07_05 = {
         },
         {
             "type": "heading",
-            "text": "第三阶段：支撑与阻力的强弱"
+            "text": "三、区域强度与多周期共振"
         },
         {
             "type": "paragraph",
@@ -235,25 +127,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 04"
-        },
-        {
-            "type": "heading",
-            "text": "多次测试的支撑与阻力",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
             "text": "观察价格对重要区域的反复测试。"
-        },
-        {
-            "type": "paragraph",
-            "text": "07"
-        },
-        {
-            "type": "heading",
-            "text": "测试次数与价格反应",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -261,25 +135,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 05"
-        },
-        {
-            "type": "heading",
-            "text": "支撑与阻力的时间周期",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
             "text": "不同周期对应不同级别的价格结构。"
-        },
-        {
-            "type": "paragraph",
-            "text": "08"
-        },
-        {
-            "type": "heading",
-            "text": "分钟、日线与周线级别",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -287,25 +143,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 06"
-        },
-        {
-            "type": "heading",
-            "text": "多个区域重合",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
             "text": "从多个角度观察同一个价格区域。"
-        },
-        {
-            "type": "paragraph",
-            "text": "09"
-        },
-        {
-            "type": "heading",
-            "text": "前高、均线与价格区间",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -313,7 +151,11 @@ export const sq_07_05 = {
         },
         {
             "type": "heading",
-            "text": "第四阶段：突破与假突破"
+            "text": "四、突破、回踩与假突破"
+        },
+        {
+            "type": "paragraph",
+            "text": "案例：某股票前期在20元附近多次受阻，之后收盘价放量站上20.50元。若随后回落到20.20—20.50元区域并出现卖压减弱，研究者可以把该区域作为潜在回踩观察区；但这并不构成必然支撑，仍需观察收盘位置、成交量、波动幅度和后续价格行为。"
         },
         {
             "type": "paragraph",
@@ -321,25 +163,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "BREAKOUT 01"
-        },
-        {
-            "type": "heading",
-            "text": "什么是突破？",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
             "text": "理解价格离开原有交易区域。"
-        },
-        {
-            "type": "paragraph",
-            "text": "10"
-        },
-        {
-            "type": "heading",
-            "text": "突破支撑与突破阻力",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -347,25 +171,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "BREAKOUT 02"
-        },
-        {
-            "type": "heading",
-            "text": "假突破",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
             "text": "理解突破后价格重新回到原区域。"
-        },
-        {
-            "type": "paragraph",
-            "text": "11"
-        },
-        {
-            "type": "heading",
-            "text": "突破后的失败",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -373,25 +179,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "BREAKOUT 03"
-        },
-        {
-            "type": "heading",
-            "text": "突破后的确认",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
             "text": "观察突破是否得到后续价格行为确认。"
-        },
-        {
-            "type": "paragraph",
-            "text": "12"
-        },
-        {
-            "type": "heading",
-            "text": "回踩与再次突破",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -399,7 +187,7 @@ export const sq_07_05 = {
         },
         {
             "type": "heading",
-            "text": "第五阶段：支撑阻力转换"
+            "text": "五、角色转换与结构失效"
         },
         {
             "type": "paragraph",
@@ -407,25 +195,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 07"
-        },
-        {
-            "type": "heading",
-            "text": "阻力转支撑",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
             "text": "理解突破后的价格角色变化。"
-        },
-        {
-            "type": "paragraph",
-            "text": "13"
-        },
-        {
-            "type": "heading",
-            "text": "突破阻力后的回踩",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -433,25 +203,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 08"
-        },
-        {
-            "type": "heading",
-            "text": "支撑转阻力",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
             "text": "理解跌破后的价格角色变化。"
-        },
-        {
-            "type": "paragraph",
-            "text": "14"
-        },
-        {
-            "type": "heading",
-            "text": "跌破支撑后的反弹",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -459,25 +211,7 @@ export const sq_07_05 = {
         },
         {
             "type": "paragraph",
-            "text": "STRUCTURE 09"
-        },
-        {
-            "type": "heading",
-            "text": "多周期支撑与阻力",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
             "text": "从多个时间尺度观察价格区域。"
-        },
-        {
-            "type": "paragraph",
-            "text": "15"
-        },
-        {
-            "type": "heading",
-            "text": "M5、60m、日线与周线",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -485,7 +219,7 @@ export const sq_07_05 = {
         },
         {
             "type": "heading",
-            "text": "如何在 K 线中寻找支撑与阻力？"
+            "text": "六、观察框架与常见误区"
         },
         {
             "type": "paragraph",
@@ -533,10 +267,6 @@ export const sq_07_05 = {
             ]
         },
         {
-            "type": "heading",
-            "text": "支撑与阻力分析中的常见误区"
-        },
-        {
             "type": "checklist",
             "title": "学习检查",
             "items": [
@@ -568,10 +298,6 @@ export const sq_07_05 = {
             "content": "下一篇 成交量与趋势 将进一步学习如何把价格变化与成交量结合起来， 观察上涨放量、下跌放量、缩量以及突破过程中的量价关系。"
         },
         {
-            "type": "heading",
-            "text": "学完以后，你应该能够回答这些问题"
-        },
-        {
             "type": "checklist",
             "title": "学习检查",
             "items": [
@@ -585,6 +311,11 @@ export const sq_07_05 = {
                 "我知道支撑和阻力可以发生角色转换。",
                 "我能够使用不同时间周期观察支撑与阻力。"
             ]
+        },
+        {
+            "type": "practice",
+            "title": "本节实践：标记支撑阻力与失效条件",
+            "content": "选取一只股票的日线图，标出至少两个支撑区域和两个阻力区域，说明每个区域由哪些历史高低点或成交密集区形成。再设计一个突破确认条件和一个结构失效条件，避免把单根盘中刺穿直接当作有效突破。"
         }
     ]
 };

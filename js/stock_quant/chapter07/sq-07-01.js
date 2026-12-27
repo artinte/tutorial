@@ -34,7 +34,16 @@ export const sq_07_01 = {
     "content": [
         {
             "type": "heading",
-            "text": "什么是 K 线？"
+            "text": "一、K线的结构与四个价格字段"
+        },
+        {
+            "type": "formula",
+            "latex": "H\\geq\\max(O,C),\\qquad L\\leq\\min(O,C),\\qquad H\\geq L",
+            "explanation": "O、H、L、C分别为开盘价、最高价、最低价和收盘价。有效K线还应满足L≤O≤H、L≤C≤H；若不满足，应检查字段映射、复权口径和数据异常。"
+        },
+        {
+            "type": "paragraph",
+            "text": "数值示例：一根日K线的开盘价为10.00元、最高价10.80元、最低价9.70元、收盘价10.50元。收盘高于开盘，通常显示为阳线；实体长度为0.50元，上影线长度为0.30元，下影线长度为0.30元。颜色方案因软件设置而异，应以OHLC数值判断涨跌。"
         },
         {
             "type": "paragraph",
@@ -102,10 +111,6 @@ export const sq_07_01 = {
             "content": "一根 K 线最核心的内容， 就是一个时间周期中的 Open、High、Low、Close。"
         },
         {
-            "type": "heading",
-            "text": "Open、High、Low、Close 分别是什么？"
-        },
-        {
             "type": "paragraph",
             "text": "OHLC 是理解 K 线最重要的一组概念。 如果这四个字段没有理解， 后面看到任何 K 线图都很容易只停留在“看图形”的层面。"
         },
@@ -135,10 +140,6 @@ export const sq_07_01 = {
         {
             "type": "paragraph",
             "text": "我们并没有记录当天每一秒发生了什么， 但通过这四个价格， 已经可以对当天的价格范围和收盘位置形成一个基本认识。"
-        },
-        {
-            "type": "heading",
-            "text": "什么是开盘价？"
         },
         {
             "type": "paragraph",
@@ -171,10 +172,6 @@ export const sq_07_01 = {
             "content": "Open 的含义必须结合 K 线周期理解。 “日线 Open”和“5 分钟线 Open” 都是开盘价，但对应的时间范围不同。"
         },
         {
-            "type": "heading",
-            "text": "什么是最高价？"
-        },
-        {
             "type": "paragraph",
             "text": "High 就是最高价。 它表示一个 K 线周期内出现过的最高价格。"
         },
@@ -201,10 +198,6 @@ export const sq_07_01 = {
         {
             "type": "paragraph",
             "text": "它并不告诉我们价格在最高价停留了多久， 也不能单独说明当天最终收盘在哪里。"
-        },
-        {
-            "type": "heading",
-            "text": "什么是最低价？"
         },
         {
             "type": "paragraph",
@@ -237,10 +230,6 @@ export const sq_07_01 = {
             "text": "这就是这个时间周期的价格波动范围。"
         },
         {
-            "type": "heading",
-            "text": "什么是收盘价？"
-        },
-        {
             "type": "paragraph",
             "text": "Close 就是收盘价。 它表示这个 K 线周期结束时对应的价格。"
         },
@@ -264,10 +253,6 @@ export const sq_07_01 = {
         {
             "type": "paragraph",
             "text": "这意味着在这个 5 分钟周期结束时， 最终价格记录为 101.50。"
-        },
-        {
-            "type": "heading",
-            "text": "一根 K 线是如何形成的？"
         },
         {
             "type": "paragraph",
@@ -310,7 +295,7 @@ export const sq_07_01 = {
         },
         {
             "type": "heading",
-            "text": "什么是 K 线实体？"
+            "text": "二、实体、影线与价格范围"
         },
         {
             "type": "paragraph",
@@ -362,10 +347,6 @@ export const sq_07_01 = {
             "text": "至于具体图表中使用什么颜色表示上涨或下跌， 属于前端展示规则，不是 OHLC 数据本身的一部分。"
         },
         {
-            "type": "heading",
-            "text": "什么是 K 线上影线和下影线？"
-        },
-        {
             "type": "paragraph",
             "text": "除了实体之外， K 线通常还会出现上下延伸的线段， 它们称为： 影线（Shadow）。"
         },
@@ -398,10 +379,6 @@ export const sq_07_01 = {
             "type": "callout",
             "title": "Open + High + Low + Close",
             "content": "实体：Open ↔ Close 上影线：实体 ↔ High 下影线：Low ↔ 实体"
-        },
-        {
-            "type": "heading",
-            "text": "K 线如何表示价格范围？"
         },
         {
             "type": "paragraph",
@@ -438,7 +415,7 @@ export const sq_07_01 = {
         },
         {
             "type": "heading",
-            "text": "K 线为什么一定要有时间周期？"
+            "text": "三、K线周期与数据生成"
         },
         {
             "type": "paragraph",
@@ -489,10 +466,6 @@ export const sq_07_01 = {
             "text": "时间周期改变， K 线所描述的市场行为也会改变。"
         },
         {
-            "type": "heading",
-            "text": "同一天为什么可以有很多根 K 线？"
-        },
-        {
             "type": "paragraph",
             "text": "因为 K 线不是只能按照“天”来划分。"
         },
@@ -523,7 +496,7 @@ export const sq_07_01 = {
         },
         {
             "type": "heading",
-            "text": "K 线为什么经常和成交量放在一起？"
+            "text": "四、K线与成交量、Tick数据"
         },
         {
             "type": "paragraph",
@@ -559,10 +532,6 @@ export const sq_07_01 = {
             "text": "需要注意： 成交量并不是 OHLC 的一部分。 它是与 K 线时间周期对应的另一类行情数据。"
         },
         {
-            "type": "heading",
-            "text": "K 线和 Tick 数据有什么区别？"
-        },
-        {
             "type": "paragraph",
             "text": "在更底层的行情系统中， 市场会不断产生更加细粒度的数据。"
         },
@@ -594,7 +563,7 @@ export const sq_07_01 = {
         },
         {
             "type": "heading",
-            "text": "K 线在数据系统中是什么？"
+            "text": "五、K线的数据结构与质量约束"
         },
         {
             "type": "paragraph",
@@ -632,10 +601,6 @@ export const sq_07_01 = {
             "text": "这也是行情系统中 K 线数据模型的基础。"
         },
         {
-            "type": "heading",
-            "text": "一根 K 线的数据应该满足什么关系？"
-        },
-        {
             "type": "paragraph",
             "text": "一根正常的 K 线， 四个价格之间应该满足基本的数据关系。"
         },
@@ -667,7 +632,7 @@ export const sq_07_01 = {
         },
         {
             "type": "heading",
-            "text": "K 线的时间应该如何理解？"
+            "text": "六、K线时间戳、复权与图表展示"
         },
         {
             "type": "paragraph",
@@ -711,10 +676,6 @@ export const sq_07_01 = {
             "text": "不同数据源可能存在不同约定。 因此，在使用 K 线 API 时， 一定要确认时间字段代表的是： 周期开始时间、周期结束时间，还是其他时间定义。"
         },
         {
-            "type": "heading",
-            "text": "为什么同一份 K 线数据可以画出不同的图？"
-        },
-        {
             "type": "paragraph",
             "text": "因为 K 线数据本身和图表展示并不是同一个概念。"
         },
@@ -749,10 +710,6 @@ export const sq_07_01 = {
         {
             "type": "paragraph",
             "text": "真正的基础行情数据仍然是 OHLC 以及对应的时间信息。"
-        },
-        {
-            "type": "heading",
-            "text": "K 线和单个价格有什么区别？"
         },
         {
             "type": "paragraph",
@@ -798,10 +755,6 @@ export const sq_07_01 = {
             "text": "所以 K 线的价值并不只是“画出来好看”， 而是把大量价格变化压缩成了一种容易存储、 查询、比较和可视化的数据结构。"
         },
         {
-            "type": "heading",
-            "text": "K 线学习中的常见误区"
-        },
-        {
             "type": "paragraph",
             "text": "刚开始接触 K 线时， 很容易出现几个典型误区。"
         },
@@ -834,7 +787,7 @@ export const sq_07_01 = {
         },
         {
             "type": "heading",
-            "text": "如何阅读一根 K 线？"
+            "text": "七、阅读方法与常见误区"
         },
         {
             "type": "paragraph",
@@ -856,10 +809,6 @@ export const sq_07_01 = {
             "type": "callout",
             "title": "先读数据，再读图形。",
             "content": "这是理解 K 线最稳妥的方式。"
-        },
-        {
-            "type": "heading",
-            "text": "一根 K 线真正记录了什么？"
         },
         {
             "type": "paragraph",
@@ -948,6 +897,11 @@ export const sq_07_01 = {
         {
             "type": "paragraph",
             "text": "这就进入下一篇： K 线周期与时间粒度。"
+        },
+        {
+            "type": "practice",
+            "title": "本节实践：检查一组OHLC数据",
+            "content": "任选一只股票的5个交易日K线，逐日检查最高价不低于开盘价和收盘价、最低价不高于开盘价和收盘价，并计算实体、上影线和下影线。找出一根阳线和一根阴线，说明颜色与价格字段之间的关系。"
         }
     ]
 };

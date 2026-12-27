@@ -137,9 +137,14 @@ export const sq_28_01 = {
             "language": "python",
             "title": "可解释的选股流水线",
             "content": "import pandas as pd\n\n\ndef select_top_n(frame: pd.DataFrame, n: int) -> pd.DataFrame:\n    required = {\"security_id\", \"eligible\", \"score\"}\n    if required - set(frame.columns):\n        raise ValueError(\"missing required selection fields\")\n    if n <= 0:\n        raise ValueError(\"n must be positive\")\n    candidates = frame.loc[frame[\"eligible\"] & frame[\"score\"].notna()].copy()\n    # security_id作为稳定的并列排序键，确保相同输入可重复得到相同结果。\n    candidates = candidates.sort_values([\"score\", \"security_id\"], ascending=[False, True])\n    return candidates.head(n).reset_index(drop=True)\n\nsample = pd.DataFrame({\"security_id\": [\"S3\", \"S1\", \"S2\"],\n                       \"eligible\": [True, True, False], \"score\": [0.8, 0.8, 1.0]})\nselected = select_top_n(sample, 1)\nassert selected.iloc[0][\"security_id\"] == \"S1\""
-        },        {
+        },
+        {
             "type": "heading",
             "text": "五、从因子分数到组合权重：一个可复算示例"
+        },
+        {
+            "type": "paragraph",
+            "text": "知识边界：第27章生成和处理因子，第28.1节定义策略选择规则，第28.2节研究多因子合成；本节演示如何将已选股票和分数转成目标权重。组合风险优化与约束的完整建模由第28.4节负责，本节不重复其优化目标。"
         },
         {
             "type": "paragraph",
@@ -162,7 +167,6 @@ export const sq_28_01 = {
             "title": "选股策略的边界",
             "content": "选股分数只负责表达信号排序；组合权重还要处理风险、行业集中、流动性和交易约束。不能把回测中理想化的目标权重当成实际能够成交的持仓。"
         },
-
         {
             "type": "heading",
             "text": "跨章案例第二步：把综合分数变成目标权重"
@@ -173,20 +177,38 @@ export const sq_28_01 = {
         },
         {
             "type": "table",
-            "headers": ["证券", "原始分数权重", "限额后目标权重"],
+            "headers": [
+                "证券",
+                "原始分数权重",
+                "限额后目标权重"
+            ],
             "rows": [
-                ["A", "41.67%", "40.00%"],
-                ["B", "33.33%", "34.29%"],
-                ["C", "25.00%", "25.71%"],
-                ["合计", "100.00%", "100.00%"]
+                [
+                    "A",
+                    "41.67%",
+                    "40.00%"
+                ],
+                [
+                    "B",
+                    "33.33%",
+                    "34.29%"
+                ],
+                [
+                    "C",
+                    "25.00%",
+                    "25.71%"
+                ],
+                [
+                    "合计",
+                    "100.00%",
+                    "100.00%"
+                ]
             ]
         },
         {
             "type": "paragraph",
             "text": "这一过程说明，因子分数并不等于预期收益率，分数比例也不是天然最优权重。正式组合还应设置行业偏离、波动率或风险贡献约束、成交额参与率、持仓数量、换手上限和单一客户/产业链集中度约束。"
         },
-
-
         {
             "type": "practice",
             "title": "本节实践",

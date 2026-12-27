@@ -53,6 +53,10 @@ export const sq_05_04 = {
         },
         {
             "type": "paragraph",
+            "text": "知识边界：本节研究指数样本筛选、自由流通股本调整、权重上限、除数修正和样本维护的完整规则；第5.1节讲指数概念与计算基础，第5.2节比较主要宽基指数，第5.3节比较行业、风格和主题指数。本节重点是可复算的编制方法，而不是市场广度分析。"
+        },
+        {
+            "type": "paragraph",
             "text": "一套完整的指数编制方案通常至少包含样本空间、样本资格、选样指标、样本数量、缓冲区、加权方式、权重约束、定期审核和临时调整规则。权重计算只是其中一环。研究指数时，应先取得对应指数的正式编制方案和当期调整公告，不能仅凭指数名称或行情软件展示的前十大权重反推全部规则。"
         },
         {
@@ -114,7 +118,7 @@ export const sq_05_04 = {
         },
         {
             "type": "formula",
-            "latex": "f_i=\\\\frac{Q_i^{float}}{Q_i^{total}},\\\\qquad M_i^{float}=P_i Q_i^{float}",
+            "latex": "f_i=\\frac{Q_i^{float}}{Q_i^{total}},\\qquad M_i^{float}=P_i Q_i^{float}",
             "explanation": "fᵢ 是自由流通比例，Qᵢᶠ 是按指数规则认定的自由流通股本。它不是任意行情终端提供的“流通股本”字段的同义词，必须核对股东分类、限售安排和指数编制机构的剔除规则。"
         },
         {
@@ -131,7 +135,7 @@ export const sq_05_04 = {
         },
         {
             "type": "formula",
-            "latex": "Q_i^{adj}=Q_i^{total}\\\\times F_i^{band}",
+            "latex": "Q_i^{adj}=Q_i^{total}\\times F_i^{band}",
             "explanation": "Fᵢᵇᵃⁿᵈ 是指数规则根据自由流通比例 fᵢ 映射得到的分级调整因子。它是指数计算参数，不代表实际新增或减少了股份。"
         },
         {
@@ -141,7 +145,7 @@ export const sq_05_04 = {
         },
         {
             "type": "formula",
-            "latex": "w_i^{raw}=\\\\frac{M_i^{adj}}{\\\\sum_{j=1}^{N}M_j^{adj}}",
+            "latex": "w_i^{raw}=\\frac{M_i^{adj}}{\\sum_{j=1}^{N}M_j^{adj}}",
             "explanation": "未应用权重上限前的原始权重。N 为当期样本数量；分母只包含同一指数、同一计算时点和同一规则版本下的有效样本。"
         },
         {
@@ -212,7 +216,7 @@ export const sq_05_04 = {
         },
         {
             "type": "formula",
-            "latex": "w_{AAA}=\\\\frac{300}{750}=40\\\\%,\\\\quad w_{BBB}=\\\\frac{400}{750}=53.33\\\\%,\\\\quad w_{CCC}=\\\\frac{50}{750}=6.67\\\\%",
+            "latex": "w_{AAA}=\\frac{300}{750}=40\\%,\\quad w_{BBB}=\\frac{400}{750}=53.33\\%,\\quad w_{CCC}=\\frac{50}{750}=6.67\\%",
             "explanation": "这是未设置权重上限时的分级自由流通市值加权结果。"
         },
         {
@@ -238,7 +242,7 @@ export const sq_05_04 = {
         },
         {
             "type": "formula",
-            "latex": "w_i^{cap}=\\\\min(c,\\\\lambda M_i^{adj})",
+            "latex": "w_i^{cap}=\\min(c,\\lambda M_i^{adj})",
             "explanation": "在统一单只权重上限 c 的简化场景下，λ 是再归一化系数，使所有成份股的最终权重之和为 1。达到上限的成份股固定为 c，其余成份股按原始调整市值比例分配剩余权重。"
         },
         {
@@ -463,7 +467,7 @@ export const sq_05_04 = {
         },
         {
             "type": "formula",
-            "latex": "I_t=\\\\frac{\\\\sum_i M_{i,t}^{adj}}{D_t}\\\\times B",
+            "latex": "I_t=\\frac{\\sum_i M_{i,t}^{adj}}{D_t}\\times B",
             "explanation": "这是便于理解的简化表达。Dₜ 为指数除数，B 为基准缩放常数；不同指数的点位公式、基期和除数维护细节以正式方法文件为准。权重计算与指数点位计算相关，但不是同一个步骤。"
         },
         {
@@ -480,7 +484,7 @@ export const sq_05_04 = {
         },
         {
             "type": "formula",
-            "latex": "R_{index,t}\\\\approx\\\\sum_i w_{i,t-1}R_{i,t}",
+            "latex": "R_{index,t}\\approx\\sum_i w_{i,t-1}R_{i,t}",
             "explanation": "在忽略费用、现金流和复杂指数维护因素的简化场景下，指数单期收益近似等于期初权重乘以成份股收益的加权和。应使用收益区间开始时生效的权重，而不是期末权重替代。"
         },
         {
@@ -505,15 +509,15 @@ export const sq_05_04 = {
             ]
         },
         {
+            "type": "callout",
+            "title": "本节结论",
+            "content": "分级自由流通市值加权不是简单地“按流通市值排序”。它是一套由自由流通识别、分级映射、调整股本、调整市值、权重归一化和上限再分配共同组成的规则系统。只有把每一步的口径、数据时点、规则版本和测试边界保存下来，指数权重才真正可复算、可审计，也才能可靠地用于 ETF 分析和量化研究。"
+        },
+        {
             "type": "practice",
             "title": "练习：复算一组指数权重",
             "description": "使用三只虚构股票 AAA、BBB、CCC，价格分别为 10、20、50 元，总股本分别为 100、40、10 亿股，分级调整因子分别为 30%、50%、10%。先手工计算调整股本、调整市值和原始权重，再将单只权重上限设为 40%，观察再分配结果。",
             "starterCode": "from dataclasses import dataclass\nfrom math import isclose\n\n@dataclass(frozen=True)\nclass Constituent:\n    code: str\n    price: float\n    total_shares: float\n    band_factor: float\n\ndef apply_weight_cap(raw_weights: dict[str, float], cap: float) -> dict[str, float]:\n    if not 0 < cap <= 1 or cap * len(raw_weights) < 1 - 1e-12:\n        raise ValueError(\"权重上限不可行\")\n    result = {}\n    active = set(raw_weights)\n    remaining = 1.0\n    while active:\n        denominator = sum(raw_weights[key] for key in active)\n        proposed = {key: remaining * raw_weights[key] / denominator for key in active}\n        capped = [key for key, weight in proposed.items() if weight > cap + 1e-12]\n        if not capped:\n            result.update(proposed)\n            break\n        for key in capped:\n            result[key] = cap\n            active.remove(key)\n            remaining -= cap\n    return result\n\ndef calculate_banded_weights(rows: list[Constituent], cap: float | None = None) -> dict[str, float]:\n    if not rows:\n        raise ValueError(\"成份股列表不能为空\")\n    market_caps = {}\n    for row in rows:\n        if not row.code or row.code in market_caps:\n            raise ValueError(\"证券代码缺失或重复\")\n        if row.price <= 0 or row.total_shares <= 0:\n            raise ValueError(f\"{row.code}: 价格和总股本必须大于零\")\n        if not 0 < row.band_factor <= 1:\n            raise ValueError(f\"{row.code}: 分级调整因子必须在 (0, 1] 内\")\n        adjusted_shares = row.total_shares * row.band_factor\n        market_caps[row.code] = row.price * adjusted_shares\n    total = sum(market_caps.values())\n    if total <= 0:\n        raise ValueError(\"调整市值合计必须大于零\")\n    raw = {code: value / total for code, value in market_caps.items()}\n    weights = apply_weight_cap(raw, cap) if cap is not None else raw\n    if not isclose(sum(weights.values()), 1.0, rel_tol=0, abs_tol=1e-10):\n        raise ArithmeticError(\"权重归一化校验失败\")\n    return weights\n\nif __name__ == \"__main__\":\n    sample = [\n        Constituent(\"AAA\", 10, 100, 0.30),\n        Constituent(\"BBB\", 20, 40, 0.50),\n        Constituent(\"CCC\", 50, 10, 0.10),\n    ]\n    weights = calculate_banded_weights(sample)\n    assert isclose(weights[\"AAA\"], 0.40, abs_tol=1e-10)\n    assert isclose(weights[\"BBB\"], 400 / 750, abs_tol=1e-10)\n    assert isclose(weights[\"CCC\"], 50 / 750, abs_tol=1e-10)\n    capped = apply_weight_cap({\"A\": 0.50, \"B\": 0.30, \"C\": 0.20}, 0.40)\n    assert isclose(capped[\"A\"], 0.40, abs_tol=1e-10)\n    assert isclose(capped[\"B\"], 0.36, abs_tol=1e-10)\n    assert isclose(capped[\"C\"], 0.24, abs_tol=1e-10)\n    print(weights, capped)"
-        },
-        {
-            "type": "callout",
-            "title": "本节结论",
-            "content": "分级自由流通市值加权不是简单地“按流通市值排序”。它是一套由自由流通识别、分级映射、调整股本、调整市值、权重归一化和上限再分配共同组成的规则系统。只有把每一步的口径、数据时点、规则版本和测试边界保存下来，指数权重才真正可复算、可审计，也才能可靠地用于 ETF 分析和量化研究。"
         }
     ]
 };

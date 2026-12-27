@@ -97,7 +97,7 @@ export const sq_30_04 = {
         },
         {
             "type": "formula",
-            "latex": "ExperimentID=Hash(DataSnapshot\\\\Vert CodeCommit\\\\Vert ConfigHash\\\\Vert EnvironmentLock)",
+            "latex": "ExperimentID=Hash(DataSnapshot\\Vert CodeCommit\\Vert ConfigHash\\Vert EnvironmentLock)",
             "explanation": "实验ID可由关键输入摘要生成，也可由实验登记服务分配UUID；无论采用何种方案，都要保证唯一性并保存完整元数据。"
         },
         {
@@ -137,6 +137,10 @@ export const sq_30_04 = {
         {
             "type": "heading",
             "text": "六、研究治理的完成标准"
+        },
+        {
+            "type": "paragraph",
+            "text": "知识边界：本节规定数据快照、代码、配置、环境和研究结论的可追溯性；第35章负责项目交付和验收文档。治理模块定义实验过程的可信标准，交付模块将标准落实为用户可接收的产品与维护材料。"
         },
         {
             "type": "paragraph",

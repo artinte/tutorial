@@ -38,6 +38,10 @@ export const sq_08_01 = {
         },
         {
             "type": "paragraph",
+            "text": "知识边界：本节只建立技术分析的研究对象、趋势/动能/量价框架和信号局限；第8.2节专门计算均线与趋势指标，第8.3节讲摆动指标，第8.4节讲波动率指标，第8.5节讲形态和信号组合。这里不重复推导各指标公式。"
+        },
+        {
+            "type": "paragraph",
             "text": "技术分析（Technical Analysis）是一种通过研究金融资产的历史价格、 成交量以及价格变化规律，分析市场趋势和投资者行为的方法。"
         },
         {
@@ -124,6 +128,47 @@ export const sq_08_01 = {
             "numbering": false
         },
         {
+            "type": "table",
+            "headers": [
+                "研究维度",
+                "要回答的问题",
+                "常见工具",
+                "后续模块"
+            ],
+            "rows": [
+                [
+                    "趋势",
+                    "价格处于上升、下降还是震荡状态？",
+                    "均线、趋势线、MACD",
+                    "8.2"
+                ],
+                [
+                    "动能",
+                    "趋势的推进力量是否增强或减弱？",
+                    "MACD、RSI、KDJ",
+                    "8.2—8.3"
+                ],
+                [
+                    "量价",
+                    "价格变化是否伴随交易活动变化？",
+                    "成交量、成交额、换手率",
+                    "第7.3节、8.5"
+                ],
+                [
+                    "波动",
+                    "价格波动范围和不确定性如何变化？",
+                    "布林带、ATR",
+                    "8.4"
+                ],
+                [
+                    "结构",
+                    "价格是否形成可重复识别的形态？",
+                    "支撑压力、突破、背离",
+                    "8.5"
+                ]
+            ]
+        },
+        {
             "type": "paragraph",
             "text": "维度｜关注内容｜常用工具"
         },
@@ -152,22 +197,12 @@ export const sq_08_01 = {
             "text": "Open = 开盘价 High = 最高价 Low = 最低价 Close = 收盘价"
         },
         {
-            "type": "heading",
-            "text": "阳线与阴线",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "当收盘价高于开盘价时，通常称为阳线； 当收盘价低于开盘价时，通常称为阴线。"
         },
         {
             "type": "paragraph",
             "text": "需要注意的是，K 线颜色本身并不是最重要的信息。 更重要的是价格所处的位置、K 线的连续结构以及成交量变化。"
-        },
-        {
-            "type": "heading",
-            "text": "K 线应该怎么看？",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -216,11 +251,6 @@ export const sq_08_01 = {
             "text": "横盘震荡｜价格在一定区间内反复波动｜区间支撑、压力和突破"
         },
         {
-            "type": "heading",
-            "text": "为什么趋势如此重要？",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "因为很多技术指标在不同市场环境下会产生完全不同的效果。"
         },
@@ -239,552 +269,6 @@ export const sq_08_01 = {
         },
         {
             "type": "heading",
-            "text": "移动平均线 MA"
-        },
-        {
-            "type": "paragraph",
-            "text": "移动平均线（Moving Average，MA）是最基础也是最重要的技术指标之一。"
-        },
-        {
-            "type": "paragraph",
-            "text": "它通过计算一定周期内的平均价格， 将短期价格波动进行平滑，从而帮助投资者观察市场趋势。"
-        },
-        {
-            "type": "heading",
-            "text": "4.1 简单移动平均线 SMA",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "最常见的移动平均线是简单移动平均线。"
-        },
-        {
-            "type": "formula",
-            "text": "MA(n) = （最近 n 个交易日收盘价之和） ÷ n"
-        },
-        {
-            "type": "paragraph",
-            "text": "例如 MA20，就是最近 20 个交易日收盘价的平均值。"
-        },
-        {
-            "type": "heading",
-            "text": "4.2 常见均线",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "均线｜常见用途｜特征"
-        },
-        {
-            "type": "paragraph",
-            "text": "MA5｜短期趋势｜对价格变化非常敏感"
-        },
-        {
-            "type": "paragraph",
-            "text": "MA10｜短期趋势｜比 MA5 更平滑"
-        },
-        {
-            "type": "paragraph",
-            "text": "MA20｜短中期趋势｜常用于观察一个月左右的交易趋势"
-        },
-        {
-            "type": "paragraph",
-            "text": "MA60｜中期趋势｜常用于判断中期趋势"
-        },
-        {
-            "type": "paragraph",
-            "text": "MA120｜中长期趋势｜对短期波动不敏感"
-        },
-        {
-            "type": "paragraph",
-            "text": "MA250｜长期趋势｜常被视为年度级别趋势参考"
-        },
-        {
-            "type": "heading",
-            "text": "4.3 均线怎么看？",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "观察均线时，可以重点关注三个方面："
-        },
-        {
-            "type": "list",
-            "ordered": true,
-            "items": [
-                "股价与均线的位置关系",
-                "均线本身的方向",
-                "不同周期均线之间的关系"
-            ]
-        },
-        {
-            "type": "concepts",
-            "items": [
-                {
-                    "title": "",
-                    "text": "股价站上均线 如果股价从均线下方重新站上均线， 说明短期价格重新获得一定支撑。"
-                }
-            ]
-        },
-        {
-            "type": "concepts",
-            "items": [
-                {
-                    "title": "",
-                    "text": "均线向上 如果 MA20、MA60 等中期均线持续向上， 通常说明对应周期的价格趋势偏强。"
-                }
-            ]
-        },
-        {
-            "type": "concepts",
-            "items": [
-                {
-                    "title": "",
-                    "text": "均线多头排列 例如短期均线位于中期均线上方， 中期均线又位于长期均线上方， 并且各条均线同时向上， 可以认为市场处于较明显的多头结构。"
-                }
-            ]
-        },
-        {
-            "type": "heading",
-            "text": "4.4 金叉与死叉",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "当短期均线向上穿越长期均线时， 通常称为“金叉”； 当短期均线向下穿越长期均线时， 通常称为“死叉”。"
-        },
-        {
-            "type": "paragraph",
-            "text": "但是，金叉和死叉并不是独立的买卖信号。 因为均线本身具有滞后性， 趋势发生之后均线才会逐渐发生变化。"
-        },
-        {
-            "type": "callout",
-            "title": "注意：",
-            "content": "注意： 越短周期的均线越敏感，但假信号越多； 越长周期的均线越稳定，但反应越慢。 实际使用时需要在灵敏度和稳定性之间进行平衡。"
-        },
-        {
-            "type": "heading",
-            "text": "MACD"
-        },
-        {
-            "type": "paragraph",
-            "text": "MACD（Moving Average Convergence Divergence） 是最常用的趋势与动能指标之一。"
-        },
-        {
-            "type": "paragraph",
-            "text": "MACD 的核心思想是： 通过比较不同周期指数移动平均线之间的关系， 判断市场趋势和动能变化。"
-        },
-        {
-            "type": "heading",
-            "text": "5.1 MACD 的三个核心组成",
-            "numbering": false
-        },
-        {
-            "type": "list",
-            "ordered": false,
-            "items": [
-                "DIF：快线",
-                "DEA：慢线，也称 Signal",
-                "MACD Histogram：柱状图"
-            ]
-        },
-        {
-            "type": "heading",
-            "text": "5.2 DIF",
-            "numbering": false
-        },
-        {
-            "type": "formula",
-            "text": "DIF = EMA(12) - EMA(26)"
-        },
-        {
-            "type": "paragraph",
-            "text": "EMA 是指数移动平均线。 与简单移动平均线相比，EMA 对近期价格给予更高权重。"
-        },
-        {
-            "type": "heading",
-            "text": "5.3 DEA",
-            "numbering": false
-        },
-        {
-            "type": "formula",
-            "text": "DEA = DIF 的 9 日 EMA"
-        },
-        {
-            "type": "paragraph",
-            "text": "DEA 对 DIF 进行再次平滑， 因此 DIF 和 DEA 的交叉关系可以用于观察短期趋势变化。"
-        },
-        {
-            "type": "heading",
-            "text": "5.4 MACD 柱",
-            "numbering": false
-        },
-        {
-            "type": "formula",
-            "text": "MACD = 2 × (DIF - DEA)"
-        },
-        {
-            "type": "paragraph",
-            "text": "不同软件对 MACD 柱的具体显示方式可能有所不同， 因此在比较数据时应注意公式和参数设置。"
-        },
-        {
-            "type": "heading",
-            "text": "5.5 MACD 金叉",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "当 DIF 从下方向上穿过 DEA 时， 通常称为 MACD 金叉。"
-        },
-        {
-            "type": "paragraph",
-            "text": "如果金叉同时发生在零轴上方， 通常意味着市场中期趋势已经相对较强。"
-        },
-        {
-            "type": "heading",
-            "text": "5.6 MACD 死叉",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "当 DIF 从上方向下穿过 DEA 时， 通常称为 MACD 死叉。"
-        },
-        {
-            "type": "paragraph",
-            "text": "如果死叉发生在零轴下方， 通常意味着市场整体趋势偏弱。"
-        },
-        {
-            "type": "paragraph",
-            "text": "MACD 状态｜常见含义"
-        },
-        {
-            "type": "paragraph",
-            "text": "DIF > DEA｜短期动能相对较强"
-        },
-        {
-            "type": "paragraph",
-            "text": "DIF DEA｜短期动能相对较弱"
-        },
-        {
-            "type": "paragraph",
-            "text": "DIF、DEA > 0｜整体趋势偏强"
-        },
-        {
-            "type": "paragraph",
-            "text": "DIF、DEA 0｜整体趋势偏弱"
-        },
-        {
-            "type": "heading",
-            "text": "5.7 MACD 背离",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "背离是 MACD 非常重要的应用。"
-        },
-        {
-            "type": "paragraph",
-            "text": "例如："
-        },
-        {
-            "type": "list",
-            "ordered": false,
-            "items": [
-                "股价创出新高，但 MACD 没有创出新高， 可以称为顶部背离。",
-                "股价创出新低，但 MACD 没有创出新低， 可以称为底部背离。"
-            ]
-        },
-        {
-            "type": "paragraph",
-            "text": "背离并不意味着趋势一定立即反转， 它更适合被理解为： 当前趋势的动能可能正在减弱。"
-        },
-        {
-            "type": "heading",
-            "text": "KDJ"
-        },
-        {
-            "type": "paragraph",
-            "text": "KDJ 是一种典型的摆动指标， 常用于观察价格在近期波动区间中的相对位置。"
-        },
-        {
-            "type": "paragraph",
-            "text": "KDJ 包括："
-        },
-        {
-            "type": "list",
-            "ordered": false,
-            "items": [
-                "K 值",
-                "D 值",
-                "J 值"
-            ]
-        },
-        {
-            "type": "heading",
-            "text": "6.1 KDJ 的基本思想",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "KDJ 的核心是 RSV（Raw Stochastic Value）。"
-        },
-        {
-            "type": "formula",
-            "text": "RSV = (Close - Lowest Low) ÷ (Highest High - Lowest Low) × 100"
-        },
-        {
-            "type": "paragraph",
-            "text": "也就是说， 它试图回答一个简单的问题："
-        },
-        {
-            "type": "callout",
-            "title": "重点提示",
-            "content": "当前收盘价位于最近一段时间价格区间的什么位置？"
-        },
-        {
-            "type": "heading",
-            "text": "6.2 K、D、J 的关系",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "K 和 D 是经过平滑处理的随机指标， J 则进一步放大 K 与 D 的差异。"
-        },
-        {
-            "type": "paragraph",
-            "text": "因此 J 值的波动通常比 K、D 更明显。"
-        },
-        {
-            "type": "heading",
-            "text": "6.3 超买与超卖",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "在传统技术分析中， KDJ 高位通常被视为超买区域， 低位通常被视为超卖区域。"
-        },
-        {
-            "type": "paragraph",
-            "text": "但“超买”并不等于“马上下跌”， “超卖”也不等于“马上上涨”。"
-        },
-        {
-            "type": "paragraph",
-            "text": "在强趋势市场中， 指标可能长时间处于高位或低位。"
-        },
-        {
-            "type": "heading",
-            "text": "6.4 KDJ 金叉与死叉",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "K 线上穿 D 线通常称为金叉， K 线下穿 D 线通常称为死叉。"
-        },
-        {
-            "type": "paragraph",
-            "text": "KDJ 更适合用于震荡行情和短周期分析， 不宜单独用来判断长期趋势。"
-        },
-        {
-            "type": "heading",
-            "text": "RSI"
-        },
-        {
-            "type": "paragraph",
-            "text": "RSI（Relative Strength Index，相对强弱指标） 是另一种非常常见的动量指标。"
-        },
-        {
-            "type": "paragraph",
-            "text": "RSI 主要用于衡量一段时间内上涨力量与下跌力量之间的相对强弱。"
-        },
-        {
-            "type": "heading",
-            "text": "7.1 RSI 的基本范围",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "RSI 通常位于 0 到 100 之间。"
-        },
-        {
-            "type": "paragraph",
-            "text": "RSI 区间｜常见解释"
-        },
-        {
-            "type": "paragraph",
-            "text": "70 以上｜传统意义上的高位 / 超买区域"
-        },
-        {
-            "type": "paragraph",
-            "text": "50 附近｜多空力量相对平衡"
-        },
-        {
-            "type": "paragraph",
-            "text": "30 以下｜传统意义上的低位 / 超卖区域"
-        },
-        {
-            "type": "heading",
-            "text": "7.2 RSI 为什么会有效？",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "因为价格上涨和下跌的速度， 本身就是市场动能的一种表现。"
-        },
-        {
-            "type": "paragraph",
-            "text": "如果近期上涨幅度明显大于下跌幅度， RSI 会逐渐提高； 如果近期下跌力量明显增强， RSI 会逐渐下降。"
-        },
-        {
-            "type": "heading",
-            "text": "7.3 RSI 的正确理解",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "不要简单地认为："
-        },
-        {
-            "type": "callout",
-            "title": "重点提示",
-            "content": "RSI > 70 = 卖出 RSI 30 = 买入"
-        },
-        {
-            "type": "paragraph",
-            "text": "更合理的理解是："
-        },
-        {
-            "type": "list",
-            "ordered": false,
-            "items": [
-                "RSI 高位：市场短期动能较强，同时需要关注过热风险。",
-                "RSI 低位：市场短期动能较弱，同时关注超跌可能。",
-                "RSI 长时间高位：可能说明趋势非常强，而不是马上见顶。",
-                "RSI 长时间低位：可能说明趋势非常弱，而不是马上反弹。"
-            ]
-        },
-        {
-            "type": "heading",
-            "text": "7.4 RSI 背离",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "RSI 同样可以观察价格与动能之间的背离。"
-        },
-        {
-            "type": "paragraph",
-            "text": "如果股价持续创出新高， RSI 却没有同步创新高， 说明上涨动能可能正在减弱。"
-        },
-        {
-            "type": "heading",
-            "text": "成交量分析"
-        },
-        {
-            "type": "paragraph",
-            "text": "如果说价格告诉我们“发生了什么”， 那么成交量可以帮助我们理解“市场参与程度如何”。"
-        },
-        {
-            "type": "heading",
-            "text": "8.1 放量上涨",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "价格上涨同时成交量明显增加， 通常说明市场参与度提高， 当前上涨得到更多资金参与。"
-        },
-        {
-            "type": "paragraph",
-            "text": "但放量上涨并不意味着一定继续上涨， 高位巨量也可能意味着资金开始分歧。"
-        },
-        {
-            "type": "heading",
-            "text": "8.2 缩量上涨",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "价格上涨但成交量没有明显增加， 可能意味着卖方抛压较小。"
-        },
-        {
-            "type": "paragraph",
-            "text": "在某些上涨趋势中， 缩量回调甚至可能属于正常的趋势调整。"
-        },
-        {
-            "type": "heading",
-            "text": "8.3 放量下跌",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "下跌过程中成交量明显放大， 通常说明卖方力量较强， 应当更加关注趋势是否发生变化。"
-        },
-        {
-            "type": "heading",
-            "text": "8.4 缩量下跌",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "缩量下跌说明成交意愿下降， 但不能简单理解为“马上反弹”。"
-        },
-        {
-            "type": "callout",
-            "title": "技术分析中的一个重要原则：",
-            "content": "不要只看价格，也不要只看成交量。 更重要的是观察价格与成交量之间是否匹配。"
-        },
-        {
-            "type": "heading",
-            "text": "布林带 BOLL"
-        },
-        {
-            "type": "paragraph",
-            "text": "布林带（Bollinger Bands）是一种同时研究趋势和波动率的指标。"
-        },
-        {
-            "type": "paragraph",
-            "text": "它通常由三条线组成："
-        },
-        {
-            "type": "list",
-            "ordered": false,
-            "items": [
-                "中轨",
-                "上轨",
-                "下轨"
-            ]
-        },
-        {
-            "type": "formula",
-            "text": "中轨 = MA(n) 上轨 = 中轨 + k × 标准差 下轨 = 中轨 - k × 标准差"
-        },
-        {
-            "type": "heading",
-            "text": "9.1 布林带收窄",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "当上下轨之间的距离明显缩小时， 说明近期价格波动率下降。"
-        },
-        {
-            "type": "paragraph",
-            "text": "市场可能进入整理阶段， 后续出现较明显价格波动的概率可能增加。"
-        },
-        {
-            "type": "heading",
-            "text": "9.2 布林带扩张",
-            "numbering": false
-        },
-        {
-            "type": "paragraph",
-            "text": "当上下轨快速扩大时， 通常说明价格波动正在增加。"
-        },
-        {
-            "type": "paragraph",
-            "text": "但扩张本身并不决定上涨还是下跌， 方向仍然需要结合价格和成交量判断。"
-        },
-        {
-            "type": "heading",
             "text": "指标背离"
         },
         {
@@ -794,11 +278,6 @@ export const sq_08_01 = {
         {
             "type": "paragraph",
             "text": "所谓背离， 是指价格走势与某个技术指标的走势出现不一致。"
-        },
-        {
-            "type": "heading",
-            "text": "顶部背离",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -816,11 +295,6 @@ export const sq_08_01 = {
         {
             "type": "paragraph",
             "text": "这可能意味着价格虽然继续上涨， 但内部动能正在减弱。"
-        },
-        {
-            "type": "heading",
-            "text": "底部背离",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -866,11 +340,6 @@ export const sq_08_01 = {
         {
             "type": "paragraph",
             "text": "当前波动率如何？｜BOLL"
-        },
-        {
-            "type": "heading",
-            "text": "一个简单的组合框架",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -943,11 +412,6 @@ export const sq_08_01 = {
         {
             "type": "paragraph",
             "text": "月线｜长期趋势｜更适合长期投资研究"
-        },
-        {
-            "type": "heading",
-            "text": "多周期分析",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -1027,11 +491,6 @@ export const sq_08_01 = {
             "text": "技术分析中的常见误区"
         },
         {
-            "type": "heading",
-            "text": "误区一：认为指标可以预测未来",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "技术指标本质上都是根据历史价格和成交量计算出来的。 它们不能直接知道未来发生什么。"
         },
@@ -1050,27 +509,12 @@ export const sq_08_01 = {
             ]
         },
         {
-            "type": "heading",
-            "text": "误区二：看到金叉就买",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "金叉只是一个状态变化。 如果市场本身处于长期下跌趋势， 短周期金叉可能只是一次反弹。"
         },
         {
-            "type": "heading",
-            "text": "误区三：RSI 超买就卖",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "强势股票可以长时间保持高 RSI。 超买说明价格动能较强， 而不是保证价格马上下跌。"
-        },
-        {
-            "type": "heading",
-            "text": "误区四：指标越多越准确",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -1083,11 +527,6 @@ export const sq_08_01 = {
         {
             "type": "paragraph",
             "text": "更好的方法是选择功能互补的指标。"
-        },
-        {
-            "type": "heading",
-            "text": "误区五：忽视市场环境",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -1151,13 +590,8 @@ export const sq_08_01 = {
             "text": "与人工观察不同， 量化分析会将技术指标转换成可以计算和回测的规则。"
         },
         {
-            "type": "heading",
-            "text": "例如均线策略",
-            "numbering": false
-        },
-        {
             "type": "formula",
-            "text": "IF MA20 > MA60 → 趋势状态 = Bullish IF MA20 MA60 → 趋势状态 = Bearish"
+            "text": "IF MA20 > MA60 → 趋势状态 = Bullish; IF MA20 < MA60 → 趋势状态 = Bearish"
         },
         {
             "type": "paragraph",
@@ -1210,6 +644,11 @@ export const sq_08_01 = {
         {
             "type": "paragraph",
             "text": "当这些信息相互验证时， 技术分析的参考价值通常会高于单独依赖某一个指标。"
+        },
+        {
+            "type": "practice",
+            "title": "本节实践：建立技术分析观察框架",
+            "content": "选取一只股票，分别从趋势、动能、量价、波动和价格结构五个维度记录观察指标。说明每个指标回答什么问题、有哪些局限，以及为什么不能把单一金叉、超买或放量直接当作买卖指令。"
         }
     ]
 };

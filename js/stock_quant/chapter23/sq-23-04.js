@@ -45,6 +45,10 @@ export const sq_23_04 = {
         },
         {
             "type": "paragraph",
+            "text": "知识边界：本节聚焦API请求、限流、增量同步、幂等、调度和失败恢复；数据字段含义及PIT规则由第23.1—23.3节定义。本节解决“如何可靠取数”，不重新定义“什么数据可用”。"
+        },
+        {
+            "type": "paragraph",
             "text": "HTTP API通常通过GET查询资源、POST提交复杂请求；REST接口常用路径表达资源、查询参数表达过滤条件。采集程序应明确认证方式、超时、分页字段、排序规则、响应状态码、数据单位、时间区间边界和接口版本。不要假定所有接口都使用相同分页方式或返回完整历史数据。"
         },
         {
@@ -92,7 +96,7 @@ export const sq_23_04 = {
         },
         {
             "type": "formula",
-            "latex": "Delay_k=min(Delay_{max},Delay_0\\\\times 2^k)+Jitter",
+            "latex": "Delay_k=min(Delay_{max},Delay_0\\times 2^k)+Jitter",
             "explanation": "指数退避用于暂时性失败。Jitter用于打散多个任务的重试时间；生产实现还应设置最大尝试次数、总耗时上限和可重试错误白名单。"
         },
         {
@@ -169,6 +173,10 @@ export const sq_23_04 = {
         {
             "type": "heading",
             "text": "六、数据质量与对账门禁"
+        },
+        {
+            "type": "paragraph",
+            "text": "知识边界：第23.3节讲数据的正确性、历史版本和PIT验收；本节讲接口运行层的可用性、完整性、增量同步、幂等与任务恢复。业务字段校验可调用前一模块的数据质量规则，但不重复定义PIT模型。"
         },
         {
             "type": "list",

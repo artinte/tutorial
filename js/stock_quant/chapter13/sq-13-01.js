@@ -2,7 +2,7 @@
 export const sq_13_01 = {
     "id": "stock-quant-13-1",
     "title": "盈利能力指标",
-    "description": "从利润率、ROE、ROA、ROIC和杜邦分解理解企业盈利能力，统一报表口径，并通过上市公司年报案例完成指标计算与量化实现。",
+    "description": "从利润率、ROE、ROA、ROIC和杜邦分析出发，统一盈利能力指标口径，结合真实公司案例判断利润来源，并将指标定义转化为可复核的数据计算契约。",
     "status": "published",
     "topics": [
         {
@@ -40,7 +40,7 @@ export const sq_13_01 = {
     "content": [
         {
             "type": "heading",
-            "text": "什么是财务指标？"
+            "text": "一、盈利能力指标的分析框架"
         },
         {
             "type": "paragraph",
@@ -73,308 +73,7 @@ export const sq_13_01 = {
         },
         {
             "type": "heading",
-            "text": "什么是毛利率？"
-        },
-        {
-            "type": "paragraph",
-            "text": "毛利率是非常基础、也非常重要的盈利能力指标。"
-        },
-        {
-            "type": "paragraph",
-            "text": "简化理解："
-        },
-        {
-            "type": "callout",
-            "title": "毛利率 = （营业收入 − 营业成本）÷ 营业收入",
-            "content": "它反映公司销售产品或服务后， 在扣除直接成本之后还剩下多少空间。"
-        },
-        {
-            "type": "paragraph",
-            "text": "例如一家公司的营业收入为 100 亿元， 营业成本为 60 亿元， 那么毛利为 40 亿元， 毛利率就是 40%。"
-        },
-        {
-            "type": "paragraph",
-            "text": "毛利率越高，通常意味着公司拥有更大的成本空间。 但这并不意味着毛利率越高的公司一定越优秀。"
-        },
-        {
-            "type": "paragraph",
-            "text": "因为还需要考虑销售费用、研发费用、 管理费用、财务费用等其他支出。"
-        },
-        {
-            "type": "heading",
-            "text": "毛利率为什么重要？"
-        },
-        {
-            "type": "paragraph",
-            "text": "毛利率在一定程度上能够帮助我们理解一家公司的 产品竞争力和商业模式。"
-        },
-        {
-            "type": "paragraph",
-            "text": "如果一家公司长期保持较高毛利率， 可能意味着它拥有品牌、技术、渠道、 产品差异化或者其他竞争优势。"
-        },
-        {
-            "type": "paragraph",
-            "text": "但是毛利率必须结合行业比较。"
-        },
-        {
-            "type": "paragraph",
-            "text": "所以毛利率更适合回答： 公司的主营业务本身有没有较好的盈利空间？"
-        },
-        {
-            "type": "heading",
-            "text": "什么是净利率？"
-        },
-        {
-            "type": "paragraph",
-            "text": "净利率关注的是： 公司最终能够从收入中留下多少净利润。"
-        },
-        {
-            "type": "callout",
-            "title": "净利率 = 净利润 ÷ 营业收入",
-            "content": "它比毛利率更接近公司的最终盈利结果。"
-        },
-        {
-            "type": "paragraph",
-            "text": "例如营业收入 100 亿元， 最终净利润为 10 亿元， 那么净利率就是 10%。"
-        },
-        {
-            "type": "paragraph",
-            "text": "如果一家公司的毛利率很高， 但净利率很低， 就说明大量利润可能被销售、管理、 研发、财务或者其他成本费用消耗掉了。"
-        },
-        {
-            "type": "paragraph",
-            "text": "因此： 毛利率看主营业务空间， 净利率看最终赚钱能力。"
-        },
-        {
-            "type": "heading",
-            "text": "什么是 ROE？"
-        },
-        {
-            "type": "paragraph",
-            "text": "ROE 是投资者非常重要的一个指标， 中文通常称为： 净资产收益率。"
-        },
-        {
-            "type": "callout",
-            "title": "ROE ≈ 净利润 ÷ 平均股东权益",
-            "content": "它主要衡量公司利用股东权益创造利润的能力。"
-        },
-        {
-            "type": "paragraph",
-            "text": "假设一家公司的平均净资产为 100 亿元， 一年创造 15 亿元净利润， 那么 ROE 大约为 15%。"
-        },
-        {
-            "type": "paragraph",
-            "text": "对投资者而言，这个指标非常有意义。"
-        },
-        {
-            "type": "paragraph",
-            "text": "因为股票投资最终拥有的是企业的一部分权益， ROE 可以帮助我们观察： 企业使用股东资本的效率到底怎么样。"
-        },
-        {
-            "type": "heading",
-            "text": "什么是 ROA？"
-        },
-        {
-            "type": "paragraph",
-            "text": "ROA 通常称为 总资产收益率。"
-        },
-        {
-            "type": "callout",
-            "title": "ROA ≈ 净利润 ÷ 平均总资产",
-            "content": "它关注的是企业利用全部资产创造利润的能力。"
-        },
-        {
-            "type": "paragraph",
-            "text": "ROA 与 ROE 的区别在于： ROE 更关注股东投入的资本， ROA 则从整个资产规模出发。"
-        },
-        {
-            "type": "paragraph",
-            "text": "通过比较 ROE 和 ROA， 我们可以进一步理解公司的资本结构和杠杆水平。"
-        },
-        {
-            "type": "heading",
-            "text": "盈利能力分析的边界与口径"
-        },
-        {
-            "type": "paragraph",
-            "text": "盈利能力分析关注企业把收入、资产和股东资本转化为利润的能力。它回答的是“赚得怎么样”，不直接回答收入增长有多快、债务能否按期偿还或利润是否已经变成现金。成长、周转、偿债和现金流质量分别在本章后续专题展开。"
-        },
-        {
-            "type": "heading",
-            "text": "营业利润率与净利率"
-        },
-        {
-            "type": "paragraph",
-            "text": "营业利润率通常以营业利润除以营业收入，观察主营经营活动扣除营业成本和期间费用后的利润空间。净利率则以净利润除以营业收入，进一步受到投资收益、资产减值、营业外收支和所得税等因素影响。分析时要先确认使用合并报表还是母公司报表，并区分归母净利润与包含少数股东损益的净利润。"
-        },
-        {
-            "type": "callout",
-            "title": "盈利能力指标的阅读顺序",
-            "content": "先看毛利率理解产品和服务的直接盈利空间，再看营业利润率识别期间费用与经营效率，最后看净利率理解税后最终结果。三者差距扩大时，应回到利润表逐项寻找原因。"
-        },
-        {
-            "type": "heading",
-            "text": "ROIC：从股东回报走向经营资本回报"
-        },
-        {
-            "type": "paragraph",
-            "text": "ROIC（投入资本回报率）关注企业使用经营所需资本创造税后经营利润的能力。常见分析口径为税后经营净利润 NOPAT ÷ 平均投入资本。投入资本的具体定义在不同数据源和研究框架中可能不同，常见做法是从有息负债与股东权益出发，并对非经营性现金等项目作调整。使用时必须固定口径，避免把不同算法得到的 ROIC 直接比较。"
-        },
-        {
-            "type": "paragraph",
-            "text": "ROE受资本结构影响，ROIC更强调经营资产本身的回报。若 ROE 上升而 ROIC 没有同步改善，可能需要检查杠杆、回购、资产处置或权益基数变化，而不能直接认定经营竞争力增强。"
-        },
-        {
-            "type": "heading",
-            "text": "杜邦分析：解释 ROE 从哪里来"
-        },
-        {
-            "type": "heading",
-            "text": "ROE 可以进一步拆解吗？"
-        },
-        {
-            "type": "paragraph",
-            "text": "可以。"
-        },
-        {
-            "type": "paragraph",
-            "text": "这是财务分析中非常重要的一步。"
-        },
-        {
-            "type": "paragraph",
-            "text": "经典的杜邦分析可以把 ROE 拆解为几个部分， 用来观察企业高 ROE 到底来自哪里。"
-        },
-        {
-            "type": "callout",
-            "title": "ROE ≈ 净利率 × 总资产周转率 × 权益乘数",
-            "content": "三个部分分别帮助我们理解盈利能力、 资产使用效率和财务杠杆。"
-        },
-        {
-            "type": "paragraph",
-            "text": "例如："
-        },
-        {
-            "type": "paragraph",
-            "text": "所以看到高 ROE 时， 最重要的问题不是“高不高”， 而是： “为什么高？”"
-        },
-        {
-            "type": "heading",
-            "text": "ROE 越高越好吗？"
-        },
-        {
-            "type": "paragraph",
-            "text": "不能简单这样理解。"
-        },
-        {
-            "type": "paragraph",
-            "text": "ROE 较高通常是一个积极信号， 但必须进一步分析 ROE 是怎么形成的。"
-        },
-        {
-            "type": "paragraph",
-            "text": "因此看到一个很高的 ROE， 不应该马上得出“这是优秀公司”的结论。"
-        },
-        {
-            "type": "paragraph",
-            "text": "应该继续问： 这个 ROE 是靠什么产生的？"
-        },
-        {
-            "type": "paragraph",
-            "text": "经典三因素杜邦模型为：ROE = 销售净利率 × 总资产周转率 × 权益乘数。权益乘数通常为平均总资产 ÷ 平均股东权益。它把股东回报拆成盈利能力、资产使用效率和财务杠杆三个来源。不同口径下，净利润、平均资产和平均权益必须保持一致；金融企业的资产负债结构特殊，不能机械套用一般工商企业的解释。"
-        },
-        {
-            "type": "heading",
-            "text": "行业差异与横向比较"
-        },
-        {
-            "type": "paragraph",
-            "text": "软件、品牌消费、半导体制造、工程建设和银行等行业的毛利率、资产周转率、杠杆水平差异显著。高毛利轻资产模式可能对应较高周转率或较低资本需求；重资产制造企业则可能毛利率较低、折旧较高，但规模和产能利用率决定其回报。比较时优先选择业务结构、会计口径和发展阶段相近的公司。"
-        },
-        {
-            "type": "heading",
-            "text": "财务指标最重要的是趋势"
-        },
-        {
-            "type": "paragraph",
-            "text": "财务指标不能只看一个时间点。"
-        },
-        {
-            "type": "paragraph",
-            "text": "假设一家公司的 ROE 是："
-        },
-        {
-            "type": "paragraph",
-            "text": "即使今年 ROE 仍然不低， 但趋势已经发生变化。"
-        },
-        {
-            "type": "paragraph",
-            "text": "如果同时发现毛利率下降、 净利率下降、应收账款增加， 那么就应该进一步研究公司竞争力是否正在发生变化。"
-        },
-        {
-            "type": "callout",
-            "title": "财务分析不是寻找一个漂亮的数字， 而是观察一组数字长期如何变化。",
-            "content": "财务分析不是寻找一个漂亮的数字， 而是观察一组数字长期如何变化。"
-        },
-        {
-            "type": "heading",
-            "text": "不要孤立使用任何一个财务指标"
-        },
-        {
-            "type": "paragraph",
-            "text": "这是本篇最重要的原则之一。"
-        },
-        {
-            "type": "paragraph",
-            "text": "没有任何一个财务指标能够单独判断一家公司的好坏。"
-        },
-        {
-            "type": "paragraph",
-            "text": "例如："
-        },
-        {
-            "type": "paragraph",
-            "text": "所以真正专业的财务分析， 通常需要把多个指标放在一起观察。"
-        },
-        {
-            "type": "callout",
-            "title": "单个指标看“点”，多个指标看“面”， 长期趋势才能帮助我们理解“变化”。",
-            "content": "单个指标看“点”，多个指标看“面”， 长期趋势才能帮助我们理解“变化”。"
-        },
-        {
-            "type": "heading",
-            "text": "财务指标最终要回到公司经营"
-        },
-        {
-            "type": "paragraph",
-            "text": "学习财务指标的最终目的， 并不是记住几十个公式。"
-        },
-        {
-            "type": "paragraph",
-            "text": "真正重要的是通过指标重新理解公司的经营。"
-        },
-        {
-            "type": "paragraph",
-            "text": "例如："
-        },
-        {
-            "type": "paragraph",
-            "text": "当这些问题能够与公司的商业模式、 行业地位和竞争优势联系起来时， 财务指标才真正发挥了作用。"
-        },
-        {
-            "type": "paragraph",
-            "text": "财务指标是连接 财务报表 和 公司分析 的重要桥梁。"
-        },
-        {
-            "type": "paragraph",
-            "text": "最后记住："
-        },
-        {
-            "type": "callout",
-            "title": "不要为了寻找“最好的指标”， 而忽略整个公司的经营逻辑。",
-            "content": "真正值得研究的是： 增长、盈利、效率、财务结构和现金流， 能不能长期形成一个相互匹配的整体。"
-        },
-        {
-            "type": "heading",
-            "text": "一、先统一财务指标的计算口径"
+            "text": "二、先统一财务指标的计算口径"
         },
         {
             "type": "paragraph",
@@ -391,7 +90,12 @@ export const sq_13_01 = {
         },
         {
             "type": "heading",
-            "text": "二、利润率：从产品盈利空间到股东最终收益"
+            "text": "三、利润率：从产品盈利空间到股东最终收益"
+        },
+        {
+            "type": "formula",
+            "latex": "GrossMargin=\\frac{Revenue-CostOfRevenue}{Revenue},\\quad OperatingMargin=\\frac{OperatingProfit}{Revenue},\\quad NetMargin=\\frac{NetProfit}{Revenue}",
+            "explanation": "毛利率衡量扣除营业成本后的产品/服务盈利空间；营业利润率进一步扣除期间费用；净利率反映税后最终利润。净利润应明确使用合并净利润还是归母净利润。"
         },
         {
             "type": "paragraph",
@@ -403,7 +107,12 @@ export const sq_13_01 = {
         },
         {
             "type": "heading",
-            "text": "三、ROE、ROA 与 ROIC：分清股东回报和经营回报"
+            "text": "四、ROE、ROA 与 ROIC：分清股东回报和经营回报"
+        },
+        {
+            "type": "formula",
+            "latex": "ROE=\\frac{NetProfit_{Parent}}{AverageEquity_{Parent}},\\quad ROA=\\frac{NetProfit}{AverageAssets},\\quad ROIC=\\frac{NOPAT}{AverageInvestedCapital}",
+            "explanation": "这些指标分子、分母和调整口径存在不同约定。跨公司比较前要明确利润归属、平均余额、超额现金、租赁负债和非经营性资产的处理。"
         },
         {
             "type": "paragraph",
@@ -420,7 +129,12 @@ export const sq_13_01 = {
         },
         {
             "type": "heading",
-            "text": "四、杜邦分析：用分解定位 ROE 的来源"
+            "text": "五、杜邦分析：用分解定位 ROE 的来源"
+        },
+        {
+            "type": "formula",
+            "latex": "ROE=NetMargin\\times AssetTurnover\\times EquityMultiplier",
+            "explanation": "三因素杜邦恒等式。净利率=净利润/营业收入；总资产周转率=营业收入/平均总资产；权益乘数=平均总资产/平均股东权益。所有项目必须保持同一报表范围和利润口径。"
         },
         {
             "type": "paragraph",
@@ -436,7 +150,7 @@ export const sq_13_01 = {
         },
         {
             "type": "heading",
-            "text": "五、真实案例：美的集团 2024 年盈利指标怎么读"
+            "text": "六、真实案例：美的集团 2024 年盈利指标怎么读"
         },
         {
             "type": "paragraph",
@@ -452,7 +166,7 @@ export const sq_13_01 = {
         },
         {
             "type": "heading",
-            "text": "六、行业比较与常见失真"
+            "text": "七、行业比较与常见失真"
         },
         {
             "type": "list",
@@ -467,7 +181,7 @@ export const sq_13_01 = {
         },
         {
             "type": "heading",
-            "text": "七、转化为量化研究库：指标定义与计算流水线"
+            "text": "八、转化为量化研究库：指标定义与计算流水线"
         },
         {
             "type": "paragraph",
@@ -488,6 +202,11 @@ export const sq_13_01 = {
             "type": "callout",
             "title": "建议的核心指标字段",
             "content": "gross_margin、operating_margin、net_margin_parent、roe_weighted、roe_simple、roa_definition、roic_formula_version、dupont_net_margin、asset_turnover、equity_multiplier。每项指标都应带有period、scope、source、formula_version和quality_flag。"
+        },
+        {
+            "type": "practice",
+            "title": "本节实践：完成一家公司的盈利能力拆解",
+            "content": "选取一家上市公司最近三个完整年度的年报，统一合并报表、归母净利润和平均余额口径，计算毛利率、营业利润率、归母净利率、ROE、ROA和ROIC。再用杜邦模型拆解ROE变化，说明盈利能力、资产周转和杠杆各自的贡献，并与一家业务相近的公司比较。"
         }
     ]
 };

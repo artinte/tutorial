@@ -1,4 +1,4 @@
-/* STOCK QUANT · CHAPTER 27 · SECTION 01 */
+/* STOCK QUANT · sq.27.01 */
 export const sq_27_01 = {
     "id": "planned-27-1",
     "title": "因子基础",
@@ -19,6 +19,10 @@ export const sq_27_01 = {
         {
             "number": "27.1.4",
             "title": "因子有效性与经济解释"
+        },
+        {
+            "number": "27.1.5",
+            "title": "因子接口、元数据与版本管理"
         }
     ],
     "outcomes": [
@@ -86,12 +90,12 @@ export const sq_27_01 = {
         },
         {
             "type": "formula",
-            "latex": "X_{i,t}^{(k)}=f_k(Data_{i,\\\\le t}^{PIT})",
+            "latex": "X_{i,t}^{(k)}=f_k(Data_{i,\\le t}^{PIT})",
             "explanation": "证券i在决策时点t的第k个因子，只能由t时点已可得的数据计算。对于财务字段，使用公告可得时间和版本过滤；对于收盘价信号，若收盘后计算，则最早只能用于下一可交易时点。"
         },
         {
             "type": "formula",
-            "latex": "Y_{i,t,h}=\\\\frac{TRI_{i,t+h}}{TRI_{i,t}}-1",
+            "latex": "Y_{i,t,h}=\\frac{TRI_{i,t+h}}{TRI_{i,t}}-1",
             "explanation": "未来h期总回报标签。TRI应考虑分红等公司行为，且标签区间必须严格位于决策时点之后。若使用开盘成交策略，标签起点应与真实可成交价格定义一致。"
         },
         {
@@ -181,9 +185,23 @@ export const sq_27_01 = {
             ]
         },
         {
+            "type": "heading",
+            "text": "七、因子接口、元数据与版本管理"
+        },
+        {
+            "type": "paragraph",
+            "text": "量化研究平台需要统一因子的输入和输出契约。因子实现应声明名称、版本、方向、回看窗口和依赖字段；计算结果应明确决策时点、证券标识和因子值。这样策略可以使用不同因子，而不需要知道每个因子的内部实现。接口统一不代表所有因子使用相同的数据口径，具体字段和可得时间仍必须在因子元数据中声明。"
+        },
+        {
+            "type": "code",
+            "language": "python",
+            "title": "一个最小的因子接口契约",
+            "content": "from dataclasses import dataclass\nfrom typing import Protocol\n\nimport pandas as pd\n\n\n@dataclass(frozen=True)\nclass FactorSpec:\n    name: str\n    version: str\n    direction: int\n    lookback: int\n    input_fields: tuple[str, ...]\n\n\nclass Factor(Protocol):\n    spec: FactorSpec\n\n    def calculate(self, panel: pd.DataFrame) -> pd.Series:\n        \"\"\"Return one factor value per security and decision date.\"\"\"\n        ...\n\n\nclass Momentum20:\n    spec = FactorSpec(\n        name=\"momentum_20\",\n        version=\"1.0.0\",\n        direction=1,\n        lookback=20,\n        input_fields=(\"security_id\", \"trade_date\", \"close\"),\n    )\n\n    def calculate(self, panel: pd.DataFrame) -> pd.Series:\n        data = panel.sort_values([\"security_id\", \"trade_date\"])\n        return data.groupby(\"security_id\")[\"close\"].pct_change(20)\n"
+        },
+        {
             "type": "practice",
-            "title": "本节实践",
-            "content": "为一个价值因子和一个质量因子建立元数据定义，写明原始字段、计算窗口、方向、决策时间、可得时间、股票池和未来收益标签。画出从原始数据到因子暴露再到未来标签的时间线。"
+            "title": "本节实践：为一个因子编写元数据",
+            "content": "为ROE、PE或20日动量因子定义名称、版本、方向、回看窗口、输入字段、决策时点、可得时间和缺失值规则。实现统一calculate接口，并验证每个证券在每个决策日最多只有一条因子记录。"
         }
     ]
 };

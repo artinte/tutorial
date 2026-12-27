@@ -1,4 +1,4 @@
-/* STOCK QUANT · CHAPTER 28 · SECTION 3 */
+/* STOCK QUANT · sq.28.03 */
 export const sq_28_03 = {
     "id": "planned-28-3",
     "title": "交易信号与规则",
@@ -19,6 +19,10 @@ export const sq_28_03 = {
         {
             "number": "28.3.4",
             "title": "信号冲突与状态过滤"
+        },
+        {
+            "number": "28.3.5",
+            "title": "策略接口、信号输出与执行边界"
         }
     ],
     "outcomes": [
@@ -104,6 +108,28 @@ export const sq_28_03 = {
             "language": "python",
             "title": "含持有缓冲区的目标持仓集合",
             "content": "def rebalance_members(scores, current_holdings, buy_n, keep_n):\n    if buy_n <= 0 or keep_n < buy_n:\n        raise ValueError(\"require keep_n >= buy_n > 0\")\n    ranked = scores.dropna().sort_values(ascending=False, kind=\"mergesort\")\n    buy_set = set(ranked.head(buy_n).index)\n    keep_set = set(ranked.head(keep_n).index)\n    retained = set(current_holdings) & keep_set\n    return retained | buy_set\n\nimport pandas as pd\nscore = pd.Series({\"A\": 0.9, \"B\": 0.8, \"C\": 0.7, \"D\": 0.6})\nassert rebalance_members(score, {\"C\", \"D\"}, buy_n=2, keep_n=3) == {\"A\", \"B\", \"C\"}"
+        },
+        {
+            "type": "heading",
+            "text": "五、策略接口与信号输出契约"
+        },
+        {
+            "type": "paragraph",
+            "text": "知识边界：本节把因子或策略评分转换为买入、持有、卖出等可复现信号，并规定时间戳与输出字段；第28.4节负责将信号转为目标权重，第29章负责订单、成交、成本和回测。信号本身不代表已成交或可执行收益。"
+        },
+        {
+            "type": "paragraph",
+            "text": "策略模块负责把特征或因子转换成可解释的信号，不应在策略内部直接调用券商API，也不应把信号数量误当成下单数量。统一输出至少应包含决策时点、证券标识、信号方向或评分、规则版本和原因说明；组合模块再根据资金、风险和约束生成目标权重。"
+        },
+        {
+            "type": "code",
+            "language": "python",
+            "title": "策略接口只生成信号，不直接下单",
+            "content": "from typing import Protocol\n\nimport pandas as pd\n\n\nclass Strategy(Protocol):\n    name: str\n    version: str\n\n    def generate_signals(self, features: pd.DataFrame) -> pd.DataFrame:\n        \"\"\"Return decision_time, security_id, score and signal columns.\"\"\"\n        ...\n\n\ndef validate_signals(signals: pd.DataFrame) -> None:\n    required = {\"decision_time\", \"security_id\", \"score\", \"signal\"}\n    missing = required - set(signals.columns)\n    if missing:\n        raise ValueError(f\"missing signal columns: {sorted(missing)}\")\n    if signals.duplicated([\"decision_time\", \"security_id\"]).any():\n        raise ValueError(\"duplicate signal for a security at one decision time\")\n"
+        },
+        {
+            "type": "paragraph",
+            "text": "策略输出与后续模块的边界是：第28.4节根据评分和约束计算目标权重；第29章将目标权重转换为回测订单并模拟成交；第33章负责真实交易中的风控、券商接口、订单状态和账户对账。"
         },
         {
             "type": "practice",
