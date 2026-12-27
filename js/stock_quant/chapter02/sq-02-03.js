@@ -29,23 +29,19 @@ export const sq_02_03 = {
     "content": [
         {
             "type": "heading",
-            "text": "一、一级市场发行与认购"
+            "text": "一、一级市场发行、二级市场交易与相互关系"
+        },
+        {
+            "type": "paragraph",
+            "text": "知识边界：本节解释证券发行融资、二级市场流通和限售股解禁之间的关系；第6.1节负责证券身份、股本和自由流通股本字段，第14章讨论企业融资对财务预测的影响。解禁不等于减持，二级市场成交也不等于公司获得融资。"
         },
         {
             "type": "paragraph",
             "text": "一级市场是证券发行和募集资金的市场。投资者认购新股、增发或债券，发行人获得资金并承担相应股权或债务义务。"
         },
         {
-            "type": "heading",
-            "text": "二、二级市场交易与定价"
-        },
-        {
             "type": "paragraph",
             "text": "二级市场是已发行证券在投资者之间流通交易的市场。报价和撮合形成成交价格，提供流动性和价格发现，但投资者买入股票的资金通常支付给卖方。"
-        },
-        {
-            "type": "heading",
-            "text": "三、两个市场如何连接"
         },
         {
             "type": "paragraph",
@@ -53,7 +49,7 @@ export const sq_02_03 = {
         },
         {
             "type": "heading",
-            "text": "四、限售股与解禁"
+            "text": "二、限售股、解禁与可流通股份"
         },
         {
             "type": "paragraph",
@@ -65,21 +61,12 @@ export const sq_02_03 = {
             "explanation": "还应同时报告解禁股数占总股本比例，并明确计算时点。"
         },
         {
-            "type": "practice",
-            "title": "本节实践",
-            "content": "选择一家近期有大额限售股解禁的公司，区分解禁、减持计划和实际减持，并计算潜在供给比例。"
-        },
-        {
             "type": "heading",
-            "text": "五、发行价格、上市价格与二级市场价格"
+            "text": "三、发行价格、上市价格与二级市场价格"
         },
         {
             "type": "paragraph",
             "text": "发行价格是在一级市场发行过程中形成的认购价格；上市首日及后续交易价格由二级市场委托和成交形成。发行价不代表公司内在价值，也不构成股价下限。上市后股价可能受市场风险偏好、流动性、业绩兑现、限售安排和投资者预期变化影响。"
-        },
-        {
-            "type": "heading",
-            "text": "六、限售股、解禁与可流通股份"
         },
         {
             "type": "paragraph",
@@ -87,12 +74,12 @@ export const sq_02_03 = {
         },
         {
             "type": "formula",
-            "latex": "FreeFloatMarketCap=Price\\\\times FreeFloatShares",
+            "latex": "FreeFloatMarketCap=Price\\times FreeFloatShares",
             "explanation": "自由流通市值用于估计可参与市场交易的股份规模。指数编制机构对自由流通股本的认定和调整有具体规则，应使用对应指数方法文件。"
         },
         {
             "type": "heading",
-            "text": "七、两个市场之间的反馈关系"
+            "text": "四、两个市场之间的反馈关系"
         },
         {
             "type": "paragraph",
