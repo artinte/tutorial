@@ -29,28 +29,15 @@ export const sq_21_02 = {
     "content": [
         {
             "type": "heading",
-            "text": "一、ETF申购赎回与二级市场交易"
+            "text": "一、ETF交易、净值、跟踪与流动性框架"
         },
         {
             "type": "paragraph",
             "text": "ETF同时存在一级市场申购赎回和二级市场交易。一级市场通常按申购赎回清单，以一篮子证券、现金替代和其他规定对价交换基金份额；二级市场则由投资者在交易所按市场价格买卖。不同ETF的最小申赎单位、现金替代规则和申赎效率可能不同。"
         },
         {
-            "type": "heading",
-            "text": "二、净值、IOPV与折溢价"
-        },
-        {
             "type": "paragraph",
             "text": "基金份额净值（NAV）通常按基金资产净值除以基金份额计算；IOPV是交易时段内根据申赎清单和行情估算的参考净值，并非最终结算净值。二级市场价格高于NAV为溢价，低于NAV为折价。跨市场、停牌成分股、汇率变化和估值时差都可能使参考值与实际价值偏离。"
-        },
-        {
-            "type": "formula",
-            "latex": "PremiumDiscount=\\frac{MarketPrice-NAV}{NAV}",
-            "explanation": "折溢价率的基本公式。必须注明使用实时估值、盘中参考值还是正式公布的基金净值，以及对应时间。"
-        },
-        {
-            "type": "heading",
-            "text": "三、跟踪误差与跟踪偏离"
         },
         {
             "type": "paragraph",
@@ -62,21 +49,12 @@ export const sq_21_02 = {
             "explanation": "跟踪误差的常见定义。需统一收益频率、复权口径、分红处理和年化方法。"
         },
         {
-            "type": "heading",
-            "text": "四、流动性与做市机制"
-        },
-        {
             "type": "paragraph",
             "text": "ETF流动性不仅看成交额，还要看买卖价差、盘口深度、折溢价和一级市场申赎能力。做市商通过持续报价改善交易连续性，但不能保证任何时点都能以接近NAV的价格成交。跨境ETF、商品ETF和成分证券停牌较多的ETF尤其需要关注估值时差和流动性风险。"
         },
         {
-            "type": "practice",
-            "title": "本节实践",
-            "content": "选择一只ETF，记录其二级市场价格、基金净值、IOPV、买卖价差和成交额，计算折溢价并解释可能成因。"
-        },
-        {
             "type": "heading",
-            "text": "五、折溢价的计算与套利边界"
+            "text": "二、折溢价的计算与套利边界"
         },
         {
             "type": "formula",
@@ -89,7 +67,7 @@ export const sq_21_02 = {
         },
         {
             "type": "heading",
-            "text": "六、跟踪偏离与跟踪误差的计算"
+            "text": "三、跟踪偏离与跟踪误差的计算"
         },
         {
             "type": "formula",
@@ -102,7 +80,7 @@ export const sq_21_02 = {
         },
         {
             "type": "heading",
-            "text": "七、ETF流动性要同时看二级市场和底层篮子"
+            "text": "四、ETF流动性要同时看二级市场和底层篮子"
         },
         {
             "type": "list",
