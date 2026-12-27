@@ -43,6 +43,10 @@ export const sq_11_4 = {
         },
         {
             "type": "paragraph",
+            "text": "知识边界：本节解释企业增长的来源、质量和可持续性；第10章分析行业空间、供需与竞争，第13章用收入、利润、周转和现金流指标验证增长结果。本节重点是拆分行业增长、份额变化和资本再投资，不把收入增速直接等同于投资回报。"
+        },
+        {
+            "type": "paragraph",
             "text": "一家公司今天赚钱，并不代表未来仍然能够赚钱。 真正值得长期研究的企业，不仅要有增长， 还要有支撑增长的竞争优势。 本篇将从收入增长、利润增长、市场空间、 市场份额、竞争格局和企业护城河等角度， 理解企业为什么能够成长，以及这种成长能否持续。"
         },
         {
@@ -85,6 +89,10 @@ export const sq_11_4 = {
         {
             "type": "paragraph",
             "text": "收入增长代表企业卖出了更多产品或服务， 或者提高了产品和服务的价格。"
+        },
+        {
+            "type": "formula",
+            "latex": "g_{Revenue}=\\frac{Revenue_t}{Revenue_{t-1}}-1"
         },
         {
             "type": "paragraph",
@@ -188,6 +196,14 @@ export const sq_11_4 = {
         {
             "type": "paragraph",
             "text": "一家公司增长，并不一定意味着它拥有很强的竞争优势。"
+        },
+        {
+            "type": "formula",
+            "latex": "Revenue_t=MarketSize_t\\times MarketShare_t,\\qquad 1+g_{Revenue}=(1+g_{Market})(1+g_{Share})"
+        },
+        {
+            "type": "paragraph",
+            "text": "数值案例：行业规模增长20%，公司市场份额从8%提高到10%，则公司收入增长倍数为1.20×(10%÷8%)=1.50，收入增长50%。这说明企业增长既可能来自行业扩容，也可能来自份额提升；两者相乘而非简单相加。实际还需检查价格、产品结构和并购等因素。"
         },
         {
             "type": "paragraph",
@@ -306,36 +322,16 @@ export const sq_11_4 = {
             "text": "判断成长持续性，可以从四个层面进行分析。"
         },
         {
-            "type": "heading",
-            "text": "第一，看行业。",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "行业本身是否仍然拥有增长空间？"
-        },
-        {
-            "type": "heading",
-            "text": "第二，看公司。",
-            "numbering": false
         },
         {
             "type": "paragraph",
             "text": "公司是否正在提升市场份额？"
         },
         {
-            "type": "heading",
-            "text": "第三，看竞争优势。",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "公司今天的优势， 五年以后是否仍然存在？"
-        },
-        {
-            "type": "heading",
-            "text": "第四，看财务结果。",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -495,6 +491,11 @@ export const sq_11_4 = {
             "type": "callout",
             "title": "成长分析的完整链条",
             "content": "市场空间提供上限，企业能力决定能否获得份额，商业模式决定增长如何转化为收入和利润，竞争优势影响增长持续性，再投资回报决定企业能否把今天的利润转化为明天的增长。增长率的财务计算和季度验证放在第13.2节。"
+        },
+        {
+            "type": "practice",
+            "title": "本节实践：拆分一家公司的增长来源",
+            "content": "选择一家上市公司，估算行业市场规模变化、公司市场份额变化和公司收入增速。将增长拆分为行业扩张、份额变化、价格/产品结构和并购因素，并检查利润率、ROIC、资本开支和经营现金流是否支持增长质量。"
         }
     ]
 };
