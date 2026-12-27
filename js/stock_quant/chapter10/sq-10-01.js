@@ -37,7 +37,7 @@ export const sq_10_01 = {
         },
         {
             "type": "formula",
-            "latex": "MarketSize=AddressableUnits\\\\times PenetrationRate\\\\times AverageSellingPrice",
+            "latex": "MarketSize=AddressableUnits\\times PenetrationRate\\times AverageSellingPrice",
             "explanation": "自下而上测算市场规模的简化表达。需要明确单位、价格、统计期间和可服务范围，并与行业协会、官方统计或第三方数据交叉核验。"
         },
         {
