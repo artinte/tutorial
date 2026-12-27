@@ -58,7 +58,7 @@ export const sq_22_02 = {
         },
         {
             "type": "formula",
-            "latex": "F_0\\\\approx S_0\\\\times[1+(r-q)T]",
+            "latex": "F_0\\approx S_0\\times[1+(r-q)T]",
             "explanation": "简化持有成本模型。S0为现货指数，r为无风险利率，q为预期股息收益率，T为剩余期限（年）。实际定价还会受到融资成本、交易制度、资金约束和市场供求影响。"
         },
         {
@@ -71,7 +71,7 @@ export const sq_22_02 = {
         },
         {
             "type": "formula",
-            "latex": "CallPayoff=\\\\max(S_T-K,0),\\\\quad PutPayoff=\\\\max(K-S_T,0)",
+            "latex": "CallPayoff=\\max(S_T-K,0),\\quad PutPayoff=\\max(K-S_T,0)",
             "explanation": "S_T为到期标的价格，K为执行价。买方净损益还要扣除权利金并考虑合约乘数；卖方损益方向相反，但承担履约义务。"
         },
         {
@@ -84,7 +84,7 @@ export const sq_22_02 = {
         },
         {
             "type": "formula",
-            "latex": "\\\\Delta V\\\\approx\\\\Delta\\\\,\\\\Delta S+\\\\frac{1}{2}\\\\Gamma(\\\\Delta S)^2+\\\\Theta\\\\Delta t+Vega\\\\,\\\\Delta\\\\sigma",
+            "latex": "\\Delta V\\approx\\Delta\\,\\Delta S+\\frac{1}{2}\\Gamma(\\Delta S)^2+\\Theta\\Delta t+Vega\\,\\Delta\\sigma",
             "explanation": "这是小幅变化下的近似敏感度分解。Delta和Gamma描述标的价格影响，Theta描述时间流逝影响，Vega描述隐含波动率变化影响；单位、时间尺度和波动率变化单位必须统一。"
         },
         {
