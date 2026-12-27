@@ -39,7 +39,7 @@ export const sq_11_5 = {
     "content": [
         {
             "type": "heading",
-            "text": "管理层和执行能力为什么重要？"
+            "text": "一、管理层和执行能力为什么重要？"
         },
         {
             "type": "paragraph",
@@ -71,7 +71,7 @@ export const sq_11_5 = {
         },
         {
             "type": "heading",
-            "text": "股权结构、董事会与内部控制"
+            "text": "二、股权结构、董事会与内部控制"
         },
         {
             "type": "paragraph",
@@ -92,7 +92,7 @@ export const sq_11_5 = {
         },
         {
             "type": "heading",
-            "text": "八、管理层执行能力的证据清单"
+            "text": "三、管理层执行能力的证据清单"
         },
         {
             "type": "paragraph",
@@ -135,7 +135,7 @@ export const sq_11_5 = {
         },
         {
             "type": "heading",
-            "text": "九、关联交易与利益输送的核验"
+            "text": "四、关联交易与利益输送的核验"
         },
         {
             "type": "paragraph",
@@ -143,7 +143,7 @@ export const sq_11_5 = {
         },
         {
             "type": "heading",
-            "text": "十、股权激励、再融资与股东稀释"
+            "text": "五、股权激励、再融资与股东稀释"
         },
         {
             "type": "paragraph",
@@ -151,7 +151,7 @@ export const sq_11_5 = {
         },
         {
             "type": "heading",
-            "text": "十一、资本配置质量：增长之外还要看回报"
+            "text": "六、资本配置质量：增长之外还要看回报"
         },
         {
             "type": "paragraph",
