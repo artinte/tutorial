@@ -49,7 +49,7 @@ export const sq_08_05 = {
         },
         {
             "type": "formula",
-            "latex": "OBV_t=OBV_{t-1}+\\\\operatorname{sign}(C_t-C_{t-1})\\\\times Volume_t",
+            "latex": "OBV_t=OBV_{t-1}+\\operatorname{sign}(C_t-C_{t-1})\\times Volume_t",
             "explanation": "OBV按收盘价涨跌方向累计成交量。它是一个量价累积指标，受成交量口径、停牌和异常成交影响，不能直接解释为资金净流入。"
         },
         {
