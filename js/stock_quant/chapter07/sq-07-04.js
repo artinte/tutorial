@@ -34,7 +34,7 @@ export const sq_07_04 = {
     "content": [
         {
             "type": "heading",
-            "text": "什么是 Tick 数据？"
+            "text": "一、Tick、逐笔成交与时间戳"
         },
         {
             "type": "paragraph",
@@ -62,10 +62,6 @@ export const sq_07_04 = {
             "text": "因此，Tick 通常比分钟线拥有更细的时间粒度。"
         },
         {
-            "type": "heading",
-            "text": "Tick 为什么需要时间戳？"
-        },
-        {
             "type": "paragraph",
             "text": "Tick 数据的核心价值之一， 就是记录市场变化发生的时间。"
         },
@@ -89,10 +85,6 @@ export const sq_07_04 = {
         {
             "type": "paragraph",
             "text": "因为市场数据本质上是一个不断随时间变化的序列。"
-        },
-        {
-            "type": "heading",
-            "text": "Tick 中通常包含哪些信息？"
         },
         {
             "type": "paragraph",
@@ -119,10 +111,6 @@ export const sq_07_04 = {
             "text": "因此，在构建行情系统时， 应该先理解数据源的具体定义， 再设计统一的数据模型。"
         },
         {
-            "type": "heading",
-            "text": "什么是逐笔成交？"
-        },
-        {
             "type": "paragraph",
             "text": "逐笔成交通常是指对市场实际成交事件进行记录。"
         },
@@ -142,10 +130,6 @@ export const sq_07_04 = {
         {
             "type": "paragraph",
             "text": "它和单纯的最新价并不是一回事。 最新价告诉我们当前看到的价格， 而逐笔成交则试图记录具体的成交事件。"
-        },
-        {
-            "type": "heading",
-            "text": "逐笔成交通常包含哪些字段？"
         },
         {
             "type": "paragraph",
@@ -171,10 +155,6 @@ export const sq_07_04 = {
         {
             "type": "paragraph",
             "text": "因此，“逐笔成交”描述的是数据粒度和内容类型， 并不意味着所有供应商的数据结构完全相同。"
-        },
-        {
-            "type": "heading",
-            "text": "Tick 和逐笔成交有什么区别？"
         },
         {
             "type": "paragraph",
@@ -208,7 +188,7 @@ export const sq_07_04 = {
         },
         {
             "type": "heading",
-            "text": "什么是盘口？"
+            "text": "二、订单簿、买卖盘与报价"
         },
         {
             "type": "paragraph",
@@ -226,10 +206,6 @@ export const sq_07_04 = {
         {
             "type": "paragraph",
             "text": "因此，盘口和逐笔成交描述的是市场不同的一面。"
-        },
-        {
-            "type": "heading",
-            "text": "什么是买盘和卖盘？"
         },
         {
             "type": "paragraph",
@@ -266,10 +242,6 @@ export const sq_07_04 = {
             "text": "在很多行情系统中， Bid 和 Ask 会进一步形成买卖盘口。"
         },
         {
-            "type": "heading",
-            "text": "什么是买一和卖一？"
-        },
-        {
             "type": "paragraph",
             "text": "买一和卖一通常代表当前盘口中最接近成交价格的买方和卖方报价。"
         },
@@ -289,10 +261,6 @@ export const sq_07_04 = {
         {
             "type": "paragraph",
             "text": "当市场报价不断变化时， 买一和卖一也会不断更新。"
-        },
-        {
-            "type": "heading",
-            "text": "什么是五档盘口？"
         },
         {
             "type": "paragraph",
@@ -321,7 +289,16 @@ export const sq_07_04 = {
         },
         {
             "type": "heading",
-            "text": "什么是盘口深度？"
+            "text": "三、盘口深度、价差与流动性"
+        },
+        {
+            "type": "formula",
+            "latex": "Spread=Ask_1-Bid_1,\\qquad RelativeSpread=\\frac{Ask_1-Bid_1}{(Ask_1+Bid_1)/2}",
+            "explanation": "Ask1为最优卖价，Bid1为最优买价。相对价差用中间价标准化，便于比较不同价格水平证券的即时交易摩擦；报价缺失、交叉或停牌状态需单独处理。"
+        },
+        {
+            "type": "paragraph",
+            "text": "例如最优买价为9.99元、最优卖价为10.01元，中间价为10.00元，价差为0.02元，相对价差为0.20%。这只是盘口报价差，不等于实际成交成本；订单规模超过最优档数量时，还可能跨越多个档位并产生冲击成本。"
         },
         {
             "type": "paragraph",
@@ -346,7 +323,7 @@ export const sq_07_04 = {
         },
         {
             "type": "heading",
-            "text": "什么是 Level-1 行情？"
+            "text": "四、L1、L2与快照数据"
         },
         {
             "type": "paragraph",
@@ -372,10 +349,6 @@ export const sq_07_04 = {
             "text": "L1 的核心特点可以理解为： 提供基础市场行情。"
         },
         {
-            "type": "heading",
-            "text": "什么是 Level-2 行情？"
-        },
-        {
             "type": "paragraph",
             "text": "Level-2，也常写作 L2， 通常提供比基础行情更丰富的市场微观结构信息。"
         },
@@ -395,10 +368,6 @@ export const sq_07_04 = {
         {
             "type": "paragraph",
             "text": "实际上，L1 和 L2 是行情服务等级的概念， 具体字段和数据深度需要以对应市场及供应商定义为准。"
-        },
-        {
-            "type": "heading",
-            "text": "L1 和 L2 有什么区别？"
         },
         {
             "type": "paragraph",
@@ -431,10 +400,6 @@ export const sq_07_04 = {
             "text": "但在实际项目中， 必须根据具体供应商的授权和字段定义进行适配。"
         },
         {
-            "type": "heading",
-            "text": "行情快照和逐笔成交有什么区别？"
-        },
-        {
             "type": "paragraph",
             "text": "这是行情系统中另一个非常重要的区别。"
         },
@@ -461,10 +426,6 @@ export const sq_07_04 = {
             "text": "因此，快照更像某一个时间点的市场状态， 逐笔成交则更像不断发生的事件记录。"
         },
         {
-            "type": "heading",
-            "text": "委托、成交和盘口是什么关系？"
-        },
-        {
             "type": "paragraph",
             "text": "可以从一个非常简单的过程来理解。"
         },
@@ -480,10 +441,6 @@ export const sq_07_04 = {
         {
             "type": "paragraph",
             "text": "两者结合起来， 才能更完整地观察市场交易过程。"
-        },
-        {
-            "type": "heading",
-            "text": "为什么盘口会不断变化？"
         },
         {
             "type": "paragraph",
@@ -510,7 +467,7 @@ export const sq_07_04 = {
         },
         {
             "type": "heading",
-            "text": "什么是市场微观结构？"
+            "text": "五、市场微观结构与执行成本"
         },
         {
             "type": "paragraph",
@@ -537,7 +494,7 @@ export const sq_07_04 = {
         },
         {
             "type": "heading",
-            "text": "Tick 数据可以生成 K 线吗？"
+            "text": "六、从Tick生成K线与信息损失"
         },
         {
             "type": "paragraph",
@@ -564,10 +521,6 @@ export const sq_07_04 = {
             "type": "callout",
             "title": "重点提示",
             "content": "细粒度成交数据 ↓ 按时间区间聚合 ↓ K 线"
-        },
-        {
-            "type": "heading",
-            "text": "K 线可以还原成逐笔成交吗？"
         },
         {
             "type": "paragraph",
@@ -604,10 +557,6 @@ export const sq_07_04 = {
             "text": "这也是为什么 Tick 和逐笔数据的存储价值很高。"
         },
         {
-            "type": "heading",
-            "text": "为什么 Tick 和盘口数据更难处理？"
-        },
-        {
             "type": "paragraph",
             "text": "与日线相比， Tick、逐笔成交和盘口数据的数量会大很多。"
         },
@@ -637,7 +586,7 @@ export const sq_07_04 = {
         },
         {
             "type": "heading",
-            "text": "Tick 和盘口应该如何进入数据模型？"
+            "text": "七、数据建模、接口与常见误区"
         },
         {
             "type": "paragraph",
@@ -679,10 +628,6 @@ export const sq_07_04 = {
             "text": "这种区分对于后面的 Gateway、 Manager 和 API 设计都非常重要。"
         },
         {
-            "type": "heading",
-            "text": "行情 API 如何提供这些数据？"
-        },
-        {
             "type": "paragraph",
             "text": "如果一个行情系统同时支持 K 线、 Tick、逐笔成交和盘口， API 最好将不同类型的数据明确区分。"
         },
@@ -696,57 +641,24 @@ export const sq_07_04 = {
             "text": "这样可以避免让一个接口承担所有行情数据类型， 也更方便不同数据源进行适配。"
         },
         {
-            "type": "heading",
-            "text": "Tick 与盘口学习中的常见误区"
-        },
-        {
-            "type": "heading",
-            "text": "误区一：认为 Tick 就等于逐笔成交",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "Tick 的具体含义依赖数据源定义， 逐笔成交则更强调实际成交事件。"
-        },
-        {
-            "type": "heading",
-            "text": "误区二：认为五档盘口就是完整订单簿",
-            "numbering": false
         },
         {
             "type": "paragraph",
             "text": "五档只是展示一定数量的价格档位， 并不等于完整的市场订单簿。"
         },
         {
-            "type": "heading",
-            "text": "误区三：认为 L2 在所有市场都完全一样",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "L2 是一种行情服务等级概念， 具体字段和数据内容需要根据市场和供应商定义判断。"
-        },
-        {
-            "type": "heading",
-            "text": "误区四：认为 K 线可以还原 Tick",
-            "numbering": false
         },
         {
             "type": "paragraph",
             "text": "K 线是汇总结果， 原始成交顺序等细节通常已经丢失。"
         },
         {
-            "type": "heading",
-            "text": "误区五：只关注价格，不关注数据时间",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "Tick 和逐笔数据高度依赖时间顺序。 如果时间戳处理错误， 数据分析结果也可能出现问题。"
-        },
-        {
-            "type": "heading",
-            "text": "如何理解不同层级的行情数据？"
         },
         {
             "type": "paragraph",
@@ -791,10 +703,6 @@ export const sq_07_04 = {
         {
             "type": "paragraph",
             "text": "它们并不是互相替代的关系， 而是从不同角度描述市场。"
-        },
-        {
-            "type": "heading",
-            "text": "从原始行情到研究数据"
         },
         {
             "type": "paragraph",
@@ -860,6 +768,11 @@ export const sq_07_04 = {
         {
             "type": "paragraph",
             "text": "下一阶段将进一步研究价格变化、 涨跌幅、涨跌停、成交量、成交额和换手率， 进入股票行情中更具体的价格与成交数据。"
+        },
+        {
+            "type": "practice",
+            "title": "本节实践：观察盘口价差与深度",
+            "content": "记录一只高流动性股票和一只低流动性股票在同一时段的买一卖一价、价差和五档数量。估算以不同订单规模成交时可能消耗的盘口档位，说明L1/L2数据的可见范围和局限。"
         }
     ]
 };
