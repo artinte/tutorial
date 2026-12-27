@@ -1,5 +1,5 @@
 /* STOCK QUANT · CHAPTER 21 · SECTION 21.02 */
-export const sq_21_02 = {
+export const undefined = {
     "id": "planned-21-2",
     "title": "ETF 运作机制",
     "status": "published",
@@ -70,6 +70,10 @@ export const sq_21_02 = {
             "text": "三、跟踪偏离与跟踪误差的计算"
         },
         {
+            "type": "paragraph",
+            "text": "数值案例：ETF和指数在同一期间的收益分别为8.0%和8.5%，跟踪偏离TD为−0.5个百分点。若日度收益差异标准差为0.08%，按252个交易日年化，跟踪误差约为1.27%。跟踪偏离衡量期间结果差异，跟踪误差衡量主动收益的波动，两者不能混用。"
+        },
+        {
             "type": "formula",
             "latex": "TD=R_{ETF}-R_{Index},\\\\qquad TE=\\\\sqrt{252}\\\\times SD(R_{ETF,t}-R_{Index,t})",
             "explanation": "TD为同一期间的收益差异；TE为日度主动收益差异的年化标准差示例。计算时必须统一分红再投资、复权、交易日和基准指数收益口径。"
@@ -102,4 +106,4 @@ export const sq_21_02 = {
         }
     ]
 };
-export default sq_21_02;
+export default undefined;
