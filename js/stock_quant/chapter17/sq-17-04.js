@@ -89,17 +89,12 @@ export const sq_17_04 = {
             "text": "资料来源：中联重科《2026年第三季度报告》及公司2026-10-29三季报说明。https://static.cninfo.com.cn/finalpage/2026-10-30/1225639857.PDF；https://www.zoomlion.com/content/details18_34206.html。"
         },
         {
-            "type": "practice",
-            "title": "本节实践",
-            "content": "选择一家强周期或高成长企业，列出至少五个可能导致估值偏高的假设，分别设计可观察的证伪指标和下行情景。"
-        },
-        {
             "type": "heading",
             "text": "七、终值占比与DCF模型的敏感性"
         },
         {
             "type": "formula",
-            "latex": "TerminalValue=\\\\frac{FCFF_{n+1}}{WACC-g}",
+            "latex": "TerminalValue=\\frac{FCFF_{n+1}}{WACC-g}",
             "explanation": "永续增长终值的简化公式，要求WACC大于永续增长率g。终值假设必须与长期行业成熟度、再投资需求和资本回报相匹配。"
         },
         {
@@ -139,6 +134,11 @@ export const sq_17_04 = {
         {
             "type": "paragraph",
             "text": "最终报告应同时呈现悲观、基准和乐观价值区间、对应经营假设、关键风险和市场价格隐含预期。买入、持有或卖出判断应考虑预期回报、下行风险、持仓集中度、流动性和替代机会；估值模型本身不自动产生交易指令。"
+        },
+        {
+            "type": "practice",
+            "title": "本节实践",
+            "content": "选择一家强周期或高成长企业，列出至少五个可能导致估值偏高的假设，分别设计可观察的证伪指标和下行情景。"
         },
         {
             "type": "practice",
