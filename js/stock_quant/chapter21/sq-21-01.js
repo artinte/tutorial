@@ -80,6 +80,11 @@ export const undefined = {
         {
             "type": "formula",
             "latex": "InvestorReturn=\\frac{RedemptionValue+Distributions-SubscriptionCost}{SubscriptionCost}",
+            "explanation": "投资者持有期收益以实际申购成本为分母，计入赎回到账金额和持有期间分红，并按需要考虑税费。基金净值收益与投资者账户收益不一定相同。"
+        },
+        {
+            "type": "formula",
+            "latex": "InvestorReturn=\\frac{RedemptionValue+Distributions-SubscriptionCost}{SubscriptionCost}",
             "explanation": "投资者持有期收益应以实际申购成本为分母，计入赎回到账金额和持有期间分红，并按需要考虑税费。基金净值收益与投资者账户收益不一定相同。"
         },
         {
