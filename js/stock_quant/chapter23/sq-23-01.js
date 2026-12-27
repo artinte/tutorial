@@ -156,7 +156,7 @@ export const sq_23_01 = {
         },
         {
             "type": "formula",
-            "latex": "Valuation(t)=Price(t)\\\\times Shares(t) / Fundamental_{PIT}(t)",
+            "latex": "Valuation(t)=Price(t)\\times Shares(t) / Fundamental_{PIT}(t)",
             "explanation": "示意市值/盈利类估值的时间约束。Price、Shares和Fundamental必须各自取决策时点可得版本；若使用报告期末数据替代披露时点，可能引入未来信息。"
         },
         {
