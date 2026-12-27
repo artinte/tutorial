@@ -70,17 +70,12 @@ export const sq_15_01 = {
             "explanation": "常见安全边际表达。EstimatedValue本身是估计值，应同时报告估值区间和关键假设。"
         },
         {
-            "type": "practice",
-            "title": "本节实践",
-            "content": "比较一家成熟分红企业和一家高成长但利润波动较大的企业，列出影响其估值的主要现金流、风险和预期变量，说明两者为何需要不同的估值区间。"
-        },
-        {
             "type": "heading",
             "text": "五、从估值区间到预期回报"
         },
         {
             "type": "formula",
-            "latex": "ExpectedUpside=\\\\frac{V-P}{P}",
+            "latex": "ExpectedUpside=\\frac{V-P}{P}",
             "explanation": "V为估计价值，P为当前价格。该式是未年化的价格空间，不等于概率加权预期收益，也未计入分红、交易费用和持有期限。"
         },
         {
@@ -89,7 +84,7 @@ export const sq_15_01 = {
         },
         {
             "type": "formula",
-            "latex": "E[V]=\\\\sum_s p_sV_s,\\\\qquad E[R]=\\\\sum_s p_s\\\\left(\\\\frac{V_s-P}{P}+DividendYield_s\\right)",
+            "latex": "E[V]=\\sum_s p_sV_s,\\qquad E[R]=\\sum_s p_s\\left(\\frac{V_s-P}{P}+DividendYield_s\\right)",
             "explanation": "用情景概率计算的简化预期价值和持有期回报。概率与情景价值应有证据支持，不能为了得到目标收益而反向设定。"
         },
         {
@@ -112,6 +107,11 @@ export const sq_15_01 = {
         {
             "type": "paragraph",
             "text": "股价可能因流动性、风险偏好、资金拥挤、指数调仓或短期情绪波动，而在经营信息没有明显变化时快速变化；也可能因订单、利润率、竞争格局或资本结构变化而发生真正的价值重估。研究者应区分价格波动、预期变化和基本面变化，避免每次股价变化都重新编造一套投资逻辑。"
+        },
+        {
+            "type": "practice",
+            "title": "本节实践",
+            "content": "比较一家成熟分红企业和一家高成长但利润波动较大的企业，列出影响其估值的主要现金流、风险和预期变量，说明两者为何需要不同的估值区间。"
         },
         {
             "type": "practice",
