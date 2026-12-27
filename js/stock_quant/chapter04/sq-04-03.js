@@ -1,25 +1,29 @@
 /* STOCK QUANT · 04 · 4.3 · A 股交易制度 */
 export const sq_04_03 = {
     "id": "merged-4-3",
-    "title": "A 股交易制度",
-    "description": "",
+    "title": "涨跌幅限制与交易状态",
+    "description": "理解涨停、跌停、价格限制的计算与适用边界，并掌握交易日阶段、停复牌状态及行情时间字段的解释方法。",
     "status": "published",
     "topics": [
         {
             "number": "4.3.1",
-            "title": "T+1 与交收制度"
+            "title": "涨停、跌停与涨跌幅限制的基本概念"
         },
         {
             "number": "4.3.2",
-            "title": "涨跌幅限制与价格笼子"
+            "title": "价格限制的计算、最小报价单位与特殊规则"
         },
         {
             "number": "4.3.3",
-            "title": "最小报价单位、申报数量与交易单位"
+            "title": "价格限制对成交、行情字段和数据校验的影响"
         },
         {
             "number": "4.3.4",
-            "title": "停牌、复牌、临时停牌与异常波动"
+            "title": "交易日阶段、集合竞价、连续交易与午间休市"
+        },
+        {
+            "number": "4.3.5",
+            "title": "停牌、复牌、非交易时间与行情更新时间"
         }
     ],
     "outcomes": [
@@ -34,13 +38,18 @@ export const sq_04_03 = {
     "objectives": [],
     "content": [
         {
-            "type": "heading",
-            "text": "涨停、跌停与价格限制",
-            "numbering": false
+            "type": "formula",
+            "latex": "P_{up}=RoundToTick(P_{ref}(1+L)),\\\\qquad P_{down}=RoundToTick(P_{ref}(1-L))",
+            "explanation": "P_ref为交易所规则指定的参考价格，L为该证券当日适用的涨跌幅比例，RoundToTick表示按最小报价单位和交易所规定的价格取整规则处理。该式是通用示意，实际边界必须按证券类别、交易状态和交易所当日规则确定。"
+        },
+        {
+            "type": "paragraph",
+            "text": "数值示例：若参考价格为20.00元、适用涨跌幅比例为10%、最小报价单位为0.01元，则简化计算得到涨停价22.00元、跌停价18.00元。若参考价格、比例或取整规则不同，结果也会变化；新股上市、风险警示证券、退市整理及特殊交易安排不能直接套用这一示例。"
         },
         {
             "type": "heading",
-            "text": "什么是价格限制？"
+            "text": "一、价格限制的含义与边界",
+            "numbering": false
         },
         {
             "type": "paragraph",
@@ -64,10 +73,6 @@ export const sq_04_03 = {
             "content": "价格限制关注的不是股票价值， 而是某一个交易周期内允许出现的价格变化范围。"
         },
         {
-            "type": "heading",
-            "text": "什么是涨停？"
-        },
-        {
             "type": "paragraph",
             "text": "当股票价格上涨到交易规则允许的当日价格上限时， 就可以称为达到涨停价。"
         },
@@ -89,10 +94,6 @@ export const sq_04_03 = {
             "text": "当股票价格达到相应的价格上限后， 就不能继续按照更高的价格成交。"
         },
         {
-            "type": "heading",
-            "text": "什么是跌停？"
-        },
-        {
             "type": "paragraph",
             "text": "当股票价格下跌到交易规则允许的当日价格下限时， 就可以称为达到跌停价。"
         },
@@ -112,10 +113,6 @@ export const sq_04_03 = {
         {
             "type": "paragraph",
             "text": "这意味着，在适用该规则的情况下， 当日交易价格不能继续向下突破相应的价格限制。"
-        },
-        {
-            "type": "heading",
-            "text": "什么是涨停价和跌停价？"
         },
         {
             "type": "paragraph",
@@ -148,10 +145,6 @@ export const sq_04_03 = {
             "text": "因此，在行情数据中， 涨停价和跌停价通常属于非常重要的参考字段。"
         },
         {
-            "type": "heading",
-            "text": "涨停价和跌停价是根据什么计算的？"
-        },
-        {
             "type": "paragraph",
             "text": "价格限制通常需要一个参考价格作为计算基础。"
         },
@@ -177,10 +170,6 @@ export const sq_04_03 = {
             "text": "因此，数据系统不能简单地认为： 所有股票永远都是 ±10%。"
         },
         {
-            "type": "heading",
-            "text": "什么是涨跌幅限制？"
-        },
-        {
             "type": "paragraph",
             "text": "涨跌幅限制表示一个交易周期内， 价格相对于参考价格允许变化的最大比例。"
         },
@@ -203,7 +192,7 @@ export const sq_04_03 = {
         },
         {
             "type": "heading",
-            "text": "涨停不是上涨目标"
+            "text": "三、价格限制对交易行为的影响"
         },
         {
             "type": "paragraph",
@@ -226,10 +215,6 @@ export const sq_04_03 = {
                 "✓ 股票达到涨停价并不代表当天成交量为零",
                 "✓ 涨停价不代表股票的内在价值"
             ]
-        },
-        {
-            "type": "heading",
-            "text": "涨停是不是停止交易？"
         },
         {
             "type": "paragraph",
@@ -266,10 +251,6 @@ export const sq_04_03 = {
             "text": "这两个概念在行情系统中应该分别建模， 不应该混为一谈。"
         },
         {
-            "type": "heading",
-            "text": "涨停价和成交量有什么关系？"
-        },
-        {
             "type": "paragraph",
             "text": "涨停价格描述的是价格边界， 成交量描述的是实际成交数量。"
         },
@@ -290,10 +271,6 @@ export const sq_04_03 = {
         {
             "type": "paragraph",
             "text": "这也是为什么行情页面通常会同时展示 最新价、涨停价、跌停价、成交量和成交额。"
-        },
-        {
-            "type": "heading",
-            "text": "用一个例子理解价格限制"
         },
         {
             "type": "paragraph",
@@ -317,10 +294,6 @@ export const sq_04_03 = {
             "text": "这只是为了理解价格限制的基本计算逻辑， 实际交易还需要考虑证券类型、 交易制度、价格最小变动单位以及具体规则。"
         },
         {
-            "type": "heading",
-            "text": "为什么计算出来的价格还需要处理？"
-        },
-        {
             "type": "paragraph",
             "text": "因为交易价格并不是可以无限精确地取任意小数。"
         },
@@ -336,10 +309,6 @@ export const sq_04_03 = {
             "type": "callout",
             "title": "价格限制计算 ≠ 简单数学乘法",
             "content": "实际系统还需要考虑价格精度、 最小变动单位以及具体交易规则。"
-        },
-        {
-            "type": "heading",
-            "text": "不同市场的价格限制可能不同"
         },
         {
             "type": "paragraph",
@@ -364,10 +333,6 @@ export const sq_04_03 = {
             ]
         },
         {
-            "type": "heading",
-            "text": "特殊交易状态下为什么可能不同？"
-        },
-        {
             "type": "paragraph",
             "text": "某些证券可能处于特殊交易状态， 其价格限制规则与普通股票并不完全相同。"
         },
@@ -383,10 +348,6 @@ export const sq_04_03 = {
             "type": "callout",
             "title": "证券状态和交易规则本身也是行情数据的重要上下文。",
             "content": "对数据系统而言，"
-        },
-        {
-            "type": "heading",
-            "text": "涨停和跌停与最新价有什么关系？"
         },
         {
             "type": "paragraph",
@@ -428,10 +389,6 @@ export const sq_04_03 = {
             "text": "因此，行情页面可以通过比较最新价与涨停价、 跌停价之间的关系， 判断当前价格距离价格边界还有多远。"
         },
         {
-            "type": "heading",
-            "text": "涨停价和跌停价与最高价、最低价有什么区别？"
-        },
-        {
             "type": "paragraph",
             "text": "这是另一个非常重要的区别。"
         },
@@ -453,10 +410,6 @@ export const sq_04_03 = {
             "text": "例如某股票涨停价为 11.00 元， 但当天最高实际成交价格只有 10.80 元， 那么最高价就是 10.80 元， 而不是 11.00 元。"
         },
         {
-            "type": "heading",
-            "text": "涨停价和涨跌幅有什么区别？"
-        },
-        {
             "type": "paragraph",
             "text": "涨停幅度是一个比例， 涨停价是一个具体价格。"
         },
@@ -475,7 +428,7 @@ export const sq_04_03 = {
         },
         {
             "type": "heading",
-            "text": "行情接口中的价格限制字段"
+            "text": "四、行情字段中的价格限制与数据校验"
         },
         {
             "type": "paragraph",
@@ -496,10 +449,6 @@ export const sq_04_03 = {
         {
             "type": "paragraph",
             "text": "不同数据源的字段名称可能不同， 但它们表达的核心概念通常是类似的。"
-        },
-        {
-            "type": "heading",
-            "text": "涨停价和跌停价应该由谁计算？"
         },
         {
             "type": "paragraph",
@@ -523,10 +472,6 @@ export const sq_04_03 = {
             "text": "不建议在系统中直接写死 “所有股票涨跌幅都是 10%”。"
         },
         {
-            "type": "heading",
-            "text": "如何检查价格限制数据是否合理？"
-        },
-        {
             "type": "paragraph",
             "text": "在数据清洗和数据验证阶段， 可以进行一些基本的一致性检查。"
         },
@@ -546,10 +491,6 @@ export const sq_04_03 = {
             "text": "这些检查不能替代交易所规则， 但可以帮助发现接口数据中的明显异常。"
         },
         {
-            "type": "heading",
-            "text": "价格限制学习中的常见误区"
-        },
-        {
             "type": "checklist",
             "title": "学习检查",
             "items": [
@@ -564,10 +505,6 @@ export const sq_04_03 = {
         {
             "type": "paragraph",
             "text": "这些概念必须拆开理解。 价格限制描述的是规则边界， 而实际涨跌描述的是市场成交结果。"
-        },
-        {
-            "type": "heading",
-            "text": "如何阅读一张带有涨跌停信息的行情？"
         },
         {
             "type": "paragraph",
@@ -587,10 +524,6 @@ export const sq_04_03 = {
         {
             "type": "paragraph",
             "text": "这样就可以把 参考价格 → 价格边界 → 当前价格 → 实际成交范围 串起来理解。"
-        },
-        {
-            "type": "heading",
-            "text": "价格限制在行情系统中的位置"
         },
         {
             "type": "paragraph",
@@ -650,12 +583,8 @@ export const sq_04_03 = {
         },
         {
             "type": "heading",
-            "text": "股票交易状态",
+            "text": "五、交易状态与交易日内阶段",
             "numbering": false
-        },
-        {
-            "type": "heading",
-            "text": "什么是股票交易状态？"
         },
         {
             "type": "paragraph",
@@ -673,10 +602,6 @@ export const sq_04_03 = {
             "type": "callout",
             "title": "核心概念：",
             "content": "行情数据不能脱离交易状态单独理解。 “价格没有变化”和“市场没有交易”是两个不同的概念。"
-        },
-        {
-            "type": "heading",
-            "text": "什么是交易日？"
         },
         {
             "type": "paragraph",
@@ -704,10 +629,6 @@ export const sq_04_03 = {
             "content": "自然日是时间概念，交易日是市场运行概念。 两者不能简单画等号。"
         },
         {
-            "type": "heading",
-            "text": "股票一天是怎么交易的？"
-        },
-        {
             "type": "paragraph",
             "text": "股票交易并不是从零点开始一直持续到二十四点。 对于大多数传统股票市场而言， 一个交易日通常由多个不同阶段组成。"
         },
@@ -729,7 +650,7 @@ export const sq_04_03 = {
         },
         {
             "type": "heading",
-            "text": "开盘前是什么状态？"
+            "text": "六、集合竞价、连续交易与休市"
         },
         {
             "type": "paragraph",
@@ -747,10 +668,6 @@ export const sq_04_03 = {
             "type": "callout",
             "title": "注意：",
             "content": "“有报价”不等于“已经发生正常成交”。 行情系统需要区分委托、报价和成交等不同数据。"
-        },
-        {
-            "type": "heading",
-            "text": "什么是集合竞价？"
         },
         {
             "type": "paragraph",
@@ -772,10 +689,6 @@ export const sq_04_03 = {
             "type": "callout",
             "title": "先记住：",
             "content": "集合竞价属于交易过程中的特定阶段， 不能简单按照连续交易阶段的逻辑理解所有字段。"
-        },
-        {
-            "type": "heading",
-            "text": "什么是连续交易？"
         },
         {
             "type": "paragraph",
@@ -801,10 +714,6 @@ export const sq_04_03 = {
             "text": "这也是实时行情系统最主要的数据更新阶段。"
         },
         {
-            "type": "heading",
-            "text": "午间休市是什么？"
-        },
-        {
             "type": "paragraph",
             "text": "部分股票市场的交易日会存在午间休市。 在这个时间段， 市场暂时停止正常连续交易， 但交易日并没有结束。"
         },
@@ -824,10 +733,6 @@ export const sq_04_03 = {
             "type": "callout",
             "title": "重点提示",
             "content": "如果页面能够明确显示“休市中”“午间休市”等状态， 用户就不需要仅仅通过价格是否变化来猜测市场状态。"
-        },
-        {
-            "type": "heading",
-            "text": "收盘后是什么状态？"
         },
         {
             "type": "paragraph",
@@ -874,7 +779,7 @@ export const sq_04_03 = {
         },
         {
             "type": "heading",
-            "text": "什么是停牌？"
+            "text": "七、停牌、复牌与非交易状态"
         },
         {
             "type": "paragraph",
@@ -896,10 +801,6 @@ export const sq_04_03 = {
             "type": "callout",
             "title": "这是一个非常重要的区别：",
             "content": "停牌期间价格长时间不变， 并不意味着市场在持续以这个价格交易。"
-        },
-        {
-            "type": "heading",
-            "text": "停牌时行情数据会怎样？"
         },
         {
             "type": "paragraph",
@@ -925,10 +826,6 @@ export const sq_04_03 = {
             "text": "不同数据供应商对于停牌状态的字段定义和返回方式可能有所区别。 因此，在构建数据系统时， 不能假设所有数据源都会以完全相同的方式表示停牌。"
         },
         {
-            "type": "heading",
-            "text": "什么是复牌？"
-        },
-        {
             "type": "paragraph",
             "text": "复牌可以理解为： 证券在此前暂停交易后，重新恢复交易。"
         },
@@ -944,10 +841,6 @@ export const sq_04_03 = {
             "type": "callout",
             "title": "状态变化：",
             "content": "停牌 → 复牌 → 重新产生交易数据。 因此，交易状态本身也是行情数据的重要组成部分。"
-        },
-        {
-            "type": "heading",
-            "text": "什么是正常交易状态？"
         },
         {
             "type": "paragraph",
@@ -993,10 +886,6 @@ export const sq_04_03 = {
             ]
         },
         {
-            "type": "heading",
-            "text": "什么是非交易时间？"
-        },
-        {
             "type": "paragraph",
             "text": "非交易时间就是市场当前没有进行正常股票交易的时间。 它可能包括："
         },
@@ -1030,7 +919,7 @@ export const sq_04_03 = {
         },
         {
             "type": "heading",
-            "text": "为什么行情数据可能“看起来没更新”？"
+            "text": "八、行情更新时间与状态字段设计"
         },
         {
             "type": "paragraph",
@@ -1069,10 +958,6 @@ export const sq_04_03 = {
             "content": "判断数据是否有效，必须结合交易状态、更新时间和数据源状态。"
         },
         {
-            "type": "heading",
-            "text": "为什么行情一定要有更新时间？"
-        },
-        {
             "type": "paragraph",
             "text": "任何实时行情数据都应该尽可能明确自己的时间信息。 一个价格如果没有时间， 很难准确判断它到底代表什么。"
         },
@@ -1107,7 +992,7 @@ export const sq_04_03 = {
         },
         {
             "type": "heading",
-            "text": "交易状态如何影响行情字段？"
+            "text": "九、交易状态对行情字段的影响"
         },
         {
             "type": "paragraph",
@@ -1147,10 +1032,6 @@ export const sq_04_03 = {
         {
             "type": "paragraph",
             "text": "这说明： 行情字段之间不是孤立的。 交易状态会成为解释其他数据的重要上下文。"
-        },
-        {
-            "type": "heading",
-            "text": "如何设计一个行情状态模型？"
         },
         {
             "type": "paragraph",
@@ -1194,10 +1075,6 @@ export const sq_04_03 = {
             "text": "这种结构比单独保存一个价格字段更加适合后续的数据处理、 API 返回以及前端展示。"
         },
         {
-            "type": "heading",
-            "text": "如何阅读行情页面上的交易状态？"
-        },
-        {
             "type": "paragraph",
             "text": "当你打开一只股票的行情页面时， 可以按照下面的顺序快速判断当前数据。"
         },
@@ -1233,10 +1110,6 @@ export const sq_04_03 = {
             "text": "这个顺序非常重要。 如果一上来只盯着价格， 很容易忽略价格背后的交易状态。"
         },
         {
-            "type": "heading",
-            "text": "常见的交易状态误区"
-        },
-        {
             "type": "paragraph",
             "text": "初学行情数据时， 以下几个错误非常常见。"
         },
@@ -1266,10 +1139,6 @@ export const sq_04_03 = {
                     "text": "03 实际交易还受到交易日历、节假日和市场规则影响。"
                 }
             ]
-        },
-        {
-            "type": "heading",
-            "text": "为什么不能简单地认为行情数据永远有效？"
         },
         {
             "type": "paragraph",
