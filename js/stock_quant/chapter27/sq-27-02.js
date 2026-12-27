@@ -158,7 +158,7 @@ export const sq_27_02 = {
         },
         {
             "type": "formula",
-            "latex": "Composite_i=\\\\frac{\\\\sum_k w_k I_{ik} z_{ik}}{\\\\sum_k w_k I_{ik}}",
+            "latex": "Composite_i=\\frac{\\sum_k w_k I_{ik} z_{ik}}{\\sum_k w_k I_{ik}}",
             "explanation": "I_ik表示股票i的第k项因子是否有效。需设置最低有效因子数/权重覆盖率，且权重w在研究前固定或通过训练样本确定，不能用测试期收益调权。"
         },
         {
@@ -170,7 +170,8 @@ export const sq_27_02 = {
             "language": "python",
             "title": "财务因子边界处理",
             "content": "import math\n\n\ndef safe_ratio(numerator, denominator):\n    if numerator is None or denominator is None:\n        return None\n    if not math.isfinite(numerator) or not math.isfinite(denominator):\n        return None\n    if denominator <= 0:\n        return None\n    return numerator / denominator\n\n\ndef composite_score(values, weights, min_coverage=0.75):\n    if set(values) != set(weights):\n        raise ValueError(\"values and weights must have identical factor keys\")\n    total_weight = sum(weights.values())\n    if total_weight <= 0 or any(w < 0 for w in weights.values()):\n        raise ValueError(\"weights must be non-negative with positive sum\")\n    available = [(values[k], weights[k]) for k in values if values[k] is not None]\n    coverage = sum(w for _, w in available) / total_weight\n    if coverage < min_coverage:\n        return None\n    return sum(v * w for v, w in available) / sum(w for _, w in available)\n\nassert safe_ratio(120.0, 600.0) == 0.2\nassert safe_ratio(120.0, -20.0) is None\nassert composite_score({\"value\": 1.0, \"quality\": 0.5}, {\"value\": 1.0, \"quality\": 1.0}) == 0.75"
-        },        {
+        },
+        {
             "type": "heading",
             "text": "六、完整计算：从原始财务数据到标准化因子"
         },
@@ -195,7 +196,6 @@ export const sq_27_02 = {
             "title": "因子检验失败的常见原因",
             "content": "因子可能只是行业或市值暴露；财务字段可能混入未来公告；极端值可能支配相关系数；样本过小导致结果偶然；因子有效但换手和冲击成本过高。统计相关性不是可交易超额收益的充分条件。"
         },
-
         {
             "type": "heading",
             "text": "跨章案例第一步：四只样本股的价值与质量因子"
@@ -206,12 +206,42 @@ export const sq_27_02 = {
         },
         {
             "type": "table",
-            "headers": ["证券", "E/P", "价值排名/得分", "ROE", "质量排名/得分"],
+            "headers": [
+                "证券",
+                "E/P",
+                "价值排名/得分",
+                "ROE",
+                "质量排名/得分"
+            ],
             "rows": [
-                ["A", "9%", "第2名 / 0.667", "20%", "第1名 / 1.000"],
-                ["B", "12%", "第1名 / 1.000", "14%", "第3名 / 0.333"],
-                ["C", "6%", "第3名 / 0.333", "18%", "第2名 / 0.667"],
-                ["D", "−4%", "第4名 / 0.000", "−8%", "第4名 / 0.000"]
+                [
+                    "A",
+                    "9%",
+                    "第2名 / 0.667",
+                    "20%",
+                    "第1名 / 1.000"
+                ],
+                [
+                    "B",
+                    "12%",
+                    "第1名 / 1.000",
+                    "14%",
+                    "第3名 / 0.333"
+                ],
+                [
+                    "C",
+                    "6%",
+                    "第3名 / 0.333",
+                    "18%",
+                    "第2名 / 0.667"
+                ],
+                [
+                    "D",
+                    "−4%",
+                    "第4名 / 0.000",
+                    "−8%",
+                    "第4名 / 0.000"
+                ]
             ]
         },
         {
@@ -223,14 +253,10 @@ export const sq_27_02 = {
             "title": "样本教学与真实研究的差异",
             "content": "四只股票只能展示计算逻辑，不能用于推断因子有效性。真实研究要有足够大的截面，进行行业和规模暴露检查，处理负利润、负净资产、异常值、缺失字段及财报披露时点，并在不同市场阶段重复检验。"
         },
-
         {
             "type": "paragraph",
             "text": "时间口径补充：D公司的E/P和ROE使用4月30日15:00之前已公开数据构造的TTM/滚动口径，不使用当日18:00才披露的年报新值。真实研究应将报告期、公告时间和数据版本随因子值一并保存；若无法用同一规则重建可比的TTM口径，应将该证券标记为不可比或暂时剔除，而不是为了凑齐截面而混用不同期间。"
         },
-
-
-
         {
             "type": "practice",
             "title": "本节实践",
