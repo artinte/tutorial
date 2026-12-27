@@ -101,7 +101,7 @@ export const sq_25_01 = {
         },
         {
             "type": "formula",
-            "latex": "R_p=w^\\\\top r,\\\\qquad Var(R_p)=w^\\\\top\\\\Sigma w",
+            "latex": "R_p=w^\\top r,\\qquad Var(R_p)=w^\\top\\Sigma w",
             "explanation": "w为资产权重向量，r为资产收益向量，Σ为收益协方差矩阵。矩阵维度和资产顺序必须一致，权重通常还需满足和为1或明确现金及杠杆处理。"
         },
         {
