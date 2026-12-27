@@ -197,22 +197,12 @@ export const sq_08_01 = {
             "text": "Open = 开盘价 High = 最高价 Low = 最低价 Close = 收盘价"
         },
         {
-            "type": "heading",
-            "text": "阳线与阴线",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "当收盘价高于开盘价时，通常称为阳线； 当收盘价低于开盘价时，通常称为阴线。"
         },
         {
             "type": "paragraph",
             "text": "需要注意的是，K 线颜色本身并不是最重要的信息。 更重要的是价格所处的位置、K 线的连续结构以及成交量变化。"
-        },
-        {
-            "type": "heading",
-            "text": "K 线应该怎么看？",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -261,11 +251,6 @@ export const sq_08_01 = {
             "text": "横盘震荡｜价格在一定区间内反复波动｜区间支撑、压力和突破"
         },
         {
-            "type": "heading",
-            "text": "为什么趋势如此重要？",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "因为很多技术指标在不同市场环境下会产生完全不同的效果。"
         },
@@ -295,11 +280,6 @@ export const sq_08_01 = {
             "text": "所谓背离， 是指价格走势与某个技术指标的走势出现不一致。"
         },
         {
-            "type": "heading",
-            "text": "顶部背离",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "例如："
         },
@@ -315,11 +295,6 @@ export const sq_08_01 = {
         {
             "type": "paragraph",
             "text": "这可能意味着价格虽然继续上涨， 但内部动能正在减弱。"
-        },
-        {
-            "type": "heading",
-            "text": "底部背离",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -365,11 +340,6 @@ export const sq_08_01 = {
         {
             "type": "paragraph",
             "text": "当前波动率如何？｜BOLL"
-        },
-        {
-            "type": "heading",
-            "text": "一个简单的组合框架",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -442,11 +412,6 @@ export const sq_08_01 = {
         {
             "type": "paragraph",
             "text": "月线｜长期趋势｜更适合长期投资研究"
-        },
-        {
-            "type": "heading",
-            "text": "多周期分析",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -526,11 +491,6 @@ export const sq_08_01 = {
             "text": "技术分析中的常见误区"
         },
         {
-            "type": "heading",
-            "text": "误区一：认为指标可以预测未来",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "技术指标本质上都是根据历史价格和成交量计算出来的。 它们不能直接知道未来发生什么。"
         },
@@ -549,27 +509,12 @@ export const sq_08_01 = {
             ]
         },
         {
-            "type": "heading",
-            "text": "误区二：看到金叉就买",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "金叉只是一个状态变化。 如果市场本身处于长期下跌趋势， 短周期金叉可能只是一次反弹。"
         },
         {
-            "type": "heading",
-            "text": "误区三：RSI 超买就卖",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "强势股票可以长时间保持高 RSI。 超买说明价格动能较强， 而不是保证价格马上下跌。"
-        },
-        {
-            "type": "heading",
-            "text": "误区四：指标越多越准确",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -582,11 +527,6 @@ export const sq_08_01 = {
         {
             "type": "paragraph",
             "text": "更好的方法是选择功能互补的指标。"
-        },
-        {
-            "type": "heading",
-            "text": "误区五：忽视市场环境",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -648,11 +588,6 @@ export const sq_08_01 = {
         {
             "type": "paragraph",
             "text": "与人工观察不同， 量化分析会将技术指标转换成可以计算和回测的规则。"
-        },
-        {
-            "type": "heading",
-            "text": "例如均线策略",
-            "numbering": false
         },
         {
             "type": "formula",
