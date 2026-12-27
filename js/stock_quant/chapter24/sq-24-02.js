@@ -78,6 +78,10 @@ export const sq_24_02 = {
             "text": "二、分钟数据聚合为日线"
         },
         {
+            "type": "paragraph",
+            "text": "知识边界：第7章解释K线、OHLCV字段及市场交易时段；本节只用pandas实现数据分组、聚合、合并和缺失检查，不重新讲图表分析或量价解释。"
+        },
+        {
             "type": "code",
             "language": "python",
             "title": "OHLCV重采样规则",
