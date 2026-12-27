@@ -47,7 +47,7 @@ export const sq_25_02 = {
         },
         {
             "type": "formula",
-            "latex": "\\\\rho_{XY}=\\\\frac{Cov(X,Y)}{\\\\sigma_X\\\\sigma_Y}",
+            "latex": "\\rho_{XY}=\\frac{Cov(X,Y)}{\\sigma_X\\sigma_Y}",
             "explanation": "相关系数是协方差按两个变量标准差标准化后的结果，取值在−1到1之间；样本估计仍受观察窗口、异常值和结构变化影响。"
         },
         {
@@ -77,7 +77,7 @@ export const sq_25_02 = {
         },
         {
             "type": "formula",
-            "latex": "E[R]=\\\\sum_i p_i r_i,\\\\qquad Var(R)=\\\\sum_i p_i(r_i-E[R])^2",
+            "latex": "E[R]=\\sum_i p_i r_i,\\qquad Var(R)=\\sum_i p_i(r_i-E[R])^2",
             "explanation": "离散收益分布的期望和方差。概率必须非负且总和为1；样本估计时还要说明使用总体方差还是样本方差。"
         },
         {
@@ -102,7 +102,7 @@ export const sq_25_02 = {
         },
         {
             "type": "formula",
-            "latex": "Z=\\\\frac{X-\\\\mu}{\\\\sigma}",
+            "latex": "Z=\\frac{X-\\mu}{\\sigma}",
             "explanation": "标准化变量。若正态假设成立，可用标准正态分布近似概率；但标准化本身不会让非正态数据自动变成正态。"
         },
         {
