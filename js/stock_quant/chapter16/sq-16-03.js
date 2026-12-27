@@ -59,7 +59,7 @@ export const sq_16_03 = {
         },
         {
             "type": "heading",
-            "text": "六、从企业价值倍数到股权价值"
+            "text": "三、从企业价值倍数到股权价值"
         },
         {
             "type": "paragraph",
@@ -72,7 +72,7 @@ export const sq_16_03 = {
         },
         {
             "type": "heading",
-            "text": "三、PEG与成长匹配"
+            "text": "四、PEG与成长匹配"
         },
         {
             "type": "paragraph",
@@ -89,7 +89,7 @@ export const sq_16_03 = {
         },
         {
             "type": "heading",
-            "text": "四、指标适用边界"
+            "text": "五、指标适用边界"
         },
         {
             "type": "table",
