@@ -34,7 +34,7 @@ export const sq_07_02 = {
     "content": [
         {
             "type": "heading",
-            "text": "什么是 K 线周期？"
+            "text": "一、K线周期与观察目标"
         },
         {
             "type": "paragraph",
@@ -60,10 +60,6 @@ export const sq_07_02 = {
         {
             "type": "paragraph",
             "text": "周期不同，统计出来的 K 线也不同。 同一段市场行情，可以按照不同周期进行观察。"
-        },
-        {
-            "type": "heading",
-            "text": "为什么需要不同的 K 线周期？"
         },
         {
             "type": "paragraph",
@@ -110,7 +106,7 @@ export const sq_07_02 = {
         },
         {
             "type": "heading",
-            "text": "什么是 1 分钟 K 线？"
+            "text": "二、分钟K线的常见周期与用途"
         },
         {
             "type": "paragraph",
@@ -139,10 +135,6 @@ export const sq_07_02 = {
             "text": "因此，1 分钟线相比日线保留了更多的短期价格变化。"
         },
         {
-            "type": "heading",
-            "text": "什么是 5 分钟 K 线？"
-        },
-        {
             "type": "paragraph",
             "text": "5 分钟 K 线表示连续 5 分钟时间范围内的行情。"
         },
@@ -162,10 +154,6 @@ export const sq_07_02 = {
         {
             "type": "paragraph",
             "text": "每根 K 线内部仍然只有一组 OHLC， 但它代表的时间范围比 1 分钟线更长。"
-        },
-        {
-            "type": "heading",
-            "text": "什么是 15 分钟 K 线？"
         },
         {
             "type": "paragraph",
@@ -193,10 +181,6 @@ export const sq_07_02 = {
             "text": "有些数据源直接提供 15 分钟数据， 有些系统则可能根据更细粒度的数据进行聚合。"
         },
         {
-            "type": "heading",
-            "text": "什么是 30 分钟 K 线？"
-        },
-        {
             "type": "paragraph",
             "text": "30 分钟 K 线表示一个 30 分钟时间区间。"
         },
@@ -216,10 +200,6 @@ export const sq_07_02 = {
         {
             "type": "paragraph",
             "text": "但在实际数据系统中， 不同周期之间是否能够直接无损转换， 还取决于原始数据的时间边界和数据质量。"
-        },
-        {
-            "type": "heading",
-            "text": "什么是 60 分钟 K 线？"
         },
         {
             "type": "paragraph",
@@ -244,7 +224,7 @@ export const sq_07_02 = {
         },
         {
             "type": "heading",
-            "text": "什么是日线？"
+            "text": "三、日线、周线与月线"
         },
         {
             "type": "paragraph",
@@ -278,10 +258,6 @@ export const sq_07_02 = {
             "text": "它实际上对整个交易日内的行情进行了总结。"
         },
         {
-            "type": "heading",
-            "text": "什么是周线？"
-        },
-        {
             "type": "paragraph",
             "text": "周线表示一个周时间范围内的行情数据。"
         },
@@ -307,10 +283,6 @@ export const sq_07_02 = {
             "text": "例如，一段持续数月的行情， 如果全部使用日线观察，会产生大量 K 线； 使用周线后，数据点数量会明显减少。"
         },
         {
-            "type": "heading",
-            "text": "什么是月线？"
-        },
-        {
             "type": "paragraph",
             "text": "月线表示一个月时间范围内的行情数据。"
         },
@@ -330,10 +302,6 @@ export const sq_07_02 = {
         {
             "type": "paragraph",
             "text": "月线能够进一步压缩较长时间范围内的行情， 因此适合观察更长周期的价格变化。"
-        },
-        {
-            "type": "heading",
-            "text": "分钟线、日线、周线与月线有什么区别？"
         },
         {
             "type": "paragraph",
@@ -380,10 +348,6 @@ export const sq_07_02 = {
             "text": "周期越小，单位时间内产生的 K 线通常越多； 周期越大，单位时间内产生的 K 线通常越少。"
         },
         {
-            "type": "heading",
-            "text": "不同周期之间有什么关系？"
-        },
-        {
             "type": "paragraph",
             "text": "不同周期之间存在明显的时间层级关系。"
         },
@@ -406,7 +370,16 @@ export const sq_07_02 = {
         },
         {
             "type": "heading",
-            "text": "什么是 K 线聚合？"
+            "text": "四、周期聚合与OHLCV口径"
+        },
+        {
+            "type": "formula",
+            "latex": "O_{agg}=O_1,\\quad H_{agg}=\\max_i H_i,\\quad L_{agg}=\\min_i L_i,\\quad C_{agg}=C_n,\\quad V_{agg}=\\sum_i V_i",
+            "explanation": "将同一交易时段内按时间排序的子周期K线聚合为较大周期K线：开盘取第一根开盘价，最高取区间最高价，最低取区间最低价，收盘取最后一根收盘价，成交量求和。成交额通常也按子周期求和。"
+        },
+        {
+            "type": "paragraph",
+            "text": "聚合前必须统一交易时段、时区、复权方式和缺失数据规则。跨午间休市、夜间或节假日不能简单按自然时间连续拼接；当前周期尚未结束时，最后一根K线通常是未完成数据，不能与已收盘K线混为一谈。"
         },
         {
             "type": "paragraph",
@@ -428,10 +401,6 @@ export const sq_07_02 = {
         {
             "type": "paragraph",
             "text": "这就是 K 线从细周期向大周期转换的核心逻辑。"
-        },
-        {
-            "type": "heading",
-            "text": "成交量和成交额如何随周期变化？"
         },
         {
             "type": "paragraph",
@@ -456,7 +425,7 @@ export const sq_07_02 = {
         },
         {
             "type": "heading",
-            "text": "K 线的时间到底表示什么？"
+            "text": "五、时间戳、交易时段与数据接口"
         },
         {
             "type": "paragraph",
@@ -482,10 +451,6 @@ export const sq_07_02 = {
         {
             "type": "paragraph",
             "text": "因此，在开发行情系统时， 不能只看到 timestamp 就默认知道它的含义。"
-        },
-        {
-            "type": "heading",
-            "text": "交易时间会影响 K 线周期吗？"
         },
         {
             "type": "paragraph",
@@ -518,10 +483,6 @@ export const sq_07_02 = {
             "text": "这也是为什么行情系统需要交易日历， 而不能只依赖简单的时间计算。"
         },
         {
-            "type": "heading",
-            "text": "为什么同一天会有很多不同周期的 K 线？"
-        },
-        {
             "type": "paragraph",
             "text": "因为 K 线周期只是观察市场的时间尺度。"
         },
@@ -552,10 +513,6 @@ export const sq_07_02 = {
             "content": "同一只股票 + 不同时间周期 = 不同的 K 线序列"
         },
         {
-            "type": "heading",
-            "text": "K 线周期和行情数据有什么关系？"
-        },
-        {
             "type": "paragraph",
             "text": "从数据系统的角度来看， 周期实际上是 K 线数据的重要属性。"
         },
@@ -581,10 +538,6 @@ export const sq_07_02 = {
             "text": "因此，在统一行情模型中， 周期应该是明确的数据属性。"
         },
         {
-            "type": "heading",
-            "text": "为什么行情 API 需要 interval 参数？"
-        },
-        {
             "type": "paragraph",
             "text": "当程序向行情系统请求 K 线数据时， 通常需要告诉数据源希望获得什么周期。"
         },
@@ -604,10 +557,6 @@ export const sq_07_02 = {
         {
             "type": "paragraph",
             "text": "这也是为什么在设计行情数据接口时， 周期不能只存在于前端页面的选择框里， 而应该进入数据请求和数据模型。"
-        },
-        {
-            "type": "heading",
-            "text": "周期越小，数据量一定越大吗？"
         },
         {
             "type": "paragraph",
@@ -647,44 +596,20 @@ export const sq_07_02 = {
             ]
         },
         {
-            "type": "heading",
-            "text": "K 线周期学习中的常见误区"
-        },
-        {
             "type": "paragraph",
             "text": "学习 K 线周期时，有几个非常常见的误区。"
-        },
-        {
-            "type": "heading",
-            "text": "误区一：认为不同周期代表不同价格",
-            "numbering": false
         },
         {
             "type": "paragraph",
             "text": "不同周期并不是不同市场， 而是对同一市场行情采用不同时间尺度进行整理。"
         },
         {
-            "type": "heading",
-            "text": "误区二：认为周期越大数据越“准确”",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "周期大小不是准确与否的问题。 大周期保留的是更长时间范围的统计结果， 小周期则保留更多短期变化。"
         },
         {
-            "type": "heading",
-            "text": "误区三：忽略时间戳定义",
-            "numbering": false
-        },
-        {
             "type": "paragraph",
             "text": "如果没有确认 timestamp 是周期开始还是结束， 在不同数据源之间转换时很容易产生时间错位。"
-        },
-        {
-            "type": "heading",
-            "text": "误区四：认为所有周期都可以随便拼接",
-            "numbering": false
         },
         {
             "type": "paragraph",
@@ -692,7 +617,7 @@ export const sq_07_02 = {
         },
         {
             "type": "heading",
-            "text": "如何理解一张多周期 K 线图？"
+            "text": "六、多周期分析与周期冲突"
         },
         {
             "type": "paragraph",
@@ -731,7 +656,7 @@ export const sq_07_02 = {
         },
         {
             "type": "heading",
-            "text": "在行情系统中应该如何设计 K 线周期？"
+            "text": "七、周期数据的工程设计与常见误区"
         },
         {
             "type": "paragraph",
@@ -818,6 +743,11 @@ export const sq_07_02 = {
         {
             "type": "paragraph",
             "text": "下一节继续向更细粒度的数据深入， 认识股票行情中的 Tick、逐笔成交和盘口数据。"
+        },
+        {
+            "type": "practice",
+            "title": "本节实践：从分钟线聚合日线",
+            "content": "选择一个交易日的分钟K线，按交易时段聚合出日线OHLCV，并与数据源提供的日线核对。解释午间休市、缺失分钟、集合竞价和未完成K线如何影响聚合结果。"
         }
     ]
 };
