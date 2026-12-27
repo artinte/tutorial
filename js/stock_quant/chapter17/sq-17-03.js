@@ -1,5 +1,5 @@
 /* STOCK QUANT · sq.17.03 */
-export const undefined = {
+export const sq_17_03 = {
     "id": "planned-17-3",
     "title": "DCF现金流转换与估值复核",
     "status": "published",
@@ -183,4 +183,4 @@ export const undefined = {
     ],
     "description": "在第14章经营预测基础上，将经营假设转换为FCFF，处理扩张性资本开支、情景敏感性和估值复核。"
 };
-export default undefined;
+export default sq_17_03;
