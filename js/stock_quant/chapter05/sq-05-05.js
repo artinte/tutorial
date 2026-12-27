@@ -68,7 +68,7 @@ export const sq_05_05 = {
         },
         {
             "type": "heading",
-            "text": "三、大小盘与风格相对表现"
+            "text": "四、大小盘与风格相对表现"
         },
         {
             "type": "paragraph",
@@ -85,7 +85,7 @@ export const sq_05_05 = {
         },
         {
             "type": "heading",
-            "text": "四、市场广度的使用边界"
+            "text": "五、市场广度的使用边界"
         },
         {
             "type": "paragraph",
