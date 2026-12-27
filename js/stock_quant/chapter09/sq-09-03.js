@@ -37,7 +37,7 @@ export const sq_09_03 = {
         },
         {
             "type": "formula",
-            "latex": "EstimatedRevenue=ProjectBudget\\\\times AddressableShare\\\\times CaptureRate",
+            "latex": "EstimatedRevenue=ProjectBudget\\times AddressableShare\\times CaptureRate",
             "explanation": "用于理解传导路径的简化估算式。ProjectBudget为相关项目预算，AddressableShare为企业产品可参与的预算比例，CaptureRate为企业可能获得的份额。三个变量都需有证据，不能直接把总预算当作公司收入。"
         },
         {
