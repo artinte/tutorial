@@ -33,7 +33,7 @@ export const sq_08_03 = {
         },
         {
             "type": "formula",
-            "latex": "RSI=100-\\\\frac{100}{1+RS},\\\\qquad RS=\\\\frac{AverageGain_n}{AverageLoss_n}",
+            "latex": "RSI=100-\\frac{100}{1+RS},\\qquad RS=\\frac{AverageGain_n}{AverageLoss_n}",
             "explanation": "平均上涨幅度和平均下跌幅度通常按Wilder平滑方法递推。若平均上涨幅度为1.2、平均下跌幅度为0.8，则RS=1.5，RSI=60。若平均下跌幅度为0，需按实现规则处理极限值。"
         },
         {
@@ -46,7 +46,7 @@ export const sq_08_03 = {
         },
         {
             "type": "formula",
-            "latex": "RSV=\\\\frac{C-L_n}{H_n-L_n}\\\\times100,\\\\quad K_t=\\\\frac{2}{3}K_{t-1}+\\\\frac{1}{3}RSV_t,\\\\quad D_t=\\\\frac{2}{3}D_{t-1}+\\\\frac{1}{3}K_t,\\\\quad J_t=3K_t-2D_t",
+            "latex": "RSV=\\frac{C-L_n}{H_n-L_n}\\times100,\\quad K_t=\\frac{2}{3}K_{t-1}+\\frac{1}{3}RSV_t,\\quad D_t=\\frac{2}{3}D_{t-1}+\\frac{1}{3}K_t,\\quad J_t=3K_t-2D_t",
             "explanation": "C为当前收盘价，H_n和L_n为过去n期最高价和最低价。若最高价等于最低价，分母为零时必须按一致规则处理。不同软件可能采用不同初始值和参数。"
         },
         {
@@ -59,7 +59,7 @@ export const sq_08_03 = {
         },
         {
             "type": "formula",
-            "latex": "ROC_n=\\\\left(\\\\frac{P_t}{P_{t-n}}-1\\\\right)\\\\times100\\\\%",
+            "latex": "ROC_n=\\left(\\frac{P_t}{P_{t-n}}-1\\right)\\times100\\%",
             "explanation": "ROC衡量当前价格相对n期前价格的百分比变化。价格差值动量与百分比ROC单位不同，跨证券比较时应明确使用哪一种。"
         },
         {
