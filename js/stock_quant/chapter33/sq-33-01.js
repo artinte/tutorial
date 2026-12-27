@@ -77,6 +77,10 @@ export const sq_33_01 = {
         },
         {
             "type": "paragraph",
+            "text": "知识边界：第29章负责历史回测中的订单、模拟成交、费用和账户账本；本章将这些概念映射到实时交易系统中的账户同步、券商回报、成交确认、持仓核对和故障恢复。实盘账本以券商和清算数据为外部事实源，不能把研究目标仓位直接视为账户实际持仓。"
+        },
+        {
+            "type": "paragraph",
             "text": "订单代表交易意图，成交代表市场实际执行，持仓和现金是账户状态的结果。订单不能直接当成成交；委托数量也不能直接当成持仓变化。系统应分别保存order_id、broker_order_id、execution_id、security_id、side、quantity、price、status、event_time和source_time，并通过成交事件更新现金、持仓和费用。"
         },
         {
